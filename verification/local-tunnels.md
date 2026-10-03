@@ -138,8 +138,33 @@ cookies preserve tunnel metadata; Public admission ignores viewer cookies and
 source liveness. Final fresh authorization after all existing locks remains
 unchanged. The combined lookup removes a duplicate preliminary round trip when
 an eligible cookie is supplied; no performance rerun or speedup is established.
-This frozen receipt does not validate later source edits. The typed 503 correction
-for unavailable admissions remains in progress pending its own frozen gates.
+This frozen receipt does not validate later source edits.
+
+The historical premerge admission-status candidate is source-bound to app commit
+`109f89f4d0e3e55328359531625acbb802bb4d6b`. The typed-503 receipt was recorded
+against dirty source under `39b4f39c`; all 13 frozen source hashes match that
+premerge commit. Its 36 actual-PostgreSQL tunnel tests, five guarded BEGIN tests,
+one actual non-cancellation SQLSTATE classifier test and 68 normal store unit
+tests passed on Rust 1.93.1. The eleven admission-race tests are included in the
+36, rather than additional tests. Four new actual-primary gateway status tests
+and post-change strict all-targets Clippy were unexecuted locally at `109f89f4`;
+the lint attempt stopped at toolchain preflight without linting this source.
+
+The typed marker covers the bounded 600 ms admission deadline, late successful
+completion and admission-bound database error `57014`. That SQLSTATE includes
+explicit query cancellation and does not uniquely prove a statement timeout.
+Exactly two internal gateway admission mappings use generic 503 for that marker;
+other storage/lookup failures remain 500 and authorization denial remains 403.
+Independent source review found the locked admission body unchanged. These
+results establish neither the cause of `39b4f39c`'s unexpected 500 nor a capacity
+improvement. Receipt SHA-256 values verified against the preserved files are:
+
+- `/tmp/rigbox-typed503-validation.json`: `c34ab8b460cb964f30635ea03022177a7cb79340e279e7ae37fecb5a9df87082`.
+- `/tmp/rigbox-admission503-independent-review.json`: `d4952ca551fe53a54e5a56f4db582d0301f2e332180662a53acc044f529a820f`.
+
+Private merge integration is pending CI. The API source and specification receipts
+above retain their original revision; this refresh makes no current merged-export
+or merged-specification claim.
 
 Bounded journal capture passed 26 journal helper, 11 process-soak helper and 22
 binary-runtime helper tests, plus Python compilation, function-size and diff
