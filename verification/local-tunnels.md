@@ -93,12 +93,14 @@ completions with 59,976 errors, and 576,696 measurement control responses with
 17 errors, all 503s. Ordinary health and tunnel-list probes each completed
 18,000 calls without errors; all ten Stop checks passed. The actual relay
 remained running without restart or OOM and shut down cleanly. The fixture
-result has a null measurement after validation failed, so it provides no exact
-measured duration or retained baseline comparison. The identity-verified
+result has a null measurement after the fixture failed, so it provides no exact
+measured duration or retained baseline comparison. The first fixture error site
+was not retained; the reported errors would fail the unchanged validation.
+The identity-verified
 journal tail contains 32 valid cumulative aggregates and reached its bound;
 it cannot identify individual failed requests or establish their cause.
-The receipt is `/tmp/rigbox-ci-52-process-thirty-minute-receipt.json`, SHA-256
-`1907282adb1e92a7b3d112407c56ab86a5fa7ed6651b1e5f3fdcac8892748403`.
+The receipt is `/tmp/rigbox-ci-52-process-thirty-minute-receipt-r1.json`, SHA-256
+`891f04d92644d6bd7b157782ce2d20533df71257a74c721d7f01f0006b1b8b75`.
 Capacity and the remaining production gates stay open. No public publication
 occurs.
 
