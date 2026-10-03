@@ -18,7 +18,7 @@ approve publication of these new pages.
   by the CLI's offline parser. Parser acceptance does not prove a runtime request
   succeeds or that the service is available.
 
-### Current CLI reference binding — 2026-10-03 UTC
+### Documented CLI reference binding — 2026-10-03 UTC
 
 The current reference uses actual offline exporter output from clean CLI
 `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, not a rewritten revision field.
@@ -71,6 +71,37 @@ Historical export proofs remain at
 `/tmp/rigbox-cli-5a790019-command-surface-receipt.json` (SHA-256
 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`)
 and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
+
+### Merged CLI source — documentation refresh pending
+
+CLI [PR 206](https://github.com/rigbox-dev/cli/pull/206) was squash-merged on
+2026-10-03 at `f590f571ec2578a7b667121f83adc78989a86734`. Its tree
+`2e6b06c22a642d110ba3b9355ab743b089c12117` exactly matches the tested candidate
+`722c420453a08025485aad25f3aa7c30aee1dec1`. Normal commit/push hooks passed
+formatting, locked workspace checks, strict all-target Clippy, 1,516 Rust tests
+with zero failures and one ignored, plus Python suites of three and fourteen
+checks. All 457 frozen source hashes stayed unchanged. Main's app-release
+delete command and explicit inactive-workspace prerequisites were preserved;
+the two version conflicts retain the unpublished version `0.13.0`.
+
+The fresh actual clean-candidate CLI export is 1,722,012 bytes with SHA-256
+`109931254d47343f65dd6cbae26b9260c74d1845a55aa5fb5ba84bb7f00f660b`.
+Its receipt at
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-722c-docs-export-jnbv6i6_/receipt.json`
+has SHA-256 `ccc3229eb49dee9920c8c1d19beaa1d57ea9d5c7f63dd0ee335ce4368a1c34e2`.
+The command reference above remains bound to the earlier `2bc0c1cd` exporter;
+refreshing its metadata and documenting the added app-release delete command
+remain necessary before documentation publication. No new Linux test run is
+claimed for `722c4204` or the squash commit.
+
+The merge and equal-tree receipt at
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-main-5be-integration-d1z_3sq6/merge-and-exporter-preservation.json`
+has SHA-256 `8174b792d43dc3f5ac9d0b8c4c3b4fc9488f2a4b09fc7ddbc4ec90d34a439215`.
+The merged CLI worktree and branches were removed after preserving the compiled
+development docs parser and all qualification logs outside the worktree. This
+source merge triggered no release workflow. CLI `0.13.0` remains unpublished;
+public trust enrollment, signing and publication prerequisites remain open.
+Backend PR 501 is unmerged with the capacity failures recorded below.
 
 ### Current API source binding — 2026-10-03 UTC
 
