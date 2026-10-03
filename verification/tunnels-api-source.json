@@ -2,7 +2,7 @@
   "source": {
     "kind": "offline_gateway_public_openapi",
     "repository": "https://github.com/jona62/rig-mvp",
-    "server_revision": "4ad9695a3d73ff35fdbc45561f3b03ab28b4a938",
+    "server_revision": "68a615a1ec2abfb157d1ce0aa4d8734ba8fa1573",
     "server_working_tree_dirty": false,
     "export_command": "cargo run --locked -p rig-gateway -- --print-openapi",
     "sha256": "7146d2a8d99dfdfaa2eb595b81a93c93bdb02e175fff8a7a02f00f84ba8c133d"

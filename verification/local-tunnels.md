@@ -6,8 +6,8 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: actual clean main CI checkout of merged PR 501 at
-  `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938`; earlier native `99a80361`
+- Server API export: actual clean main CI checkout of merged repair PR 521 at
+  `68a615a1ec2abfb157d1ce0aa4d8734ba8fa1573`; earlier merged `4ad9695a` and native `99a80361`
   export and runtime qualifications remain separately recorded below.
 - CLI reference: clean `722c420453a08025485aad25f3aa7c30aee1dec1`, whose tree
   matches merged PR 206 at `f590f571ec2578a7b667121f83adc78989a86734`,
@@ -213,6 +213,24 @@ Backend PR 501 is merged under the load-report policy above. Its historical
 capacity failures remain recorded below.
 
 ### Current API source binding — 2026-10-03 UTC
+
+The current reference is generated from actual clean repair-main CI checkout
+`68a615a1ec2abfb157d1ce0aa4d8734ba8fa1573` in
+[run 37162392234](https://github.com/jona62/rig-mvp/actions/runs/37162392234).
+Artifact `11287794026` supplies its fresh JSON, exact revision file and empty
+Git status file. The executed export command remains
+`cargo run --locked -p rig-gateway -- --print-openapi`; the output again contains
+151 paths and 454,070 bytes, SHA-256
+`7146d2a8d99dfdfaa2eb595b81a93c93bdb02e175fff8a7a02f00f84ba8c133d`.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-68a615a1-kca0v6pb/openapi-artifact-qualification.json`
+has SHA-256 `cc2099b70beb255c37e5b43f93c2bd1333b3091af0941f1dfdcdefbb7d2aab91`.
+The maintained generator compares against these actual new bytes and source
+metadata; all five operation digests, required components and split bytes remain
+unchanged. The earlier `4ad9695a` and `99a80361` receipts below remain bound to
+their actual exports. Schema equality does not turn historical runtime or load
+outcomes into results at the repair revision.
+
+### Historical merged API source binding — 4ad9695a
 
 The actual merged-main CI export comes from clean
 `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938` in
