@@ -7,10 +7,10 @@ approve publication of these new pages.
 ## Reviewed sources
 
 - Server API export: clean `e017834503efecd6c9efbb420fb3b078d6e60b93`, private draft PR 501.
-- CLI: clean `4da4d9ea5f53a102ffc1249164d181ad9196c6c0`, private draft PR 206,
+- CLI: clean `ae37691e719753ea0eec71ba27ce12dce750849e`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
-- Examples: local commit `f04d92a`, held from public publication.
+- Examples: clean `08c3d540252aef24ee556d85449122e9c3f39979`, held from public publication.
 - The tunnel specification is extracted from the compiled gateway's offline
   public OpenAPI export. `tunnels-api-source.json` records its source revision,
   export digest, five operation digests and split-specification digest.
@@ -71,11 +71,91 @@ verification records from the published site. No hosting or DNS change was made.
 
 ## Service and release gates
 
-The clean `e0178345` candidate has [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
-and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646)
-in progress at this receipt refresh. No outcome, Linux release capacity pass or
-sustained process-smoke result is claimed for this candidate. Earlier failures
-below remain part of the release gate.
+The clean `e0178345` candidate failed [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
+and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646).
+The PR checkout `b2f30bd476547f4db010c753c6f6416262e2622c` has an identical tree
+to the reviewed head. The scoped debug primary integration suite passed eight
+tests and failed three: blocked-admission ordinary-query headroom, slow-source
+ordinary-query timeout and browser barrier preparation. The last prepared only
+510/512 carriers, with 21 control 503s and one 500, and delivered zero app bytes.
+All three unchanged release capacity gates also failed. Earlier failures below
+remain part of the release gate.
+
+The release synthetic offer returned 2,803 valid grants, 311 capacity refusals
+and 2,326 transport errors among 5,440 calls. Mean execution-held time was
+14.344 ms and queue wait 88.642 ms, with all eight permits occupied at peak.
+Raw startup reached 508/512 streams; all 508 closed early, as did all 512
+carriers. The 5,947 completed measured control calls were successful, but
+realized control rate fell to 99.11/s; startup had four control refusals.
+Preconnected startup reached 503/512, with nine startup refusals, one measured
+refusal and 65 early stream losses; 438 remained at measurement end and control
+rate was 557.32/s. These are failed workload gates despite successful lease
+renewals and clean teardown. All realized ordinary queries succeeded, but
+under-load p95 rose to 3.667, 3.146 and 4.503 ms respectively; raw maximum was
+329.277 ms. Stage wall times include pool waits and scheduling, not query-only
+execution. Capacity has not been remeasured after the subsequent guarded BEGIN
+change, so these failures remain open.
+
+The guarded BEGIN validation receipt binds reviewed dirty source hashes under
+`82abf37b70426f5fc3c88b2bb2ab4ed3b51bdc2f`, not a clean release revision. Fixed
+READ COMMITTED BEGIN and the transaction-local 300 ms statement timeout now use
+one maintained SQLx SimpleQuery round trip; a starting-only close-on-drop guard
+closes a cancelled or failed starting connection. The 600 ms outer admission
+deadline and authorization locks/checks remain unchanged. Five guarded fault
+tests, two manual unguarded baselines, 31 configured primary tunnel tests, five
+identity tests and 67 normal store tests passed, with 151 ignored in the normal
+invocation; strict store Clippy and formatting also passed on Rust 1.93.1.
+Observed cancellation-to-backend-close times were below 1 ms after early blocker
+release and 299 ms with the blocker held. Error `22012` closed in 2 ms and
+timeout `57014` in 306 ms; normal success retained the backend and restored
+the 30-second/repeatable-read defaults. These fixture durations are not universal
+backend teardown bounds or a demonstrated capacity/performance fix.
+
+At `e0178345`, actual release-ELF startup passed the disabled and enabled
+five-second idle phases under the unchanged production unit. Each had ten
+samples, ten descriptors and two tasks; maximum RSS was 5,431,296 and 7,151,616
+bytes, with no restart or cgroup memory-limit events and clean teardown. The
+scoped fresh-audit policy also passed while the reviewed
+RSA `RUSTSEC-2023-0071` findings remained unpatched and the Paste
+`RUSTSEC-2024-0436` warning remained visible; the exception review expires
+December 31, 2026. Neither gate proves
+throughput or deployed behavior.
+
+The separately guarded ten-second smoke at exact `e0178345` passed genuine
+browser-boundary setup for all ten fixture accounts and established the
+required 160 carriers, but only 25/40 long flows became ready. It failed before
+measurement with 22 actual startup control 503 refusals. There is no measured
+HTTP/SSE/WS, ordinary-query or Stop result. Twenty-two resource samples peaked
+at 31,408,128 RSS bytes, 339 descriptors and two tasks, with no restart or cgroup
+limit events and clean teardown. The fixture uses the actual release relay ELF,
+unchanged unit, pinned Caddy, real isolated primary and canonical test connector;
+identity evidence is mocked. Its health/list probes do not establish
+customer-app p95, real-provider, public-DNS or full-CLI success. The full
+thirty-minute soak remains open.
+
+The updated CLI source passed required local hooks at `ae37691e`.
+[Linux manual CI 37095697813](https://github.com/rigbox-dev/cli/actions/runs/37095697813)
+completed successfully at 2026-10-03 04:16:11 UTC: check, strict all-targets
+Clippy, workspace tests and Python helper/release suites passed. The library
+unit result was 889 passed and one optional example-planner test ignored.
+Its two new black-box checks launch the Cargo-built production command on native
+Darwin arm64/Rust 1.95.0 with isolated preferences and a sentinel credential. Twenty
+complete repeated suites passed, totaling forty tests. Without consent neither
+loopback endpoint receives a connection. With consent the API sees one TCP
+connection and one certificate-rejection alert, zero completed TLS handshakes
+and zero decrypted HTTP bytes; the local app sees only one TCP preprobe and zero
+HTTP bytes. Both runs emit no Ready event or secret output. Children and listeners
+have bounded cleanup; host DNS and trust stores are unchanged. This proves the
+normal source-built command's negative API-TLS and consent behavior, not a
+signed/published release artifact or positive CLI WSS. The 297 generated command
+examples parse offline. The optional example-planner fixture was ignored by the
+hooks and Linux CI without its separately configured examples checkout. A
+separate native Darwin/Rust 1.95.0 run against clean examples `08c3d54` passed
+`advertised_examples_match_the_deployment_planner` with one passed and 889
+filtered tests. The repaired `check-related-repositories.sh` wrapper also ran
+the exact one-test gate and rejects empty/nonpassing selections. That offline
+local result is separate from Linux's ignored test; it performs no deployment
+and does not prove service runtime acceptance.
 
 The stronger local debug capacity tests failed, including a preconnected run in
 which all 512 streams started and later closed under control-plane overload.

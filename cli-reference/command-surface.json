@@ -36401,7 +36401,7 @@
       "usage": "Usage: rigbox recipe app deprecate [OPTIONS] --ref <DEPLOY_REF>"
     }
   ],
-  "revision": "4da4d9ea5f53a102ffc1249164d181ad9196c6c0",
+  "revision": "ae37691e719753ea0eec71ba27ce12dce750849e",
   "schema_version": 1,
   "version": "0.13.0",
   "workspace": [
