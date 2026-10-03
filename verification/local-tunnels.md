@@ -72,14 +72,46 @@ verification records from the published site. No hosting or DNS change was made.
 ## Service and release gates
 
 The clean `39b4f39c` candidate contains the guarded BEGIN and relay diagnostic
-changes described below. Its [PR CI run 37097118952](https://github.com/jona62/rig-mvp/actions/runs/37097118952)
-continues with release capacity steps after its debug primary integration step
-failed; exact debug assertions await completed-job logs. Broad Rust/check/lint,
-workspace tests, configuration/migration, guarded-BEGIN/identity and actual ELF
-startup/Caddy/isolation gates passed. The scoped audit passed with the reviewed
-RSA/Paste exceptions still visible. The Rust 1.93.1 source-aware offline gateway export completed with
-151 paths and the same full-export SHA-256 as `e0178345`, leaving the five
-generated tunnel operations and split specification unchanged.
+changes described below. Its completed [PR CI run 37097118952](https://github.com/jona62/rig-mvp/actions/runs/37097118952)
+failed: the debug primary integration suite passed nine tests and failed two,
+and all three unchanged release capacity gates failed. The PR merge checkout
+`a8f5e02c7e93a21a47e846ef1404037965401ce7` has the same reviewed file tree.
+Broad Rust/check/lint, workspace tests, configuration/migration, guarded-BEGIN/identity,
+all four frontend builds and actual ELF startup/Caddy/isolation gates passed.
+Later database fixtures were skipped after the debug failure; the separate
+process-soak job was skipped in this normal run. The scoped audit passed with
+the reviewed RSA/Paste exceptions still visible. The Rust 1.93.1 source-aware
+offline gateway export completed with 151 paths and the same full-export SHA-256
+as `e0178345`, leaving the five generated tunnel operations and split specification
+unchanged.
+
+The blocked-admission debug check returned seven 200s, 56 complete 503s and one
+500, failing its expected 200-or-complete-503 assertion. Its ordinary-query maximum
+was 122.116 ms, above the unchanged 100 ms bound. The slow-source debug check also
+failed its ordinary-query 100 ms timeout. Genuine browser barrier preparation
+passed; it does not establish sustained capacity.
+
+Release synthetic traffic realized 5,437 of 5,440 scheduled calls: 3,190 valid
+grants, 227 control 503s and 2,020 transport/timeout errors. Mean execution-held
+time was 12.572 ms and queue wait 80.721 ms. All 249 realized ordinary queries
+succeeded; under-load p95 was 3.847 ms and maximum 40.784 ms.
+
+The raw 512-connection/request burst established all carriers but only 505/512
+streams; 498 remained at measurement end. It recorded seven startup control
+503s, seven measured control 503s and seven early stream/carrier closures. The
+37,943 successful measured calls among 37,950 realized calls yielded 632.49/s.
+The preconnected 512-request burst established all carriers but only 509/512
+streams; 505 remained at measurement end. It recorded three startup control 503s,
+four measured control 503s and four early stream/carrier closures. The 38,527
+successful measured calls among 38,531 realized calls yielded 642.17/s. Each
+fixture renewed 416 leases with zero lease failures and shut down cleanly, but
+failed its unchanged startup/survival gate. All realized ordinary queries passed
+(2,993 raw and 2,994 preconnected); under-load p95 was 5.031 and 4.234 ms, with
+maxima of 31.274 and 37.154 ms respectively. Measured relay aggregates recorded
+seven raw and four preconnected admission refusals at `send_headers`, with the
+same numbers of flow `control_error` terminations. Stage wall times include
+pool waits and scheduling; they do not establish query-only cost, a root cause
+or a performance improvement.
 
 The separate [ten-second actual-process smoke 37097140431](https://github.com/jona62/rig-mvp/actions/runs/37097140431)
 failed at exact clean `39b4f39c`: all ten genuine browser preparations and initial
@@ -93,9 +125,27 @@ clean teardown passed. Execution-held mean was 8.011 ms; transaction, viewer and
 tunnel lookup awaits averaged 5.137, 2.440 and 1.578 ms respectively. These
 include pool waits and scheduling and do not isolate database query cost. The
 process artifact still lacks relay journal aggregates, so pre-permit cancellation
-and watcher termination causes cannot be inferred. Bounded sanitized journal
-capture and a combined preliminary tunnel/viewer lookup are in progress, with
-no validated performance improvement or relaxed acceptance criteria.
+and watcher termination causes cannot be inferred.
+
+A subsequent combined preliminary tunnel/optional-viewer lookup has a frozen
+local receipt from dirty source under `39b4f39c`, before the separately assigned
+typed-503 correction. Its 36 actual-primary store tests, 15 actual-primary gateway
+functional tests, 67 normal store tests (157 ignored), 47 gateway tunnel unit
+tests (19 ignored), strict store/gateway all-targets Clippy and formatting passed
+on Rust 1.93.1. The receipt uses isolated PostgreSQL with injected source-principal
+and provider liveness, not live identity-provider verification. Invalid viewer
+cookies preserve tunnel metadata; Public admission ignores viewer cookies and
+source liveness. Final fresh authorization after all existing locks remains
+unchanged. The combined lookup removes a duplicate preliminary round trip when
+an eligible cookie is supplied; no performance rerun or speedup is established.
+This frozen receipt does not validate later source edits. The typed 503 correction
+for unavailable admissions remains in progress pending its own frozen gates.
+
+Bounded journal capture passed 26 journal helper, 11 process-soak helper and 22
+binary-runtime helper tests, plus Python compilation, function-size and diff
+checks. These are local offline helper results. Hosted systemd journal capture
+has not executed, and the exact `39b4f39c` smoke contains no retained journal
+aggregates. Neither change relaxes the existing workload or acceptance criteria.
 
 The clean `e0178345` candidate failed [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
 and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646).
@@ -119,8 +169,8 @@ rate was 557.32/s. These are failed workload gates despite successful lease
 renewals and clean teardown. All realized ordinary queries succeeded, but
 under-load p95 rose to 3.667, 3.146 and 4.503 ms respectively; raw maximum was
 329.277 ms. Stage wall times include pool waits and scheduling, not query-only
-execution. Capacity has not been remeasured after the subsequent guarded BEGIN
-change, so these failures remain open.
+execution. The subsequent guarded-BEGIN remeasurement at `39b4f39c` also failed
+all three unchanged capacity gates above; these failures remain open.
 
 The guarded BEGIN validation receipt binds reviewed dirty source hashes under
 `82abf37b70426f5fc3c88b2bb2ab4ed3b51bdc2f`, not a clean release revision. Fixed
@@ -158,8 +208,9 @@ hashes bind this acceptance to the clean candidate's identical reviewed source,
 not to a newly built release binary.
 Verified fixture TLS and untrusted-CA refusal passed in each engine. Native
 Safari, real provider, deployed TLS and release-ELF throughput remain unverified.
-Earlier failures are retained; sustained Linux capacity has not yet been
-remeasured on this candidate.
+Earlier failures are retained; sustained Linux capacity was remeasured on this
+candidate and failed all three unchanged gates above. Browser acceptance does
+not close those workload gates.
 
 At `e0178345`, actual release-ELF startup passed the disabled and enabled
 five-second idle phases under the unchanged production unit. Each had ten
@@ -249,8 +300,9 @@ measured refusals and two early closures; measured control rate fell to 767.1/s.
 Its mean held time was 10.209 ms and mean queue wait 26.125 ms. Ordinary-query p95
 rose from 0.629 to 3.518 ms while all ordinary queries succeeded. These bounded
 measurements attribute queue pressure, not a specific database or provider stage.
-Fixed stage diagnostics are locally implemented for the next run. Two debug
-saturation checks also failed their unchanged 100 ms ordinary-query bounds.
+These earlier measurements preceded the fixed-stage diagnostics used in the
+later runs above. Two debug saturation checks also failed their unchanged 100 ms
+ordinary-query bounds.
 
 Linux release run 37090557209 at `573394dd` again failed all three unchanged
 capacity gates. Synthetic traffic returned 5,177 valid grants, 54 capacity refusals
@@ -260,8 +312,9 @@ were 743.55/s and 1,071.52/s, with 117 and 24 measured refusals. Preconnected
 execution-held mean was 6.696 ms; transaction awaits accounted for about 67%
 of held time. The fixed stage wall times include scheduling/pool waits, not
 query-only execution. All 2,993 realized ordinary queries succeeded; p95 rose
-from 0.361 to 2.137 ms. A minimal round-trip optimization is being tested under
-the same admission locks, deadlines, workload and acceptance criteria.
+from 0.361 to 2.137 ms. Subsequent round-trip changes have the scoped local
+validation described above; capacity remains open under the same admission
+locks, deadlines, workload and acceptance criteria.
 
 The first actual relay ELF/systemd fixture failed without sufficient phase evidence.
 Its repaired gate passed in CI run 37088466372: both disabled and enabled phases
@@ -353,8 +406,9 @@ withdrawn after correcting a test that rolled back rather than committed.
 Rust 1.93.1 normal store tests passed (67), the actual-primary tunnel suite passed
 (31), five actual identity/writer tests passed, and strict store all-targets
 Clippy passed. Eight actual-primary gateway tests and strict affected all-targets
-Clippy also pass after genuine proof setup. Capacity/process fixture preparation
-and performance remeasurement remain open. The
+Clippy also pass after genuine proof setup. Later capacity and process gates
+failed at `39b4f39c` as recorded above. The subsequent combined lookup and journal
+helper changes have no performance remeasurement. The
 latest cancellation test released earlier locks in approximately 288 ms while
 the blocker remained held; the exhausted-pool deadline returned in approximately
 602 ms. An earlier unfiltered ignored-test invocation failed
