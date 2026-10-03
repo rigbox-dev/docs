@@ -6,9 +6,10 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: `573394dd24180c3903c6d5630dd309246535542d`, private draft PR 501.
-- CLI: `c17456f5ca0bd285faf193959c9c8f7ad25072f0`, private draft PR 206,
-  prepared version 0.13.0. Linux manual CI run 37085587564 passed at that revision.
+- Server API export: clean `e017834503efecd6c9efbb420fb3b078d6e60b93`, private draft PR 501.
+- CLI: clean `4da4d9ea5f53a102ffc1249164d181ad9196c6c0`, private draft PR 206,
+  prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
+  at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
 - Examples: local commit `f04d92a`, held from public publication.
 - The tunnel specification is extracted from the compiled gateway's offline
   public OpenAPI export. `tunnels-api-source.json` records its source revision,
@@ -69,6 +70,12 @@ explicit trust assumption. `.mintignore` excludes the prototype and internal
 verification records from the published site. No hosting or DNS change was made.
 
 ## Service and release gates
+
+The clean `e0178345` candidate has [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
+and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646)
+in progress at this receipt refresh. No outcome, Linux release capacity pass or
+sustained process-smoke result is claimed for this candidate. Earlier failures
+below remain part of the release gate.
 
 The stronger local debug capacity tests failed, including a preconnected run in
 which all 512 streams started and later closed under control-plane overload.
@@ -154,7 +161,13 @@ required site/mode/destination metadata, nonce and CSRF binding without claiming
 proof of a human click. The final source-hashed candidate fixture now passes all
 seven cases in each of Chromium 151.0.7922.34, Firefox 153.0 and Linux WebKit 26.5.
 Each engine first rejects an untrusted CA, then keeps certificate verification
-enabled. The narrow trusted probe form allows self plus the exact reserved probe
+enabled. The independent prefix check also attempts a `__Host-` cookie with an
+otherwise valid `Domain` equal to the current host; each engine rejects it, so
+this result is distinct from refusing an invalid sibling or public-suffix Domain.
+The source-bound receipt maps the accepted relay and executable harness hashes
+to clean `e0178345`; the frozen debug binary SHA-256 is
+`8b1076fdcf102ec5769b824e503d7986c930a1ab1f01f4c1109aa3da1dfaa7a9`.
+The narrow trusted probe form allows self plus the exact reserved probe
 origin so Chromium can follow the verified POST303-to-callbackGET200 sequence;
 other documents retain self-only form policies. The earlier failure is retained.
 The relay suite passes 80 tests and strict all-targets Clippy. This is a debug
