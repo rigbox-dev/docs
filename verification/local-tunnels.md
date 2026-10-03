@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `e017834503efecd6c9efbb420fb3b078d6e60b93`, private draft PR 501.
+- Server API export: clean `39b4f39ce5c21a8f4ced92cd5ce25763fe9a6c85`, private draft PR 501.
 - CLI: clean `ae37691e719753ea0eec71ba27ce12dce750849e`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -71,6 +71,14 @@ verification records from the published site. No hosting or DNS change was made.
 
 ## Service and release gates
 
+The clean `39b4f39c` candidate contains the guarded BEGIN and relay diagnostic
+changes described below. Its [PR CI run 37097118952](https://github.com/jona62/rig-mvp/actions/runs/37097118952)
+and [isolated process smoke run 37097140431](https://github.com/jona62/rig-mvp/actions/runs/37097140431)
+were still in progress when this receipt was refreshed; no runtime outcome is
+claimed. The Rust 1.93.1 source-aware offline gateway export completed with
+151 paths and the same full-export SHA-256 as `e0178345`, leaving the five
+generated tunnel operations and split specification unchanged.
+
 The clean `e0178345` candidate failed [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
 and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646).
 The PR checkout `b2f30bd476547f4db010c753c6f6416262e2622c` has an identical tree
@@ -110,6 +118,30 @@ release and 299 ms with the blocker held. Error `22012` closed in 2 ms and
 timeout `57014` in 306 ms; normal success retained the backend and restored
 the 30-second/repeatable-read defaults. These fixture durations are not universal
 backend teardown bounds or a demonstrated capacity/performance fix.
+
+The subsequent relay candidate adds fixed cumulative control-stage and terminal
+outcome counters, plus separate session/flow termination reasons. Snapshots
+retain no request identifiers, credentials, URLs or error text. Changed
+aggregate logs have at least five seconds between observations, weak ownership
+and saturating counters; authorization and capacity criteria remain unchanged.
+Fixture phase deltas describe completion windows, while maxima retain lifetime
+scope. All 89 relay tests, one gateway phase-delta test, three-package check and
+strict all-targets Clippy passed on Rust 1.93.1.
+
+Fresh browser acceptance passed seven cases per engine in Chromium 151.0.7922.34,
+Firefox 153.0 and Linux WebKit 26.5 against frozen debug test binary
+`d21e4df1beeaf58ee1d495780cc92e64057d581f76fd02f551d13ed5ba891a3a`,
+relay source aggregate
+`343ca8a4ddbee8f1aadd511e44543fd5061ad0a79389813eae96894cab9afd01`.
+All 67 files in the frozen relay build manifest still match clean `39b4f39c`,
+including relay/protocol/carrier sources and the dependency lock. The frozen
+binary was built from the earlier dirty `82abf37b` checkout; matching source
+hashes bind this acceptance to the clean candidate's identical reviewed source,
+not to a newly built release binary.
+Verified fixture TLS and untrusted-CA refusal passed in each engine. Native
+Safari, real provider, deployed TLS and release-ELF throughput remain unverified.
+Earlier failures are retained; sustained Linux capacity has not yet been
+remeasured on this candidate.
 
 At `e0178345`, actual release-ELF startup passed the disabled and enabled
 five-second idle phases under the unchanged production unit. Each had ten
