@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server: `98ee087c6012427b69147b8c5fceb25111890287`, private draft PR 501.
+- Server API export: `7b85dda32cc919b313e522a11145777a1d147caa`, private draft PR 501.
 - CLI: `c17456f5ca0bd285faf193959c9c8f7ad25072f0`, private draft PR 206,
   prepared version 0.13.0. Linux manual CI run 37085587564 passed at that revision.
 - Examples: local commit `f04d92a`, held from public publication.
@@ -52,15 +52,50 @@ can remove the new endpoint request-builder inputs, but cannot establish complia
 other controls. Documentation publication remains open pending a supported early
 hook or a reviewed hosting solution and native verification.
 
+A local fixed-upstream proxy prototype in `edge/prototype/` now inserts the exact
+verified shared guard and first important CSS layer immediately after the validated
+viewport, before bootstrap. Its 22 tests passed, covering parser boundaries, CSP,
+protocol bypasses, authority normalization, cache responses, aborts and byte limits.
+It preserves the reviewed CSP and rejects incompatible documents. A fresh audit
+reported no vulnerabilities in its pinned parser graph on 2026-10-03 UTC.
+
+Native iPhone 16 / iOS 18.6 Safari with the full software keyboard verified 19px
+at 85% portrait and 22px at 75% portrait and landscape through this local proxy;
+focus left viewport scale unchanged in each case. These are local simulator
+results. Hosted delivery/cache behavior, 85% landscape, iPad/split view, search,
+other editable variants and physical devices remain unverified. The parser checks
+the original head; later body or dynamic provider viewport changes remain an
+explicit trust assumption. `.mintignore` excludes the prototype and internal
+verification records from the published site. No hosting or DNS change was made.
+
 ## Service and release gates
 
 The stronger local debug capacity tests failed, including a preconnected run in
 which all 512 streams started and later closed under control-plane overload.
-Release-build Linux capacity evidence is pending; failed debug results are not
-reclassified as passes. The first actual relay ELF/systemd CI runtime fixture
-failed with a teardown exception that obscured the original result, so it does
-not establish startup or resource-limit success. The earlier substituted namespace
-probe and pinned Caddy fixtures are narrower evidence.
+Linux release tests at `98ee087c` failed the synthetic offer and raw 512-stream
+gates: 42 capacity rejections plus 167 transport failures in the former, and 217
+early stream closures plus 99 control rejections in the latter. A separate
+preconnected run kept all 512 streams alive for sixty seconds with all 64,795
+control calls successful, but little timing margin. That scoped pass does not
+close the failed gates. New bounded test-only queue/handler measurements at
+`7b85dda3` retain the same limits, deadlines and acceptance criteria; their Linux
+results are pending.
+
+The first actual relay ELF/systemd fixture failed without sufficient phase evidence.
+Its repaired gate passed in CI run 37088466372: both disabled and enabled phases
+completed ten samples over about five seconds, with no restarts or memory-limit
+events and clean shutdown. Maximum sampled RSS was 5,337,088 and 6,868,992 bytes;
+each phase peaked at ten descriptors and two tasks. The report records PR merge
+`84059cac4da10bf33cfdcace5bd9ffef1d8671b5`; its Git tree is identical to head
+`7b85dda3` (`eed4e08a6401809e1d71d997b78b6389a8008db0`). This establishes narrow
+actual startup/idle behavior under the unchanged unit, with fixture control
+refusing grants. It does not establish throughput, provider, DNS or fleet behavior.
+
+Hosted process smoke run 37088495106 is pending at exact head `7b85dda3`. Live job
+routing confirms every ordinary/self-hosted CI job is skipped. Its isolated
+release relay/Caddy/primary fixture tests ten accounts, 160 prepared carrier slots,
+mixed HTTP/WebSocket/SSE and Stop. Its ordinary health/list probes do not establish
+customer-app p95. A full thirty-minute process result remains required.
 
 Customer availability also requires real identity-provider checks, owned content
 domain and trusted public HTTPS, supported operating-system/browser checks,

@@ -1,0 +1,11 @@
+{
+  "url": "https://docs.rigbox.dev/introduction",
+  "recorded_at": "2026-10-03T01:49:02.113Z",
+  "status": 200,
+  "content_type": "text/html; charset=utf-8",
+  "content_security_policy": "worker-src 'self' blob:; object-src 'none'; base-uri 'self'; upgrade-insecure-requests; frame-ancestors 'self' https://dashboard.mintlify.com https://app.mintlify.com; form-action 'self'; default-src 'self' https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' data: blob: https:; frame-src 'self' blob: https:; connect-src 'self' data: https: wss:;",
+  "head_bytes": 14665,
+  "head_sha256": "ef32ddbbc99d726fc8a48bee7799105b4d37fb22a804b115844b720aabf1636a",
+  "viewport_byte_offset": 348,
+  "request_credentials": "none; fixed public GET; redirects rejected"
+}

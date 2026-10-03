@@ -1,0 +1,24 @@
+{
+  "measurement_window_utc": "2026-10-03 01:55–01:58 UTC",
+  "environment": {
+    "browser": "native iOS Safari in Simulator",
+    "device": "iPhone 16",
+    "os": "iOS 18.6",
+    "url": "http://localhost:3001/api-reference/tunnels/create",
+    "mintlify_cli": "4.2.375",
+    "mintlify_preview_runtime": "0.0.3769",
+    "node": "22.22.0",
+    "software_keyboard_visible": true,
+    "control_value": "empty; no credentials entered",
+    "api_request_sent": false,
+    "guard_version": "6a126f4bb47fe40f5797b288d58002921e1dea783558e22f23114c2906f007aa"
+  },
+  "measurements": [
+    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"19px","before":0.8500000238418579,"layout":462,"outer":393,"screen":[393,852],"orientation":"portrait-primary","floor":"19px","after":0.8500000238418579,"focused":true},
+    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"22px","before":0.75,"layout":524,"outer":393,"screen":[393,852],"orientation":"portrait-primary","floor":"22px","after":0.75,"focused":true},
+    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"22px","before":0.75,"layout":1136,"outer":852,"screen":[393,852],"orientation":"landscape-secondary","floor":"22px","after":0.75,"focused":true}
+  ],
+  "sequence": ["85% portrait focus", "75% same-document Page Zoom change and portrait focus", "landscape rotation and 75% focus"],
+  "limitations": ["local HTTP preview only", "simulator rather than physical device", "85% landscape focus untested", "iPad and split view untested for this docs prototype", "search unavailable without Mintlify preview login", "other editable control variants untested"],
+  "cleanup": "temporary tab closed; original tabs preserved; Page Zoom85%, portrait, hardware keyboard restored; owned preview and proxy processes stopped"
+}

@@ -1,0 +1,8 @@
+{
+  "name": "rigbox-docs-early-guard-prototype",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "dependencies": { "parse5": "8.0.0", "parse5-sax-parser": "8.0.0" }
+}

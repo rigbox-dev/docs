@@ -1,0 +1,16 @@
+{
+  "repository": "ai-sandbox-mvp",
+  "source_commit": "8eb55a4496edf10479d751aeb3e3e3ccfd853f39",
+  "files": [
+    {
+      "source_path": "ui/shared/mobile/touch-forms.js",
+      "asset": "touch-forms.js.txt",
+      "sha256": "b396a8dd24140a5f869fdd75249c02a5fb2c47604739aab4b72ba60e299aa965"
+    },
+    {
+      "source_path": "ui/shared/mobile/forms.css",
+      "asset": "forms.css.txt",
+      "sha256": "0e6ff87f1081f5d00be47f0d5b504e7f0c026f4addb5b976bd50828dc2918259"
+    }
+  ]
+}
