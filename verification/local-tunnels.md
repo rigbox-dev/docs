@@ -39,11 +39,78 @@ The frozen merge receipt `/tmp/rigbox-app-merged-4ad9695a-receipt.json` has
 SHA-256 `760344b04209859f14f5449f04f280fb17cdce9f508e60fa02229bed3f3f7a7d`.
 [Production deployment 37160642813](https://github.com/jona62/rig-mvp/actions/runs/37160642813)
 and [main CI 37160642979](https://github.com/jona62/rig-mvp/actions/runs/37160642979)
-started at this exact merge revision. They are still running at this snapshot;
-merge and build progress do not establish deployment success or feature activation.
+started at this exact merge revision. Their terminal results and the deployment
+repair are recorded below; neither merge nor build progress establishes activation.
 The redundant premerge PR run 37160566536 at `6a52f8b` was confirmed cancelled.
 The feature can deploy disabled while the owned content domain and signed CLI
 release prerequisites remain open. Documentation and examples remain unpublished.
+
+### Initial deployment failure and merged repair — 2026-10-03 UTC
+
+The initial production run at `4ad9695a` failed at gateway environment validation:
+`CLERK_CONSOLE_ORIGIN` was required by the template but absent from the existing
+environment. The compute canary deployed and passed verification. Live pytest
+selected 134 tests and completed with 125 passed, nine skipped and seven warnings
+in 190.35 seconds. The failed gateway job performed only read-only preflight and
+local rendering before validation; gateway synchronization and service restarts
+never ran. Its successful fleet-summary job is not independent fleet-health proof.
+Anonymous verified HTTPS responses remained HTTP `200` and byte-identical to
+baseline; public OpenAPI remained at 148 paths without the three tunnel paths.
+The effective rendered environment reported the content domain absent.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-deploy-4ad9695a-jvvb016f/terminal-qualification.json`
+has SHA-256 `1af3981203771ad62efe08c62373d47c86ea4d2489137f1155d8ee19636b352e`.
+
+Repair [PR 521](https://github.com/jona62/rig-mvp/pull/521) was merged at
+`68a615a1ec2abfb157d1ce0aa4d8734ba8fa1573` on 2026-10-03 at 19:37:53
+America/New_York. Only the Python deployment renderer and its tests change from
+`4ad9695a`; server, frontend and API schema sources are unchanged. When absent,
+the renderer supplies the existing runtime default `https://rigbox.dev` for the
+console origin, preserving explicit settings and required validation. The old
+compatibility fixture had incorrectly supplied the new key; its corrected absence
+reproduced the production error before the fix. Eleven configuration, three
+secret-masking and four config-redaction tests passed after the repair, followed
+by an independent read-only review. The Linux/systemd isolation script refused
+before any action on macOS and is not claimed as a fresh local pass.
+Receipt `/tmp/rigbox-console-origin-fix-qualification.json` has SHA-256
+`a7b00ffe28dfdf66a75523bf3206cea6e36c05c54418e8da976e83f03f12a4ec`.
+The reviewed and squash-merged trees match; merge receipt
+`/tmp/rigbox-console-origin-repair-merge.json` has SHA-256
+`ac20e7de22470662dbfcb1d25abb6be830512a9203ef2066eaa98ee8a1081509`.
+
+[Repair deployment 37162392040](https://github.com/jona62/rig-mvp/actions/runs/37162392040)
+and [main CI 37162392234](https://github.com/jona62/rig-mvp/actions/runs/37162392234)
+are underway at exact `68a615a1` at this snapshot. Redundant premerge PR CI
+37162325538 at `49877cd4` was confirmed cancelled. No successful gateway rollout
+or public tunnel activation is inferred here.
+
+### Post-merge load reports — 4ad9695a
+
+The original main CI run was superseded by the repair and finished cancelled.
+Its database job completed successfully under the new reporting policy: all 251
+ignored functional PostgreSQL cases passed, while all three unchanged release
+load assertions failed. Rust checks and strict Clippy passed; ordinary workspace
+tests were cancelled before any completed summary, so no Rust test total is
+claimed for this run. PostgreSQL 15.19 had `fsync`, `full_page_writes` and
+`synchronous_commit` enabled. All five recorded criteria-source hashes matched
+the checked source.
+
+The synthetic report completed 4,896 controls: 4,801 valid HTTP `200` and 95
+HTTP `503`, with no transport errors. The raw watcher report kept all 512 streams
+alive and recorded 46,854 valid HTTP `200` controls: 44,075 admission polls and
+2,779 state polls, below both unchanged floors. The preconnected report started
+512 streams and kept 500 alive; its 47,240 controls contained 47,228 valid HTTP
+`200` and 12 HTTP `503`, with 12 stream/carrier losses. Its polling floors also
+failed. All sampled ordinary shared queries succeeded; maximum latencies were
+40.118, 39.480 and 33.844 ms respectively. These measurements do not establish
+production throughput or an isolated benefit from the SQL optimization.
+
+The raw and preconnected relay admission-permit wait means were 647.320 and
+637.759 ms; their send-header means were 40.965 and 40.674 ms. These are aggregates
+over completion windows, not matched request cohorts. The 12 refused responses
+matched 12 send-header refusals and 12 flow-control error terminations. These
+reports remain performance follow-up rather than merge or rollout blockers.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-4ad9695a-o_xi7hby/terminal-qualification.json`
+has SHA-256 `d36a9338fa206bc575f2e8188cddc316953252582e90686bafa3617b4c33ccb0`.
 
 ### Historical documented CLI reference binding — 2bc0c1cd
 
