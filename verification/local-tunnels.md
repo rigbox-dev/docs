@@ -101,7 +101,7 @@ The guarded BEGIN validation receipt binds reviewed dirty source hashes under
 READ COMMITTED BEGIN and the transaction-local 300 ms statement timeout now use
 one maintained SQLx SimpleQuery round trip; a starting-only close-on-drop guard
 closes a cancelled or failed starting connection. The 600 ms outer admission
-deadline and authorization locks/checks remain unchanged. Five guarded fault
+deadline and authorization locks/checks remain unchanged. Five guarded cleanup/pooling
 tests, two manual unguarded baselines, 31 configured primary tunnel tests, five
 identity tests and 67 normal store tests passed, with 151 ignored in the normal
 invocation; strict store Clippy and formatting also passed on Rust 1.93.1.
