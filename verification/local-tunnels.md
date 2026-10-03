@@ -6,8 +6,9 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean local `99a803615fd1911de40ab84dd14dafda28c4fa3a`;
-  its server source is unchanged in merged PR 501 at `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938`.
+- Server API export: actual clean main CI checkout of merged PR 501 at
+  `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938`; earlier native `99a80361`
+  export and runtime qualifications remain separately recorded below.
 - CLI reference: clean `722c420453a08025485aad25f3aa7c30aee1dec1`, whose tree
   matches merged PR 206 at `f590f571ec2578a7b667121f83adc78989a86734`,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
@@ -145,6 +146,28 @@ Backend PR 501 is merged under the load-report policy above. Its historical
 capacity failures remain recorded below.
 
 ### Current API source binding — 2026-10-03 UTC
+
+The actual merged-main CI export comes from clean
+`4ad9695a3d73ff35fdbc45561f3b03ab28b4a938` in
+[run 37160642979](https://github.com/jona62/rig-mvp/actions/runs/37160642979).
+Its executed command is `cargo run --locked -p rig-gateway -- --print-openapi`.
+The runtime export exits before configuration, database connections or listeners.
+Artifact `11287619245` contains the fresh 454,070-byte, 151-path JSON, SHA-256
+`7146d2a8d99dfdfaa2eb595b81a93c93bdb02e175fff8a7a02f00f84ba8c133d`,
+the exact 40-character merge revision and an empty checkout-status file. Its
+archive SHA-256 `abe0a03f8d39134aa4e381b0a89ab2b6cd069172ce89e5b02e0e2fbbf14ad5f3`
+matches GitHub's declared artifact digest.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-4ad9695a-o_xi7hby/openapi-artifact-qualification.json`
+has SHA-256 `f42320111e240c4df570fbbf5f86d7db494aca2e6862f4ae46fe6909588eefb9`.
+
+The maintained tunnel generator now records this actual merged source; it does
+not rewrite the revision of the earlier native export. The five tunnel operation
+digests, component closure and split specification bytes are unchanged. The full
+export also equals the earlier native `99a80361` export byte for byte. This schema
+qualification establishes neither deployment success nor capacity; those results
+are recorded separately.
+
+### Historical native API source binding — 99a80361
 
 The actual locked, offline Rust 1.93.1 gateway export comes from clean local
 `99a803615fd1911de40ab84dd14dafda28c4fa3a`, after the owner/viewer lookup change
