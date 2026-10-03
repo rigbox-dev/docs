@@ -107,7 +107,7 @@ occurs.
 
 ### Current implementation and profiling — 2026-10-03 UTC
 
-Current private server `be1859b5` retains the reviewed acquire-before-accept
+Current private server `380bc8a0` retains the reviewed acquire-before-accept
 socket fix, after integrating main `ed576371` with pinned SSH host checks and
 unchanged tunnel deployment lanes. All 53 ordinary gateway tunnel tests and
 strict all-target gateway/runtime Clippy passed locally for its `f85f8f52` parent.
@@ -115,10 +115,42 @@ The accepted-connection
 64-slot cap, parser bounds and deadlines are unchanged; kernel queue waiting
 precedes the eight-second accepted-connection timer. The relay caller budget
 bounds waiting but does not establish immediate backend cancellation.
-[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37116252559)
-is running on this exact branch head. Test-only soak reporting retains the
+[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37117258038)
+is running on this exact branch head. This CI-only change runs six mandatory
+tunnel/identity PostgreSQL suites with the shipping release profile; their
+selectors, assertions and timing limits are unchanged. Ordinary debug workspace
+tests, strict Clippy and all three release capacity gates remain required.
+The API receipt continues to bind the actual compiled `be1859b5` export.
+Test-only soak reporting retains the
 caught failure stage and completed or partial elapsed time. This does not identify
 the earliest background error or relax validation; no new hosted soak pass is claimed.
+
+[The completed be1859b5 database job](https://github.com/jona62/rig-mvp/actions/runs/37116252559/job/111183536252)
+passed 40 of 41 lifecycle tests. The cumulative-budget fixture's active-CALL age
+observation failed with `RowNotFound`; its two callers cannot be distinguished
+from the retained log. This is not a demonstrated timeout-result assertion failure.
+All three release capacity gates failed: synthetic traffic had 210 control 503s
+out of 4,896 requests, with zero transport errors, and both watcher fixtures
+started 483 of 512 streams. The new CI dispatch cancelled the remaining jobs
+after this database job had completed; no overall be185 CI success is claimed.
+The qualified receipt is `/tmp/rigbox-ci-be185-qualified-receipt.json`, SHA-256
+`264dd31a4d3baf1c1483dda2847c6287ff9a0c881c6f132f21e6e1615919c066`.
+
+The separate diagnostic `5dbb3645` reuses only exact-owner viewer identity facts,
+retaining all denial predicates, source checks and locked final authorization.
+Baseline primary checkout health checks are restored. Owned native PostgreSQL
+17.7 passed nine lookup tests, 21 gateway tests, one separate SQLx smoke and one
+separate blocked-headroom test; package checks and strict all-target Clippy passed.
+The cluster was stopped and removed and executed source hashes stayed unchanged.
+Its receipt SHA-256 is `0773281bc5dc8acd50be730f5d81e3e9c242d2366968d3acf48af846fdf7a45c`.
+The first native attempt retained two fixture failures: an impossible verified
+identity with a NULL timestamp and two global profiler subscribers in one process.
+The corrected schema-valid denial case and separate profiler processes preserve
+the same denial, workload and timing assertions. The small native plan executes
+two rather than four identity scans, while the viewer table still executes a scan;
+this is not a speed or Linux capacity claim. The frozen 891-source ledger and
+seven diagnostic guard tests pass. [Its Linux query-only comparison](https://github.com/jona62/rig-mvp/actions/runs/37117418885)
+is running; this candidate remains outside app PR 501.
 
 The test-only `be1859b5` fix adapts the canonical admission migration to strictly
 generated account-deletion fixture schemas. Production SQL is unchanged; every
