@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `39b4f39ce5c21a8f4ced92cd5ce25763fe9a6c85`, private draft PR 501.
+- Server API export: clean `52c2c1d4ee2c595e4f604ad884a28f5f51b1f129`, private draft PR 501.
 - CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -44,10 +44,32 @@ example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
 remain held from public publication. The checks establish neither positive CLI
 WSS nor backend acceptance or capacity.
-The API source receipt still binds the actual `39b4f39c` gateway export; a later
-backend revision or digest alone cannot rebind its specification. Historical
+The API source receipt now binds the actual `52c2c1d4` gateway export described
+below; a later backend revision or digest alone cannot rebind its specification. Historical
 `ae37691` bytes are preserved separately in
 `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
+
+### Current API source binding — 2026-10-03 UTC
+
+The locked native Rust 1.93.1 gateway was compiled and executed with
+`cargo run --locked -p rig-gateway -- --print-openapi` on clean server
+`52c2c1d4ee2c595e4f604ad884a28f5f51b1f129`. Its actual stdout contains
+446,741 bytes, SHA-256
+`30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
+Tracked source hashes, HEAD and clean status were unchanged across the export.
+The frozen native export receipt is `/tmp/rigbox-pinned-52-openapi-export.json`,
+SHA-256 `83a06fa554e3e553f098f2fe44c8189d677e95c1831e478afe1c88d64cf92ef8`.
+This used isolated reduced-symbol output; it is not a hosted or runtime proof.
+
+The maintained generator extracted the same five tunnel operations and component
+closure: `openapi/tunnels-api.json` and all operation hashes are unchanged.
+Only the source receipt and this readiness record change. Historical failures
+below remain retained. All 568 ordinary Rust tests in the three affected server
+packages, strict all-target Clippy for those packages, 56 admin tests and 17 audit
+helpers passed locally. Fresh [normal CI run 37107356997](https://github.com/jona62/rig-mvp/actions/runs/37107356997)
+is pending; its actual merge checkout has the same tree as this branch commit.
+PostgreSQL 15 cancellation, actual hosted journald capture, capacity and the
+thirty-minute soak remain separate release gates. No public publication occurs.
 
 ## Static checks
 

@@ -2,10 +2,10 @@
   "source": {
     "kind": "offline_gateway_public_openapi",
     "repository": "https://github.com/jona62/rig-mvp",
-    "server_revision": "39b4f39ce5c21a8f4ced92cd5ce25763fe9a6c85",
+    "server_revision": "52c2c1d4ee2c595e4f604ad884a28f5f51b1f129",
     "server_working_tree_dirty": false,
-    "export_command": "cargo run --locked --offline -p rig-gateway -- --print-openapi",
-    "sha256": "6981220df9d4b984161ca053afd9ced668d7799d6100170e9ad0dfb581cce3f3"
+    "export_command": "/Users/jonathanjames/.cargo/bin/cargo run --locked -p rig-gateway -- --print-openapi",
+    "sha256": "30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728"
   },
   "selection": {
     "path_prefix": "/api/v1/tunnels",
