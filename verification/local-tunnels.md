@@ -7,7 +7,7 @@ approve publication of these new pages.
 ## Reviewed sources
 
 - Server API export: clean `39b4f39ce5c21a8f4ced92cd5ce25763fe9a6c85`, private draft PR 501.
-- CLI: clean `ae37691e719753ea0eec71ba27ce12dce750849e`, private draft PR 206,
+- CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
 - Examples: clean `08c3d540252aef24ee556d85449122e9c3f39979`, held from public publication.
@@ -17,6 +17,37 @@ approve publication of these new pages.
 - The CLI reference comes from the canonical Clap exporter, with examples checked
   by the CLI's offline parser. Parser acceptance does not prove a runtime request
   succeeds or that the service is available.
+
+### Current CLI reference binding — 2026-10-03 UTC
+
+The current reference uses actual offline exporter output from clean CLI
+`5a7900191c11ce7205e89a958b52a6561d7eb33d`, not a rewritten revision field.
+The raw export contains 151 local and 129 workspace command records (1,709,586
+bytes, SHA-256 `68f1ae85969a00986e44f2e6a82bffeafbd0c07b593d0ffc4243a32c5d4c1fb3`).
+The maintained generator normalizes JSON; the checked-in command surface has
+SHA-256 `48888084bd2183e282f8842ef43d8dec3012ca0188f9c0a2415c1282332d4455`.
+Its parsed content is identical to the historical `ae37691` surface apart from
+the revision. All 157 generated command-page bodies, navigation and example
+inventories are unchanged; only their source-revision lines change.
+
+The existing source-built exporter was executed directly, without Cargo. Its
+provenance receipt is `/tmp/rigbox-cli-5a790019-command-surface-receipt.json`,
+SHA-256 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`.
+It was built during reviewed pre-commit validation; the four reviewed changed
+source hashes match the committed `5a790019` source. All 455 tracked-file hashes,
+the CLI HEAD and clean status matched before and after export. The executable
+reads the revision from Git at execution; that string alone is not binary/source
+proof. The earlier native/Rosetta receipts remain bound to `ae37691`.
+
+Offline generator, source comparison, navigation, documentation and all 297
+example-parser checks passed for this refresh. These checks perform no command
+operations, credential exchange, Cargo build or Mintlify download. The changes
+remain held from public publication. The checks establish neither positive CLI
+WSS nor backend acceptance or capacity.
+The API source receipt still binds the actual `39b4f39c` gateway export; a later
+backend revision or digest alone cannot rebind its specification. Historical
+`ae37691` bytes are preserved separately in
+`/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 
 ## Static checks
 
