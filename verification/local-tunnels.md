@@ -91,6 +91,17 @@ measurements attribute queue pressure, not a specific database or provider stage
 Fixed stage diagnostics are locally implemented for the next run. Two debug
 saturation checks also failed their unchanged 100 ms ordinary-query bounds.
 
+Linux release run 37090557209 at `573394dd` again failed all three unchanged
+capacity gates. Synthetic traffic returned 5,177 valid grants, 54 capacity refusals
+and 209 transport failures among 5,440 calls. Both watcher fixtures started all
+512 streams, then lost 234 raw and 52 preconnected flows. Their control rates
+were 743.55/s and 1,071.52/s, with 117 and 24 measured refusals. Preconnected
+execution-held mean was 6.696 ms; transaction awaits accounted for about 67%
+of held time. The fixed stage wall times include scheduling/pool waits, not
+query-only execution. All 2,993 realized ordinary queries succeeded; p95 rose
+from 0.361 to 2.137 ms. A minimal round-trip optimization is being tested under
+the same admission locks, deadlines, workload and acceptance criteria.
+
 The first actual relay ELF/systemd fixture failed without sufficient phase evidence.
 Its repaired gate passed in CI run 37088466372: both disabled and enabled phases
 completed ten samples over about five seconds, with no restarts or memory-limit
@@ -100,6 +111,11 @@ each phase peaked at ten descriptors and two tasks. The report records PR merge
 `7b85dda3` (`eed4e08a6401809e1d71d997b78b6389a8008db0`). This establishes narrow
 actual startup/idle behavior under the unchanged unit, with fixture control
 refusing grants. It does not establish throughput, provider, DNS or fleet behavior.
+
+The actual release-ELF startup gate also passed at `573394dd`, with clean
+disabled/enabled idle phases and no restart or cgroup limit events. Maximum RSS
+was 5,562,368 and 7,041,024 bytes. The fresh audit policy gate passed while the
+reviewed RSA/Paste advisories remained visible and unpatched.
 
 Hosted process smoke run 37088495106 failed at exact head `7b85dda3` before
 measurement. Job routing confirms every ordinary/self-hosted CI job was skipped.
@@ -112,12 +128,25 @@ and two tasks. New fixed status/stage diagnostics observe the actual control
 authority, without changing startup or traffic criteria. Its ordinary health/list
 probes do not establish customer-app p95. A full thirty-minute result remains required.
 
+Guarded process smoke 37090573267 at exact `573394dd` also failed before
+measurement: 160 live carriers, only 21/40 long flows, and 32 actual control
+503 refusals. There is no sustained HTTP/SSE/WS, ordinary-query or Stop result.
+Sampled RSS peaked at 31,580,160 bytes, with no restart/cgroup limit events and
+clean teardown. These are retained failures, not successful process-load gates.
+
 Independent review found a sibling-cookie injection/flooding path: filtering
 response cookie domains cannot stop arbitrary customer JavaScript from setting a
-shared parent cookie. The configuration now requires an exact PRIVATE PSL suffix,
-public-suffix ancestors and separation from all configured control origins. This
-server check does not certify an older browser's PSL. A browser boundary probe
-is still under design; app delivery must wait for a verified boundary. No actual
+shared parent cookie. Configuration requires exactly two DNS labels: an exact
+PRIVATE PSL suffix with an exact ICANN suffix as its one-label parent, separated
+from every configured control origin. This server check does not certify a
+browser's PSL. The first-entry browser gate is being implemented with bound
+same-origin initiation, a fresh committed sibling navigation, and a one-use
+probe-body secret. Its pass remains separate from viewer authorization. Early
+frozen-source Chrome and Firefox diagnostics pass basic entry, deterministic
+fresh login, stale-site refusal, opaque-popup refusal and sibling Domain-cookie
+denial. Linux WebKit Public entry passes, while private initiation fails and is
+being investigated; native Safari and final exact-source acceptance are unverified.
+App delivery must wait for the supported browser's verified boundary. No actual
 production content domain is configured, registered or added to the PSL.
 
 Real PostgreSQL also showed that cancelling a SQLx admission future left a blocked

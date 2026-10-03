@@ -35,16 +35,20 @@ that URL and sign in using the owner's Rigbox browser account. A CLI API key doe
 not mint a browser viewer session; browser access uses a fresh authenticated
 Rigbox login. Private and privileged tunnel traffic uses browser access only.
 Keep Rigbox account API keys on the control API; never send them to a tunnel URL.
-Public webhook callers can use credentials issued by their local application.
+Public native HTTP callers can use credentials issued by their local application,
+with the explicit client header described below.
 
 A private or privileged link opened from another website first shows a Rigbox
 Continue page. That page does not contact the local app. Click Continue to enter
-through the bound browser flow; sign in if needed. Public links allow deliberate
-document navigation without this extra step.
+through the bound browser flow; sign in if needed. Every browser completes a
+cookie-boundary check before the local app or its assets load. Deliberate Public
+links complete that check automatically when the browser supplies the required
+evidence. Ambiguous navigation may require Continue.
 
-Protected access requires a modern browser that sends Fetch Metadata headers.
-Older browsers that omit them can remain on Continue even after sign-in; use a
-supported current browser rather than weakening the tunnel's browser checks.
+Browser access requires supported cookie isolation and Fetch Metadata headers.
+If those checks fail, the local app receives no request. Use a supported current
+browser and reopen the URL. Concurrent entry tabs can invalidate an earlier
+tab's binding and require it to restart the entry flow.
 
 An older account may sign in successfully but receive `recovery_required` when
 using tunnel controls. Complete the console's verified account recovery and old
@@ -52,7 +56,7 @@ credential revocation first; retry after the displayed recovery delay. A signed
 email claim or API key does not bypass that ownership check.
 
 Creation always starts private. Each new local session receives a new hostname
-on a separate registrable content domain. The destination remains literal
+on a separate content domain with sibling cookie isolation. The destination remains literal
 `127.0.0.1` and the selected port; the connector has no remote destination,
 arbitrary TCP, shell, file-serving, or background daemon mode.
 
@@ -128,10 +132,18 @@ configuration rather than disabling host checks globally.
 
 Requests carrying `Origin` must name the exact HTTPS tunnel origin. Cross-origin
 browser API calls and embedding are rejected even in Public mode; setting CORS
-headers on the local app does not bypass the tunnel boundary. Public server-to-server
-webhooks can omit browser headers and use the app's credentials. Application
-WebSockets require the exact tunnel origin. Service workers, PWAs, and Web Workers
-are unsupported.
+headers on the local app does not bypass the tunnel boundary. Public native HTTP
+requires exactly one explicit intent header and no Origin or Fetch Metadata headers:
+
+```bash
+curl -H 'X-Rigbox-Tunnel-Client: native' "$TUNNEL_URL/healthz"
+```
+
+This header is removed before forwarding. It does not authenticate the caller;
+Public mode still permits anonymous access. Webhook providers that cannot set
+the header are unsupported. Application WebSockets require the exact tunnel
+origin and a completed browser boundary check; native WebSockets are unsupported.
+Service workers, PWAs, and Web Workers are unsupported.
 
 The connector permits 16 concurrent flows with shared bandwidth of approximately
 10 Mbps per direction. Uploads are limited to 32 MiB and responses to 128 MiB.
