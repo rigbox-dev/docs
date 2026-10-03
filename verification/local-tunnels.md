@@ -73,11 +73,29 @@ verification records from the published site. No hosting or DNS change was made.
 
 The clean `39b4f39c` candidate contains the guarded BEGIN and relay diagnostic
 changes described below. Its [PR CI run 37097118952](https://github.com/jona62/rig-mvp/actions/runs/37097118952)
-and [isolated process smoke run 37097140431](https://github.com/jona62/rig-mvp/actions/runs/37097140431)
-were still in progress when this receipt was refreshed; no runtime outcome is
-claimed. The Rust 1.93.1 source-aware offline gateway export completed with
+continues with release capacity steps after its debug primary integration step
+failed; exact debug assertions await completed-job logs. Broad Rust/check/lint,
+workspace tests, configuration/migration, guarded-BEGIN/identity and actual ELF
+startup/Caddy/isolation gates passed. The scoped audit passed with the reviewed
+RSA/Paste exceptions still visible. The Rust 1.93.1 source-aware offline gateway export completed with
 151 paths and the same full-export SHA-256 as `e0178345`, leaving the five
 generated tunnel operations and split specification unchanged.
+
+The separate [ten-second actual-process smoke 37097140431](https://github.com/jona62/rig-mvp/actions/runs/37097140431)
+failed at exact clean `39b4f39c`: all ten genuine browser preparations and initial
+160-carrier readiness passed, but only 26/40 required long flows became ready.
+The 176 attaches are cumulative, not a simultaneous-live count. Startup completed
+6,001 control 200s and 19 control 503s; the gateway diagnostics recorded exactly
+19 execution-wait expirations. Measurement remained null, with no sustained or
+Stop result. Twenty-one samples peaked at 31,440,896 RSS bytes, 336 descriptors
+and two tasks, without restart or memory-limit events; actual ELF identity and
+clean teardown passed. Execution-held mean was 8.011 ms; transaction, viewer and
+tunnel lookup awaits averaged 5.137, 2.440 and 1.578 ms respectively. These
+include pool waits and scheduling and do not isolate database query cost. The
+process artifact still lacks relay journal aggregates, so pre-permit cancellation
+and watcher termination causes cannot be inferred. Bounded sanitized journal
+capture and a combined preliminary tunnel/viewer lookup are in progress, with
+no validated performance improvement or relaxed acceptance criteria.
 
 The clean `e0178345` candidate failed [PR CI run 37094400359](https://github.com/jona62/rig-mvp/actions/runs/37094400359)
 and [isolated process smoke run 37094421646](https://github.com/jona62/rig-mvp/actions/runs/37094421646).
@@ -188,6 +206,30 @@ filtered tests. The repaired `check-related-repositories.sh` wrapper also ran
 the exact one-test gate and rejects empty/nonpassing selections. That offline
 local result is separate from Linux's ignored test; it performs no deployment
 and does not prove service runtime acceptance.
+
+### Translated Intel CLI refusal checks — 2026-10-03
+
+Clean CLI revision `ae37691e719753ea0eec71ba27ce12dce750849e` passed both real-command integration tests on macOS 15.5 (24F74), arm64, using existing Rosetta (`sysctl.proc_translated=1`). Rust 1.95.0 built `x86_64-apple-darwin`; the test runner was `arch -x86_64`, with the default unoptimized/debuginfo profile. Only the pinned Rust target standard library was added; host DNS and trust stores were unchanged.
+
+`cargo test --locked --offline --target x86_64-apple-darwin --test tunnel_black_box -- --nocapture` passed **2/2**, with no failures or ignored tests (2.43 seconds):
+
+- `shipping_command_rejects_untrusted_api_before_credential_or_app_http`: one API TCP connection and certificate rejection, zero completed TLS handshakes or decrypted HTTP bytes; one expected local TCP preprobe, zero local application HTTP bytes. No Ready event or sentinel secret output.
+- `unattended_command_requires_consent_before_any_endpoint_connection`: zero API or local endpoint connections. This covers unattended default-Private exposure acknowledgment, not the separate Public-policy CAS acknowledgment.
+
+`cargo clippy --locked --offline --target x86_64-apple-darwin --bin rig --test tunnel_black_box -- -D warnings` also passed. The initial compilation failed with **ENOSPC before tests ran**; its log is retained. An unchanged-profile retry passed after free space recovered; the cause of that recovery is unspecified.
+
+Independently verified SHA-256 values:
+
+- Cargo-built production `rig`: `f446e527583314405131ea96a629ff9a9724c93f3d5379110c805137323379bc`.
+- Integration-test executable: `f1bc39fab22e208b82af43de104d139559618e81071bc57d85829fdea19a8812`.
+- Test source `tests/tunnel_black_box.rs`: `2a41aed84c3015f6c22ab374d959f618e4712bcb9b47ca2d9ee65b81de052baa`.
+- Receipt: `494e04cb85f2d4a8a55d2b914cdd51addc3de9bbf8166a90b2ae067f8b961735`.
+
+The receipt at `/tmp/rigbox-cli-ae37691-rosetta-acceptance.json` binds both Mach-O x86_64 executables, five source/manifest files and three logs; all hashes matched, and the checkout remained clean. Verification result: `/tmp/rigbox-cli-ae37691-rosetta-evidence-verification.json`.
+
+This exercises the normal Cargo-built production command with sentinel credentials and owned loopback fixtures. It does not establish physical Intel execution, signed/published release-artifact behavior, positive CLI WSS connectivity, or acceptance through a real public edge.
+
+### Earlier server validation
 
 The stronger local debug capacity tests failed, including a preconnected run in
 which all 512 streams started and later closed under control-plane overload.
