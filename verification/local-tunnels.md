@@ -88,8 +88,19 @@ all 40 long flows, ten seconds of HTTP/SSE/WebSocket traffic, ten Stop checks an
 clean teardown. Its fixture identity and connector do not establish shipping CLI,
 real-provider, customer-app p95 or fleet behavior. The same-head
 [thirty-minute soak](https://github.com/jona62/rig-mvp/actions/runs/37108322532)
-is running. Capacity and the remaining production gates stay open. No public
-publication occurs.
+completed with failure. Its retained fixture reports 216,065 finite HTTP
+completions with 59,976 errors, and 576,696 measurement control responses with
+17 errors, all 503s. Ordinary health and tunnel-list probes each completed
+18,000 calls without errors; all ten Stop checks passed. The actual relay
+remained running without restart or OOM and shut down cleanly. The fixture
+result has a null measurement after validation failed, so it provides no exact
+measured duration or retained baseline comparison. The identity-verified
+journal tail contains 32 valid cumulative aggregates and reached its bound;
+it cannot identify individual failed requests or establish their cause.
+The receipt is `/tmp/rigbox-ci-52-process-thirty-minute-receipt.json`, SHA-256
+`1907282adb1e92a7b3d112407c56ab86a5fa7ed6651b1e5f3fdcac8892748403`.
+Capacity and the remaining production gates stay open. No public publication
+occurs.
 
 ## Static checks
 
