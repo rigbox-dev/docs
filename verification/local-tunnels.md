@@ -111,7 +111,8 @@ Current private server `12c4871c` integrates main `ed576371`, preserving pinned
 SSH host checks and the tunnel deployment lanes. The merge passed 51 ordinary
 gateway tunnel tests, nine guest-tool tests, strict all-target Clippy for both
 packages, and the rootfs/soak helpers. [Current normal CI](https://github.com/jona62/rig-mvp/actions/runs/37113473051)
-is running. Test-only soak reporting now retains the caught failure stage and
+is running, with its lifecycle step failed and the completed job log pending.
+Test-only soak reporting now retains the caught failure stage and
 completed or partial elapsed time. This does not identify the earliest background
 error or relax validation; no new hosted soak outcome is claimed.
 
@@ -126,10 +127,29 @@ checkout remain unresolved; the profiling collector's overhead is included.
 
 The connection change remains confined to the disposable diagnostic branch.
 [The identical release-optimized comparison](https://github.com/jona62/rig-mvp/actions/runs/37112911933)
-is running at `275777bafecee0da9aa341a6de6d43f6fb02bf71`, retaining source,
-workload, caps, deadlines, database health checks and CPU budget. The preserved
-comparison is `/tmp/rigbox-linux-acquire-before-comparison.json`, SHA-256
-`96ee3815bd79a0dc90d38c776a9bbf8cabc2cda36f26229791c9d11a51435fd5`.
+at `275777bafecee0da9aa341a6de6d43f6fb02bf71` completed with failure, retaining
+source, workload, caps, deadlines, database health checks and CPU budget. Its
+compiler artifact confirms optimization level 3 and disabled debug assertions.
+The blocked ordinary-query gate passed at 0.727 ms. The synthetic test issued
+4,896 requests, passing the unchanged 4,800 count gate, but failed its unchanged
+all-success assertion with 4,673 successful responses and 223 503s. Drops and
+transport errors remained zero; all 250 ordinary queries succeeded, with a
+22.525 ms maximum. All tracked profile spans drained without structural faults.
+The release archive is `/tmp/rigbox-linux-profile-275.zip`, SHA-256
+`f02c38ae5d30fd927768f04fc3ed0c4ee492df68acb6de4a1f7b03a681e444d8`.
+The retained debug/release comparison is
+`/tmp/rigbox-linux-release-health-ping-comparison.json`, SHA-256
+`b9ac332ec7cb88f58d4410a60b9905e6468ba1baabb7b363d0e8f4a67ee7ea92`.
+
+[A diagnostic-only checkout-health comparison](https://github.com/jona62/rig-mvp/actions/runs/37114124928)
+is running at `8b43b07062206abfdd09ad3617d0fb58e161c88a`. It disables the
+primary pool's checkout ping and therefore also the smoke pool derived from its
+options. SQLx return cleanup, background/explicit replica checks, original
+security predicates, deadlines, workload and CPU budget remain intact. Seven
+guard tests and native strict gateway/data-store Clippy passed. No runtime result
+is claimed; stale-connection recovery tests would also be required before any
+production health-policy change. Both experiments remain outside the shipping
+implementation branch.
 All production and publication gates remain open.
 
 ## Static checks
