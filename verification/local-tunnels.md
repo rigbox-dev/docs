@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: `7b85dda32cc919b313e522a11145777a1d147caa`, private draft PR 501.
+- Server API export: `573394dd24180c3903c6d5630dd309246535542d`, private draft PR 501.
 - CLI: `c17456f5ca0bd285faf193959c9c8f7ad25072f0`, private draft PR 206,
   prepared version 0.13.0. Linux manual CI run 37085587564 passed at that revision.
 - Examples: local commit `f04d92a`, held from public publication.
