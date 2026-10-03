@@ -2341,6 +2341,124 @@
     ]
   },
   {
+    "key": "tunnel:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "--port",
+      "3000"
+    ]
+  },
+  {
+    "key": "tunnel:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "--port",
+      "3000",
+      "--acknowledge-exposure",
+      "--output",
+      "json"
+    ]
+  },
+  {
+    "key": "tunnel:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "--port",
+      "3443",
+      "--https",
+      "--tls-server-name",
+      "localhost",
+      "--ca-cert",
+      "local-ca.pem"
+    ]
+  },
+  {
+    "key": "tunnel/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "ls"
+    ]
+  },
+  {
+    "key": "tunnel/run:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "run",
+      "--port",
+      "3000"
+    ]
+  },
+  {
+    "key": "tunnel/share:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "share",
+      "--tunnel",
+      "TUNNEL_ID",
+      "--private"
+    ]
+  },
+  {
+    "key": "tunnel/share:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "share",
+      "--tunnel",
+      "TUNNEL_ID",
+      "--emails",
+      "colleague@example.com"
+    ]
+  },
+  {
+    "key": "tunnel/share:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "share",
+      "--tunnel",
+      "TUNNEL_ID",
+      "--public",
+      "--acknowledge-public"
+    ]
+  },
+  {
+    "key": "tunnel/status:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "status",
+      "--tunnel",
+      "TUNNEL_ID"
+    ]
+  },
+  {
+    "key": "tunnel/stop:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "stop",
+      "--tunnel",
+      "TUNNEL_ID"
+    ]
+  },
+  {
     "key": "uninstall:0",
     "mode": "local",
     "argv": [

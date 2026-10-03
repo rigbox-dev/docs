@@ -1934,5 +1934,78 @@
         "command": "rig proxy path --help"
       }
     ]
+  },
+  "tunnel": {
+    "description": "Run a foreground tunnel to one fixed literal loopback port. Creation starts private; review the first-use exposure warning. Public HTTPS and verified outbound WSS are required. See [local tunnels](/guides/local-tunnels).",
+    "warning": "Viewers can use the local app's exposed files, commands, and debug tools. Rigbox does not sandbox the app or laptop. Public access needs a separate acknowledgment bound to the current target and session.",
+    "examples": [
+      {
+        "description": "Start privately from an interactive local terminal. Start the local HTTP service first.",
+        "command": "rig tunnel --port 3000"
+      },
+      {
+        "description": "Start privately without an interactive prompt after accepting the exposure risk. Plain JSON streams events.",
+        "command": "rig tunnel --port 3000 --acknowledge-exposure --output json"
+      },
+      {
+        "description": "Start with verified local HTTPS. The CA file stays local and verification remains enabled.",
+        "command": "rig tunnel --port 3443 --https --tls-server-name localhost --ca-cert local-ca.pem"
+      }
+    ]
+  },
+  "tunnel/run": {
+    "description": "Explicit foreground form of rig tunnel --port. Use this leaf command for structured JSON/YAML input. It creates a fresh private session before applying any requested access policy.",
+    "warning": "Viewers can use the local app's exposed files, commands, and debug tools. Rigbox does not sandbox the app or laptop. Public access needs a separate acknowledgment bound to the current target and session.",
+    "examples": [
+      {
+        "description": "Run one local service until Ctrl-C.",
+        "command": "rig tunnel run --port 3000"
+      }
+    ]
+  },
+  "tunnel/ls": {
+    "description": "List local tunnel sessions owned by the current account. No local connector is started.",
+    "examples": [
+      {
+        "description": "List your tunnels.",
+        "command": "rig tunnel ls"
+      }
+    ]
+  },
+  "tunnel/status": {
+    "description": "Inspect the target, active policy, and invited email addresses for one owned tunnel.",
+    "examples": [
+      {
+        "description": "Inspect a session before changing its access.",
+        "command": "rig tunnel status --tunnel TUNNEL_ID"
+      }
+    ]
+  },
+  "tunnel/stop": {
+    "description": "Stop a session and revoke its connector and viewer access.",
+    "examples": [
+      {
+        "description": "Stop the selected owned session.",
+        "command": "rig tunnel stop --tunnel TUNNEL_ID"
+      }
+    ]
+  },
+  "tunnel/share": {
+    "description": "Replace a session access policy using a comparison against its current target, connection generation, and policy version. Invited-email acceptance is bound to a verified Rigbox user ID. Public acknowledgment is per session; stale updates fail without automatic retry.",
+    "warning": "Viewers can use the local app's exposed files, commands, and debug tools. Rigbox does not sandbox the app or laptop. Public access needs a separate acknowledgment bound to the current target and session.",
+    "examples": [
+      {
+        "description": "Allow only the owner and revoke invited access.",
+        "command": "rig tunnel share --tunnel TUNNEL_ID --private"
+      },
+      {
+        "description": "Invite the specified email addresses. Viewers must accept while authenticated with verified email.",
+        "command": "rig tunnel share --tunnel TUNNEL_ID --emails colleague@example.com"
+      },
+      {
+        "description": "Accept public access to the current selected session without a prompt.",
+        "command": "rig tunnel share --tunnel TUNNEL_ID --public --acknowledge-public"
+      }
+    ]
   }
 }

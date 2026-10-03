@@ -1,0 +1,142 @@
+---
+title: "rig tunnel"
+sidebarTitle: "tunnel"
+description: "Share one local service through a secure tunnel"
+---
+
+Available **local**. Reference source: CLI `0.13.0` (`c17456f5ca0b`).
+
+Run a foreground tunnel to one fixed literal loopback port. Creation starts private; review the first-use exposure warning. Public HTTPS and verified outbound WSS are required. See [local tunnels](/guides/local-tunnels).
+
+## Examples
+
+<Warning>
+Viewers can use the local app's exposed files, commands, and debug tools. Rigbox does not sandbox the app or laptop. Public access needs a separate acknowledgment bound to the current target and session.
+</Warning>
+
+Start privately from an interactive local terminal. Start the local HTTP service first.
+
+```bash
+rig tunnel --port 3000
+```
+
+Start privately without an interactive prompt after accepting the exposure risk. Plain JSON streams events.
+
+```bash
+rig tunnel --port 3000 --acknowledge-exposure --output json
+```
+
+Start with verified local HTTPS. The CA file stays local and verification remains enabled.
+
+```bash
+rig tunnel --port 3443 --https --tls-server-name localhost --ca-cert local-ca.pem
+```
+
+## Local syntax
+
+```text
+Usage: rigbox tunnel [OPTIONS] --port <PORT>
+       rigbox tunnel <COMMAND>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-p, --port` | Local port on literal 127.0.0.1; no other destination is allowed | Required; Value: PORT |
+| `--https` | Validate TLS when connecting to the local service | Default: false |
+| `--tls-server-name` | Certificate hostname for local HTTPS (defaults to localhost) | Value: HOSTNAME |
+| `--ca-cert` | PEM certificate authority for local HTTPS; validation stays enabled | Value: FILE |
+| `--acknowledge-exposure` | Accept that viewers can use the local app&#x27;s file and command capabilities | Default: false |
+| `--visibility` | Access policy to apply before connecting (default: owner only) | Value: VISIBILITY; Default: private; Choices: private, public, privileged |
+| `--allow-email` | Invite a verified Rigbox email; repeat with --visibility privileged | Value: EMAIL |
+| `--acknowledge-public` | Accept public access to this target and session | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Share one local service through a secure tunnel
+
+Usage: rigbox tunnel [OPTIONS] --port <PORT>
+       rigbox tunnel <COMMAND>
+
+Commands:
+  run     Run a tunnel to one local port until Ctrl-C
+  ls      List your local tunnels
+  status  Show a tunnel's target, status, and access policy
+  stop    Stop a tunnel and revoke its connector
+  share   Set private, public, or invited-email access
+  help    Print this message or the help of the given subcommand(s)
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -p, --port <PORT>
+          Local port on literal 127.0.0.1; no other destination is allowed
+
+      --https
+          Validate TLS when connecting to the local service
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+      --tls-server-name <HOSTNAME>
+          Certificate hostname for local HTTPS (defaults to localhost)
+
+      --ca-cert <FILE>
+          PEM certificate authority for local HTTPS; validation stays enabled
+
+      --acknowledge-exposure
+          Accept that viewers can use the local app's file and command capabilities
+
+      --visibility <VISIBILITY>
+          Access policy to apply before connecting (default: owner only)
+          
+          [default: private]
+          [possible values: private, public, privileged]
+
+      --allow-email <EMAIL>
+          Invite a verified Rigbox email; repeat with --visibility privileged
+
+      --acknowledge-public
+          Accept public access to this target and session
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Subcommands
+
+- [ls](/cli-reference/commands/tunnel/ls)
+- [run](/cli-reference/commands/tunnel/run)
+- [share](/cli-reference/commands/tunnel/share)
+- [status](/cli-reference/commands/tunnel/status)
+- [stop](/cli-reference/commands/tunnel/stop)

@@ -1,0 +1,109 @@
+---
+title: "rig tunnel share"
+sidebarTitle: "share"
+description: "Set private, public, or invited-email access"
+---
+
+Available **local**. Reference source: CLI `0.13.0` (`c17456f5ca0b`).
+
+Replace a session access policy using a comparison against its current target, connection generation, and policy version. Invited-email acceptance is bound to a verified Rigbox user ID. Public acknowledgment is per session; stale updates fail without automatic retry.
+
+## Examples
+
+<Warning>
+Viewers can use the local app's exposed files, commands, and debug tools. Rigbox does not sandbox the app or laptop. Public access needs a separate acknowledgment bound to the current target and session.
+</Warning>
+
+Allow only the owner and revoke invited access.
+
+```bash
+rig tunnel share --tunnel TUNNEL_ID --private
+```
+
+Invite the specified email addresses. Viewers must accept while authenticated with verified email.
+
+```bash
+rig tunnel share --tunnel TUNNEL_ID --emails colleague@example.com
+```
+
+Accept public access to the current selected session without a prompt.
+
+```bash
+rig tunnel share --tunnel TUNNEL_ID --public --acknowledge-public
+```
+
+## Local syntax
+
+```text
+Usage: rigbox tunnel share [OPTIONS] --tunnel <TUNNEL> <--private|--public|--emails <EMAILS>>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-t, --tunnel` | Tunnel ID from `rig tunnel ls` or `rig tunnel run` | Required; Value: TUNNEL |
+| `--private` | Allow only the owner; revoke invited viewers | Default: false; Conflicts: public, emails, acknowledge_public |
+| `--public` | Allow anyone on the internet to reach the local app | Default: false; Conflicts: private, emails |
+| `--emails` | Replace invited emails (comma-separated); acceptance binds a Rigbox user | Value: EMAILS; Conflicts: public, private, acknowledge_public |
+| `--acknowledge-public` | Accept public access to the current target and session | Default: false; Conflicts: private, emails |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Set private, public, or invited-email access
+
+Usage: rigbox tunnel share [OPTIONS] --tunnel <TUNNEL> <--private|--public|--emails <EMAILS>>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -t, --tunnel <TUNNEL>
+          Tunnel ID from `rig tunnel ls` or `rig tunnel run`
+
+      --private
+          Allow only the owner; revoke invited viewers
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --public
+          Allow anyone on the internet to reach the local app
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --emails <EMAILS>
+          Replace invited emails (comma-separated); acceptance binds a Rigbox user
+
+      --acknowledge-public
+          Accept public access to the current target and session
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

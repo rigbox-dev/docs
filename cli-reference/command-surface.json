@@ -220,7 +220,7 @@
           "required": false
         }
       ],
-      "help": "Manage Rigbox workspaces, apps, and tools\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  account       Manage your Rigbox account\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw authenticated request to the Rigbox API\n  api-key       Manage account API keys\n  ci            Manage GitHub Actions deployment bindings\n  capacity      Show fleet workspace-slot capacity\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  limits        Show effective resource limits and current usage\n  login         Authenticate with Rigbox\n  logout        Remove saved credentials\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  ssh           Manage SSH public keys for your account\n  status        Show dashboard summary for the current account\n  uninstall     Remove the local Rigbox CLI install\n  update        Update the Rigbox CLI to the latest published release\n  whoami        Show the current user and workspace\n  app           Manage apps inside a workspace\n  init          Scaffold a rig.yaml for the current directory\n  snapshot      Manage workspace snapshots\n  volume        Manage persistent volumes\n  build         Build reproducible images and view build logs\n  release       Manage workspace releases\n  app-release   List and roll back apps without replacing the workspace\n  rollback      Reverse a preview promotion, or activate a specific release\n  tools         Launch and manage workspace tools\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage workspace lifecycle and configuration\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
+      "help": "Manage Rigbox workspaces, apps, and tools\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  account       Manage your Rigbox account\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw authenticated request to the Rigbox API\n  api-key       Manage account API keys\n  ci            Manage GitHub Actions deployment bindings\n  capacity      Show fleet workspace-slot capacity\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  limits        Show effective resource limits and current usage\n  login         Authenticate with Rigbox\n  logout        Remove saved credentials\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  ssh           Manage SSH public keys for your account\n  status        Show dashboard summary for the current account\n  uninstall     Remove the local Rigbox CLI install\n  update        Update the Rigbox CLI to the latest published release\n  whoami        Show the current user and workspace\n  app           Manage apps inside a workspace\n  tunnel        Share one local service through a secure tunnel\n  init          Scaffold a rig.yaml for the current directory\n  snapshot      Manage workspace snapshots\n  volume        Manage persistent volumes\n  build         Build reproducible images and view build logs\n  release       Manage workspace releases\n  app-release   List and roll back apps without replacing the workspace\n  rollback      Reverse a preview promotion, or activate a specific release\n  tools         Launch and manage workspace tools\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage workspace lifecycle and configuration\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
       "path": [],
       "usage": "Usage: rigbox [OPTIONS] <COMMAND>"
     },
@@ -9299,6 +9299,52 @@
           "values": []
         },
         {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --version: allow archival metadata beyond its signed expiry",
+          "id": "allow_expired",
+          "long": "allow-expired",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ALLOW_EXPIRED"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --version: deliberately install below the accepted version floor",
+          "id": "allow_downgrade",
+          "long": "allow-downgrade",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ALLOW_DOWNGRADE"
+          ],
+          "values": []
+        },
+        {
           "action": "Set",
           "aliases": [],
           "conflicts": [],
@@ -9482,13 +9528,15 @@
       "groups": [
         {
           "arguments": [
-            "version"
+            "version",
+            "allow_expired",
+            "allow_downgrade"
           ],
           "id": "Update",
           "required": false
         }
       ],
-      "help": "Update the Rigbox CLI to the latest published release\n\nUsage: rigbox update [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --version <VERSION>\n          Install a specific release tag (e.g. v0.12.41) instead of the latest\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Update the Rigbox CLI to the latest published release\n\nUsage: rigbox update [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --version <VERSION>\n          Install a specific release tag (e.g. v0.12.41) instead of the latest\n\n      --allow-expired\n          With --version: allow archival metadata beyond its signed expiry\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --allow-downgrade\n          With --version: deliberately install below the accepted version floor\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "update"
       ],
@@ -16543,6 +16591,1762 @@
         "rm"
       ],
       "usage": "Usage: rigbox app log-source rm [OPTIONS] --app <APP> --source <SOURCE>"
+    },
+    {
+      "about": "Share one local service through a secure tunnel",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Local port on literal 127.0.0.1; no other destination is allowed",
+          "id": "port",
+          "long": "port",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "p",
+          "short_aliases": [],
+          "value_names": [
+            "PORT"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Validate TLS when connecting to the local service",
+          "id": "https",
+          "long": "https",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "HTTPS"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Certificate hostname for local HTTPS (defaults to localhost)",
+          "id": "tls_server_name",
+          "long": "tls-server-name",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "HOSTNAME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "PEM certificate authority for local HTTPS; validation stays enabled",
+          "id": "ca_cert",
+          "long": "ca-cert",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Accept that viewers can use the local app's file and command capabilities",
+          "id": "acknowledge_exposure",
+          "long": "acknowledge-exposure",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ACKNOWLEDGE_EXPOSURE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "private"
+          ],
+          "global": false,
+          "help": "Access policy to apply before connecting (default: owner only)",
+          "id": "visibility",
+          "long": "visibility",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "VISIBILITY"
+          ],
+          "values": [
+            "private",
+            "public",
+            "privileged"
+          ]
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Invite a verified Rigbox email; repeat with --visibility privileged",
+          "id": "allow_email",
+          "long": "allow-email",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "EMAIL"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Accept public access to this target and session",
+          "id": "acknowledge_public",
+          "long": "acknowledge-public",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ACKNOWLEDGE_PUBLIC"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "TunnelArgs",
+          "required": false
+        },
+        {
+          "arguments": [
+            "port",
+            "https",
+            "tls_server_name",
+            "ca_cert",
+            "acknowledge_exposure",
+            "visibility",
+            "allow_email",
+            "acknowledge_public"
+          ],
+          "id": "RunArgs",
+          "required": false
+        }
+      ],
+      "help": "Share one local service through a secure tunnel\n\nUsage: rigbox tunnel [OPTIONS] --port <PORT>\n       rigbox tunnel <COMMAND>\n\nCommands:\n  run     Run a tunnel to one local port until Ctrl-C\n  ls      List your local tunnels\n  status  Show a tunnel's target, status, and access policy\n  stop    Stop a tunnel and revoke its connector\n  share   Set private, public, or invited-email access\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -p, --port <PORT>\n          Local port on literal 127.0.0.1; no other destination is allowed\n\n      --https\n          Validate TLS when connecting to the local service\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n      --tls-server-name <HOSTNAME>\n          Certificate hostname for local HTTPS (defaults to localhost)\n\n      --ca-cert <FILE>\n          PEM certificate authority for local HTTPS; validation stays enabled\n\n      --acknowledge-exposure\n          Accept that viewers can use the local app's file and command capabilities\n\n      --visibility <VISIBILITY>\n          Access policy to apply before connecting (default: owner only)\n          \n          [default: private]\n          [possible values: private, public, privileged]\n\n      --allow-email <EMAIL>\n          Invite a verified Rigbox email; repeat with --visibility privileged\n\n      --acknowledge-public\n          Accept public access to this target and session\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel"
+      ],
+      "usage": "Usage: rigbox tunnel [OPTIONS] --port <PORT>\n       rigbox tunnel <COMMAND>"
+    },
+    {
+      "about": "Run a tunnel to one local port until Ctrl-C",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Local port on literal 127.0.0.1; no other destination is allowed",
+          "id": "port",
+          "long": "port",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "p",
+          "short_aliases": [],
+          "value_names": [
+            "PORT"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Validate TLS when connecting to the local service",
+          "id": "https",
+          "long": "https",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "HTTPS"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Certificate hostname for local HTTPS (defaults to localhost)",
+          "id": "tls_server_name",
+          "long": "tls-server-name",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "HOSTNAME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "PEM certificate authority for local HTTPS; validation stays enabled",
+          "id": "ca_cert",
+          "long": "ca-cert",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Accept that viewers can use the local app's file and command capabilities",
+          "id": "acknowledge_exposure",
+          "long": "acknowledge-exposure",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ACKNOWLEDGE_EXPOSURE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "private"
+          ],
+          "global": false,
+          "help": "Access policy to apply before connecting (default: owner only)",
+          "id": "visibility",
+          "long": "visibility",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "VISIBILITY"
+          ],
+          "values": [
+            "private",
+            "public",
+            "privileged"
+          ]
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Invite a verified Rigbox email; repeat with --visibility privileged",
+          "id": "allow_email",
+          "long": "allow-email",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "EMAIL"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Accept public access to this target and session",
+          "id": "acknowledge_public",
+          "long": "acknowledge-public",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ACKNOWLEDGE_PUBLIC"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "port",
+            "https",
+            "tls_server_name",
+            "ca_cert",
+            "acknowledge_exposure",
+            "visibility",
+            "allow_email",
+            "acknowledge_public"
+          ],
+          "id": "RunArgs",
+          "required": false
+        }
+      ],
+      "help": "Run a tunnel to one local port until Ctrl-C\n\nUsage: rigbox tunnel run [OPTIONS] --port <PORT>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -p, --port <PORT>\n          Local port on literal 127.0.0.1; no other destination is allowed\n\n      --https\n          Validate TLS when connecting to the local service\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --tls-server-name <HOSTNAME>\n          Certificate hostname for local HTTPS (defaults to localhost)\n\n      --ca-cert <FILE>\n          PEM certificate authority for local HTTPS; validation stays enabled\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --acknowledge-exposure\n          Accept that viewers can use the local app's file and command capabilities\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --visibility <VISIBILITY>\n          Access policy to apply before connecting (default: owner only)\n          \n          [default: private]\n          [possible values: private, public, privileged]\n\n      --allow-email <EMAIL>\n          Invite a verified Rigbox email; repeat with --visibility privileged\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n      --acknowledge-public\n          Accept public access to this target and session\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel",
+        "run"
+      ],
+      "usage": "Usage: rigbox tunnel run [OPTIONS] --port <PORT>"
+    },
+    {
+      "about": "List your local tunnels",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [],
+      "help": "List your local tunnels\n\nUsage: rigbox tunnel ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel",
+        "ls"
+      ],
+      "usage": "Usage: rigbox tunnel ls [OPTIONS]"
+    },
+    {
+      "about": "Show a tunnel's target, status, and access policy",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Tunnel ID from `rig tunnel ls` or `rig tunnel run`",
+          "id": "tunnel",
+          "long": "tunnel",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "t",
+          "short_aliases": [],
+          "value_names": [
+            "TUNNEL"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "tunnel"
+          ],
+          "id": "TargetArgs",
+          "required": false
+        }
+      ],
+      "help": "Show a tunnel's target, status, and access policy\n\nUsage: rigbox tunnel status [OPTIONS] --tunnel <TUNNEL>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -t, --tunnel <TUNNEL>\n          Tunnel ID from `rig tunnel ls` or `rig tunnel run`\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel",
+        "status"
+      ],
+      "usage": "Usage: rigbox tunnel status [OPTIONS] --tunnel <TUNNEL>"
+    },
+    {
+      "about": "Stop a tunnel and revoke its connector",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Tunnel ID from `rig tunnel ls` or `rig tunnel run`",
+          "id": "tunnel",
+          "long": "tunnel",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "t",
+          "short_aliases": [],
+          "value_names": [
+            "TUNNEL"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "tunnel"
+          ],
+          "id": "TargetArgs",
+          "required": false
+        }
+      ],
+      "help": "Stop a tunnel and revoke its connector\n\nUsage: rigbox tunnel stop [OPTIONS] --tunnel <TUNNEL>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -t, --tunnel <TUNNEL>\n          Tunnel ID from `rig tunnel ls` or `rig tunnel run`\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel",
+        "stop"
+      ],
+      "usage": "Usage: rigbox tunnel stop [OPTIONS] --tunnel <TUNNEL>"
+    },
+    {
+      "about": "Set private, public, or invited-email access",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Tunnel ID from `rig tunnel ls` or `rig tunnel run`",
+          "id": "tunnel",
+          "long": "tunnel",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "t",
+          "short_aliases": [],
+          "value_names": [
+            "TUNNEL"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [
+            "public",
+            "emails",
+            "acknowledge_public"
+          ],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Allow only the owner; revoke invited viewers",
+          "id": "private",
+          "long": "private",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PRIVATE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [
+            "private",
+            "emails"
+          ],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Allow anyone on the internet to reach the local app",
+          "id": "public",
+          "long": "public",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PUBLIC"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "public",
+            "private",
+            "acknowledge_public"
+          ],
+          "defaults": [],
+          "global": false,
+          "help": "Replace invited emails (comma-separated); acceptance binds a Rigbox user",
+          "id": "emails",
+          "long": "emails",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "EMAILS"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [
+            "private",
+            "emails"
+          ],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Accept public access to the current target and session",
+          "id": "acknowledge_public",
+          "long": "acknowledge-public",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ACKNOWLEDGE_PUBLIC"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "tunnel",
+            "private",
+            "public",
+            "emails",
+            "acknowledge_public"
+          ],
+          "id": "ShareArgs",
+          "required": false
+        },
+        {
+          "arguments": [
+            "private",
+            "public",
+            "emails"
+          ],
+          "id": "access",
+          "required": true
+        }
+      ],
+      "help": "Set private, public, or invited-email access\n\nUsage: rigbox tunnel share [OPTIONS] --tunnel <TUNNEL> <--private|--public|--emails <EMAILS>>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -t, --tunnel <TUNNEL>\n          Tunnel ID from `rig tunnel ls` or `rig tunnel run`\n\n      --private\n          Allow only the owner; revoke invited viewers\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --public\n          Allow anyone on the internet to reach the local app\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --emails <EMAILS>\n          Replace invited emails (comma-separated); acceptance binds a Rigbox user\n\n      --acknowledge-public\n          Accept public access to the current target and session\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "tunnel",
+        "share"
+      ],
+      "usage": "Usage: rigbox tunnel share [OPTIONS] --tunnel <TUNNEL> <--private|--public|--emails <EMAILS>>"
     },
     {
       "about": "Scaffold a rig.yaml for the current directory",
@@ -34597,9 +36401,9 @@
       "usage": "Usage: rigbox recipe app deprecate [OPTIONS] --ref <DEPLOY_REF>"
     }
   ],
-  "revision": "824aefd6ad160fcefeaf23abaf8b5e3318be138e",
+  "revision": "c17456f5ca0bd285faf193959c9c8f7ad25072f0",
   "schema_version": 1,
-  "version": "0.13.0-rc.5",
+  "version": "0.13.0",
   "workspace": [
     {
       "about": "Manage the current Rigbox workspace from inside it",
@@ -39208,6 +41012,52 @@
           "values": []
         },
         {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --version: allow archival metadata beyond its signed expiry",
+          "id": "allow_expired",
+          "long": "allow-expired",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ALLOW_EXPIRED"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --version: deliberately install below the accepted version floor",
+          "id": "allow_downgrade",
+          "long": "allow-downgrade",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ALLOW_DOWNGRADE"
+          ],
+          "values": []
+        },
+        {
           "action": "Set",
           "aliases": [],
           "conflicts": [],
@@ -39324,13 +41174,15 @@
       "groups": [
         {
           "arguments": [
-            "version"
+            "version",
+            "allow_expired",
+            "allow_downgrade"
           ],
           "id": "Update",
           "required": false
         }
       ],
-      "help": "Update the Rigbox CLI to the latest published release\n\nUsage: rigbox update [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --version <VERSION>\n          Install a specific release tag (e.g. v0.12.41) instead of the latest\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Update the Rigbox CLI to the latest published release\n\nUsage: rigbox update [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --version <VERSION>\n          Install a specific release tag (e.g. v0.12.41) instead of the latest\n\n      --allow-expired\n          With --version: allow archival metadata beyond its signed expiry\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --allow-downgrade\n          With --version: deliberately install below the accepted version floor\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "update"
       ],

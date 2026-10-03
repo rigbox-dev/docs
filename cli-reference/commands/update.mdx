@@ -4,7 +4,7 @@ sidebarTitle: "update"
 description: "Update the Rigbox CLI to the latest published release"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.0` (`c17456f5ca0b`).
 
 Replaces the running `rig` binary with the latest published release, or with the release tag given to `--version`. It downloads this platform's build from the public release mirror, checks that the download runs, and swaps it in place: `~/.local/bin` after the standard install, `/usr/local/bin` inside a workspace. Set `RIG_INSTALL_DIR` to install into another directory.
 
@@ -39,6 +39,8 @@ Usage: rigbox update [OPTIONS]
 | Argument | Description | Details |
 | --- | --- | --- |
 | `--version` | Install a specific release tag (e.g. v0.12.41) instead of the latest | Value: VERSION |
+| `--allow-expired` | With --version: allow archival metadata beyond its signed expiry | Default: false |
+| `--allow-downgrade` | With --version: deliberately install below the accepted version floor | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -64,8 +66,14 @@ Options:
       --version <VERSION>
           Install a specific release tag (e.g. v0.12.41) instead of the latest
 
+      --allow-expired
+          With --version: allow archival metadata beyond its signed expiry
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+      --allow-downgrade
+          With --version: deliberately install below the accepted version floor
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -99,6 +107,8 @@ Usage: rigbox update [OPTIONS]
 | Argument | Description | Details |
 | --- | --- | --- |
 | `--version` | Install a specific release tag (e.g. v0.12.41) instead of the latest | Value: VERSION |
+| `--allow-expired` | With --version: allow archival metadata beyond its signed expiry | Default: false |
+| `--allow-downgrade` | With --version: deliberately install below the accepted version floor | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -121,8 +131,14 @@ Options:
       --version <VERSION>
           Install a specific release tag (e.g. v0.12.41) instead of the latest
 
+      --allow-expired
+          With --version: allow archival metadata beyond its signed expiry
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+      --allow-downgrade
+          With --version: deliberately install below the accepted version floor
 
       --no-pager
           Do not pipe help output through a pager

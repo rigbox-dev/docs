@@ -1,0 +1,8 @@
+---
+title: "Stop a local tunnel"
+openapi: "/openapi/tunnels-api.json DELETE /api/v1/tunnels/{id}"
+---
+
+Stops the owned tunnel, revokes its connector and lease credentials, and invalidates its viewer sessions. The relay closes active traffic after observing the stopped state.
+
+A stopped connection generation cannot be resumed. Start a new tunnel through the [CLI](/cli-reference/commands/tunnel) when you want to serve the website again.

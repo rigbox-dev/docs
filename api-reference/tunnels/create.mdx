@@ -1,0 +1,10 @@
+---
+title: "Create a local tunnel"
+openapi: "/openapi/tunnels-api.json POST /api/v1/tunnels"
+---
+
+Requires an enabled tunnel capability and an account eligible to use tunnels. A new tunnel is private and points to one fixed literal loopback target. Its assigned website URL uses HTTPS; the local server can use HTTP or verified HTTPS.
+
+Creation returns the tunnel record and separate connector and lease credentials. Keep both credentials secret and out of logs. Creating the record does not connect your laptop or deploy an application. The foreground [tunnel command](/cli-reference/commands/tunnel) creates a record and runs its connector together, managing the lease for you.
+
+See [local tunnels](/guides/local-tunnels) for access modes, local HTTPS setup, and operating limits.

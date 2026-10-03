@@ -1,0 +1,45 @@
+{
+  "source": {
+    "kind": "offline_gateway_public_openapi",
+    "repository": "https://github.com/jona62/rig-mvp",
+    "server_revision": "98ee087c6012427b69147b8c5fceb25111890287",
+    "server_working_tree_dirty": false,
+    "export_command": "rig-gateway --print-openapi",
+    "sha256": "6981220df9d4b984161ca053afd9ced668d7799d6100170e9ad0dfb581cce3f3"
+  },
+  "selection": {
+    "path_prefix": "/api/v1/tunnels",
+    "operations": [
+      {
+        "method": "GET",
+        "path": "/api/v1/tunnels",
+        "sha256": "1c40a0031d7d2dd0ad5d98b1678148169262cda57aef923fea2518a9c184e4e8"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/tunnels",
+        "sha256": "3a8c6ae6b1f03b6cd697c45dbecacb7a9b129b6906d7c2cd31d5441bd3cda5d7"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/tunnels/{id}",
+        "sha256": "d64e735a3ba965e7cbf5a982e2fc243fb51194c3963a5c67b39dca6ebacff94b"
+      },
+      {
+        "method": "GET",
+        "path": "/api/v1/tunnels/{id}",
+        "sha256": "3c2ccc79940d254432cbe0e374b0920b8882303d66bf1da2ac4f2bbee186b191"
+      },
+      {
+        "method": "PATCH",
+        "path": "/api/v1/tunnels/{id}/policy",
+        "sha256": "64b6eca8ce3b7b92bdf55558b7344f8c1743cf9da5f9cacd24c3d4049af3cb87"
+      }
+    ]
+  },
+  "output": {
+    "path": "openapi/tunnels-api.json",
+    "sha256": "3785b826c50c23084f1fadffe9bb7abae9d67cdd6ab1543eb27d6885a44c645a"
+  },
+  "scope": "Exact exported tunnel operations and transitively required components; no invented contracts."
+}

@@ -16,6 +16,7 @@ jobs:
         with:
           node-version: '22'
       - run: python3 scripts/generate-cli-reference.py --check
+      - run: python3 scripts/generate-tunnels-api.py --check
       - run: python3 scripts/build-navigation.py --check
       - run: python3 scripts/check-docs.py
       - run: npx --yes mintlify@4.2.375 validate

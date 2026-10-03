@@ -222,6 +222,17 @@
       "cli-reference/commands/tools/stop"
     ]
   },
+  {
+    "group": "tunnel",
+    "root": "cli-reference/commands/tunnel",
+    "pages": [
+      "cli-reference/commands/tunnel/ls",
+      "cli-reference/commands/tunnel/run",
+      "cli-reference/commands/tunnel/share",
+      "cli-reference/commands/tunnel/status",
+      "cli-reference/commands/tunnel/stop"
+    ]
+  },
   "cli-reference/commands/uninstall",
   "cli-reference/commands/update",
   {
