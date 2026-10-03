@@ -2,10 +2,10 @@
   "source": {
     "kind": "offline_gateway_public_openapi",
     "repository": "https://github.com/jona62/rig-mvp",
-    "server_revision": "da93926581bbb146071e9a25e42faa3176a688fd",
+    "server_revision": "085c17a40993285c9fa404e8db09c51e5974fea3",
     "server_working_tree_dirty": false,
     "export_command": "/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi",
-    "sha256": "30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728"
+    "sha256": "96bfd8e9f22a0fad83452caf4521132815c75eb8454e4e10fc34635ce1357733"
   },
   "selection": {
     "path_prefix": "/api/v1/tunnels",

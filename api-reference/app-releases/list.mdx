@@ -4,3 +4,7 @@ openapi: "/openapi/app-releases-api.json GET /api/v1/workspaces/{id}/app-release
 ---
 
 Requires the v0.13 app-release capability for your account. See [app release workflows](/deploy/overview) for preparation, activation, and recovery.
+
+Results are ordered newest first. The response contains `items` and an optional
+`next_cursor`; pass that value as `cursor` to request the next page. Use
+`max_results` to request a page size.

@@ -16,5 +16,51 @@
     ],
     "change": "Pagination max_results descriptions omit Rust deserialization details and state the server range 1\u2013200; wire contracts unchanged.",
     "range_source": "server/rig-common/src/pagination.rs at 0f3a2634f9a713b24f0bc18fb0e361188f857759"
+  },
+  "candidate_app_release_list_refresh": {
+    "source": {
+      "kind": "offline_gateway_public_openapi",
+      "server_revision": "085c17a40993285c9fa404e8db09c51e5974fea3",
+      "server_working_tree_dirty": false,
+      "export_command": "/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi",
+      "sha256": "96bfd8e9f22a0fad83452caf4521132815c75eb8454e4e10fc34635ce1357733",
+      "bytes": 450298,
+      "receipt": "/tmp/rigbox-pinned-085c17a4-openapi-export.json",
+      "receipt_sha256": "0f18ad6f363594de19893317195fc66d5658daec826577f66f78251f70cadaea"
+    },
+    "operation": {
+      "method": "GET",
+      "path": "/api/v1/workspaces/{id}/app-releases",
+      "sha256": "3a79cacf693c1b5c07e5d781b1eeccdcea552f33ec8f0adcda0dfa05d2deee85"
+    },
+    "required_components": [
+      {
+        "section": "schemas",
+        "name": "Page_AppRelease",
+        "sha256": "6e93cd952d9f26f4dbed45c0da2fdbccc5d29af5859b5cab72e2cc9536991f8d"
+      },
+      {
+        "section": "securitySchemes",
+        "name": "bearer",
+        "sha256": "861039d72a632473dd55422fa4dd36197745a1a12ca90c4adc50e1278308f2e0"
+      }
+    ],
+    "output": {
+      "path": "openapi/app-releases-api.json",
+      "path_count": 4,
+      "sha256": "52ba5ed5b5401b267a23651a78f3feb76ac5b5fd12947eabc401831346af7a1d",
+      "changed_operations": [
+        "GET /api/v1/workspaces/{id}/app-releases"
+      ],
+      "changed_components": [
+        "schemas/Page_AppRelease"
+      ]
+    },
+    "master_preserved": {
+      "path": "openapi/rigbox-api.json",
+      "path_count": 117,
+      "sha256": "655cfb7aa14bd413de4c898b658ee8caf13c12c493a82e880368844f31ee3c77"
+    },
+    "scope": "Only the exact exported app-release list operation and required component closure are refreshed in the existing split. The master snapshot, existing path sets and unrelated operations/components remain unchanged. This candidate snapshot does not establish deployed behavior."
   }
 }

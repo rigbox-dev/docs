@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `da93926581bbb146071e9a25e42faa3176a688fd`, private draft PR 501.
+- Server API export: clean local `085c17a40993285c9fa404e8db09c51e5974fea3`, prepared on the private PR 501 branch.
 - CLI reference: clean `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -64,7 +64,7 @@ Offline generator, source comparison, navigation, documentation and all 297
 example-parser checks passed for this refresh. The parser performed no command
 operations or credential exchange. These checks do not establish backend
 acceptance or capacity; no Mintlify download or publication occurred. The API
-receipt now binds the actual `da939265` gateway export below.
+receipt now binds the actual `085c17a4` gateway export below.
 Historical export proofs remain at
 `/tmp/rigbox-cli-a2fed697-command-surface-receipt.json` (SHA-256
 `7409efd09aa2613b20780f09f3299b7a7b26fa984dcea262183813567a7fe50f`),
@@ -73,6 +73,30 @@ Historical export proofs remain at
 and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 
 ### Current API source binding — 2026-10-03 UTC
+
+The actual locked, offline Rust 1.93.1 gateway export comes from clean local
+`085c17a40993285c9fa404e8db09c51e5974fea3`, after integrating main `3c9c0237`
+and the deployment-environment compatibility fix. Its command remains
+`/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi`.
+The raw output contains 151 paths and 450,298 bytes, SHA-256
+`96bfd8e9f22a0fad83452caf4521132815c75eb8454e4e10fc34635ce1357733`.
+All 907 recorded server-source hashes remained unchanged across compilation and
+export. Receipt `/tmp/rigbox-pinned-085c17a4-openapi-export.json` has SHA-256
+`0f18ad6f363594de19893317195fc66d5658daec826577f66f78251f70cadaea`.
+This is an actual compiled schema export, not deployed or capacity evidence.
+
+Compared with the prior actual `da939265` export, the app-release list GET now
+uses cursor pagination and the exported `Page_AppRelease` schema. Only that GET
+and its required new schema change in the existing four-path app-release split.
+The 117-path master snapshot remains byte-identical, as do unrelated operations,
+components, curated pages and navigation. Exact input, operation, component and
+output digests are recorded in `deployment-api-coverage.json` under
+`candidate_app_release_list_refresh`.
+The five tunnel operation digests and `openapi/tunnels-api.json` remain unchanged;
+`tunnels-api-source.json` now binds them to this actual new export. Historical
+receipts and their runtime limits below remain retained.
+
+### Historical API source binding — da939265
 
 The locked native Rust 1.93.1 gateway was compiled and executed on clean server
 `da93926581bbb146071e9a25e42faa3176a688fd` with the actual command
@@ -207,7 +231,123 @@ The fixture catalog/ACL checks use the isolated service role; actual production
 `rig_user` ownership, grants and trusted function-resolution namespace remain a
 deployment gate.
 
-### Current merged candidate — local verified; hosted pending
+### Current local candidate — latest main integrated; hosted capacity unqualified
+
+The clean local candidate is `085c17a40993285c9fa404e8db09c51e5974fea3`.
+Merge `a3f61c5256bd40eb2c76181ad23c3b334903ec9d` integrates `da939265`
+with main `3c9c0237`; the following four-file commit supplies only absent,
+verified non-secret tunnel socket/mode defaults before unchanged gateway env
+validation. Existing values, feature-on credential/domain gates and all capacity
+limits remain unchanged. Both deployment and config-sync workflows use this
+rendering path. Feature-off deployment still requires a blank or absent content
+domain and does not establish customer tunnel availability.
+
+Native locked, offline Rust 1.93.1 all-target checks, strict all-target Clippy and
+956 ordinary tests with 244 ignored passed for `rig-data-store`, `rig-auth-core`,
+`rig-auth`, `rig-gateway`, `rig-vm-manager` and `rig-proxy-service`. The nine raw
+successful test summaries contain zero failures. Qualified result
+`/tmp/rigbox-clerk-main-merge-3c9-native-result.json` has SHA-256
+`c2b6e1e3af8268fe5f1abe403e091c852c1658c00ffd827431b480a34ee302c4`,
+binding execution receipt SHA-256
+`3f4d17f11eb2ffe64e6e023ad93e7acbd4f22a2c936e4ccda160c0b8483c407b`.
+Its 907 server-source hashes equal the final export's source record. These
+ordinary tests did not execute the ignored PostgreSQL or capacity cases.
+
+The actual npm production UI build passed on the main-integrated UI with source
+hashes unchanged. Result `/tmp/rigbox-main-merge-3c9-ui-npm-build-result.json`
+has SHA-256 `bdf4690fb51b584e797e70f48d3838307be02ef1624ef121d9824b25faf2d71c`,
+binding build receipt SHA-256
+`2f30e7ff4aa28c53ac6b9de87419a9e1d8d921a3d98bd44838e4273726f6b09c`.
+The deployment-defaults change passed 29 targeted Python tests, including the
+real old-env validator failure/pass, preservation, idempotence, template drift,
+feature-on refusals and both workflow ordering checks. Normal commit result
+`/tmp/rigbox-gateway-defaults-normal-commit-result.json` has SHA-256
+`b5d4c5ab843b14c40bb0a78fcc45d41dece19d57421dcdaea7ac23641276aefb`.
+Historical failed attempts and native Safari/incident evidence below are preserved.
+
+[Hosted CI 37147932741](https://github.com/jona62/rig-mvp/actions/runs/37147932741)
+completed with failure at exact checkout
+`da93926581bbb146071e9a25e42faa3176a688fd`. Its completed Rust job passed
+the workspace check, locked strict all-target Clippy and 1,732 tests with 243
+ignored. The separate PostgreSQL 15.19 job passed all 25 noncapacity selectors,
+including 49 lifecycle/revocation, five retained-connection, six guarded-BEGIN,
+four COMMIT/drop, one typed cancellation-classifier, seven immutable-identity
+and 23 functional gateway tests. Across its 29 command groups and 30 emitted
+summaries, that database job recorded 228 passed and four failed: the report-only
+debug synthetic test and all three mandatory release capacity tests.
+
+The completed mandatory release measurements retain the original offers,
+deadlines, caps and assertions:
+
+- Synthetic 32-session/16-flow load completed 4,352 controls: 4,221 valid HTTP
+  200s and 131 HTTP 503s, with no transport errors. It failed the minimum 4,800
+  completion assertion before the later all-success assertion. The nominal
+  schedule was 5,440 calls over five seconds; actual elapsed time, including
+  startup delay and completion tail, was 5.902 seconds. The report's 870.4
+  completions per declared measurement second is distinct from roughly 737.4
+  per actual elapsed second. All 249 ordinary queries succeeded, with p95
+  4.548 ms and maximum 35.137 ms.
+- The raw Unix connection/request burst started all 512 streams. During
+  60.001 seconds it completed 42,189 controls: 42,169 HTTP 200s and 20 HTTP
+  503s, roughly 703.14 controls/s against the nominal 1,088/s. Thirty-five
+  streams closed early; relay counters recorded 19 flow control failures and
+  one session control failure and 16 stopped flows. All 3,000
+  ordinary queries succeeded, with p95 6.413 ms and maximum 38.813 ms.
+- The preconnected HTTP-request barrier started all 512 streams and retained
+  them through 60.000 seconds. All 43,527 measured controls returned valid
+  HTTP 200s, with no early closures, at roughly 725.45 controls/s. It still
+  failed the mandatory polling floors: 40,938 admission and 2,589 state
+  completions were below 60,928 and 3,808. All 2,995 ordinary queries
+  succeeded, with p95 6.145 ms and maximum 107.064 ms. Both watcher fixtures
+  renewed their real leases without failure and shut down cleanly.
+
+The synthetic and watcher ordinary-query limit is one second, so the listed
+maxima are within that limit; those later assertions were not reached after
+the preceding capacity failures. The separate blocked-admission functional
+case retains its 100 ms bound. The report-only debug synthetic measurement
+also failed its offer assertion and does not establish production capacity.
+
+The database raw log is 457,474 bytes, SHA-256
+`15876c23992521176d3e35acebc99607d8622aa0d9aa6254125ac6acfff0f353`.
+Its qualification receipt is
+`/tmp/rigbox-da939265-hosted-database-oxpdjyzt/receipt.json`, SHA-256
+`93eaa83f59b4ff1c4734236c96ab37c50800e2d41f69c8229ec4cff1cbe30bcd`.
+The separate Rust-job receipt is
+`/tmp/rigbox-da939265-hosted-rust-s7cpp6u2/receipt.json`, SHA-256
+`082fa70449083478e737790d6d890a48540a6e8304da79e80f55539a6c802c0f`.
+These measurements use actual primary SQL, the Unix relay and canonical fixture
+carriers with mocked provider proof and an extra observation hop. They do not
+establish actual-process/Caddy, shipping CLI, real-provider or fleet capacity.
+
+Nine reviewed relay/socket/admission pipeline files are byte-identical between
+measured `da939265` and current `085c17a4`. That narrow source comparison does
+not transfer the whole CI run to the newer candidate. The completed synthetic
+measurement averaged 10.77 ms of held gateway execution time; its preliminary
+viewer stage averaged 3.69 ms and its admission transaction stage 7.14 ms.
+Those are client await wall times including scheduling and pool work, not
+server-only SQL timings. The preconnected gateway's eight execution slots
+were approximately 98% occupied while relay permit waits averaged about
+697 ms. Relay phase completion populations can cross boundaries, and relay
+maxima remain lifetime cumulative.
+
+Current `085c17a4` was privately pushed at the 20:21:53 UTC status update.
+Its separate [full hosted CI 37151272639](https://github.com/jona62/rig-mvp/actions/runs/37151272639)
+is queued with `runner_mode=hosted` and `process_soak=off`; its qualification
+remains pending. Cancellation was requested for automatic duplicate run
+37151269732. Neither the queued run nor that request establishes an `085c17a4`
+CI pass, and the completed `da939265` evidence above retains its own revision.
+
+The next isolated diagnostic is being prepared to separate primary acquisition
+and health-check time from preliminary lookup SQL on the existing retained
+connection. It has no measured result or established optimization here; no
+managed diagnostic path is recorded before creation completes. Additional
+cybersecurity review remains deferred until after deployment per the user's
+priority. Earlier `9085b55a` capacity failures remain retained. No hosted
+capacity pass or measured improvement is established for `085c17a4`, and all
+original capacity assertions remain required. There has been no production
+deployment or public CLI, docs or examples publication.
+
+### Historical merged candidate — da939265; hosted pending at that snapshot
 
 The privately pushed server candidate is
 `da93926581bbb146071e9a25e42faa3176a688fd`. Native locked, offline Rust 1.93.1
