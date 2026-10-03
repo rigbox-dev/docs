@@ -271,7 +271,7 @@ The fixture catalog/ACL checks use the isolated service role; actual production
 `rig_user` ownership, grants and trusted function-resolution namespace remain a
 deployment gate.
 
-### Current local candidate — latest main integrated; hosted capacity pending
+### Current local candidate — latest main integrated; hosted capacity failed
 
 The clean local candidate is `99a803615fd1911de40ab84dd14dafda28c4fa3a`.
 It includes the deployment-env compatibility fix from `085c17a4`, the owner/viewer
@@ -307,10 +307,49 @@ and `99a80361`; its 909 source hashes stayed unchanged during the run. It is
 separate from an exact `99a80361` PostgreSQL CI or capacity qualification.
 
 [Full hosted CI 37155989562](https://github.com/jona62/rig-mvp/actions/runs/37155989562)
-is pending for the current candidate. Duplicate run 37155974786 was confirmed
-cancelled. None of the three mandatory capacity gates is qualified as passing
-for this candidate. The last qualified `085c17a4` run failed all three gates;
-its offer, response, stream-survival and polling counts remain below.
+completed with failure at exact checkout `99a803615fd1911de40ab84dd14dafda28c4fa3a`.
+Eleven jobs passed, the database job failed, and the private process soak was
+skipped. Duplicate run 37155974786 was confirmed cancelled. The hosted ordinary
+Rust job passed the locked workspace check, strict all-target Clippy and 1,753
+ordinary tests, with zero failures and 266 ignored. The manual-dispatch
+all-target cargo-check push gate was skipped; it is separate from the actual
+successful check and Clippy commands. The database job passed 251 actual
+ignored functional PostgreSQL cases, including all eight lookup cases. Its
+optional debug load report remains diagnostic only and is excluded from the
+three mandatory release gate results.
+
+All three mandatory release capacity gates failed. The synthetic test sustained
+all 5,440 scheduled calls, with 5,390 valid HTTP `200` responses and 50 HTTP `503`
+capacity refusals. It failed the all-control-success assertion. All sampled ordinary shared
+queries succeeded; their maximum latency was 6.572 ms against
+the unchanged 1,000 ms bound.
+
+The raw watcher test kept all 512 streams alive for 60 seconds with zero
+measurement errors or early carrier/local closes. All 54,273 measured control
+responses were valid HTTP `200`, about 904.54/s. Its 51,064 admission polls and
+3,209 state polls missed the unchanged floors of 60,928 and 3,808. The
+preconnected test also kept all 512 streams alive with zero measurement errors
+or early closes. All 55,677 measured control responses were valid HTTP `200`,
+about 927.94/s; 52,386 admission polls and 3,291 state polls missed the same
+floors. These response and polling counts are separate from stream survival.
+Both tests passed renewal, startup and clean-shutdown checks. All sampled ordinary shared
+queries succeeded; maximum latency was 39.642 ms in the raw
+watcher test and 33.545 ms in the preconnected test, each below 1,000 ms.
+
+These are actual Linux release results with PostgreSQL 15.19 and `fsync`,
+`full_page_writes` and `synchronous_commit` all on. The
+[terminal qualification](/tmp/rigbox-ci-99a80361-vlncbze3/terminal-qualification.json)
+has SHA-256 `f8c05dbabd3b568f9560c26d25b047139565b22f65984dc79b371cb0839ac07c`.
+The [database qualification](/tmp/rigbox-ci-99a80361-vlncbze3/database-qualification.json)
+has SHA-256 `6ee0a1a294c1107bbf9386af0b09c0bffaedaf96878f8fc7c0b0f5202e62e9bc`.
+It binds the [database job](https://github.com/jona62/rig-mvp/actions/runs/37155989562/job/111299351872)
+raw log at `/tmp/rigbox-ci-99a80361-vlncbze3/job-111299351872.log`, 462,056 bytes,
+SHA-256 `2fc769d2a97f4a9195f361e00543455ebcb30c6edd53ab60b541cebf4906a00b`.
+The test gates, workloads, thresholds and source were not changed during this
+qualification. These results establish neither a passing capacity gate nor an
+isolated performance benefit from the lookup change. The earlier `085c17a4`
+failures and their complete counts remain below. No production deployment or
+public release is established by these results.
 
 Private `ca4c6ca3` preparation and `69c75086` transaction observers remain excluded
 from shipping and merge scope. Their feature-on, explicitly CPU-constrained
