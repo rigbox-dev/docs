@@ -231,7 +231,7 @@ The fixture catalog/ACL checks use the isolated service role; actual production
 `rig_user` ownership, grants and trusted function-resolution namespace remain a
 deployment gate.
 
-### Current local candidate — latest main integrated; hosted capacity unqualified
+### Current local candidate — latest main integrated; hosted capacity failed
 
 The clean local candidate is `085c17a40993285c9fa404e8db09c51e5974fea3`.
 Merge `a3f61c5256bd40eb2c76181ad23c3b334903ec9d` integrates `da939265`
@@ -332,20 +332,79 @@ maxima remain lifetime cumulative.
 
 Current `085c17a4` was privately pushed at the 20:21:53 UTC status update.
 Its separate [full hosted CI 37151272639](https://github.com/jona62/rig-mvp/actions/runs/37151272639)
-is queued with `runner_mode=hosted` and `process_soak=off`; its qualification
-remains pending. Cancellation was requested for automatic duplicate run
-37151269732. Neither the queued run nor that request establishes an `085c17a4`
-CI pass, and the completed `da939265` evidence above retains its own revision.
+completed with failure at the exact requested checkout
+`085c17a40993285c9fa404e8db09c51e5974fea3`. The Rust job passed workspace
+check, locked strict all-target Clippy and 1,738 tests with 252 ignored. The
+PostgreSQL 15.19 job passed all 25 noncapacity selectors: 49 lifecycle/revocation,
+five retained-connection, six guarded-BEGIN, four COMMIT/drop, one typed
+classifier, seven identity and 23 functional gateway tests. The app-release
+selector passed 26 tests, including the actual six new cleanup and three new
+pagination case results. Across 29 command groups and 30 emitted summaries,
+the database job recorded 237 passed and four failed: the report-only debug
+synthetic test and all three mandatory release capacity tests.
 
-The next isolated diagnostic is being prepared to separate primary acquisition
-and health-check time from preliminary lookup SQL on the existing retained
-connection. It has no measured result or established optimization here; no
-managed diagnostic path is recorded before creation completes. Additional
-cybersecurity review remains deferred until after deployment per the user's
-priority. Earlier `9085b55a` capacity failures remain retained. No hosted
-capacity pass or measured improvement is established for `085c17a4`, and all
-original capacity assertions remain required. There has been no production
-deployment or public CLI, docs or examples publication.
+The exact `085c17a4` mandatory release outcomes retain the original offers,
+deadlines, caps, polling floors and assertions:
+
+- Synthetic 32-session/16-flow load completed 4,896 controls: 4,646 valid HTTP
+  200s and 250 HTTP 503s, with no transport errors. The minimum 4,800
+  completion assertion passed; the following all-success assertion failed.
+  The nominal schedule was 5,440 calls over five seconds. The report records
+  979.2 completions per declared measurement second; actual elapsed time,
+  including startup and the completion tail, was 6.171 seconds. All 250
+  ordinary queries succeeded, with p95 4.703 ms and maximum 28.661 ms.
+- The raw Unix connection/request burst started all 512 streams and retained
+  them through 60.002 seconds. All 44,876 measured controls returned valid
+  HTTP 200s, with no early closure or control error, at roughly 747.91
+  controls/s. It still failed the polling floors: 42,210 admission and 2,666
+  state completions were below 60,928 and 3,808. All 2,995 ordinary queries
+  succeeded, with p95 6.292 ms and maximum 43.904 ms.
+- The preconnected request barrier started all 512 streams, then lost three
+  individual flows during 60.000 seconds. It completed 43,469 controls:
+  43,466 valid HTTP 200s and three HTTP 503s, at roughly 724.48 controls/s.
+  Its 40,882 admission and 2,587 state completions also missed both polling
+  floors. Aggregate counters recorded three gateway execution-wait expiries,
+  three refused admission responses and three relay flow control-error terminations;
+  no session control-error termination was recorded during measurement.
+  All 2,999 ordinary queries succeeded, with p95 5.873 ms and maximum
+  25.922 ms. Both watcher fixtures recorded 416 successful real lease
+  renewals, no renewal failure and clean shutdown.
+
+The ordinary-query observations are within the unchanged one-second capacity
+limit; the later ordinary assertions were not reached after the preceding
+capacity failures. The separate blocked-admission functional case passed its
+100 ms bound with maximum 4.730 ms. The slow-source functional case completed
+20 ordinary queries in 15 ms and retained its fail-closed outcomes. The
+report-only debug synthetic test completed 3,277 controls, including 938 HTTP
+503s, and failed its minimum-offer assertion. Its green report wrapper does
+not turn that measurement into a capacity pass.
+
+The exact `085c17a4` database raw log is 458,552 bytes, SHA-256
+`430ae07d81bc9d693495c42bc3c363fc6963fcbfdfa6eb2df7e49d2961cf9084`.
+Qualification receipt
+`/tmp/rigbox-085c17a4-hosted-ci-sl4yxwa4/database-receipt.json` has SHA-256
+`507bbf15fe9313d94e3df546f3deb76a5470487d1b05e282c67125a4449f8fd3`.
+The separate Rust receipt has SHA-256
+`2b8cc0267d8956431effe9ea981305a91fa4d04fe910f39d84b832d16c2db943`
+at `/tmp/rigbox-085c17a4-hosted-ci-sl4yxwa4/rust-receipt.json`.
+The offline CI API export succeeded with the same digest as the actual local
+`085c17a4` export above and a clean-status assertion; no downloaded artifact
+is substituted for that retained local byte proof.
+
+All other required jobs passed. The actual relay ELF startup/idle and strict
+journald round-trip gates passed within their narrow scope; they do not measure
+mixed-traffic throughput. Private process soak was intentionally skipped with
+`process_soak=off`. The capacity fixtures still use mocked provider proof,
+canonical carriers and the extra observation hop. The completed historical
+`da939265` evidence above remains bound to its own revision.
+
+Separate isolated acquisition/health-check versus preliminary lookup
+diagnostics are excluded from this hosted qualification. No established
+optimization or capacity pass is claimed. Additional cybersecurity review
+remains deferred until after deployment per the user's priority. Earlier
+`9085b55a` capacity failures remain retained, and all original capacity
+assertions remain required. There has been no production deployment or public
+CLI, docs or examples publication.
 
 ### Historical merged candidate — da939265; hosted pending at that snapshot
 
