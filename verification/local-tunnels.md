@@ -66,10 +66,30 @@ closure: `openapi/tunnels-api.json` and all operation hashes are unchanged.
 Only the source receipt and this readiness record change. Historical failures
 below remain retained. All 568 ordinary Rust tests in the three affected server
 packages, strict all-target Clippy for those packages, 56 admin tests and 17 audit
-helpers passed locally. Fresh [normal CI run 37107356997](https://github.com/jona62/rig-mvp/actions/runs/37107356997)
-is pending; its actual merge checkout has the same tree as this branch commit.
-PostgreSQL 15 cancellation, actual hosted journald capture, capacity and the
-thirty-minute soak remain separate release gates. No public publication occurs.
+helpers passed locally. [Normal CI run 37107356997](https://github.com/jona62/rig-mvp/actions/runs/37107356997)
+completed with failure; its actual merge checkout has the same tree as this branch
+commit. The retained Linux OpenAPI contains exactly the same 446,741 bytes,
+the merge revision and an empty post-export status file. Its artifact receipt is
+`/tmp/rigbox-ci-52-openapi-source-receipt.json`, SHA-256
+`f0133736403d6a84bf0bffd6e81021d5de5696cce109ef6fd984d987ac8ae324`.
+
+PostgreSQL 15 passed 41 lifecycle/revocation, six guarded-BEGIN, four COMMIT/drop,
+one cancellation-classifier and five immutable-identity tests. Gateway primary
+integration passed 18/19; the blocked-admission fixture failed the unchanged
+ordinary-query 100 ms bound at 229.542 ms. All three mandatory release capacity
+gates failed. Their limits and assertions remain unchanged; the latency cause is
+under investigation. The separate workspace Rust/all-target Clippy, frontend,
+admin and configuration/migration jobs passed. Actual release ELF/unit startup
+and journald capture passed through the strict identity-bound parser.
+
+The [isolated short process smoke](https://github.com/jona62/rig-mvp/actions/runs/37107614632)
+passed all ten browser preparations, the simultaneous initial 160-carrier gate,
+all 40 long flows, ten seconds of HTTP/SSE/WebSocket traffic, ten Stop checks and
+clean teardown. Its fixture identity and connector do not establish shipping CLI,
+real-provider, customer-app p95 or fleet behavior. The same-head
+[thirty-minute soak](https://github.com/jona62/rig-mvp/actions/runs/37108322532)
+is running. Capacity and the remaining production gates stay open. No public
+publication occurs.
 
 ## Static checks
 
