@@ -242,6 +242,29 @@
     ]
   },
   {
+    "key": "app-release/delete:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app-release",
+      "delete",
+      "--workspace",
+      "WORKSPACE_ID",
+      "--release",
+      "RELEASE_ID"
+    ]
+  },
+  {
+    "key": "app-release/delete:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app-release",
+      "delete",
+      "--help"
+    ]
+  },
+  {
     "key": "app-release/logs:0",
     "mode": "local",
     "argv": [

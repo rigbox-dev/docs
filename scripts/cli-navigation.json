@@ -82,6 +82,7 @@
     "root": "cli-reference/commands/app-release",
     "pages": [
       "cli-reference/commands/app-release/activate",
+      "cli-reference/commands/app-release/delete",
       "cli-reference/commands/app-release/logs",
       "cli-reference/commands/app-release/ls",
       "cli-reference/commands/app-release/rollback"

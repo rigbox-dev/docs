@@ -2007,5 +2007,19 @@
         "command": "rig tunnel share --tunnel TUNNEL_ID --public --acknowledge-public"
       }
     ]
+  },
+  "app-release/delete": {
+    "description": "Delete a retained release that is not the current application release. Artifact cleanup runs after the deletion is accepted.",
+    "examples": [
+      {
+        "description": "Replace the placeholders with a workspace and a retained release ID.",
+        "command": "rig app-release delete --workspace WORKSPACE_ID --release RELEASE_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before deleting a release.",
+        "command": "rig app-release delete --help"
+      }
+    ],
+    "warning": "Deletion removes the retained release and schedules its artifacts for cleanup. Confirm the workspace and release ID before running this command."
   }
 }

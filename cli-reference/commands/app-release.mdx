@@ -4,7 +4,7 @@ sidebarTitle: "app-release"
 description: "List and roll back apps without replacing the workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0` (`2bc0c1cddb38`).
+Available **local and workspace**. Reference source: CLI `0.13.0` (`722c420453a0`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -43,6 +43,7 @@ List and roll back apps without replacing the workspace
 Usage: rigbox app-release [OPTIONS] <COMMAND>
 
 Commands:
+  delete    Delete a retained app release record and queue artifact cleanup
   activate  Activate a ready app release staged with deploy --sync-only
   logs      Read app release logs
   ls        List retained app releases (distinct from workspace image releases)
@@ -103,6 +104,7 @@ List and roll back apps without replacing the workspace
 Usage: rigbox app-release [OPTIONS] <COMMAND>
 
 Commands:
+  delete    Delete a retained app release record and queue artifact cleanup
   activate  Activate a ready app release staged with deploy --sync-only
   logs      Read app release logs
   ls        List retained app releases (distinct from workspace image releases)
@@ -133,6 +135,7 @@ Options:
 ## Subcommands
 
 - [activate](/cli-reference/commands/app-release/activate)
+- [delete](/cli-reference/commands/app-release/delete)
 - [logs](/cli-reference/commands/app-release/logs)
 - [ls](/cli-reference/commands/app-release/ls)
 - [rollback](/cli-reference/commands/app-release/rollback)

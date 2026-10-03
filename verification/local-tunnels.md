@@ -6,8 +6,10 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean local `99a803615fd1911de40ab84dd14dafda28c4fa3a`, prepared on the private PR 501 branch.
-- CLI reference: clean `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, private draft PR 206,
+- Server API export: clean local `99a803615fd1911de40ab84dd14dafda28c4fa3a`;
+  its server source is unchanged in merged PR 501 at `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938`.
+- CLI reference: clean `722c420453a08025485aad25f3aa7c30aee1dec1`, whose tree
+  matches merged PR 206 at `f590f571ec2578a7b667121f83adc78989a86734`,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
 - Examples: clean `08c3d540252aef24ee556d85449122e9c3f39979`, held from public publication.
@@ -18,9 +20,33 @@ approve publication of these new pages.
   by the CLI's offline parser. Parser acceptance does not prove a runtime request
   succeeds or that the service is available.
 
-### Documented CLI reference binding — 2026-10-03 UTC
+### Merged app source and load-report policy — 2026-10-03 UTC
 
-The current reference uses actual offline exporter output from clean CLI
+Server/UI [PR 501](https://github.com/jona62/rig-mvp/pull/501) was squash-merged
+at `4ad9695a3d73ff35fdbc45561f3b03ab28b4a938` on 2026-10-03 at 19:05:48
+America/New_York. Its tree `85b67a6ae80f8a93ea37b206cc8e5134529e4cba` exactly
+matches reviewed head `6a52f8b20db7ee005eceb08922c1fad1b294651f`.
+Only `.github/workflows/ci.yml` changes between functionally qualified `99a80361`
+and that reviewed head. The user explicitly authorized merging without waiting
+for load-test success. The three original release workloads now record failures
+through `continue-on-error`; their commands, offered load, assertions, deadlines,
+limits and durability settings are unchanged. Functional, access-control,
+dependency and deployment checks remain required. No capacity pass or removal
+of an exposure acknowledgement is inferred from the merge.
+
+The frozen merge receipt `/tmp/rigbox-app-merged-4ad9695a-receipt.json` has
+SHA-256 `760344b04209859f14f5449f04f280fb17cdce9f508e60fa02229bed3f3f7a7d`.
+[Production deployment 37160642813](https://github.com/jona62/rig-mvp/actions/runs/37160642813)
+and [main CI 37160642979](https://github.com/jona62/rig-mvp/actions/runs/37160642979)
+started at this exact merge revision. They are still running at this snapshot;
+merge and build progress do not establish deployment success or feature activation.
+The redundant premerge PR run 37160566536 at `6a52f8b` was confirmed cancelled.
+The feature can deploy disabled while the owned content domain and signed CLI
+release prerequisites remain open. Documentation and examples remain unpublished.
+
+### Historical documented CLI reference binding — 2bc0c1cd
+
+The earlier reference used actual offline exporter output from clean CLI
 `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, not a rewritten revision field.
 The raw export contains 151 local and 129 workspace command records (1,709,586
 bytes, SHA-256 `a7ab8eb20e882b583fec860c813e5a0be4651c186490352e8d21ad98d8882e58`).
@@ -72,7 +98,7 @@ Historical export proofs remain at
 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`)
 and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 
-### Merged CLI source — documentation refresh pending
+### Current CLI reference binding — merged CLI source
 
 CLI [PR 206](https://github.com/rigbox-dev/cli/pull/206) was squash-merged on
 2026-10-03 at `f590f571ec2578a7b667121f83adc78989a86734`. Its tree
@@ -89,10 +115,24 @@ The fresh actual clean-candidate CLI export is 1,722,012 bytes with SHA-256
 Its receipt at
 `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-722c-docs-export-jnbv6i6_/receipt.json`
 has SHA-256 `ccc3229eb49dee9920c8c1d19beaa1d57ea9d5c7f63dd0ee335ce4368a1c34e2`.
-The command reference above remains bound to the earlier `2bc0c1cd` exporter;
-refreshing its metadata and documenting the added app-release delete command
-remain necessary before documentation publication. No new Linux test run is
+The current command reference uses this actual exporter output without rewriting
+its revision field. It adds `app-release delete`, including its `rm` alias, in
+local and workspace modes. Existing command objects change only in the
+`app-release` parent to list the new subcommand; other existing command objects
+are identical to the earlier export. No new Linux test run is
 claimed for `722c4204` or the squash commit.
+
+The maintained generator now verifies 158 command pages and all 299 examples
+parse through the preserved compiled `722c4204` offline parser without executing
+operations. The normalized command surface has SHA-256
+`0766ff1e4ef477a211aee0141fc5f2d9b8150ae725024897675c9d68b22cf9c2`.
+All 156 earlier pages other than the `app-release` parent have identical bodies
+after substituting the actual source-revision line. Navigation, source comparison,
+documentation links, legacy anchors and API-reference checks pass for 376 pages
+and 218 navigation entries. Receipt `/tmp/rigbox-docs-merged-source-refresh-receipt.json`
+has SHA-256 `c5d40b64f678c85b41a203c9615789f82ff7906f31bd8ad7bf12698b6fd96015`.
+These checks qualify the unpublished documentation refresh; they do not establish
+runtime service acceptance or a signed CLI release.
 
 The merge and equal-tree receipt at
 `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-main-5be-integration-d1z_3sq6/merge-and-exporter-preservation.json`
@@ -101,7 +141,8 @@ The merged CLI worktree and branches were removed after preserving the compiled
 development docs parser and all qualification logs outside the worktree. This
 source merge triggered no release workflow. CLI `0.13.0` remains unpublished;
 public trust enrollment, signing and publication prerequisites remain open.
-Backend PR 501 is unmerged with the capacity failures recorded below.
+Backend PR 501 is merged under the load-report policy above. Its historical
+capacity failures remain recorded below.
 
 ### Current API source binding — 2026-10-03 UTC
 
@@ -302,7 +343,7 @@ The fixture catalog/ACL checks use the isolated service role; actual production
 `rig_user` ownership, grants and trusted function-resolution namespace remain a
 deployment gate.
 
-### Current local candidate — latest main integrated; hosted capacity failed
+### Historical qualified candidate — 99a80361; hosted capacity failed
 
 The clean local candidate is `99a803615fd1911de40ab84dd14dafda28c4fa3a`.
 It includes the deployment-env compatibility fix from `085c17a4`, the owner/viewer
@@ -393,7 +434,7 @@ Qualified receipt
 `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-transaction-profile-69c75086-3nd10uxu/qualified-receipt.json`
 has SHA-256 `c001b33100970eb4f486188e27ffb31f6771edbf38b1581de30f73d333528a87`.
 These diagnostic results establish no capacity gain for the shipping lookup
-change. There has been no production deployment, signed public CLI release,
+change. At that qualification snapshot there had been no production deployment, signed public CLI release,
 documentation publication or example publication for this candidate. Existing
 release prerequisites and outstanding runtime/provider checks remain in force.
 

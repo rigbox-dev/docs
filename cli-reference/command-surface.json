@@ -23059,11 +23059,257 @@
         }
       ],
       "groups": [],
-      "help": "List and roll back apps without replacing the workspace\n\nUsage: rigbox app-release [OPTIONS] <COMMAND>\n\nCommands:\n  activate  Activate a ready app release staged with deploy --sync-only\n  logs      Read app release logs\n  ls        List retained app releases (distinct from workspace image releases)\n  rollback  Restore app code and configuration; briefly restarts affected apps, not the workspace\n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "List and roll back apps without replacing the workspace\n\nUsage: rigbox app-release [OPTIONS] <COMMAND>\n\nCommands:\n  delete    Delete a retained app release record and queue artifact cleanup\n  activate  Activate a ready app release staged with deploy --sync-only\n  logs      Read app release logs\n  ls        List retained app releases (distinct from workspace image releases)\n  rollback  Restore app code and configuration; briefly restarts affected apps, not the workspace\n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "app-release"
       ],
       "usage": "Usage: rigbox app-release [OPTIONS] <COMMAND>"
+    },
+    {
+      "about": "Delete a retained app release record and queue artifact cleanup",
+      "aliases": [
+        "rm"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Workspace name or ID",
+          "id": "workspace",
+          "long": "workspace",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "w",
+          "short_aliases": [],
+          "value_names": [
+            "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Non-current app release ID",
+          "id": "release",
+          "long": "release",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "RELEASE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "workspace",
+            "release"
+          ],
+          "id": "Delete",
+          "required": false
+        }
+      ],
+      "help": "Delete a retained app release record and queue artifact cleanup\n\nUsage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or ID\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --release <RELEASE>\n          Non-current app release ID\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "app-release",
+        "delete"
+      ],
+      "usage": "Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>"
     },
     {
       "about": "Activate a ready app release staged with deploy --sync-only",
@@ -36401,7 +36647,7 @@
       "usage": "Usage: rigbox recipe app deprecate [OPTIONS] --ref <DEPLOY_REF>"
     }
   ],
-  "revision": "2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab",
+  "revision": "722c420453a08025485aad25f3aa7c30aee1dec1",
   "schema_version": 1,
   "version": "0.13.0",
   "workspace": [
@@ -36677,11 +36923,190 @@
         }
       ],
       "groups": [],
-      "help": "List and roll back apps without replacing the workspace\n\nUsage: rigbox app-release [OPTIONS] <COMMAND>\n\nCommands:\n  activate  Activate a ready app release staged with deploy --sync-only\n  logs      Read app release logs\n  ls        List retained app releases (distinct from workspace image releases)\n  rollback  Restore app code and configuration; briefly restarts affected apps, not the workspace\n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "List and roll back apps without replacing the workspace\n\nUsage: rigbox app-release [OPTIONS] <COMMAND>\n\nCommands:\n  delete    Delete a retained app release record and queue artifact cleanup\n  activate  Activate a ready app release staged with deploy --sync-only\n  logs      Read app release logs\n  ls        List retained app releases (distinct from workspace image releases)\n  rollback  Restore app code and configuration; briefly restarts affected apps, not the workspace\n  help      Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "app-release"
       ],
       "usage": "Usage: rigbox app-release [OPTIONS] <COMMAND>"
+    },
+    {
+      "about": "Delete a retained app release record and queue artifact cleanup",
+      "aliases": [
+        "rm"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Workspace name or ID",
+          "id": "workspace",
+          "long": "workspace",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "w",
+          "short_aliases": [],
+          "value_names": [
+            "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Non-current app release ID",
+          "id": "release",
+          "long": "release",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "RELEASE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "workspace",
+            "release"
+          ],
+          "id": "Delete",
+          "required": false
+        }
+      ],
+      "help": "Delete a retained app release record and queue artifact cleanup\n\nUsage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or ID\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --release <RELEASE>\n          Non-current app release ID\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "app-release",
+        "delete"
+      ],
+      "usage": "Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>"
     },
     {
       "about": "Activate a ready app release staged with deploy --sync-only",

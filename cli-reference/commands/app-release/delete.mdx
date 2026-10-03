@@ -1,0 +1,145 @@
+---
+title: "rig app-release delete"
+sidebarTitle: "delete"
+description: "Delete a retained app release record and queue artifact cleanup"
+---
+
+Available **local and workspace**. Reference source: CLI `0.13.0` (`722c420453a0`).
+
+Delete a retained release that is not the current application release. Artifact cleanup runs after the deletion is accepted.
+
+## Examples
+
+<Warning>
+Deletion removes the retained release and schedules its artifacts for cleanup. Confirm the workspace and release ID before running this command.
+</Warning>
+
+Replace the placeholders with a workspace and a retained release ID.
+
+```bash
+rig app-release delete --workspace WORKSPACE_ID --release RELEASE_ID
+```
+
+Inspect the supported arguments before deleting a release.
+
+```bash
+rig app-release delete --help
+```
+
+Aliases: [rm](/cli-reference/commands/app-release/delete).
+
+## Local syntax
+
+```text
+Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
+| `--release` | Non-current app release ID | Required; Value: RELEASE |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Delete a retained app release record and queue artifact cleanup
+
+Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -w, --workspace <WORKSPACE>
+          Workspace name or ID
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --release <RELEASE>
+          Non-current app release ID
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
+| `--release` | Non-current app release ID | Required; Value: RELEASE |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Delete a retained app release record and queue artifact cleanup
+
+Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -w, --workspace <WORKSPACE>
+          Workspace name or ID
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --release <RELEASE>
+          Non-current app release ID
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
