@@ -139,25 +139,58 @@ response cookie domains cannot stop arbitrary customer JavaScript from setting a
 shared parent cookie. Configuration requires exactly two DNS labels: an exact
 PRIVATE PSL suffix with an exact ICANN suffix as its one-label parent, separated
 from every configured control origin. This server check does not certify a
-browser's PSL. The first-entry browser gate is being implemented with bound
-same-origin initiation, a fresh committed sibling navigation, and a one-use
-probe-body secret. Its pass remains separate from viewer authorization. Early
+browser's PSL. The first-entry browser gate uses bound same-origin initiation,
+a fresh committed sibling form POST, and a one-use probe-body secret. Its
+stateless HMAC pass is bound to the nonce, policy and active Session, with fixed
+expiry and no cumulative visitor-pass slots. Its pass remains separate from
+viewer authorization. Independent source review found no remaining concrete
+POST/HMAC/manual-entry blocker. Early
 frozen-source Chrome and Firefox diagnostics pass basic entry, deterministic
 fresh login, stale-site refusal, opaque-popup refusal and sibling Domain-cookie
-denial. Linux WebKit Public entry passes, while private initiation fails and is
-being investigated; native Safari and final exact-source acceptance are unverified.
+denial. Those diagnostics predate the POST/HMAC refinements. Linux WebKit Public
+entry passes; its manual Private initiation failed because the engine omits
+`Sec-Fetch-User`. The reviewed uniform manual-form fix preserves exact Origin,
+required site/mode/destination metadata, nonce and CSRF binding without claiming
+proof of a human click. The final source-hashed candidate fixture now passes all
+seven cases in each of Chromium 151.0.7922.34, Firefox 153.0 and Linux WebKit 26.5.
+Each engine first rejects an untrusted CA, then keeps certificate verification
+enabled. The narrow trusted probe form allows self plus the exact reserved probe
+origin so Chromium can follow the verified POST303-to-callbackGET200 sequence;
+other documents retain self-only form policies. The earlier failure is retained.
+The relay suite passes 80 tests and strict all-targets Clippy. This is a debug
+test executable, real pinned Caddy, ephemeral fixture TLS and deterministic
+identity responses; native Safari, production identity/TLS and deployment remain
+unverified.
 App delivery must wait for the supported browser's verified boundary. No actual
 production content domain is configured, registered or added to the PSL.
+
+Pending browser entry has an explicit availability residual: eight entries can
+fill one tunnel's quota at a low request rate, denying fresh visitors while
+existing signed passes remain usable. Entry and Probe phases each expire after
+30 seconds, allowing nearly one minute of total retention. Before customer
+enablement, operational edge deny/challenge controls, occupancy/refusal
+monitoring, other-tunnel isolation and recovery must be verified. Memory caps
+and ordinary high-request-rate alarms do not establish availability under attack.
 
 Real PostgreSQL also showed that cancelling a SQLx admission future left a blocked
 statement and earlier locks live beyond five seconds under the 30-second session
 timeout. A scoped 600 ms admission deadline and transaction-local 300 ms statement
 timeout now have tests for late-lock expiry, cancellation release, exhausted-pool
 deadline, same-connection timeout restoration and nonyielding late completion.
-Rust 1.93.1 normal store tests passed (67), the configured tunnel suite passed
-(25), and strict all-targets Clippy passed. The measured cancellation released
-the earlier locks in 290 ms while the blocker remained held; the exhausted-pool
-deadline returned in 601 ms. An earlier unfiltered ignored-test invocation failed
+The newer minimal owner-hint optimization removes only a preliminary owner
+lookup. Explicit READ COMMITTED guarantees the final fresh snapshot without
+changing a pooled connection's configured default; maintained identity writers
+lock the parent account before child changes. A committed child provenance
+downgrade during a lock wait is denied. The broader owner-disable finding was
+withdrawn after correcting a test that rolled back rather than committed.
+Rust 1.93.1 normal store tests passed (67), the actual-primary tunnel suite passed
+(31), five actual identity/writer tests passed, and strict store all-targets
+Clippy passed. Eight actual-primary gateway tests and strict affected all-targets
+Clippy also pass after genuine proof setup. Capacity/process fixture preparation
+and performance remeasurement remain open. The
+latest cancellation test released earlier locks in approximately 288 ms while
+the blocker remained held; the exhausted-pool deadline returned in approximately
+602 ms. An earlier unfiltered ignored-test invocation failed
 unrelated fixtures without their required test database variables; it is not
 reported as a product pass. No global timeout, retry or capacity increase
 is proposed. Runner-only soak variables are explicitly allowlisted as test-only
