@@ -1,5 +1,5 @@
 {
-  "measurement_window_utc": "2026-10-03 01:55–01:58 UTC",
+  "measurement_window_utc": "2026-10-03 01:55\u201301:58 UTC",
   "environment": {
     "browser": "native iOS Safari in Simulator",
     "device": "iPhone 16",
@@ -14,11 +14,185 @@
     "guard_version": "6a126f4bb47fe40f5797b288d58002921e1dea783558e22f23114c2906f007aa"
   },
   "measurements": [
-    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"19px","before":0.8500000238418579,"layout":462,"outer":393,"screen":[393,852],"orientation":"portrait-primary","floor":"19px","after":0.8500000238418579,"focused":true},
-    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"22px","before":0.75,"layout":524,"outer":393,"screen":[393,852],"orientation":"portrait-primary","floor":"22px","after":0.75,"focused":true},
-    {"tag":"INPUT","type":"text","id":"api-playground-input","font":"22px","before":0.75,"layout":1136,"outer":852,"screen":[393,852],"orientation":"landscape-secondary","floor":"22px","after":0.75,"focused":true}
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "api-playground-input",
+      "font": "19px",
+      "before": 0.8500000238418579,
+      "layout": 462,
+      "outer": 393,
+      "screen": [
+        393,
+        852
+      ],
+      "orientation": "portrait-primary",
+      "floor": "19px",
+      "after": 0.8500000238418579,
+      "focused": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "api-playground-input",
+      "font": "22px",
+      "before": 0.75,
+      "layout": 524,
+      "outer": 393,
+      "screen": [
+        393,
+        852
+      ],
+      "orientation": "portrait-primary",
+      "floor": "22px",
+      "after": 0.75,
+      "focused": true
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "id": "api-playground-input",
+      "font": "22px",
+      "before": 0.75,
+      "layout": 1136,
+      "outer": 852,
+      "screen": [
+        393,
+        852
+      ],
+      "orientation": "landscape-secondary",
+      "floor": "22px",
+      "after": 0.75,
+      "focused": true
+    }
   ],
-  "sequence": ["85% portrait focus", "75% same-document Page Zoom change and portrait focus", "landscape rotation and 75% focus"],
-  "limitations": ["local HTTP preview only", "simulator rather than physical device", "85% landscape focus untested", "iPad and split view untested for this docs prototype", "search unavailable without Mintlify preview login", "other editable control variants untested"],
-  "cleanup": "temporary tab closed; original tabs preserved; Page Zoom85%, portrait, hardware keyboard restored; owned preview and proxy processes stopped"
+  "sequence": [
+    "85% portrait focus",
+    "75% same-document Page Zoom change and portrait focus",
+    "landscape rotation and 75% focus"
+  ],
+  "limitations": [
+    "local HTTP previews only",
+    "simulator rather than physical device",
+    "search unavailable without Mintlify preview login",
+    "other editable control variants untested",
+    "current full-docs build and hosted delivery/cache behavior unverified",
+    "overall browser network isolation unproven; additional run observed an accidental remote search"
+  ],
+  "cleanup": "temporary tab closed; original tabs preserved; Page Zoom85%, portrait, hardware keyboard restored; owned preview and proxy processes stopped",
+  "additional_cached_preview_verification": {
+    "recorded_at_utc": "2026-10-03T11:21:56.706291+00:00",
+    "receipt": "/tmp/rigbox-docs-native-resume-9o4y5o78/receipt.json",
+    "receipt_sha256": "acf8e16b3a097147a585986449affc6772d7341a4a115b85348aab603b68c195",
+    "artifact_manifest_sha256": "43f880c24846fd5e0fe81247f2f807a46f78ad3d6fe98041dfcf45995edcf328",
+    "scope": "Local unpublished docs prototype: cached Mintlify actual API bearer text input in owned native Simulator Safari, four additional focus cases",
+    "guard_style_sha256": "6a126f4bb47fe40f5797b288d58002921e1dea783558e22f23114c2906f007aa",
+    "source_hashes_unchanged": 16,
+    "html_referenced_assets_hash_bound": 41,
+    "cases": [
+      {
+        "case": "iPhone16_85_percent_landscape",
+        "measurement": {
+          "after": 0.8500000238418579,
+          "before": 0.8500000238418579,
+          "floor": "19px",
+          "focused": true,
+          "font": "19px",
+          "id": "api-playground-input",
+          "layout": 1002,
+          "orientation": "landscape-secondary",
+          "outer": 852,
+          "screen": [
+            393,
+            852
+          ],
+          "tag": "INPUT",
+          "type": "text"
+        },
+        "software_keyboard_visible": true,
+        "screenshot_sha256": "f3311c1f7354d205afd89cdadb0ebe629984e1d3a928a543f4b72f1db5b83626"
+      },
+      {
+        "case": "iPadAir11M2_75_percent_portrait",
+        "measurement": {
+          "after": 0.75,
+          "before": 0.75,
+          "floor": "22px",
+          "focused": true,
+          "font": "22px",
+          "id": "api-playground-input",
+          "layout": 1093,
+          "orientation": "portrait-primary",
+          "outer": 820,
+          "screen": [
+            820,
+            1180
+          ],
+          "tag": "INPUT",
+          "type": "text"
+        },
+        "software_keyboard_visible": true,
+        "screenshot_sha256": "2af51b712f76c7e9fc81b8132ef37d4bbc92c2bb54ae5c0446db6527d882f533"
+      },
+      {
+        "case": "iPadAir11M2_75_percent_landscape",
+        "measurement": {
+          "after": 0.75,
+          "before": 0.75,
+          "floor": "22px",
+          "focused": true,
+          "font": "22px",
+          "id": "api-playground-input",
+          "layout": 1573,
+          "orientation": "landscape-secondary",
+          "outer": 1180,
+          "screen": [
+            820,
+            1180
+          ],
+          "tag": "INPUT",
+          "type": "text"
+        },
+        "software_keyboard_visible": true,
+        "screenshot_sha256": "6da5e947b19b5c8288112858e1b937ed4f0f9965c15bca8857cfed01663db50d"
+      },
+      {
+        "case": "iPadAir11M2_75_percent_half_split_landscape",
+        "measurement": {
+          "after": 0.75,
+          "before": 0.75,
+          "floor": "22px",
+          "focused": true,
+          "font": "22px",
+          "id": "api-playground-input",
+          "layout": 780,
+          "orientation": "landscape-secondary",
+          "outer": 585,
+          "screen": [
+            820,
+            1180
+          ],
+          "tag": "INPUT",
+          "type": "text"
+        },
+        "software_keyboard_visible": true,
+        "screenshot_sha256": "aa09a99263fc2b3c95f55af537cbcb59daa784600765cf173bde74b5ab7350ef"
+      }
+    ],
+    "cleanup": "owned devices deleted and servers exited zero; shared Landing untouched",
+    "navigation_mishap": {
+      "actual_remote_search_page_loaded": true,
+      "token_or_credential_shaped_text_present": true,
+      "credential_identity_or_validity_established": false,
+      "raw_clipboard_content_retained_here": false,
+      "remote_request_not_undone_by_owned_device_deletion": true
+    },
+    "limitations": [
+      "Cached client runtime served through maintained installed setupNext; no current full-docs build was performed.",
+      "One actual empty API bearer text input, two simulator device types and one half-width landscape SplitView arrangement; no general full-mobile-UI or physical-device pass.",
+      "Search requires preview login and remains unverified; no login was attempted.",
+      "Pinch/accessibility restrictions were not added; pinch gestures and all other control/portal types were not exercised.",
+      "Loopback listeners were attested, but overall browser network isolation was not established and an accidental remote search page was observed."
+    ]
+  }
 }

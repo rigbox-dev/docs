@@ -6,8 +6,8 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `be1859b59f6ac52b12ef6c599c5347d4f56f3ae0`, private draft PR 501.
-- CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
+- Server API export: clean `0122c06a2eb354bdde95bf5a5522b473e97f6d4a`, private draft PR 501.
+- CLI reference: clean `a2fed697fb8e16f008fad1a97227345a838a30ca`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
 - Examples: clean `08c3d540252aef24ee556d85449122e9c3f39979`, held from public publication.
@@ -21,50 +21,65 @@ approve publication of these new pages.
 ### Current CLI reference binding — 2026-10-03 UTC
 
 The current reference uses actual offline exporter output from clean CLI
-`5a7900191c11ce7205e89a958b52a6561d7eb33d`, not a rewritten revision field.
+`a2fed697fb8e16f008fad1a97227345a838a30ca`, not a rewritten revision field.
 The raw export contains 151 local and 129 workspace command records (1,709,586
-bytes, SHA-256 `68f1ae85969a00986e44f2e6a82bffeafbd0c07b593d0ffc4243a32c5d4c1fb3`).
+bytes, SHA-256 `fb6ef6350cc4d2235b0692037209592ecc6ae4b69225574d5bbe9ce64e07ce66`).
 The maintained generator normalizes JSON; the checked-in command surface has
-SHA-256 `48888084bd2183e282f8842ef43d8dec3012ca0188f9c0a2415c1282332d4455`.
-Its parsed content is identical to the historical `ae37691` surface apart from
-the revision. All 157 generated command-page bodies, navigation and example
-inventories are unchanged; only their source-revision lines change.
+SHA-256 `828a365d89a75c75160280d8088b907e932b5d6648d475d87b1a91bb5b2ac8ff`.
+Its parsed content is identical to the historical `5a790019` and `ae37691`
+surfaces apart from the revision. All 157 generated command-page bodies,
+navigation and example inventories are unchanged; only source-revision lines change.
 
-The existing source-built exporter was executed directly, without Cargo. Its
-provenance receipt is `/tmp/rigbox-cli-5a790019-command-surface-receipt.json`,
-SHA-256 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`.
-It was built during reviewed pre-commit validation; the four reviewed changed
-source hashes match the committed `5a790019` source. All 455 tracked-file hashes,
-the CLI HEAD and clean status matched before and after export. The executable
-reads the revision from Git at execution; that string alone is not binary/source
-proof. The earlier native/Rosetta receipts remain bound to `ae37691`.
+The retained source-built exporter was executed directly, without Cargo. Its
+provenance receipt is `/tmp/rigbox-cli-a2fed697-command-surface-receipt.json`,
+SHA-256 `7409efd09aa2613b20780f09f3299b7a7b26fa984dcea262183813567a7fe50f`.
+Its executable SHA-256 is
+`869833d0e0aca1d2b52e6a289727beb7df8ca7af7b19f75c2258d80b3c824ef6`,
+the same binary retained by the historical `5a790019` export proof. The only
+tracked change from that clean source is a Python release-regression fixture;
+Rust source, manifests, lock and exporter are unchanged. All 455 tracked-file
+hashes, HEAD and clean status matched before and after this export. The executable
+reads Git revision at execution; that string alone is not binary/source proof.
+Historical native/Rosetta receipts remain bound to `ae37691`.
+
+Required commit and push hooks passed with the existing reduced-symbol Rust 1.95
+build. Their receipt is
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-owned-regression-hooks-wkm4oysh/receipt.json`,
+SHA-256 `767ce70a0d66aff98af1b93951d88301effd8f400091cf9ff669d985d309a3bf`.
+The [new-head Linux CI](https://github.com/rigbox-dev/cli/actions/runs/37118817422)
+completed successfully at exact `a2fed697`. This current-head result is separate
+from historical `5a790019` Linux success and does not establish a signed release
+or positive shipping-CLI WSS acceptance.
 
 Offline generator, source comparison, navigation, documentation and all 297
 example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
-remain held from public publication. The checks establish neither positive CLI
-WSS nor backend acceptance or capacity.
-The API source receipt now binds the actual `be1859b5` gateway export described
-below; a later backend revision or digest alone cannot rebind its specification. Historical
-`ae37691` bytes are preserved separately in
-`/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
+remain held from public publication. They establish neither positive CLI WSS nor
+backend acceptance or capacity. The API receipt binds the actual `0122c06a`
+gateway export below. Historical export proofs remain at
+`/tmp/rigbox-cli-5a790019-command-surface-receipt.json` (SHA-256
+`c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`)
+and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 
 ### Current API source binding — 2026-10-03 UTC
 
-The locked native Rust 1.93.1 gateway was compiled and executed with
-`cargo run --locked --offline -p rig-gateway -- --print-openapi` on clean server
-`be1859b59f6ac52b12ef6c599c5347d4f56f3ae0`. Its actual stdout contains
-446,741 bytes, SHA-256
+The locked native Rust 1.93.1 gateway was compiled and executed on clean server
+`0122c06a2eb354bdde95bf5a5522b473e97f6d4a` with the actual command
+`/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi`.
+Its stdout contains 151 paths and 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
-Tracked source hashes, HEAD and clean status were unchanged across the export.
-The frozen native export receipt is `/tmp/rigbox-pinned-be185-openapi-export.json`,
-SHA-256 `a9034e5aaefc8deb0059a9baf10ee2afffb3ed2edc4d020df423158c65de59ad`.
-Its bytes equal the historical `52c2c1d4` export. This used isolated reduced-symbol
-output; it is not a hosted or runtime proof.
+All 880 recorded source hashes, HEAD and clean status were unchanged across the
+export. The frozen receipt is `/tmp/rigbox-pinned-0122-openapi-export.json`,
+SHA-256 `48e6843d5da99e0b259b832d4067a534a31a4d590a890929321db8ef4ab249d7`.
+This is an actual compiled export, not a hosted, database-timing or runtime proof.
 
 The maintained generator extracted the same five tunnel operations and component
-closure: `openapi/tunnels-api.json` and all operation hashes are unchanged.
-Only the source receipt and this readiness record change. Historical failures
+closure: `openapi/tunnels-api.json` and every operation digest are unchanged.
+The earlier native `be1859b5` export receipt remains at
+`/tmp/rigbox-pinned-be185-openapi-export.json`, SHA-256
+`a9034e5aaefc8deb0059a9baf10ee2afffb3ed2edc4d020df423158c65de59ad`.
+Its bytes and the historical `52c2c1d4` export equal this export; equal schema bytes
+do not transfer runtime validation to a later revision. Historical failures
 below remain retained. At earlier server `52c2c1d4`, all 568 ordinary Rust tests in the three affected server
 packages, strict all-target Clippy for those packages, 56 admin tests and 17 audit
 helpers passed locally. [Normal CI run 37107356997](https://github.com/jona62/rig-mvp/actions/runs/37107356997)
@@ -107,7 +122,9 @@ occurs.
 
 ### Current implementation and profiling — 2026-10-03 UTC
 
-Current private server `380bc8a0` retains the reviewed acquire-before-accept
+Current private server `0122c06a` is pushed. Its [current hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37119105479)
+is running; PostgreSQL timing execution remains unverified. The earlier private server `380bc8a0`
+retains the reviewed acquire-before-accept
 socket fix, after integrating main `ed576371` with pinned SSH host checks and
 unchanged tunnel deployment lanes. All 53 ordinary gateway tunnel tests and
 strict all-target gateway/runtime Clippy passed locally for its `f85f8f52` parent.
@@ -115,12 +132,33 @@ The accepted-connection
 64-slot cap, parser bounds and deadlines are unchanged; kernel queue waiting
 precedes the eight-second accepted-connection timer. The relay caller budget
 bounds waiting but does not establish immediate backend cancellation.
-[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37117258038)
-is running on this exact branch head. This CI-only change runs six mandatory
-tunnel/identity PostgreSQL suites with the shipping release profile; their
-selectors, assertions and timing limits are unchanged. Ordinary debug workspace
-tests, strict Clippy and all three release capacity gates remain required.
-The API receipt continues to bind the actual compiled `be1859b5` export.
+[The 380bc8a0 hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37117258038)
+completed with failure. All eleven other executed jobs passed; the private process
+soak job was skipped. The PostgreSQL suites passed 41 lifecycle, six guarded-BEGIN,
+four COMMIT/drop, one classifier, five identity and 19 gateway tests; the adapted
+account-deletion fixtures passed 13 store and ten worker/route tests. This CI-only
+change used the shipping release profile for the six mandatory tunnel/identity
+suites without changing their selectors, assertions or timing limits.
+
+All three mandatory release capacity gates failed. The synthetic gate issued
+5,436 requests, with 5,229 successful responses and 207 control 503s, and no
+transport errors. All 250 ordinary queries succeeded, with a 26.247 ms maximum.
+Both watcher fixtures started 488 of 512 streams; each had 24 startup control
+503s mapping to content 404s. Simultaneous-connect measurement had 15 control
+503s, ending with 458 active streams and 30 early closes. Preconnected measurement
+had eight control 503s, ending with 480 active streams and eight early closes.
+Each completed all 416 lease renewals. Their 2,997 and 2,990 ordinary queries all
+succeeded, with 49.189 and 117.248 ms maxima respectively; both shut down cleanly.
+These failures do not establish throughput or customer-app latency. The API
+receipt binds the actual compiled `0122c06a` export and does not transfer these
+historical timing results to that source.
+
+The qualified receipt is `/tmp/rigbox-ci-380-qualified-receipt.json`, SHA-256
+`54b3c0df5e9375504a44cc45d159ddffd463c2b00145cf3d4db40a09320127bb`.
+It binds the 441,972-byte completed database log, SHA-256
+`579dc44435337f4f074b82c8aa69bba58b3cbfe3bfd3419a92d4e4fc997a5ab7`.
+The selected capacity metrics are `/tmp/rigbox-ci-380-capacity-metrics.json`,
+SHA-256 `4ce0d695003e8445dd495f38414118f54cf4cc37dde60aa985f0ea674a6ecb8c`.
 Test-only soak reporting retains the
 caught failure stage and completed or partial elapsed time. This does not identify
 the earliest background error or relax validation; no new hosted soak pass is claimed.
@@ -150,7 +188,18 @@ the same denial, workload and timing assertions. The small native plan executes
 two rather than four identity scans, while the viewer table still executes a scan;
 this is not a speed or Linux capacity claim. The frozen 891-source ledger and
 seven diagnostic guard tests pass. [Its Linux query-only comparison](https://github.com/jona62/rig-mvp/actions/runs/37117418885)
-is running; this candidate remains outside app PR 501.
+completed with failure. On isolated PostgreSQL 15.19, the SQLx smoke and blocked
+ordinary-query headroom gate passed; the latter's maximum was 1.010 ms. Synthetic
+traffic issued 4,896 requests: 4,783 successful responses and 113 control 503s,
+with zero transport errors or socket-capacity drops. The unchanged all-success
+gate failed. Observer spans drained without structural faults; client span wall
+times include scheduling and checkout, not only database execution. This remains
+a diagnostic comparison outside app PR 501 and does not establish shipping
+capacity. The validated artifact receipt is
+`/tmp/rigbox-linux-profile-5db-artifact/receipt.json`, SHA-256
+`fbe98d69e63f03bc3b74bb1e5f1b1dc8ab3f601969211199fd48cd42c9fe17f2`;
+parsed reports have SHA-256
+`65dbde495d92efb90a951ae45b06d8f8d5dcb31dc3907e540155ad34758236b0`.
 
 The test-only `be1859b5` fix adapts the canonical admission migration to strictly
 generated account-deletion fixture schemas. Production SQL is unchanged; every
@@ -209,7 +258,8 @@ removed transport errors but issued only 3,264 requests, below the unchanged
 checkout remain unresolved; the profiling collector's overhead is included.
 
 The shipping socket change follows the independently reviewed minimal patch;
-its full current-head capacity results remain pending.
+historical full-capacity failures are recorded above. No `0122c06a` timing or
+capacity execution is claimed by this export refresh.
 [The identical release-optimized comparison](https://github.com/jona62/rig-mvp/actions/runs/37112911933)
 at `275777bafecee0da9aa341a6de6d43f6fb02bf71` completed with failure, retaining
 source, workload, caps, deadlines, database health checks and CPU budget. Its
@@ -274,8 +324,9 @@ found a 14px authorization input with no `--touch-form-font-floor`. With the
 software keyboard visible, viewport scale remained approximately 0.85 at 85%
 Page Zoom in portrait, and 0.75 at 75% in portrait and landscape, before and after
 fresh focus. Those runs did not reproduce a focus zoom, but their computed font
-size fails the requirement. The 85% landscape focus case and iPad/split-view
-cases remain untested. Local search requires Mintlify login and was disabled;
+size fails the requirement. These baseline runs did not cover 85% landscape or
+iPad/split view; the guarded prototype's selected cases are recorded below.
+Local search requires Mintlify login and was disabled;
 its keyboard behavior was not certified. Owned preview processes and test tabs
 were removed, and the prior Safari settings were restored.
 
@@ -299,8 +350,23 @@ reported no vulnerabilities in its pinned parser graph on 2026-10-03 UTC.
 Native iPhone 16 / iOS 18.6 Safari with the full software keyboard verified 19px
 at 85% portrait and 22px at 75% portrait and landscape through this local proxy;
 focus left viewport scale unchanged in each case. These are local simulator
-results. Hosted delivery/cache behavior, 85% landscape, iPad/split view, search,
-other editable variants and physical devices remain unverified. The parser checks
+results. A further cached-runtime run passed the same empty API input at 85%
+iPhone landscape (19px), and at 75% iPad portrait, landscape and half-width
+landscape SplitView (22px). The software keyboard was visible and scale remained
+0.85 or 0.75 respectively. SplitView measured outer width 585 and layout width 780;
+the floor followed the pane size. All 16 source hashes and 41 HTML-referenced
+asset copies were bound to the receipt; owned devices and servers were removed.
+Root review verified the four screenshots and source/screenshot hashes.
+The receipt is `/tmp/rigbox-docs-native-resume-9o4y5o78/receipt.json`, SHA-256
+`acf8e16b3a097147a585986449affc6772d7341a4a115b85348aab603b68c195`.
+This covers the cached local API input only. A current full-docs build, hosted
+delivery/cache behavior, search, other editable variants and physical devices
+remain unverified. An early automation paste also opened an actual remote search
+page containing unknown token-shaped clipboard text; no credential identity was
+established, raw text is omitted, and deleting the owned device does not undo
+the request. Browser network isolation is not claimed. Subsequent navigation
+used an explicit field assignment and verified the local API page.
+The parser checks
 the original head; later body or dynamic provider viewport changes remain an
 explicit trust assumption. `.mintignore` excludes the prototype and internal
 verification records from the published site. No hosting or DNS change was made.
