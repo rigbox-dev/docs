@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `12c4871c4ff1c5d191d5bfd106cb4da763009c86`, private draft PR 501.
+- Server API export: clean `f85f8f52375c0f2cd17f5e34c8355c3a91464dbf`, private draft PR 501.
 - CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -44,7 +44,7 @@ example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
 remain held from public publication. The checks establish neither positive CLI
 WSS nor backend acceptance or capacity.
-The API source receipt now binds the actual `12c4871c` gateway export described
+The API source receipt now binds the actual `f85f8f52` gateway export described
 below; a later backend revision or digest alone cannot rebind its specification. Historical
 `ae37691` bytes are preserved separately in
 `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
@@ -53,12 +53,12 @@ below; a later backend revision or digest alone cannot rebind its specification.
 
 The locked native Rust 1.93.1 gateway was compiled and executed with
 `cargo run --locked --offline -p rig-gateway -- --print-openapi` on clean server
-`12c4871c4ff1c5d191d5bfd106cb4da763009c86`. Its actual stdout contains
+`f85f8f52375c0f2cd17f5e34c8355c3a91464dbf`. Its actual stdout contains
 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
 Tracked source hashes, HEAD and clean status were unchanged across the export.
-The frozen native export receipt is `/tmp/rigbox-pinned-12c-openapi-export.json`,
-SHA-256 `3b1067b05d181f89d6b7c421d4bbc3efa02c7df9cc4833dc9ccc8f38f4469b95`.
+The frozen native export receipt is `/tmp/rigbox-pinned-f85-openapi-export.json`,
+SHA-256 `74528b5738aa4ed218c65af973497501e61836f27914727462766f77ee920ded`.
 Its bytes equal the historical `52c2c1d4` export. This used isolated reduced-symbol
 output; it is not a hosted or runtime proof.
 
@@ -107,14 +107,36 @@ occurs.
 
 ### Current implementation and profiling — 2026-10-03 UTC
 
-Current private server `12c4871c` integrates main `ed576371`, preserving pinned
-SSH host checks and the tunnel deployment lanes. The merge passed 51 ordinary
-gateway tunnel tests, nine guest-tool tests, strict all-target Clippy for both
-packages, and the rootfs/soak helpers. [Current normal CI](https://github.com/jona62/rig-mvp/actions/runs/37113473051)
-is running, with its lifecycle step failed and the completed job log pending.
-Test-only soak reporting now retains the caught failure stage and
-completed or partial elapsed time. This does not identify the earliest background
-error or relax validation; no new hosted soak outcome is claimed.
+Current private server `f85f8f52` includes the reviewed acquire-before-accept
+socket fix, after integrating main `ed576371` with pinned SSH host checks and
+unchanged tunnel deployment lanes. All 53 ordinary gateway tunnel tests and
+strict all-target gateway/runtime Clippy passed locally. The accepted-connection
+64-slot cap, parser bounds and deadlines are unchanged; kernel queue waiting
+precedes the eight-second accepted-connection timer. The relay caller budget
+bounds waiting but does not establish immediate backend cancellation.
+[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37114765244)
+is running on this exact branch head. Test-only soak reporting retains the
+caught failure stage and completed or partial elapsed time. This does not identify
+the earliest background error or relax validation; no new hosted soak pass is claimed.
+
+[Historical normal CI at12c4871c](https://github.com/jona62/rig-mvp/actions/runs/37113473051)
+completed with failure. Its actual merge checkout `f3e4d6dc` has the same tree
+as that branch head. All other normal jobs passed, including workspace Rust and
+Clippy, frontends, admin, scoped dependency review, configuration/migrations and
+edge/actual ELF-unit-journal checks. Lifecycle/revocation passed 40/41; the
+repeatable-read-default race hit the unchanged statement timeout and failed its
+expected-result assertion. Its cause is not attributed to concurrency or infrastructure.
+All three mandatory release capacity gates failed: the synthetic test had 4,929
+successful responses, 158 503s and 353 transport errors out of 5,440. The two
+watcher fixtures started 495 and 494 of 512 streams; the simultaneous-connect
+case ended with 190 active local streams, and the preconnected case with 494.
+Lease renewals and ordinary queries succeeded; preconnected app bytes before
+the burst remained zero. Those results precede the socket fix and do not prove
+current-head behavior. The qualified receipt is
+`/tmp/rigbox-ci-12c-qualified-receipt.json`, SHA-256
+`2d5f463c774040dbe4d17372c114e352cfe395dd905e95c565152c010f87bf08`.
+A separate native lifecycle attempt passed 28 tests but correctly refused 13 at
+its existing endpoint-isolation guard; it cannot stand in for full CI validation.
 
 The native PostgreSQL 17.7 counter baseline had 74 connection drops/transport
 errors and seven 503s out of 5,440 requests. The reviewed acquire-before-accept
@@ -125,7 +147,8 @@ removed transport errors but issued only 3,264 requests, below the unchanged
 187.717 ms against the unchanged 100 ms bound. Backpressure and connection
 checkout remain unresolved; the profiling collector's overhead is included.
 
-The connection change remains confined to the disposable diagnostic branch.
+The shipping socket change follows the independently reviewed minimal patch;
+its full current-head capacity results remain pending.
 [The identical release-optimized comparison](https://github.com/jona62/rig-mvp/actions/runs/37112911933)
 at `275777bafecee0da9aa341a6de6d43f6fb02bf71` completed with failure, retaining
 source, workload, caps, deadlines, database health checks and CPU budget. Its
@@ -142,14 +165,32 @@ The retained debug/release comparison is
 `b9ac332ec7cb88f58d4410a60b9905e6468ba1baabb7b363d0e8f4a67ee7ea92`.
 
 [A diagnostic-only checkout-health comparison](https://github.com/jona62/rig-mvp/actions/runs/37114124928)
-is running at `8b43b07062206abfdd09ad3617d0fb58e161c88a`. It disables the
+completed with failure at `8b43b07062206abfdd09ad3617d0fb58e161c88a`. It disables the
 primary pool's checkout ping and therefore also the smoke pool derived from its
 options. SQLx return cleanup, background/explicit replica checks, original
 security predicates, deadlines, workload and CPU budget remain intact. Seven
-guard tests and native strict gateway/data-store Clippy passed. No runtime result
-is claimed; stale-connection recovery tests would also be required before any
-production health-policy change. Both experiments remain outside the shipping
-implementation branch.
+guard tests and native strict gateway/data-store Clippy passed. The unchanged
+synthetic gate issued 5,439 requests, with 5,241 successful responses and 198 503s;
+it failed its all-success assertion. Drops and transport errors remained zero.
+The blocked ordinary-query gate passed at 0.596 ms; all 250 ordinary queries in
+the synthetic gate succeeded, with a 33.37 ms maximum. All profile spans drained
+without structural faults. The retained archive is
+`/tmp/rigbox-linux-profile-8b.zip`, SHA-256
+`16b7c3e8e20071b1f5b105d1fa47eb6404ff8b1b25734cc10ad731bd64c51c63`.
+This result does not establish sufficient capacity. The checkout-health
+experiment remains outside the shipping implementation branch.
+
+Three additional stale-connection guards passed on an owned copy of that
+diagnostic source with native PostgreSQL 17.7: lookup and post-source-verification
+connection loss denied admission, separate subsequent requests reconnected with
+the required pool settings, and loss of an executed query result did not replay
+its marker. Recovery HTTP completed before the replacement session was inspected.
+Strict all-target gateway Clippy also passed. The receipt is
+`/tmp/rigbox-stale-primary-native-result.json`, SHA-256
+`77d202389595b184d5a8aea6ab876098e820e5dbfb59d309a8348046f5f66cb8`.
+These tests are not yet integrated into the implementation or diagnostic branch.
+They establish native functional behavior, not PostgreSQL 15 Linux capacity,
+production recovery, or lost-COMMIT-response behavior.
 All production and publication gates remain open.
 
 ## Static checks
