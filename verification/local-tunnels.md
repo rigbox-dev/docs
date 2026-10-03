@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `52c2c1d4ee2c595e4f604ad884a28f5f51b1f129`, private draft PR 501.
+- Server API export: clean `12c4871c4ff1c5d191d5bfd106cb4da763009c86`, private draft PR 501.
 - CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -44,7 +44,7 @@ example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
 remain held from public publication. The checks establish neither positive CLI
 WSS nor backend acceptance or capacity.
-The API source receipt now binds the actual `52c2c1d4` gateway export described
+The API source receipt now binds the actual `12c4871c` gateway export described
 below; a later backend revision or digest alone cannot rebind its specification. Historical
 `ae37691` bytes are preserved separately in
 `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
@@ -52,23 +52,24 @@ below; a later backend revision or digest alone cannot rebind its specification.
 ### Current API source binding — 2026-10-03 UTC
 
 The locked native Rust 1.93.1 gateway was compiled and executed with
-`cargo run --locked -p rig-gateway -- --print-openapi` on clean server
-`52c2c1d4ee2c595e4f604ad884a28f5f51b1f129`. Its actual stdout contains
+`cargo run --locked --offline -p rig-gateway -- --print-openapi` on clean server
+`12c4871c4ff1c5d191d5bfd106cb4da763009c86`. Its actual stdout contains
 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
 Tracked source hashes, HEAD and clean status were unchanged across the export.
-The frozen native export receipt is `/tmp/rigbox-pinned-52-openapi-export.json`,
-SHA-256 `83a06fa554e3e553f098f2fe44c8189d677e95c1831e478afe1c88d64cf92ef8`.
-This used isolated reduced-symbol output; it is not a hosted or runtime proof.
+The frozen native export receipt is `/tmp/rigbox-pinned-12c-openapi-export.json`,
+SHA-256 `3b1067b05d181f89d6b7c421d4bbc3efa02c7df9cc4833dc9ccc8f38f4469b95`.
+Its bytes equal the historical `52c2c1d4` export. This used isolated reduced-symbol
+output; it is not a hosted or runtime proof.
 
 The maintained generator extracted the same five tunnel operations and component
 closure: `openapi/tunnels-api.json` and all operation hashes are unchanged.
 Only the source receipt and this readiness record change. Historical failures
-below remain retained. All 568 ordinary Rust tests in the three affected server
+below remain retained. At earlier server `52c2c1d4`, all 568 ordinary Rust tests in the three affected server
 packages, strict all-target Clippy for those packages, 56 admin tests and 17 audit
 helpers passed locally. [Normal CI run 37107356997](https://github.com/jona62/rig-mvp/actions/runs/37107356997)
-completed with failure; its actual merge checkout has the same tree as this branch
-commit. The retained Linux OpenAPI contains exactly the same 446,741 bytes,
+completed with failure; its actual merge checkout has the same tree as that historical
+branch commit. The retained Linux OpenAPI contains exactly the same 446,741 bytes,
 the merge revision and an empty post-export status file. Its artifact receipt is
 `/tmp/rigbox-ci-52-openapi-source-receipt.json`, SHA-256
 `f0133736403d6a84bf0bffd6e81021d5de5696cce109ef6fd984d987ac8ae324`.
@@ -103,6 +104,33 @@ The receipt is `/tmp/rigbox-ci-52-process-thirty-minute-receipt-r1.json`, SHA-25
 `891f04d92644d6bd7b157782ce2d20533df71257a74c721d7f01f0006b1b8b75`.
 Capacity and the remaining production gates stay open. No public publication
 occurs.
+
+### Current implementation and profiling — 2026-10-03 UTC
+
+Current private server `12c4871c` integrates main `ed576371`, preserving pinned
+SSH host checks and the tunnel deployment lanes. The merge passed 51 ordinary
+gateway tunnel tests, nine guest-tool tests, strict all-target Clippy for both
+packages, and the rootfs/soak helpers. [Current normal CI](https://github.com/jona62/rig-mvp/actions/runs/37113473051)
+is running. Test-only soak reporting now retains the caught failure stage and
+completed or partial elapsed time. This does not identify the earliest background
+error or relax validation; no new hosted soak outcome is claimed.
+
+The native PostgreSQL 17.7 counter baseline had 74 connection drops/transport
+errors and seven 503s out of 5,440 requests. The reviewed acquire-before-accept
+candidate passed the unchanged native gate with all 5,440 requests successful.
+This does not establish Linux capacity. [Its default-debug Linux diagnostic](https://github.com/jona62/rig-mvp/actions/runs/37112232239)
+removed transport errors but issued only 3,264 requests, below the unchanged
+4,800 minimum; it returned 1,364 503s. Its blocked ordinary query reached
+187.717 ms against the unchanged 100 ms bound. Backpressure and connection
+checkout remain unresolved; the profiling collector's overhead is included.
+
+The connection change remains confined to the disposable diagnostic branch.
+[The identical release-optimized comparison](https://github.com/jona62/rig-mvp/actions/runs/37112911933)
+is running at `275777bafecee0da9aa341a6de6d43f6fb02bf71`, retaining source,
+workload, caps, deadlines, database health checks and CPU budget. The preserved
+comparison is `/tmp/rigbox-linux-acquire-before-comparison.json`, SHA-256
+`96ee3815bd79a0dc90d38c776a9bbf8cabc2cda36f26229791c9d11a51435fd5`.
+All production and publication gates remain open.
 
 ## Static checks
 
