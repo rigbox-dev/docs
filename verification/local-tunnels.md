@@ -77,9 +77,19 @@ gates: 42 capacity rejections plus 167 transport failures in the former, and 217
 early stream closures plus 99 control rejections in the latter. A separate
 preconnected run kept all 512 streams alive for sixty seconds with all 64,795
 control calls successful, but little timing margin. That scoped pass does not
-close the failed gates. New bounded test-only queue/handler measurements at
-`7b85dda3` retain the same limits, deadlines and acceptance criteria; their Linux
-results are pending.
+close the failed gates. Linux release run 37088466372 at `7b85dda3` then failed
+all three gates under the unchanged limits. Synthetic load returned 4,427 valid
+responses, 174 queue-deadline refusals and 836 transport failures among 5,437
+realized calls. Mean execution-permit occupancy was 8.983 ms and mean queue wait
+58.780 ms, with all eight permits occupied at peak. Raw startup reached 484 of
+512 streams, with 451 early closures and 206 measured control refusals. The
+preconnected run started 506 of 512, with six startup admission refusals, two
+measured refusals and two early closures; measured control rate fell to 767.1/s.
+Its mean held time was 10.209 ms and mean queue wait 26.125 ms. Ordinary-query p95
+rose from 0.629 to 3.518 ms while all ordinary queries succeeded. These bounded
+measurements attribute queue pressure, not a specific database or provider stage.
+Fixed stage diagnostics are locally implemented for the next run. Two debug
+saturation checks also failed their unchanged 100 ms ordinary-query bounds.
 
 The first actual relay ELF/systemd fixture failed without sufficient phase evidence.
 Its repaired gate passed in CI run 37088466372: both disabled and enabled phases
@@ -91,11 +101,38 @@ each phase peaked at ten descriptors and two tasks. The report records PR merge
 actual startup/idle behavior under the unchanged unit, with fixture control
 refusing grants. It does not establish throughput, provider, DNS or fleet behavior.
 
-Hosted process smoke run 37088495106 is pending at exact head `7b85dda3`. Live job
-routing confirms every ordinary/self-hosted CI job is skipped. Its isolated
-release relay/Caddy/primary fixture tests ten accounts, 160 prepared carrier slots,
-mixed HTTP/WebSocket/SSE and Stop. Its ordinary health/list probes do not establish
-customer-app p95. A full thirty-minute process result remains required.
+Hosted process smoke run 37088495106 failed at exact head `7b85dda3` before
+measurement. Job routing confirms every ordinary/self-hosted CI job was skipped.
+The isolated release relay/Caddy/primary fixture reached 160 live carriers but
+only 27 of 40 required long flows, with 30 startup control errors. No sustained
+HTTP/WebSocket/SSE or Stop result was obtained. Its 21 resource samples stayed
+within the unchanged unit limits, without restart or memory-limit events, and
+teardown was clean. Maximum sampled RSS was 31,227,904 bytes with 349 descriptors
+and two tasks. New fixed status/stage diagnostics observe the actual control
+authority, without changing startup or traffic criteria. Its ordinary health/list
+probes do not establish customer-app p95. A full thirty-minute result remains required.
+
+Independent review found a sibling-cookie injection/flooding path: filtering
+response cookie domains cannot stop arbitrary customer JavaScript from setting a
+shared parent cookie. The configuration now requires an exact PRIVATE PSL suffix,
+public-suffix ancestors and separation from all configured control origins. This
+server check does not certify an older browser's PSL. A browser boundary probe
+is still under design; app delivery must wait for a verified boundary. No actual
+production content domain is configured, registered or added to the PSL.
+
+Real PostgreSQL also showed that cancelling a SQLx admission future left a blocked
+statement and earlier locks live beyond five seconds under the 30-second session
+timeout. A scoped 600 ms admission deadline and transaction-local 300 ms statement
+timeout now have tests for late-lock expiry, cancellation release, exhausted-pool
+deadline, same-connection timeout restoration and nonyielding late completion.
+Rust 1.93.1 normal store tests passed (67), the configured tunnel suite passed
+(25), and strict all-targets Clippy passed. The measured cancellation released
+the earlier locks in 290 ms while the blocker remained held; the exhausted-pool
+deadline returned in 601 ms. An earlier unfiltered ignored-test invocation failed
+unrelated fixtures without their required test database variables; it is not
+reported as a product pass. No global timeout, retry or capacity increase
+is proposed. Runner-only soak variables are explicitly allowlisted as test-only
+in the environment coverage guard and remain outside deployed templates.
 
 Customer availability also requires real identity-provider checks, owned content
 domain and trusted public HTTPS, supported operating-system/browser checks,
