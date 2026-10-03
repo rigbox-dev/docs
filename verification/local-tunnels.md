@@ -6,8 +6,8 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `9085b55aa75cf5c1121586415343166b57c41797`, private draft PR 501.
-- CLI reference: clean `a2fed697fb8e16f008fad1a97227345a838a30ca`, private draft PR 206,
+- Server API export: clean `da93926581bbb146071e9a25e42faa3176a688fd`, private draft PR 501.
+- CLI reference: clean `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
 - Examples: clean `08c3d540252aef24ee556d85449122e9c3f39979`, held from public publication.
@@ -21,42 +21,53 @@ approve publication of these new pages.
 ### Current CLI reference binding — 2026-10-03 UTC
 
 The current reference uses actual offline exporter output from clean CLI
-`a2fed697fb8e16f008fad1a97227345a838a30ca`, not a rewritten revision field.
+`2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, not a rewritten revision field.
 The raw export contains 151 local and 129 workspace command records (1,709,586
-bytes, SHA-256 `fb6ef6350cc4d2235b0692037209592ecc6ae4b69225574d5bbe9ce64e07ce66`).
+bytes, SHA-256 `a7ab8eb20e882b583fec860c813e5a0be4651c186490352e8d21ad98d8882e58`).
 The maintained generator normalizes JSON; the checked-in command surface has
-SHA-256 `828a365d89a75c75160280d8088b907e932b5d6648d475d87b1a91bb5b2ac8ff`.
-Its parsed content is identical to the historical `5a790019` and `ae37691`
-surfaces apart from the revision. All 157 generated command-page bodies,
+SHA-256 `ed9047dc27b46def2c86c4e4d43f782545bfd6ed53260a9a58df8d256bc63778`.
+Its parsed content is identical to the historical `a2fed697`, `5a790019` and
+`ae37691` surfaces apart from the revision. All 157 generated command-page bodies,
 navigation and example inventories are unchanged; only source-revision lines change.
 
-The retained source-built exporter was executed directly, without Cargo. Its
-provenance receipt is `/tmp/rigbox-cli-a2fed697-command-surface-receipt.json`,
-SHA-256 `7409efd09aa2613b20780f09f3299b7a7b26fa984dcea262183813567a7fe50f`.
+The exporter was freshly built with locked, offline Rust 1.95.0 from clean
+`2bc0c1cd`, using the existing reduced-symbol cache, two build jobs and no
+incremental compilation. Build receipt `/tmp/rigbox-cli-2bc0c1cd-docs-export-7yuclgpy/build-receipt.json`
+has SHA-256 `82ac73e35939f578741c0c2be387713dd14b90ebf1442203c6c299e41c99ea73`.
+The guarded build stayed above the 3 GiB live disk floor after starting above
+4 GiB. The actual export receipt is `/tmp/rigbox-cli-2bc0c1cd-docs-export-7yuclgpy/export-receipt.json`,
+SHA-256 `1818e59cebad8e461b5b44c21cb58bf555199d275415317bf6b7f7fa523dca3d`.
 Its executable SHA-256 is
-`869833d0e0aca1d2b52e6a289727beb7df8ca7af7b19f75c2258d80b3c824ef6`,
-the same binary retained by the historical `5a790019` export proof. The only
-tracked change from that clean source is a Python release-regression fixture;
-Rust source, manifests, lock and exporter are unchanged. All 455 tracked-file
-hashes, HEAD and clean status matched before and after this export. The executable
-reads Git revision at execution; that string alone is not binary/source proof.
-Historical native/Rosetta receipts remain bound to `ae37691`.
+`06b4d3cd954e60b770f657b749b807315dd4bf6820e3c1d8f778415ec9423e21`.
+All 455 tracked-file hashes, HEAD and clean status matched before and after
+both build and export. The executable reads Git revision at execution; that
+string alone is not binary/source proof. Historical native/Rosetta receipts
+remain bound to `ae37691`.
 
-Required commit and push hooks passed with the existing reduced-symbol Rust 1.95
-build. Their receipt is
-`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-cli-owned-regression-hooks-wkm4oysh/receipt.json`,
-SHA-256 `767ce70a0d66aff98af1b93951d88301effd8f400091cf9ff669d985d309a3bf`.
-The [new-head Linux CI](https://github.com/rigbox-dev/cli/actions/runs/37118817422)
-completed successfully at exact `a2fed697`. This current-head result is separate
-from historical `5a790019` Linux success and does not establish a signed release
-or positive shipping-CLI WSS acceptance.
+The normal merge commit's formatting and workspace tests passed, and the normal
+push hooks passed their check, strict all-target Clippy, workspace tests and both
+Python suites at `2bc0c1cd`. The push receipt is
+`/tmp/rigbox-cli-main-normal-push-ra99hewc/receipt.json`, SHA-256
+`91ef2ac49e6cc2a201908d052ef0b98c0c849c3459618d39c71ac387d40793c8`.
+[Linux CI 37147544871](https://github.com/rigbox-dev/cli/actions/runs/37147544871)
+passed at exact `2bc0c1cd`: job 111274505852 passed the locked workspace check,
+strict all-target Clippy, 1,500 Rust tests with one ignored, and the three-test and
+14-test Python suites. Receipt `/tmp/rigbox-cli-2bc-linux-ci-receipt.json` has
+SHA-256 `1c002b58d849cc4d8a99a6a4329aa75a5020db0147bb54ae241cfd62b8b2c124`.
+It binds the 243,556-byte raw log, SHA-256
+`1de0853792bf52809c9ced6fbdafe5c9877771f4103ec25677655818e5be1ec6`.
+The historical [Linux CI](https://github.com/rigbox-dev/cli/actions/runs/37118817422)
+remains bound to `a2fed697`. No signed release or positive shipping-CLI WSS result
+is claimed here.
 
 Offline generator, source comparison, navigation, documentation and all 297
-example-parser checks passed for this refresh. These checks perform no command
-operations, credential exchange, Cargo build or Mintlify download. The changes
-remain held from public publication. They establish neither positive CLI WSS nor
-backend acceptance or capacity. The API receipt binds the actual `9085b55a`
-gateway export below. Historical export proofs remain at
+example-parser checks passed for this refresh. The parser performed no command
+operations or credential exchange. These checks do not establish backend
+acceptance or capacity; no Mintlify download or publication occurred. The API
+receipt now binds the actual `da939265` gateway export below.
+Historical export proofs remain at
+`/tmp/rigbox-cli-a2fed697-command-surface-receipt.json` (SHA-256
+`7409efd09aa2613b20780f09f3299b7a7b26fa984dcea262183813567a7fe50f`),
 `/tmp/rigbox-cli-5a790019-command-surface-receipt.json` (SHA-256
 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`)
 and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
@@ -64,16 +75,19 @@ and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 ### Current API source binding — 2026-10-03 UTC
 
 The locked native Rust 1.93.1 gateway was compiled and executed on clean server
-`9085b55aa75cf5c1121586415343166b57c41797` with the actual command
+`da93926581bbb146071e9a25e42faa3176a688fd` with the actual command
 `/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi`.
 Its stdout contains 151 paths and 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
-All 886 recorded source hashes, HEAD and clean status were unchanged across the
-export. The frozen receipt is `/tmp/rigbox-pinned-9085-openapi-export.json`,
-SHA-256 `5c768c1b33a83ace8d716aeef51455b8400a1e0802359575747c8a681463580d`.
+All 899 recorded source hashes, HEAD and clean status were unchanged across the
+export. The frozen receipt is `/tmp/rigbox-pinned-da939265-openapi-export.json`,
+SHA-256 `528d2078e857b23679c8f1a3dd4208ba29f78e63a8c5730282147ed06eeb757c`.
 This is an actual compiled export, not a hosted, database-timing or runtime proof.
 
-Its bytes equal the historical clean `0122c06a` export. That earlier receipt
+Its bytes equal the historical clean `9085b55a` export, whose unchanged receipt
+remains at `/tmp/rigbox-pinned-9085-openapi-export.json`, SHA-256
+`5c768c1b33a83ace8d716aeef51455b8400a1e0802359575747c8a681463580d`.
+They also equal the historical clean `0122c06a` export. That earlier receipt
 remains at `/tmp/rigbox-pinned-0122-openapi-export.json`, SHA-256
 `48e6843d5da99e0b259b832d4067a534a31a4d590a890929321db8ef4ab249d7`.
 Equal schema bytes do not transfer the earlier revision's runtime results.
@@ -186,17 +200,60 @@ source hashes, raw logs and successful stage exits; no test stage failed and no
 rerun was inferred.
 
 [Hosted CI 37145892807](https://github.com/jona62/rig-mvp/actions/runs/37145892807)
-was in progress at exact `9085b55a` during this provenance refresh; no hosted
-pass is claimed. Its existing mandatory selectors are expected to select 49 lifecycle tests, seven identity tests and
-22 functional gateway tests, plus the unchanged BEGIN, COMMIT/drop, classifier
-and three capacity gates. The three new gateway tests and two parent-lock-order
-admission tests await hosted execution. The fixture catalog/ACL checks use the
-isolated service role; actual production `rig_user` ownership, grants and trusted
-function-resolution namespace remain a deployment gate. Historical capacity
-receipts do not validate this new source or establish release readiness.
+completed with failure at `9085b55a`, including failed capacity gates. The result
+is retained; it does not establish release readiness. Earlier native results do
+not establish hosted PostgreSQL execution of the new gateway and admission races.
+The fixture catalog/ACL checks use the isolated service role; actual production
+`rig_user` ownership, grants and trusted function-resolution namespace remain a
+deployment gate.
 
-The API provenance above now binds the actual clean `9085b55a` export;
-the CLI provenance remains bound to the actual `a2fed697` command-surface export.
+### Current merged candidate — local verified; hosted pending
+
+The privately pushed server candidate is
+`da93926581bbb146071e9a25e42faa3176a688fd`. Native locked, offline Rust 1.93.1
+all-target checks, 840 ordinary tests with 235 ignored, and strict all-target
+Clippy passed for `rig-data-store`, `rig-auth-core`, `rig-auth`, `rig-gateway` and
+`rig-vm-manager` on the merged source. The qualified receipt is
+`/tmp/rigbox-main-merge-native-qualified.json`, SHA-256
+`0bdae24e4f06a2630fe95a647536cf875d851ed3321a551bd194e261d7bf575f`.
+All server bytes remained unchanged through the final commit; the sole
+post-validation delta was one deployment-workflow line. Ignored PostgreSQL,
+provider and capacity tests were not executed by this ordinary native run.
+
+A separate owned PostgreSQL 17.7 run passed all five retained-connection and
+fallback regressions. Its 14 server-source hashes match the final API export's
+source record; the owned cluster was stopped and removed. The qualified result
+is `/tmp/rigbox-retained-five-retained-owned-result.json`, SHA-256
+`287b414b1f8b18c69c616c9d4b2f633b2ded9a440a4de2db8a8b2fa28985b2a1`,
+binding actual execution receipt SHA-256
+`1a8b1012cd58e311d46243cce2267bfda10e4d7fa01db12aa3c23c158c543d0e`.
+This is native PostgreSQL 17.7 evidence, not hosted PostgreSQL 15.19 or capacity
+qualification.
+
+The local UI suites passed 18 CLI-consent and 11 tunnel/touch tests, recorded in
+`/tmp/rigbox-main-merge-ui-mkvfln6t/receipt.json`, SHA-256
+`8b1026e98dea915e95cec64c73c014f7dc5832f4837875ccc17fda1833be9db8`.
+The npm production web build passed with source hashes unchanged; its receipt is
+`/tmp/rigbox-main-merge-ui-npm-build-yjy19m1_/receipt.json`, SHA-256
+`73fd63317bdc8d85edb0fe189c2e202f45239584be18257503669eb828a1ab32`.
+An earlier fallback-pnpm build attempt failed and remains recorded in
+`/tmp/rigbox-main-merge-ui-build-result.json`; the npm result does not rewrite it.
+The five existing deployment-workflow checks also passed. These are local
+validation results; they do not replace the native Safari evidence and limits
+below or establish deployed behavior.
+
+[Hosted CI 37147932741](https://github.com/jona62/rig-mvp/actions/runs/37147932741)
+was in progress at exact `da939265` at this snapshot. The mandatory
+`Verify retained primary admission connections and fallback` step selects the
+five ignored `tunnels::retained::tests` in the release profile; its hosted result
+and the 23 functional gateway cases remain pending. No app CI pass is claimed.
+The separate automatic duplicate run 37147915971 was cancelled. The new
+performance change has no measured hosted improvement here; all three mandatory
+capacity gates and their original assertions remain required. No deployment,
+release publication or customer-capacity pass is claimed.
+
+The API provenance above now binds the actual clean `da939265` export;
+the CLI provenance now binds the actual `2bc0c1cd` command-surface export.
 Generated references are unchanged. This metadata refresh uses the new actual
 server export and leaves historical receipts intact; it does not establish hosted
 execution, deployed behavior or capacity.
