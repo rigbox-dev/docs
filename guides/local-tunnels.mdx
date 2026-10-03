@@ -113,6 +113,23 @@ Close the tunnel before restarting or replacing the local service. Expired
 leases and sessions that never started within 60 seconds are cleaned up when you
 create another tunnel; a live session requires explicit stop.
 
+## Identity deletion
+
+The private candidate's Clerk identity-deletion handler revokes tunnel browser
+access created through the deleted identity after Rigbox verifies and commits
+the signed deletion event. Older browser grants whose sign-in identity is unknown
+are revoked for the affected Rigbox account and Clerk issuer.
+
+Your Rigbox account, native credentials and other linked identities remain
+intact. Another undeleted, verified Clerk identity can keep that account eligible
+for tunnels. If the owner loses its only eligible identity, new tunnel access
+and lease renewals are refused, including anonymous Public access. Existing
+short-lived authority keeps its expiry and polling bounds.
+
+Provider delivery can be delayed or missed, so provider deletion alone does not
+promise immediate revocation. Native regression checks pass; hosted verification,
+real Clerk delivery and the missed-event owner fallback remain release gates.
+
 ## HTTPS and local certificates
 
 Public HTTPS and verified outbound WSS are required. The final hop may use HTTP

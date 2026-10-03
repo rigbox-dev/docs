@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `0122c06a2eb354bdde95bf5a5522b473e97f6d4a`, private draft PR 501.
+- Server API export: clean `9085b55aa75cf5c1121586415343166b57c41797`, private draft PR 501.
 - CLI reference: clean `a2fed697fb8e16f008fad1a97227345a838a30ca`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -55,7 +55,7 @@ Offline generator, source comparison, navigation, documentation and all 297
 example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
 remain held from public publication. They establish neither positive CLI WSS nor
-backend acceptance or capacity. The API receipt binds the actual `0122c06a`
+backend acceptance or capacity. The API receipt binds the actual `9085b55a`
 gateway export below. Historical export proofs remain at
 `/tmp/rigbox-cli-5a790019-command-surface-receipt.json` (SHA-256
 `c9b85549cb0b1a418546571a26a9ecab722ff27d46be606debcc8372f0970d2c`)
@@ -64,14 +64,19 @@ and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 ### Current API source binding — 2026-10-03 UTC
 
 The locked native Rust 1.93.1 gateway was compiled and executed on clean server
-`0122c06a2eb354bdde95bf5a5522b473e97f6d4a` with the actual command
+`9085b55aa75cf5c1121586415343166b57c41797` with the actual command
 `/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi`.
 Its stdout contains 151 paths and 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
-All 880 recorded source hashes, HEAD and clean status were unchanged across the
-export. The frozen receipt is `/tmp/rigbox-pinned-0122-openapi-export.json`,
-SHA-256 `48e6843d5da99e0b259b832d4067a534a31a4d590a890929321db8ef4ab249d7`.
+All 886 recorded source hashes, HEAD and clean status were unchanged across the
+export. The frozen receipt is `/tmp/rigbox-pinned-9085-openapi-export.json`,
+SHA-256 `5c768c1b33a83ace8d716aeef51455b8400a1e0802359575747c8a681463580d`.
 This is an actual compiled export, not a hosted, database-timing or runtime proof.
+
+Its bytes equal the historical clean `0122c06a` export. That earlier receipt
+remains at `/tmp/rigbox-pinned-0122-openapi-export.json`, SHA-256
+`48e6843d5da99e0b259b832d4067a534a31a4d590a890929321db8ef4ab249d7`.
+Equal schema bytes do not transfer the earlier revision's runtime results.
 
 The maintained generator extracted the same five tunnel operations and component
 closure: `openapi/tunnels-api.json` and every operation digest are unchanged.
@@ -120,10 +125,86 @@ The receipt is `/tmp/rigbox-ci-52-process-thirty-minute-receipt-r1.json`, SHA-25
 Capacity and the remaining production gates stay open. No public publication
 occurs.
 
-### Current implementation and profiling — 2026-10-03 UTC
+### Provider-subject deletion extension — native verified; hosted pending
 
-Current private server `0122c06a` is pushed. Its [current hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37119105479)
-is running; PostgreSQL timing execution remains unverified. The earlier private server `380bc8a0`
+The correction is committed and privately pushed as
+`9085b55aa75cf5c1121586415343166b57c41797`. Its 35-path source freeze is
+`/tmp/rigbox-clerk-subject-deletion-renewal-fixture-static-source.json`, SHA-256
+`3ee8ba09a200d5889c6668356111789f54ec6a46977eb09d22692534b5e240ab`.
+The commit proof is `/tmp/rigbox-clerk-subject-fix-commit-result.json`, which binds
+`/tmp/rigbox-clerk-subject-fix-commit-t_x6_2b9/receipt.json`, SHA-256
+`17bd0bc776f28c4b5ad2be23c67e65507591e73c24bf6efe65c321d96ea1446b`.
+
+The signed, fixed-issuer Clerk `user.deleted` handler records a durable
+issuer-and-subject deletion marker, revokes browser grants from that exact
+subject, and conservatively revokes existing unknown-subject grants within the
+mapped Rigbox UID and issuer. A deleted binding no longer establishes owner
+eligibility; another undeleted, verified binding can keep that same UID eligible.
+Native credentials and unrelated identities remain intact; this event does not
+purge the Rigbox account.
+
+The boundary is successful durable event COMMIT before the webhook returns 204,
+not event arrival or provider deletion time. Primary lookup and final fresh
+post-lock admission consume the marker even with cached provider-liveness
+evidence. Renewal locks the parent account before checking eligibility in a
+separate fresh READ COMMITTED command. Existing short-lived relay authority
+retains its expiry/polling bound. Missed or delayed delivery, the missed-event
+owner fallback and signed real-provider acceptance remain unverified.
+
+Owned native PostgreSQL 17.7 passed all six subject-deletion regressions and all
+seven identity tests at the frozen source above. The subject tests cover
+sole-owner Public/state/renewal denial, exact-subject and pending-exchange
+revocation with a surviving binding, persistent cross-issuer markers,
+conservative historical grants, committed deletion during a renewal lock wait,
+and the account-lock helper's READ COMMITTED requirement. The qualified results
+are `/tmp/rigbox-clerk-subject-fix-corrected-owned-result.json` (SHA-256
+`a57ba35dc76e684870946480d9f3a959f71fb1274cbf841dc2175030ab407a28`)
+and `/tmp/rigbox-clerk-identity-after-fix-owned-result.json` (SHA-256
+`81f5d60b8ec87493996a548c279511c89fab2c3c1425b20cf0f276d89f0d7fda`).
+Both owned clusters were stopped and removed. These are native PostgreSQL 17.7
+results, not hosted PostgreSQL 15.19, provider-delivery or capacity evidence.
+
+The renewal race was first reproduced as an intended denial-assertion failure
+before the fresh-query correction: `/tmp/rigbox-clerk-renewal-before-fix-owned-result.json`
+binds receipt SHA-256
+`d457189be321330b036176c5c697fdfd7fae2b4d12dca5d97e10d2a793bb6349`
+and failed test-log SHA-256
+`ceabe01e6025e3ed5ef8ea2d3a0a801776ee4987ff37fd1632131d07a420d203`.
+The first post-fix compile then failed on the test helper's borrowed BEGIN
+statement lifetime; `/tmp/rigbox-clerk-subject-fix-after-owned-result.json`
+retains that failure at the earlier `7be5fea6` source manifest. The one-line
+`&'static str` fixture repair precedes the successful six-test run; the compile
+failure was not a PostgreSQL test result.
+
+Native Rust 1.93.1 all-target checks and strict all-target Clippy passed for
+`rig-data-store`, `rig-auth-core`, `rig-gateway` and `rig-vm-manager`. Their ordinary
+test run passed 704 tests with 209 ignored. The qualified result is
+`/tmp/rigbox-clerk-subject-fix-final-native-qualified-result.json`, SHA-256
+`001070a5a6a5c69eb3a84bd4b0ca316bfb4390ed3494ea5124870bc8a3e91ab4`.
+A summary-reporter error after the receipt write was reconciled from unchanged
+source hashes, raw logs and successful stage exits; no test stage failed and no
+rerun was inferred.
+
+[Hosted CI 37145892807](https://github.com/jona62/rig-mvp/actions/runs/37145892807)
+was in progress at exact `9085b55a` during this provenance refresh; no hosted
+pass is claimed. Its existing mandatory selectors are expected to select 49 lifecycle tests, seven identity tests and
+22 functional gateway tests, plus the unchanged BEGIN, COMMIT/drop, classifier
+and three capacity gates. The three new gateway tests and two parent-lock-order
+admission tests await hosted execution. The fixture catalog/ACL checks use the
+isolated service role; actual production `rig_user` ownership, grants and trusted
+function-resolution namespace remain a deployment gate. Historical capacity
+receipts do not validate this new source or establish release readiness.
+
+The API provenance above now binds the actual clean `9085b55a` export;
+the CLI provenance remains bound to the actual `a2fed697` command-surface export.
+Generated references are unchanged. This metadata refresh uses the new actual
+server export and leaves historical receipts intact; it does not establish hosted
+execution, deployed behavior or capacity.
+
+### Historical implementation and profiling snapshot — 2026-10-03 UTC
+
+At that earlier snapshot, private server `0122c06a` was pushed. Its [then-current hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37119105479)
+was running; PostgreSQL timing execution remained unverified. The earlier private server `380bc8a0`
 retains the reviewed acquire-before-accept
 socket fix, after integrating main `ed576371` with pinned SSH host checks and
 unchanged tunnel deployment lanes. All 53 ordinary gateway tunnel tests and

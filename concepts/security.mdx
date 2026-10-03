@@ -39,6 +39,24 @@ Private, public, and email-restricted app visibility governs access through the 
 
 For programmatic access to a private route, use an authorized key as described in [authentication](/cli-reference/authentication). A valid key alone does not grant access to every owner's app.
 
+### Local tunnel identity deletion
+
+[Local tunnels](/guides/local-tunnels#identity-deletion) are being developed
+privately. The private candidate verifies signed Clerk deletion events and records
+the deleted identity by its configured issuer and Clerk user ID. It revokes
+browser grants from that exact identity and older grants with an unknown source
+identity for the same Rigbox account and issuer. The deletion record and
+revocations must commit before the event is acknowledged.
+
+A deleted binding no longer establishes tunnel-owner eligibility. Another
+undeleted, verified binding can keep the same immutable Rigbox user ID eligible.
+The Rigbox account, native credentials and unrelated identities are preserved.
+Browser grants from other known, undeleted identities on that account are
+preserved. Previously issued short-lived relay authority retains its expiry and
+polling bounds. Delayed or missed provider events have no immediate-revocation
+guarantee. Native regression checks pass; hosted verification, real-provider
+delivery and the missed-event owner fallback remain release gates.
+
 ## SSH authentication
 
 Workspace SSH uses public keys registered on your account. `rig login` registers your local key and writes a host entry per workspace, and the target returned by `rig workspace ssh-info` is the one to use; see [SSH access](/guides/ssh-access). The workspace SSH path and the separate SSH TUI gateway are different. Do not infer the host, username, or port from an old infrastructure diagram.
