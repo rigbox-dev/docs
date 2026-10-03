@@ -1,0 +1,10 @@
+---
+title: "Upload a release blob"
+openapi: "/openapi/app-releases-api.json PUT /api/v1/workspaces/{id}/app-releases/blobs/{digest}"
+---
+
+Upload raw file contents for the source digest referenced by an app release. A `201` response means the blob was stored; `200` means it was already present.
+
+An inactive workspace or a workspace that is not ready returns `409`. Start the workspace explicitly, wait until it is ready, then retry.
+
+See [app release workflows](/deploy/overview) for preparation, activation, and recovery.

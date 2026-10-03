@@ -1,0 +1,10 @@
+---
+title: "Delete app release history"
+openapi: "/openapi/app-releases-api.json DELETE /api/v1/workspaces/{id}/app-releases/{release_id}"
+---
+
+Delete non-current release history in a running workspace. A `202` response means the record was deleted and artifact cleanup is pending. Running apps, persistent data, and shared caches are preserved.
+
+An inactive workspace returns `409` before removing the record or queuing cleanup. Start the workspace explicitly, wait until it is ready, then retry. A current, referenced, or busy release also returns `409`. Deployment tokens cannot delete releases.
+
+See [app release workflows](/deploy/overview) for preparation, activation, and recovery.

@@ -1,0 +1,10 @@
+---
+title: "Check missing release blobs"
+openapi: "/openapi/app-releases-api.json POST /api/v1/workspaces/{id}/app-releases/blobs/missing"
+---
+
+Check which source-file digests are missing before uploading an app release. The release references each file by its path and SHA-256 digest; its contents are uploaded separately.
+
+An inactive workspace or a workspace that is not ready returns `409`. Start the workspace explicitly, wait until it is ready, then retry.
+
+See [app release workflows](/deploy/overview) for preparation, activation, and recovery.

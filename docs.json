@@ -324,7 +324,16 @@
                   "api-reference/app-releases/create",
                   "api-reference/app-releases/get",
                   "api-reference/app-releases/activate",
-                  "api-reference/app-releases/logs"
+                  "api-reference/app-releases/delete",
+                  "api-reference/app-releases/logs",
+                  "api-reference/app-releases/missing-blobs",
+                  "api-reference/app-releases/upload-blob"
+                ]
+              },
+              {
+                "group": "GitHub deployments",
+                "pages": [
+                  "api-reference/github-app/retry-project"
                 ]
               },
               {

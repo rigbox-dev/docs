@@ -62,5 +62,167 @@
       "sha256": "655cfb7aa14bd413de4c898b658ee8caf13c12c493a82e880368844f31ee3c77"
     },
     "scope": "Only the exact exported app-release list operation and required component closure are refreshed in the existing split. The master snapshot, existing path sets and unrelated operations/components remain unchanged. This candidate snapshot does not establish deployed behavior."
+  },
+  "candidate_app_release_actions_refresh": {
+    "source": {
+      "kind": "offline_gateway_public_openapi",
+      "server_revision": "99a803615fd1911de40ab84dd14dafda28c4fa3a",
+      "server_working_tree_dirty": false,
+      "export_command": "/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi",
+      "sha256": "7146d2a8d99dfdfaa2eb595b81a93c93bdb02e175fff8a7a02f00f84ba8c133d",
+      "bytes": 454070,
+      "path_count": 151,
+      "receipt": "/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-openapi-99a80361-0j_ty68e/receipt.json",
+      "receipt_sha256": "4de3f7fb90225a8670a858d088a29c2a4dea65cf9859b3afc0c3207e2197d7bb",
+      "unchanged_server_source_hash_count": 918
+    },
+    "selected_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/workspaces/{id}/app-releases",
+        "sha256": "72515c05bc9282ad7b1fbce41a7ef7251a589bce6f1d675a9e8c6236ad5dda7c"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/workspaces/{id}/app-releases/blobs/missing",
+        "sha256": "8fd4c8f62fd659d3080c05ffdfddc6393f900f1bd4743ff214d22a275c9abc68"
+      },
+      {
+        "method": "PUT",
+        "path": "/api/v1/workspaces/{id}/app-releases/blobs/{digest}",
+        "sha256": "0174c737cd1b6533de6c9f84547d7de35c2757db36ba213997f4bb7ab8522b36"
+      },
+      {
+        "method": "DELETE",
+        "path": "/api/v1/workspaces/{id}/app-releases/{release_id}",
+        "sha256": "8a6156e3e0aa0cc676eb0bad038b387e9eb81c130f6c6fcaa83d692dfc51565b"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/workspaces/{id}/app-releases/{release_id}/activate",
+        "sha256": "d8c9541fb0b9f72ad8717bd2021f7e2d314f8ce0d5a97f1596207522e0d66930"
+      },
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/github/app/projects/{id}/retry",
+        "sha256": "a0b8805b5c6342b10c1127bd221c7bc48758c1c317cfb3c2f0ae3e430841d113"
+      }
+    ],
+    "required_components": [
+      {
+        "section": "schemas",
+        "name": "ApiErrorBody",
+        "sha256": "c1fe9b36ac578ee21bfbb4284fe5754e964cf72e990642167bbfed4690845c3c"
+      },
+      {
+        "section": "schemas",
+        "name": "ApiErrorDetail",
+        "sha256": "13fb3db88a0223c895b7678557b8e4979569906e6b9e6d24b46eb1457bc151fd"
+      },
+      {
+        "section": "schemas",
+        "name": "AppRelease",
+        "sha256": "343be197c87a8214d9602ce5f7f580cdfc4cac61603807ba820513deb6fb55fe"
+      },
+      {
+        "section": "schemas",
+        "name": "BlobResponse",
+        "sha256": "d90087a58c7517f2217e15b918531cd566b1cb44717d8a3021a1aec407bd7b7a"
+      },
+      {
+        "section": "schemas",
+        "name": "CreateAppRelease",
+        "sha256": "dc4ede30fa562a80fbeb13faa3fd3cc6e7e5260e2bba90ad2b0f98d7c5201090"
+      },
+      {
+        "section": "schemas",
+        "name": "DeleteAppReleaseResponse",
+        "sha256": "70e140e004e094d7c3eea523a2168c7c69b9fe481bfa1db19dcbad48046d1515"
+      },
+      {
+        "section": "schemas",
+        "name": "GeneratedCredential",
+        "sha256": "4f53183d86493b5618ad79eee0779815da684e429fea227bcb7566251362c812"
+      },
+      {
+        "section": "schemas",
+        "name": "MissingBlobsRequest",
+        "sha256": "ede048ff516f9ca683072de9d4a891aa97d2af41ea720eda3f17f9ebae0e26c0"
+      },
+      {
+        "section": "schemas",
+        "name": "MissingBlobsResponse",
+        "sha256": "6bb753927c74a50b7f06d16926c54401e333f32b2f44c04985c204f5a7b42c2a"
+      },
+      {
+        "section": "schemas",
+        "name": "ReleaseApp",
+        "sha256": "24dbaeb116653ebc44f57f98cf349f6d8d231e863520aa503b14cbd0002e8fcd"
+      },
+      {
+        "section": "schemas",
+        "name": "ReleaseResponse",
+        "sha256": "567027fc1c92ddfdc57436d95f503d791189e880b91c264a01ffc343856a9726"
+      },
+      {
+        "section": "schemas",
+        "name": "ReleaseVolume",
+        "sha256": "4d3c9c6080791d03cc1c0ebda39ea829817aa6923eada19fc46a2054643c8e38"
+      },
+      {
+        "section": "schemas",
+        "name": "ResourceLimits",
+        "sha256": "2b42352ca7794abec5bfa8225569da4469249407234a32d2ce17e7fd724bca6b"
+      },
+      {
+        "section": "schemas",
+        "name": "SourceFile",
+        "sha256": "a732715160f656ab03123c94d67d36cfa35a668b7567fa84c389976bdb4d6e18"
+      },
+      {
+        "section": "securitySchemes",
+        "name": "bearer",
+        "sha256": "861039d72a632473dd55422fa4dd36197745a1a12ca90c4adc50e1278308f2e0"
+      }
+    ],
+    "outputs": [
+      {
+        "path": "openapi/app-releases-api.json",
+        "path_count": 6,
+        "operation_count": 8,
+        "sha256": "6666d37b5cb69404dea23aa3e89b2406023cbee20bb960fc33ec2aba7ea644fa"
+      },
+      {
+        "path": "openapi/github-app-api.json",
+        "path_count": 1,
+        "operation_count": 1,
+        "sha256": "ca7c4cbceb80ee09f3fac78a6971d6db4e2b78bd72aebb460e499650ab84066e"
+      }
+    ],
+    "existing_required_component_refresh": [
+      "schemas/SourceFile"
+    ],
+    "required_component_refresh_reason": "The preserved production split used content_base64; actual085 and99 both require digest and separate blob upload. This is an older split-to-current closure repair, not a new85-to99 schema change.",
+    "master_preserved": {
+      "path": "openapi/rigbox-api.json",
+      "path_count": 117,
+      "sha256": "655cfb7aa14bd413de4c898b658ee8caf13c12c493a82e880368844f31ee3c77"
+    },
+    "semantic_source_delta": {
+      "previous_server_revision": "085c17a40993285c9fa404e8db09c51e5974fea3",
+      "same_full_source_path_count": 151,
+      "added_operation": "DELETE /api/v1/workspaces/{id}/app-releases/{release_id}",
+      "added_component": "schemas/DeleteAppReleaseResponse",
+      "changed_existing_operations": [
+        "POST /api/v1/workspaces/{id}/app-releases",
+        "POST /api/v1/workspaces/{id}/app-releases/{release_id}/activate",
+        "POST /api/v1/workspaces/{id}/app-releases/blobs/missing",
+        "PUT /api/v1/workspaces/{id}/app-releases/blobs/{digest}",
+        "POST /api/v1/auth/github/app/projects/{id}/retry"
+      ],
+      "existing_operation_changes": "409 response annotations only",
+      "tunnel_operations_semantically_unchanged": true
+    },
+    "scope": "Exact selected exported operations and their transitive component closure. Existing unrelated split operations/components and the 117-path production master remain unchanged. The five updated 409 outcomes and release deletion are documented; this compiled candidate export does not establish deployment or capacity."
   }
 }

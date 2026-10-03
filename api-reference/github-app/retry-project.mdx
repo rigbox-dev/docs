@@ -1,0 +1,8 @@
+---
+title: "Retry a GitHub project deployment"
+openapi: "/openapi/github-app-api.json POST /api/v1/auth/github/app/projects/{id}/retry"
+---
+
+Retry the connected GitHub project deployment. An inactive workspace or a workspace that is not ready returns `409`. Start the workspace explicitly, wait until it is ready, then retry.
+
+See [GitHub deployments](/guides/github) for connection setup and deployment behavior.

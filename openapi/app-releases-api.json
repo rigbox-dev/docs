@@ -103,6 +103,135 @@
                 }
               }
             }
+          },
+          "409": {
+            "description": "Workspace is inactive or not ready, or another deployment owns an app in the release. When a GitHub connection owns it, `details` has `reason: github_connection`, the refused `apps`, and the `connection` (`id`, `repository`, `branch`, `mode`)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workspaces/{id}/app-releases/blobs/missing": {
+      "post": {
+        "tags": [
+          "App releases"
+        ],
+        "operationId": "missing_blobs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MissingBlobsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Digests the store does not hold",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MissingBlobsResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Workspace is inactive or not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
+      }
+    },
+    "/api/v1/workspaces/{id}/app-releases/blobs/{digest}": {
+      "put": {
+        "tags": [
+          "App releases"
+        ],
+        "operationId": "upload_blob",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "digest",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Raw file contents",
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Blob already present",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlobResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "Blob stored",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BlobResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Workspace is inactive or not ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
+                }
+              }
+            }
           }
         },
         "security": [
@@ -153,6 +282,62 @@
             "bearer": []
           }
         ]
+      },
+      "delete": {
+        "tags": [
+          "App releases"
+        ],
+        "description": "Delete non-current release history in a running workspace and queue unreferenced artifacts for durable cleanup. Inactive requests are rejected before record removal or cleanup queue changes; start the workspace explicitly and retry. Accepted deletions return 202 with artifact cleanup pending. Running apps, persistent data and shared caches are preserved. Deployment tokens cannot delete releases.",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Workspace ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "release_id",
+            "in": "path",
+            "description": "App release ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Record deleted; artifact cleanup pending",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteAppReleaseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid release ID"
+          },
+          "403": {
+            "description": "Deletion not authorized"
+          },
+          "404": {
+            "description": "Release not found"
+          },
+          "409": {
+            "description": "Workspace is not running, or release is current, referenced or busy"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ]
       }
     },
     "/api/v1/workspaces/{id}/app-releases/{release_id}/activate": {
@@ -186,6 +371,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ReleaseResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Workspace is inactive or not ready, or the release cannot be activated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiErrorBody"
                 }
               }
             }
@@ -611,12 +806,13 @@
       },
       "SourceFile": {
         "type": "object",
+        "description": "One file in a release, named by where it goes and by what it contains.\n\nThe contents are uploaded separately as a blob and referenced here by their\nSHA-256. That is what removes the total size limit - no single request\ncarries the whole source - and what makes an unchanged file free to\nredeploy, since the server already holds that digest.",
         "required": [
           "path",
-          "content_base64"
+          "digest"
         ],
         "properties": {
-          "content_base64": {
+          "digest": {
             "type": "string"
           },
           "executable": {
@@ -630,7 +826,7 @@
       },
       "Page_AppRelease": {
         "type": "object",
-        "description": "Paginated response envelope. `next_cursor: None` \u21d2 last page.",
+        "description": "Paginated response envelope. `next_cursor: None` ⇒ last page.",
         "required": [
           "items"
         ],
@@ -716,6 +912,115 @@
               "string",
               "null"
             ]
+          }
+        }
+      },
+      "ApiErrorBody": {
+        "type": "object",
+        "description": "JSON body returned for all errors.",
+        "required": [
+          "error"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ApiErrorDetail"
+          }
+        }
+      },
+      "ApiErrorDetail": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "details": {},
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "BlobResponse": {
+        "type": "object",
+        "required": [
+          "digest",
+          "size_bytes",
+          "stored"
+        ],
+        "properties": {
+          "digest": {
+            "type": "string"
+          },
+          "size_bytes": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0
+          },
+          "stored": {
+            "type": "boolean",
+            "description": "False when the store already held this content, so the upload changed\nnothing. Worth reporting: it is the signal that deduplication worked."
+          }
+        }
+      },
+      "DeleteAppReleaseResponse": {
+        "type": "object",
+        "required": [
+          "workspace_id",
+          "release_id",
+          "record_deleted",
+          "artifact_cleanup",
+          "cleanup_ids"
+        ],
+        "properties": {
+          "artifact_cleanup": {
+            "type": "string"
+          },
+          "cleanup_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "record_deleted": {
+            "type": "boolean"
+          },
+          "release_id": {
+            "type": "string"
+          },
+          "workspace_id": {
+            "type": "string"
+          }
+        }
+      },
+      "MissingBlobsRequest": {
+        "type": "object",
+        "required": [
+          "digests"
+        ],
+        "properties": {
+          "digests": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "MissingBlobsResponse": {
+        "type": "object",
+        "required": [
+          "missing"
+        ],
+        "properties": {
+          "missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
           }
         }
       }

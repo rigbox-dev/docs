@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean local `085c17a40993285c9fa404e8db09c51e5974fea3`, prepared on the private PR 501 branch.
+- Server API export: clean local `99a803615fd1911de40ab84dd14dafda28c4fa3a`, prepared on the private PR 501 branch.
 - CLI reference: clean `2bc0c1cddb388ad59d0a9a2ab8349a29a35436ab`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -64,7 +64,7 @@ Offline generator, source comparison, navigation, documentation and all 297
 example-parser checks passed for this refresh. The parser performed no command
 operations or credential exchange. These checks do not establish backend
 acceptance or capacity; no Mintlify download or publication occurred. The API
-receipt now binds the actual `085c17a4` gateway export below.
+receipt now binds the actual `99a80361` gateway export below.
 Historical export proofs remain at
 `/tmp/rigbox-cli-a2fed697-command-surface-receipt.json` (SHA-256
 `7409efd09aa2613b20780f09f3299b7a7b26fa984dcea262183813567a7fe50f`),
@@ -73,6 +73,46 @@ Historical export proofs remain at
 and `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
 
 ### Current API source binding — 2026-10-03 UTC
+
+The actual locked, offline Rust 1.93.1 gateway export comes from clean local
+`99a803615fd1911de40ab84dd14dafda28c4fa3a`, after the owner/viewer lookup change
+and the latest main integration. Its command remains
+`/Users/jonathanjames/.rustup/toolchains/1.93.1-aarch64-apple-darwin/bin/cargo run --locked --offline -p rig-gateway -- --print-openapi`.
+The raw output contains 151 paths and 454,070 bytes, SHA-256
+`7146d2a8d99dfdfaa2eb595b81a93c93bdb02e175fff8a7a02f00f84ba8c133d`.
+All 918 recorded server-source hashes remained unchanged across compilation and
+export. Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-openapi-99a80361-0j_ty68e/receipt.json`
+has SHA-256 `4de3f7fb90225a8670a858d088a29c2a4dea65cf9859b3afc0c3207e2197d7bb`.
+This compiled schema export does not establish deployment or capacity.
+
+The full source comparison with actual `085c17a4` keeps the same 151 paths.
+It adds DELETE on the existing app-release detail path and its
+`DeleteAppReleaseResponse` schema. Five existing operations update their
+annotated `409` responses: release preparation, activation, missing-blob checks,
+blob upload, and GitHub project retry. No other existing operation or component
+changes in that full source comparison. All six selected operation objects and
+their required component closure are copied from the actual new export.
+
+The app-release split grows from four to six paths and from five to eight
+operations; a separate one-path GitHub split documents project retry. Four native
+API pages and their navigation entries expose these operations. The required
+`SourceFile` schema also changes from the older production split's embedded
+`content_base64` to the actual exported digest and separate blob upload. That
+schema repair reflects an older split-to-current difference, not an additional
+`085c17a4` to `99a80361` source change. Exact operation, component, output and
+source digests are in `deployment-api-coverage.json` under
+`candidate_app_release_actions_refresh`; its historical `085c17a4` pagination
+receipt remains intact.
+
+The 117-path production master, unrelated existing split operations/components,
+all CLI surfaces and 157 generated CLI pages remain unchanged. The five tunnel
+operation digests and `openapi/tunnels-api.json` remain unchanged;
+`tunnels-api-source.json` binds them to the actual new export. Offline generation,
+source comparison, navigation, documentation and all 297 existing CLI
+example-parser checks qualify the documentation refresh only. Historical API,
+capacity, Safari and incident evidence below remains retained.
+
+### Historical API source binding — 085c17a4
 
 The actual locked, offline Rust 1.93.1 gateway export comes from clean local
 `085c17a40993285c9fa404e8db09c51e5974fea3`, after integrating main `3c9c0237`
@@ -231,7 +271,63 @@ The fixture catalog/ACL checks use the isolated service role; actual production
 `rig_user` ownership, grants and trusted function-resolution namespace remain a
 deployment gate.
 
-### Current local candidate — latest main integrated; hosted capacity failed
+### Current local candidate — latest main integrated; hosted capacity pending
+
+The clean local candidate is `99a803615fd1911de40ab84dd14dafda28c4fa3a`.
+It includes the deployment-env compatibility fix from `085c17a4`, the owner/viewer
+lookup change committed as `5c46e3ca`, and the latest main integration. Existing
+admission limits, healthy primary checkout, fresh final database authority and
+acknowledged COMMIT remain in place. The latest API also rejects inactive release
+and GitHub retry actions with a clear prerequisite response; an explicitly
+accepted release deletion reports artifact cleanup as pending.
+
+At exact `99a80361`, locked, offline Rust 1.93.1 all-target checks, strict
+all-target Clippy and ordinary tests passed for six packages. The nine actual
+successful test summaries contain 971 passed, zero failed and 258 ignored.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-profile-integration-52-8bsq4v54/native-merged-owner-case-99-qct_1mz_/receipt.json`
+has SHA-256 `c419e2187eabc3c98b156e8f93cc2e729ac09958b1286de2c717df24506b6a19`.
+Its 918 recorded server-source hashes stayed unchanged. The ignored PostgreSQL
+and capacity selectors are excluded from those ordinary-test counts.
+
+The exact `99a80361` UI passed 11 deployment-behavior tests and an actual npm
+production build with all 1,283 recorded UI source hashes unchanged. Qualification
+`/tmp/rigbox-ui-main-99a80361-zhymmudr/qualification.json` has SHA-256
+`18035a9ae28eaea3754d37723c2b2422ffb5f78cbb8c748c801c5604f2fb4010`.
+These checks do not replace the retained native Safari evidence or verify a new
+deployment.
+
+The owner/viewer lookup change separately passed eight actual owned PostgreSQL
+17.7 tests: three differential cases against the frozen `085c17a4` SQL oracle
+and five existing lookup tests. Receipt
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-profile-integration-52-8bsq4v54/native-retained-owner-case-v2-zfazks_g/receipt.json`
+has SHA-256 `e5fcc05caecaa52e5f46d1baed4333d521ca2ff333be3b2284466fbb36a7a16b`.
+The durable owned database was stopped and removed. That run used the `085c17a4`
+parent plus four candidate postimages, which remained identical at `5c46e3ca`
+and `99a80361`; its 909 source hashes stayed unchanged during the run. It is
+separate from an exact `99a80361` PostgreSQL CI or capacity qualification.
+
+[Full hosted CI 37155989562](https://github.com/jona62/rig-mvp/actions/runs/37155989562)
+is pending for the current candidate. Duplicate run 37155974786 was confirmed
+cancelled. None of the three mandatory capacity gates is qualified as passing
+for this candidate. The last qualified `085c17a4` run failed all three gates;
+its offer, response, stream-survival and polling counts remain below.
+
+Private `ca4c6ca3` preparation and `69c75086` transaction observers remain excluded
+from shipping and merge scope. Their feature-on, explicitly CPU-constrained
+Linux PostgreSQL 15.19 measurements guide diagnosis only. In the transaction
+run, all 12 observer tests passed and observer drain/phase validity passed, while
+the unchanged original capacity assertion failed. Its matched transaction
+cohorts describe inner acknowledged-COMMIT completion, not an eventual HTTP
+result; preparation and transaction populations are not linked by request.
+Qualified receipt
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-transaction-profile-69c75086-3nd10uxu/qualified-receipt.json`
+has SHA-256 `c001b33100970eb4f486188e27ffb31f6771edbf38b1581de30f73d333528a87`.
+These diagnostic results establish no capacity gain for the shipping lookup
+change. There has been no production deployment, signed public CLI release,
+documentation publication or example publication for this candidate. Existing
+release prerequisites and outstanding runtime/provider checks remain in force.
+
+### Historical local candidate — 085c17a4; hosted capacity failed
 
 The clean local candidate is `085c17a40993285c9fa404e8db09c51e5974fea3`.
 Merge `a3f61c5256bd40eb2c76181ad23c3b334903ec9d` integrates `da939265`
