@@ -6,7 +6,7 @@ approve publication of these new pages.
 
 ## Reviewed sources
 
-- Server API export: clean `f85f8f52375c0f2cd17f5e34c8355c3a91464dbf`, private draft PR 501.
+- Server API export: clean `be1859b59f6ac52b12ef6c599c5347d4f56f3ae0`, private draft PR 501.
 - CLI reference: clean `5a7900191c11ce7205e89a958b52a6561d7eb33d`, private draft PR 206,
   prepared version 0.13.0. The earlier Linux manual CI run 37085587564 passed
   at `c17456f5ca0bd285faf193959c9c8f7ad25072f0`; it does not verify this candidate.
@@ -44,7 +44,7 @@ example-parser checks passed for this refresh. These checks perform no command
 operations, credential exchange, Cargo build or Mintlify download. The changes
 remain held from public publication. The checks establish neither positive CLI
 WSS nor backend acceptance or capacity.
-The API source receipt now binds the actual `f85f8f52` gateway export described
+The API source receipt now binds the actual `be1859b5` gateway export described
 below; a later backend revision or digest alone cannot rebind its specification. Historical
 `ae37691` bytes are preserved separately in
 `/tmp/rigbox-cli-ae37691-docs-command-surface-before-5a790019.json`.
@@ -53,12 +53,12 @@ below; a later backend revision or digest alone cannot rebind its specification.
 
 The locked native Rust 1.93.1 gateway was compiled and executed with
 `cargo run --locked --offline -p rig-gateway -- --print-openapi` on clean server
-`f85f8f52375c0f2cd17f5e34c8355c3a91464dbf`. Its actual stdout contains
+`be1859b59f6ac52b12ef6c599c5347d4f56f3ae0`. Its actual stdout contains
 446,741 bytes, SHA-256
 `30f6f3a8fe8449b38cfbdcfa429b6d17c934a81075480618bef4c2b5b386d728`.
 Tracked source hashes, HEAD and clean status were unchanged across the export.
-The frozen native export receipt is `/tmp/rigbox-pinned-f85-openapi-export.json`,
-SHA-256 `74528b5738aa4ed218c65af973497501e61836f27914727462766f77ee920ded`.
+The frozen native export receipt is `/tmp/rigbox-pinned-be185-openapi-export.json`,
+SHA-256 `a9034e5aaefc8deb0059a9baf10ee2afffb3ed2edc4d020df423158c65de59ad`.
 Its bytes equal the historical `52c2c1d4` export. This used isolated reduced-symbol
 output; it is not a hosted or runtime proof.
 
@@ -107,17 +107,46 @@ occurs.
 
 ### Current implementation and profiling — 2026-10-03 UTC
 
-Current private server `f85f8f52` includes the reviewed acquire-before-accept
+Current private server `be1859b5` retains the reviewed acquire-before-accept
 socket fix, after integrating main `ed576371` with pinned SSH host checks and
 unchanged tunnel deployment lanes. All 53 ordinary gateway tunnel tests and
-strict all-target gateway/runtime Clippy passed locally. The accepted-connection
+strict all-target gateway/runtime Clippy passed locally for its `f85f8f52` parent.
+The accepted-connection
 64-slot cap, parser bounds and deadlines are unchanged; kernel queue waiting
 precedes the eight-second accepted-connection timer. The relay caller budget
 bounds waiting but does not establish immediate backend cancellation.
-[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37114765244)
+[Current full hosted CI](https://github.com/jona62/rig-mvp/actions/runs/37116252559)
 is running on this exact branch head. Test-only soak reporting retains the
 caught failure stage and completed or partial elapsed time. This does not identify
 the earliest background error or relax validation; no new hosted soak pass is claimed.
+
+The test-only `be1859b5` fix adapts the canonical admission migration to strictly
+generated account-deletion fixture schemas. Production SQL is unchanged; every
+migration is retained, with only the adapted migration checksum recomputed.
+Owned native PostgreSQL 17.7 passed all 13 data-store deletion tests, ten
+worker/route tests and six ordinary schema-safety guards. Package checks and
+strict all-target data-store/auth Clippy passed. The commit/source proof is
+`/tmp/rigbox-account-fixture-fix-commit-proof.json`, SHA-256
+`5541fc9c1f7a5a4eb88010cb0503b7c5cd17b805eaa766d9dfd2e6bf2d99d6a6`.
+The owned cluster was stopped and removed. This does not establish Linux success.
+
+[Completed normal CI at f85f8f52](https://github.com/jona62/rig-mvp/actions/runs/37114765244)
+passed all 41 lifecycle/revocation, six BEGIN, four COMMIT/drop, one classifier,
+five identity and 19 gateway primary tests. The account-deletion suite failed
+all 13 tests while applying the admission function: its isolated schemas had no
+`public.tunnels` row type. That is the reproduced failure addressed above.
+All three release capacity gates still failed. The synthetic gate issued 5,440
+requests, with 5,337 successful responses and 103 503s, zero transport errors,
+and all 250 ordinary queries successful with an 8.149 ms maximum. The two
+watcher fixtures started 507 and 509 of 512 streams; startup control 503s mapped
+to five and three content 404s. Simultaneous-connect measurement had 132 control
+503s and ended with 243 active local streams. Preconnected measurement had all
+64,920 control calls successful and no carrier/local early closes, but its
+startup still failed. All lease renewals and ordinary queries succeeded and
+teardown was clean. Separate normal jobs passed. Its clean Linux API export
+matches the same 446,741 bytes. The qualified receipt is
+`/tmp/rigbox-ci-f85-qualified-receipt.json`, SHA-256
+`6cbeb24bba690317be2982f9bc823ee49107d707d9ecfc5e02b960d83cebdd1f`.
 
 [Historical normal CI at12c4871c](https://github.com/jona62/rig-mvp/actions/runs/37113473051)
 completed with failure. Its actual merge checkout `f3e4d6dc` has the same tree
