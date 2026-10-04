@@ -94,9 +94,17 @@ These results verify the deployment and existing live suite, not tunnel capacity
 or a new cybersecurity audit.
 
 [Main CI 37162392234](https://github.com/jona62/rig-mvp/actions/runs/37162392234)
-remains underway at exact `68a615a1` at this snapshot. Rust workspace checks and
-strict Clippy passed; workspace tests and the remaining PostgreSQL functional
-suites are still being collected separately from nonblocking load reports.
+completed all required functional checks at exact `68a615a1`. The full Rust job
+passed workspace checks, strict Clippy and 1,753 tests with zero failures and
+266 ignored tests across 26 emitted summaries. All 25 required PostgreSQL
+functional steps completed successfully, including tunnel lifecycle, gateway
+and relay transactions, revocation, disabled-owner refusal and workspace cleanup.
+The functional-completion snapshot at
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-68a615a1-kca0v6pb/functional-completion-snapshot.json`
+has SHA-256 `6061aa6df2ef1578ca60d34f46dcb2471cb5b9a90c1e1733591601fb0c869acc`.
+The overall run and database job remain underway for nonblocking load reports
+and teardown. PostgreSQL case counts and capacity measurements await the terminal
+raw log; no overall CI success or capacity pass is claimed from this snapshot.
 Redundant premerge PR CI 37162325538 at `49877cd4` was confirmed cancelled.
 
 ### Post-merge load reports — 4ad9695a
