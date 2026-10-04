@@ -78,10 +78,26 @@ The reviewed and squash-merged trees match; merge receipt
 `ac20e7de22470662dbfcb1d25abb6be830512a9203ef2066eaa98ee8a1081509`.
 
 [Repair deployment 37162392040](https://github.com/jona62/rig-mvp/actions/runs/37162392040)
-and [main CI 37162392234](https://github.com/jona62/rig-mvp/actions/runs/37162392234)
-are underway at exact `68a615a1` at this snapshot. Redundant premerge PR CI
-37162325538 at `49877cd4` was confirmed cancelled. No successful gateway rollout
-or public tunnel activation is inferred here.
+completed successfully at exact `68a615a1`: 17 jobs passed, none failed and the
+single-node rolling job was skipped as expected. Compute canary and gateway
+health checks passed, including migration-bundle verification and gateway
+environment validation. The catch-up deployment used the last successful
+deployment as its baseline and deployed both gateway and compute binaries.
+Live pytest selected 134 tests: 125 passed, nine skipped and seven warnings in
+187.92 seconds. Anonymous verified HTTPS checks returned HTTP `200`; the served
+151-path OpenAPI schema is semantically identical to the actual source export,
+including all five tunnel operations. The content domain remains absent, so
+tunnel activation is disabled; the signed public CLI release remains unpublished.
+Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-deploy-68a615a1-klw5n4_9/terminal-qualification.json`
+has SHA-256 `532eef9f66d86cd8d65cb7856527849f44203a58708a407297fb45ee501d3460`.
+These results verify the deployment and existing live suite, not tunnel capacity
+or a new cybersecurity audit.
+
+[Main CI 37162392234](https://github.com/jona62/rig-mvp/actions/runs/37162392234)
+remains underway at exact `68a615a1` at this snapshot. Rust workspace checks and
+strict Clippy passed; workspace tests and the remaining PostgreSQL functional
+suites are still being collected separately from nonblocking load reports.
+Redundant premerge PR CI 37162325538 at `49877cd4` was confirmed cancelled.
 
 ### Post-merge load reports — 4ad9695a
 
@@ -106,8 +122,9 @@ production throughput or an isolated benefit from the SQL optimization.
 
 The raw and preconnected relay admission-permit wait means were 647.320 and
 637.759 ms; their send-header means were 40.965 and 40.674 ms. These are aggregates
-over completion windows, not matched request cohorts. The 12 refused responses
-matched 12 send-header refusals and 12 flow-control error terminations. These
+over completion windows, not matched request cohorts. The counters recorded 12
+refused responses, 12 send-header refusals and 12 flow-control error terminations;
+their equality does not establish a per-request match. These
 reports remain performance follow-up rather than merge or rollout blockers.
 Receipt `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-4ad9695a-o_xi7hby/terminal-qualification.json`
 has SHA-256 `d36a9338fa206bc575f2e8188cddc316953252582e90686bafa3617b4c33ccb0`.
