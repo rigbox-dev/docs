@@ -102,9 +102,16 @@ and relay transactions, revocation, disabled-owner refusal and workspace cleanup
 The functional-completion snapshot at
 `/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-68a615a1-kca0v6pb/functional-completion-snapshot.json`
 has SHA-256 `6061aa6df2ef1578ca60d34f46dcb2471cb5b9a90c1e1733591601fb0c869acc`.
-The overall run and database job remain underway for nonblocking load reports
-and teardown. PostgreSQL case counts and capacity measurements await the terminal
-raw log; no overall CI success or capacity pass is claimed from this snapshot.
+The run subsequently finished successfully. Its completed database log records
+251 passing ignored functional cases. All three nonblocking release load
+assertions failed: synthetic traffic completed 4,794 controls (4,690 valid HTTP
+`200` and 104 HTTP `503`); raw and preconnected traffic kept all 512 streams alive
+but missed both polling floors. Their valid HTTP `200` counts were 39,545
+(37,188 admission and 2,357 state) and 40,331 (37,933 admission and 2,398 state).
+No client transport errors occurred in these three reports. They do not establish
+production capacity. The terminal receipt at
+`/var/folders/j9/s32l889s16b4hz_8cwxhbgmc0000gn/T/rigbox-ci-main-68a615a1-kca0v6pb/terminal-qualification.json`
+has SHA-256 `6c64a89a80a756815623d912d2f92f4f7388f98b8c475e1db5895488937d2eca`.
 Redundant premerge PR CI 37162325538 at `49877cd4` was confirmed cancelled.
 
 ### Post-merge load reports — 4ad9695a
