@@ -383,7 +383,6 @@
                   "api-reference/ai/get-usage",
                   "api-reference/ai/get-defaults",
                   "api-reference/ai/update-defaults",
-                  "api-reference/ai/update-mode",
                   "api-reference/ai/get-workspace-ai-config",
                   "api-reference/ai/update-workspace-ai-config"
                 ]
