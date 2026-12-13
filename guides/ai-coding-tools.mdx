@@ -13,9 +13,9 @@ Start the target workspace first and verify its identity with `rig workspace ls`
 
 ## How It Works
 
-Managed workspaces expose `OPENROUTER_BASE_URL` and `OPENROUTER_API_KEY` to every login shell. The bridge-local proxy at `172.16.0.1:9090` fronts OpenRouter, which in turn routes to the appropriate upstream provider for whatever model you ask for. Your credits cover the usage; provider API keys stay outside the VM.
+Managed workspaces export `RIGBOX_AI_PROXY_URL` and `RIGBOX_AI_MODE` to every login shell. The bridge-local proxy at `172.16.0.1:9090` fronts OpenRouter, which in turn routes to the appropriate upstream provider for whatever model you ask for. Your credits cover the usage; provider API keys stay outside the VM.
 
-The built-in coding agents — `claude`, `codex`, `opencode`, `kilocode`, `junie`, and `pi` — each come with a small `/etc/profile.d/` script that hands those settings to the agent in the form it expects: Anthropic variables for Claude Code, OpenAI variables for Codex, the Kilo and Junie provider variables for Kilo Code and Junie, while OpenCode and Pi read the OpenRouter variables directly. Install the agent and start it; there is nothing else to configure. Claude Code's script steps aside when you use your own Claude login or key.
+The built-in coding agents — `claude`, `codex`, `opencode`, `kilocode`, `junie`, and `pi` — each come with a small `/etc/profile.d/` script. In managed mode, the scripts for Claude Code, OpenCode, Kilo Code and Junie point the agent at the proxy: Anthropic variables for Claude Code, a managed provider config for the other three. Install one of those and start it. Codex and Pi read OpenAI or OpenRouter variables, which a managed login shell doesn't set: run `eval "$(rig proxy on)"` before starting Codex, and give Pi an OpenRouter key of your own. Claude Code's script steps aside when you use your own Claude login or key.
 
 ```mermaid
 flowchart LR
@@ -76,7 +76,7 @@ pip install aider-chat
 
 </CodeGroup>
 
-Managed workspaces export `OPENROUTER_BASE_URL` and `OPENROUTER_API_KEY` at login, so most OpenRouter-aware tools just work. For OpenAI-compatible tools that read `OPENAI_BASE_URL` and `OPENAI_API_KEY` instead, run `eval "$(rig proxy on)"` to set them for your current shell. Anthropic clients take the proxy root, `http://172.16.0.1:9090`, as their base URL; see [base URLs](/guides/managed-proxy#base-urls-for-clients).
+Managed workspaces export `RIGBOX_AI_PROXY_URL` at login, not provider variables. For OpenAI-compatible tools that read `OPENAI_BASE_URL` and `OPENAI_API_KEY`, run `eval "$(rig proxy on)"` to set them for your current shell. Anthropic clients take the proxy root, `http://172.16.0.1:9090`, as their base URL; see [base URLs](/guides/managed-proxy#base-urls-for-clients).
 
 ### Start coding
 
@@ -152,7 +152,7 @@ Claude Code uses Claude Sonnet by default. To use Opus, pass `--model claude-opu
 
 ### Codex CLI
 
-`rig recipe app install --ref codex` configures the agent to send OpenAI-shape requests to OpenRouter, picking up `OPENAI_BASE_URL` / `OPENAI_API_KEY` from the routing shim:
+`rig recipe app install --ref codex` adds a routing shim that sets `OPENAI_BASE_URL` / `OPENAI_API_KEY` from `OPENROUTER_*`, which a managed login shell doesn't set. In managed mode, run `eval "$(rig proxy on)"` first:
 
 ```bash
 codex "add error handling to the API routes in src/routes/"
@@ -160,7 +160,7 @@ codex "add error handling to the API routes in src/routes/"
 
 ### OpenCode
 
-OpenCode reads `OPENROUTER_API_KEY` natively, so the catalog install only needs to drop the binary in place:
+OpenCode's catalog install adds a `profile.d` script that, in managed mode, points it at the proxy through `OPENCODE_CONFIG`, unless you have a provider of your own:
 
 ```bash
 opencode
@@ -168,7 +168,7 @@ opencode
 
 ### Kilo Code
 
-`rig recipe app install --ref kilocode` writes a shim that maps `OPENROUTER_*` to the `KILO_*` environment variables the agent expects:
+`rig recipe app install --ref kilocode` writes a shim that, in managed mode, sets `KILO_CONFIG` to Rigbox's managed provider, unless you have a provider of your own:
 
 ```bash
 kilocode
@@ -176,7 +176,7 @@ kilocode
 
 ### Junie
 
-`rig recipe app install --ref junie` installs JetBrains' Junie CLI and a shim that copies `OPENROUTER_API_KEY` to `JUNIE_OPENROUTER_API_KEY`, which Junie reads first. Its install downloads a larger bundle, so it takes longer than the others.
+`rig recipe app install --ref junie` installs JetBrains' Junie CLI and a shim that, in managed mode, selects Rigbox's managed model profile (`JUNIE_MODEL=custom:rigbox`), unless you have Junie auth of your own. Its install downloads a larger bundle, so it takes longer than the others.
 
 ```bash
 junie
@@ -184,7 +184,7 @@ junie
 
 ### Pi
 
-`rig recipe app install --ref pi` installs Pi, which reads `OPENROUTER_API_KEY` directly:
+`rig recipe app install --ref pi` installs Pi, which reads `OPENROUTER_API_KEY` directly. A managed login shell doesn't set it, so export an OpenRouter key of your own first:
 
 ```bash
 pi

@@ -63,16 +63,16 @@ Subdomains are prefixed with the workspace name. For example, if your workspace 
 
 ### CLI-shape Catalog Reference
 
-These recipes install an interactive AI coding agent into the workspace's `$PATH`. They route through the managed AI proxy (Rigbox's OpenRouter gateway), so no provider API key is required when the workspace is in managed AI mode.
+These recipes install an interactive AI coding agent into the workspace's `$PATH`. In managed AI mode, Claude Code, OpenCode, Kilo Code and Junie route through the managed AI proxy with no provider API key. Codex needs `eval "$(rig proxy on)"` first, and Pi needs an OpenRouter key of your own.
 
 | Agent | Catalog ID | Invoke as | Routing notes |
 |-------|-----------|-----------|---------------|
-| Claude Code | `claude` | `claude` | `profile.d` shim sets `ANTHROPIC_BASE_URL` to the proxy root and `ANTHROPIC_AUTH_TOKEN` from `OPENROUTER_API_KEY`, only while you have no Claude login or key of your own |
-| Codex CLI | `codex` | `codex` | `OPENROUTER_*` → translated to `OPENAI_BASE_URL` / `OPENAI_API_KEY` by `profile.d` |
-| OpenCode | `opencode` | `opencode` | Reads `OPENROUTER_API_KEY` natively — no env translation needed |
-| Kilo Code | `kilocode` | `kilocode` | `OPENROUTER_*` → `KILO_OPEN_ROUTER_API_KEY` by `profile.d` |
-| Junie | `junie` | `junie` | `OPENROUTER_API_KEY` → `JUNIE_OPENROUTER_API_KEY` by `profile.d` |
-| Pi | `pi` | `pi` | Reads `OPENROUTER_API_KEY` natively — no env translation needed |
+| Claude Code | `claude` | `claude` | `profile.d` shim sets `ANTHROPIC_BASE_URL` to the proxy root and a placeholder `ANTHROPIC_AUTH_TOKEN` in managed mode, only while you have no Claude login or key of your own |
+| Codex CLI | `codex` | `codex` | `profile.d` translates `OPENROUTER_*` to `OPENAI_BASE_URL` / `OPENAI_API_KEY`; a managed login shell has neither, so run `eval "$(rig proxy on)"` first |
+| OpenCode | `opencode` | `opencode` | `profile.d` sets `OPENCODE_CONFIG` to the managed provider in managed mode, unless you have a provider of your own |
+| Kilo Code | `kilocode` | `kilocode` | `profile.d` sets `KILO_CONFIG` to the managed provider in managed mode, unless you have a provider of your own |
+| Junie | `junie` | `junie` | `profile.d` sets `JUNIE_MODEL=custom:rigbox` in managed mode, unless you have Junie auth of your own |
+| Pi | `pi` | `pi` | Reads `OPENROUTER_API_KEY` natively; a managed login shell doesn't set it, so use an OpenRouter key of your own |
 
 Install one into an existing workspace by its catalog ID:
 
