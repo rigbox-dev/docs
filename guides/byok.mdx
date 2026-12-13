@@ -54,7 +54,7 @@ When you set a BYOK key:
 
 1. **Stored with the workspace** - the value is saved as one of the workspace's environment variables
 2. **Masked by default** - `rig workspace env get` shows secret-shaped values (like `*_API_KEY`) as `<masked>`; pass `--reveal` to print the real value
-3. **Injected at runtime** - the key is exported into the workspace environment, so SDKs pick it up with no extra setup
+3. **Written to the workspace** - the key goes into `/home/developer/.rigbox/.env` and each app's service environment
 4. **Scoped to the workspace** - each workspace has its own environment; changing one does not affect others
 
 Workspace environment values are stored in workspace metadata and written to guest configuration files, including `/home/developer/.rigbox/.env`. Masking CLI output does not encrypt the values or prevent workspace code from reading them. Do not treat this mechanism as a dedicated secret vault.
@@ -73,7 +73,7 @@ Restart processes that loaded the old key. Unsetting it does not revoke the prov
 
 ## Switch Back to Managed Mode
 
-You can switch from BYOK to managed mode at any time. This starts routing through Rigbox-managed credits again:
+You can switch from BYOK to managed mode at any time. Tools use Rigbox-managed credits again once they point at the proxy:
 
 ```bash
 rig workspace ai mode --workspace <workspace_id> managed
@@ -104,7 +104,7 @@ Run `rig ai defaults` with no flags to see the current defaults. Account default
 | Cost | Optional $13 / 1,000-credit pack; paid plans include no AI credits | Your provider billing, separate from paid Rigbox compute |
 | Supported providers | Models and protocols exposed by the managed gateway | Providers supported by your SDK or agent |
 | Usage limits | Available wallet funds after durable holds, plus applicable request limits | Your provider's balance, quotas, and rate limits |
-| Setup time | Instant | Need existing API key |
+| Setup | No provider key needed | Need existing API key |
 | Best for | Quick start, prototyping, demos | Production, high volume, specific models |
 
 ## Provider-Specific Examples

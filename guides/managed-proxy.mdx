@@ -31,7 +31,7 @@ Every workspace can reach the proxy at `http://172.16.0.1:9090` from inside the 
 OpenRouter acts as a single gateway in front of every supported model family, so you only point your SDK at one endpoint regardless of which provider's model you ask for. Pick the upstream provider by choosing the model slug (e.g.&nbsp;`anthropic/claude-sonnet-4`, `openai/gpt-4o`, `google/gemini-2.5-pro`).
 
 <Tip>
-Managed workspaces inject `OPENROUTER_BASE_URL=http://172.16.0.1:9090/v1` and `OPENROUTER_API_KEY` at workspace boot, so SDKs and CLI tools that read OpenRouter env vars work out of the box. For tools that read the OpenAI variables instead, `rig proxy on` prints the matching `export` statements for your shell, scripts, or CI.
+Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`, not `OPENROUTER_*` variables. For tools that read the OpenAI variables instead, `rig proxy on` prints the matching `export` statements for your shell, scripts, or CI.
 </Tip>
 
 ## Endpoints
@@ -42,13 +42,13 @@ The proxy speaks two HTTP shapes — OpenAI-compatible (used by most SDKs and to
 |----------|-------|-------|
 | `http://172.16.0.1:9090/v1/chat/completions` | OpenAI | Default route for everything OpenAI-compatible. Pick the upstream model with the `model` field (`anthropic/...`, `openai/...`, `google/...`, etc.). |
 | `http://172.16.0.1:9090/v1/embeddings` | OpenAI | Embedding models. |
-| `http://172.16.0.1:9090/v1/models` | OpenAI | List models available to your account. |
+| `http://172.16.0.1:9090/v1/models` | OpenAI | List the models the managed gateway offers. |
 | `http://172.16.0.1:9090/v1/messages` | Anthropic | Native Anthropic Messages-API passthrough used by Claude Code. Anthropic clients reach it with the proxy root as their base URL. Streams reserve funds and settle confirmed completed usage; interrupted or uncertain usage retains a durable hold for reconciliation. |
 | `http://172.16.0.1:9090/rig/v1/usage` | Rigbox | Per-subject AI spend over a rolling window. See [Per-subject cost and budgets](#per-subject-cost-and-budgets). |
 | `http://172.16.0.1:9090/brave` | Brave Search | Web Search API when configured for your environment. |
 
 <Tip>
-OpenAI-shape responses now carry the settled rigbox-credit cost of each call (`X-Rigbox-Cost-*` headers + `usage.cost_micro`/`cost_credits`), and multi-tenant apps can attribute, read, and cap cost per end-user. See [Per-subject cost and budgets](#per-subject-cost-and-budgets).
+OpenAI-shape responses carry the settled credit cost of a call when the provider reports it (`X-Rigbox-Cost-*` headers + `usage.cost_micro`/`cost_credits`), and multi-tenant apps can attribute and read cost per end-user and set budgets that stop metered calls. See [Per-subject cost and budgets](#per-subject-cost-and-budgets).
 </Tip>
 
 <Note>
@@ -68,7 +68,7 @@ Don't add `/v1` to an Anthropic base URL: the client would request `/v1/v1/messa
 
 ## Credit Tiers
 
-Use `rig status`, your account's credit response, and Billing to inspect available funds, held funds, and balance. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup. BYOK remains available with provider billing.
+Use `rig limits` or the credits API to see available funds, held funds, and balance; Billing shows available and held funds. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup. BYOK remains available with provider billing.
 
 One credit represents approximately $0.01 of upstream usage; the pack's markup is not added again at settlement. Existing funds are preserved as a non-expiring opening grant. Legacy Pro Managed receives 2,000 credits per uniquely verified paid period, with no recurring 250-credit free grant or calendar reset. See [the wallet contract](/ai/managed-wallet).
 
@@ -111,7 +111,7 @@ Inside a workspace, `rig ai defaults` shows the defaults but can't change them; 
 
 ### Inside a Workspace VM
 
-Managed workspaces already inject `OPENROUTER_BASE_URL` and `OPENROUTER_API_KEY` into every login shell, so most tools work without any setup step. The `rig proxy on` helper is a convenience for scripts or CI where you want the exports printed explicitly:
+Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`; tools don't use the proxy until you point them at it. `rig proxy on` prints the exports for your shell, scripts, or CI:
 
 ```bash
 eval "$(rig proxy on)"
@@ -137,17 +137,17 @@ To deactivate:
 eval "$(rig proxy off)"
 ```
 
-`rig proxy off` unsets `RIGBOX_AI_PROXY_URL`, and unsets a provider variable only while it still points at the proxy: a base URL such as `OPENAI_BASE_URL` or `ANTHROPIC_BASE_URL` whose value is the proxy address, or a key such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` that holds the `managed-by-rigbox` placeholder. Your own keys and base URLs stay set, and so do the workspace's `OPENROUTER_BASE_URL` and `OPENROUTER_API_KEY`.
+`rig proxy off` unsets `RIGBOX_AI_PROXY_URL`, and unsets a provider variable only while it still points at the proxy: a base URL such as `OPENAI_BASE_URL` or `ANTHROPIC_BASE_URL` whose value is the proxy address, or a key such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` that holds the `managed-by-rigbox` placeholder. Your own keys and base URLs stay set.
 
 ## Check Your Credit Balance
 
 The fastest path is the CLI:
 
 ```bash
-rig status
+rig limits
 ```
 
-`rig status` prints your available credits, balance before holds, current mode, and active workspaces. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
+`rig limits` prints your available credits, held credits, and balance; inside a workspace, `rig proxy status` prints available credits, balance, and mode. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
 
 ## View Usage Breakdown
 
@@ -188,7 +188,7 @@ See the [AI Usage API reference](/api-reference/ai/get-usage) for full response 
 
 ## Per-subject cost and budgets
 
-If your app fronts many end-users through a single workspace — a multi-tenant SaaS, an agent platform, a shared chatbot — you can attribute managed-AI cost to each end-user ("subject"), read their spend, and cap it. The proxy is the **mechanism** (accurate cost, attribution, enforcement); your app owns the **policy** (which tiers exist, the amounts, the windows) and asserts the subject id over the already-IP-attested channel.
+If your app fronts many end-users through a single workspace — a multi-tenant SaaS, an agent platform, a shared chatbot — you can attribute managed-AI cost to each end-user ("subject"), read their spend, and set a budget that stops their metered calls. The proxy is the **mechanism** (accurate cost, attribution, enforcement); your app owns the **policy** (which tiers exist, the amounts, the windows) and asserts the subject id over the already-IP-attested channel.
 
 This covers the OpenAI-shape endpoints (`/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/embeddings`).
 
@@ -198,8 +198,8 @@ The settled rigbox-credit cost rides on the response — no second lookup. **1 c
 
 <CodeGroup>
 ```bash Buffered
-curl -i "$OPENROUTER_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" -H "Content-Type: application/json" \
+curl -i "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
   -d '{"model":"openai/gpt-4o-mini","max_tokens":16,
        "messages":[{"role":"user","content":"hi"}]}'
 ```
@@ -225,8 +225,8 @@ data: [DONE]
 Tag any call with `X-Rigbox-Subject` (it wins) or the OpenAI `user` body field. Trimmed; empty = unattributed; capped at 256 characters.
 
 ```bash
-curl "$OPENROUTER_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+curl "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "X-Rigbox-Subject: tenant-42" \
   -H "Content-Type: application/json" \
   -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}'
@@ -243,15 +243,15 @@ curl "http://172.16.0.1:9090/rig/v1/usage?subject=tenant-42&window=24h"
  "input_tokens":8,"output_tokens":10,"requests":1}
 ```
 
-`window` accepts `30s` / `15m` / `5h` / `7d` or a bare number of seconds (default `86400`). It's a rolling window scoped to your workspace — you can only read your own subjects, and they're isolated from each other. Attribution is forward-only. This read alone is enough to enforce policy yourself (read spend → decide whether to call); the next section is for letting the proxy do it. See the [Get Subject Usage API reference](/api-reference/managed-proxy/get-subject-usage).
+`window` accepts `30s` / `15m` / `5h` / `7d` or a bare number of seconds (default `86400`). It's a rolling window over your account: a subject's spend counts calls from all your workspaces, and you can only read your own subjects. Attribution is forward-only. This read alone is enough to enforce policy yourself (read spend → decide whether to call); the next section is for letting the proxy do it. See the [Get Subject Usage API reference](/api-reference/managed-proxy/get-subject-usage).
 
 ### Enforce budgets and rate limits
 
 Declare the policy inline on each request and the proxy checks it against the subject's recorded spend **before** the call runs:
 
 ```bash
-curl "$OPENROUTER_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+curl "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "X-Rigbox-Subject: tenant-42" \
   -H "X-Rigbox-Subject-Budget: 50;period=30d" \
   -H "X-Rigbox-Subject-Rate: 5;window=1h" \
@@ -262,12 +262,12 @@ curl "$OPENROUTER_BASE_URL/chat/completions" \
 
 | Header | Cardinality | Meaning |
 |--------|-------------|---------|
-| `X-Rigbox-Subject-Budget` | at most one | Total spend cap: `<amount>;period=<window>` |
+| `X-Rigbox-Subject-Budget` | at most one | Spend budget: `<amount>;period=<window>` |
 | `X-Rigbox-Subject-Rate` | repeatable | Sliding limit: `<amount>;window=<window>` |
 
 - **Amount** — a bare number is credits (`5` = 5 credits); a `req` suffix is a request count (`100req`).
 - **Window** — `5h` / `30m` / `3600` / `7d`.
-- Enforcement requires `X-Rigbox-Subject`; with no subject, the limit headers are ignored.
+- Enforcement needs a subject (`X-Rigbox-Subject` or the `user` field); without one, the limit headers are ignored.
 
 On breach the call is rejected before any spend, with a `Retry-After` header and a structured body. OpenAI SDKs still read `error.message` / `error.code`; `error.details` is the rich payload for your UX:
 
@@ -331,11 +331,11 @@ rig ai defaults --provider google --model google/gemini-2.5-flash-lite
 **Step 2 - Inside the workspace VM, configure the shell and make a call:**
 
 ```bash
-# (Optional — managed workspaces export these at login already.)
+# Point this shell at the proxy: exports OPENAI_BASE_URL and a placeholder OPENAI_API_KEY.
 eval "$(rig proxy on)"
 
-curl -sS "$OPENROUTER_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+curl -sS "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "google/gemini-2.5-flash-lite",
@@ -347,7 +347,7 @@ curl -sS "$OPENROUTER_BASE_URL/chat/completions" \
 
 **Step 3 - Check remaining credits:**
 
-`rig status` prints your balance directly. For the raw payload, query the endpoint with `rig api`:
+Inside the workspace, `rig proxy status` prints your balance. For the raw payload, query the endpoint with `rig api`:
 
 ```bash
 rig api GET /v1/users/me/credits
@@ -364,13 +364,13 @@ Because the managed gateway is OpenRouter, you can switch the upstream provider 
 
 ```bash
 # Same endpoint, different upstream model
-curl -sS "$OPENROUTER_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENROUTER_API_KEY" \
+curl -sS "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{"model": "openai/gpt-4o", "messages": [{"role": "user", "content": "hi"}]}'
 ```
 
-The account-level AI defaults (set with `rig ai defaults`) define the default provider and model used by tools that don't ask for one explicitly, and are also surfaced by `rig proxy status`.
+The account-level AI defaults (set with `rig ai defaults`) hold your preferred provider and model; `rig ai defaults` shows them.
 
 ## Verify and troubleshoot
 

@@ -53,7 +53,7 @@ Previously held AI balances become a non-expiring opening grant. Existing paid s
 
 Eligible grants come from non-proration initial subscription or renewal periods with positive, verified provider-funded invoice evidence. Zero-total or out-of-band paid labels remain subject to financial review and do not automatically create grants.
 
-Choose a paid plan before your transition deadline to retain paid compute access. When entitlement expires, compute can stop and new compute actions are refused. The pricing transition does not delete your retained disks or volumes. Normal retention, account deletion, and enforcement rules still apply.
+Choose a paid plan to use compute. When entitlement expires, compute can stop and new compute actions are refused. The pricing transition does not delete your retained disks or volumes. Normal retention, account deletion, and enforcement rules still apply.
 
 ## Subscribe or change your allowance
 
@@ -81,7 +81,7 @@ Subscribing, changing a plan or add-on, buying credits and opening the billing p
 
 Billing writes (checkout, the billing portal, plan and add-on changes, and credit-pack checkout) are **console-only**: they need a signed-in console session, and an API key gets `404` from them. Account billing reads stay API-key readable: the catalog, subscription status, operation status and wallet history.
 
-Billing writes use a UUID `operation_id`. Retry an ambiguous request with the **same ID and same intended purchase**; a different ID represents another operation. Inspect the authenticated operation status rather than inferring completion from return parameters. Financial operations may be `creating`, `pending_payment`, `pending_period_end`, `applied`, `expired`, or `failed`.
+Billing writes use a UUID `operation_id`. Retry an ambiguous request with the **same ID and same intended purchase**; a different ID represents another operation. Inspect the authenticated operation status rather than inferring completion from return parameters. Financial operations may be `creating`, `pending_payment`, `pending_period_end`, `applied`, `expired`, `failed`, or `canceled`.
 
 Catalog, subscription status, wallet history, and operation status are account-scoped authenticated reads. Workspace bridge identity is not an account billing credential. The [billing API reference](/api-reference/billing/catalog) is generated from the auth service ([source provenance](/verification/paid-pricing)); several response schemas are generic JSON objects, so rely on the fields a response actually carries.
 
