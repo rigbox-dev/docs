@@ -9,7 +9,7 @@ The managed AI proxy lets your workspace code call supported AI providers withou
 
 <PaidPricingStatus />
 
-Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet) for purchases, holds, legacy balances, and verified renewals.
+Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet) for purchases, reservations, legacy balances, and verified renewals.
 
 ## Before you begin
 
@@ -68,7 +68,7 @@ Don't add `/v1` to an Anthropic base URL: the client would request `/v1/v1/messa
 
 ## Credit Tiers
 
-Use `rig limits` or the credits API to see available funds, held funds, and balance; Billing shows available and held funds. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup. BYOK remains available with provider billing.
+Use `rig limits` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup. BYOK remains available with provider billing.
 
 One credit represents approximately $0.01 of upstream usage; the pack's markup is not added again at settlement. Existing funds are preserved as a non-expiring opening grant. Legacy Pro Managed receives 2,000 credits per uniquely verified paid period, with no recurring 250-credit free grant or calendar reset. See [the wallet contract](/ai/managed-wallet).
 
@@ -147,7 +147,7 @@ The fastest path is the CLI:
 rig limits
 ```
 
-`rig limits` prints your available credits, held credits, and balance; inside a workspace, `rig proxy status` prints available credits, balance, and mode. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
+`rig limits` prints your available credits, reserved credits, and balance; inside a workspace, `rig proxy status` prints available credits, balance, and mode. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
 
 ## View Usage Breakdown
 
@@ -355,7 +355,7 @@ rig api GET /v1/users/me/credits
 ```
 
 <Note>
-Reservation happens before forwarding. Financial settlement can complete after the response, and uncertain or interrupted requests keep a durable hold. Refresh the wallet for confirmed financial state; a received response is not proof that all holds are finalized.
+Reservation happens before forwarding. Financial settlement can complete after the response, and uncertain or interrupted requests keep a durable reservation. Refresh the wallet for confirmed financial state; a received response is not proof that all holds are finalized.
 </Note>
 
 ## Switching Providers and Models
