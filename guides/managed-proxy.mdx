@@ -190,7 +190,7 @@ See the [AI Usage API reference](/api-reference/ai/get-usage) for full response 
 
 If your app fronts many end-users through a single workspace — a multi-tenant SaaS, an agent platform, a shared chatbot — you can attribute managed-AI cost to each end-user ("subject"), read their spend, and set a budget that stops their metered calls. The proxy is the **mechanism** (accurate cost, attribution, enforcement); your app owns the **policy** (which tiers exist, the amounts, the windows) and asserts the subject id over the already-IP-attested channel.
 
-This covers the OpenAI-shape endpoints (`/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/embeddings`).
+This covers the OpenAI-shape endpoints (`/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/embeddings`). Subject attribution and limits also cover Anthropic's `/v1/messages` and the audio endpoints (`/v1/audio/speech`, `/v1/audio/transcriptions`).
 
 ### Read the settled cost of a call
 
@@ -293,17 +293,23 @@ On breach the call is rejected before any spend, with a `Retry-After` header and
     "used":{"credits":50.3,"credits_micro":50300000},
     "resets_at":"2026-07-15T06:04:15Z","retry_after":2592000}}}
 ```
+
+```json 503 subject_limit_unavailable
+{"error":{
+  "code":"subject_limit_unavailable",
+  "message":"The budget for subject 'tenant-42' (50 credits per 2592000s) couldn't be checked, so the call was not sent. Retry in a few seconds.",
+  "details":{
+    "reason":"subject_limit_unavailable","subject":"tenant-42",
+    "limit":{"kind":"credits","amount":50.0,"window_seconds":2592000},
+    "retry_after":5}}}
+```
 </CodeGroup>
 
-A budget breach returns **402 `subject_over_budget`**, a rate breach **429 `subject_rate_limited`** (budget is evaluated first if several trip), and a malformed limit header **400 `subject_limit_malformed`**. The full schema is in the [Chat Completion API reference](/api-reference/managed-proxy/chat-completions).
+A budget breach returns **402 `subject_over_budget`**, a rate breach **429 `subject_rate_limited`** (budget is evaluated first if several trip), and a malformed limit header **400 `subject_limit_malformed`**. If the subject's spend can't be read (a failed read, or one slower than 5 seconds), the call is refused with **503 `subject_limit_unavailable`** and `Retry-After: 5`. A standalone proxy keeps no usage records, so it refuses a call that carries limit headers with **501 `subject_limit_unsupported`**. The full schema is in the [Chat Completion API reference](/api-reference/managed-proxy/chat-completions).
 
 <Warning>
-Per-subject budgets are **advisory app policy**, not a hard wall. Concurrent calls can overshoot a subject budget because in-flight charges have not settled yet. Account-wallet reservations are serialized before forwarding, but estimates are not a guarantee of final cost: underestimated confirmed usage is retained as debt. `resets_at` / `retry_after` describe the subject's rolling window, not wallet renewal. Because your app asserts the subject ID and limits, this guards against ordinary tenant over-spend, not a compromised app process.
+Budgets stop metered calls: a call whose subject is at its budget, or whose spend can't be read, is refused before it runs. Concurrent calls can still overshoot a subject budget because in-flight charges have not settled yet. Account-wallet reservations are serialized before forwarding, but estimates are not a guarantee of final cost: underestimated confirmed usage is retained as debt. `resets_at` / `retry_after` describe the subject's rolling window, not wallet renewal. Because your app asserts the subject ID and limits, this guards against ordinary tenant over-spend, not a compromised app process.
 </Warning>
-
-<Note>
-`/v1/messages` (Anthropic) and the audio endpoints are not yet covered by per-subject attribution or enforcement.
-</Note>
 
 ## What Happens When Credits Run Out
 
