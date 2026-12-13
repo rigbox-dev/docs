@@ -1079,7 +1079,7 @@
           "Apps"
         ],
         "summary": "Add a custom hostname to an app.",
-        "description": "Add a custom hostname to an app. The response lists the DNS records to add: a CNAME for a subdomain, or an A record and a `_rigbox-verify` TXT record for an apex. Rigbox checks DNS about every minute, then gets a TLS certificate. On a private or invite-only app, visitors sign in with their Rigbox account on the hostname, and the same people get in as on the app's rigbox.dev address. Adding a hostname the app already has returns it unchanged. A hostname another app serves moves here once its DNS points here. Each plan allows a number of hostnames per app, and an account can add 50 per hour.",
+        "description": "Add a custom hostname to an app. The response lists the DNS records to add: a CNAME for a subdomain, or an A record and a `_rigbox-verify` TXT record for an apex. Rigbox checks DNS about every minute, then gets a TLS certificate. On a private or shared app, visitors sign in with their Rigbox account on the hostname, and the same people get in as on the app's rigbox.dev address. Adding a hostname the app already has returns it unchanged. A hostname another app serves moves here once its DNS points here. Each plan allows a number of hostnames per app, and an account can add 50 per hour.",
         "operationId": "add_hostname",
         "parameters": [
           {
@@ -15987,7 +15987,7 @@
         "enum": [
           "private",
           "public",
-          "privileged"
+          "shared"
         ]
       },
       "Vm": {

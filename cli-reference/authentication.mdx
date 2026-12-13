@@ -114,7 +114,7 @@ These endpoints do not require authentication:
 
 ## Private app authentication (X-Rigbox-Key)
 
-When an app's visibility is set to **private** or **privileged**, requests from outside the workspace must include an `X-Rigbox-Key` header. This is separate from the `Authorization` header used for the main API.
+When an app's visibility is set to **private** or **shared**, requests from outside the workspace must include an `X-Rigbox-Key` header. This is separate from the `Authorization` header used for the main API.
 
 Use an API key authorized to access the target app; a valid key for another owner is not sufficient:
 

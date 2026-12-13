@@ -5,7 +5,7 @@ description: Serve a Rigbox app on your own domains, with automatic TLS.
 
 Every app you expose through Rigbox gets a subdomain at `*.rigbox.dev`. To serve it under your own brand, or under your customers' domains, add **custom hostnames** to it. Each hostname works alongside the `.rigbox.dev` subdomain, so every URL stays active at the same time.
 
-Custom hostnames work on public, private and invite-only apps. On a private or invite-only app, visitors sign in with Rigbox first; see [Private and invite-only apps](#private-and-invite-only-apps).
+Custom hostnames work on public, private and shared apps. On a private or shared app, visitors sign in with Rigbox first; see [Private and shared apps](#private-and-shared-apps).
 
 ## How many hostnames an app can have
 
@@ -123,9 +123,9 @@ rig app hostname rm --app $APP --hostname shop.example.com
 
 The command asks before removing; `--force` skips the question. The hostname stops serving at once. Your app keeps its other hostnames and its `*.rigbox.dev` subdomain. Delete the DNS records afterwards.
 
-## Private and invite-only apps
+## Private and shared apps
 
-A hostname on a private or invite-only (`privileged`) app asks visitors to sign in. A signed-out visitor goes to rigbox.dev to sign in, then comes straight back to the page they opened. The same people get in as on the app's `*.rigbox.dev` address: only you on a private app, and you plus the emails you invited on an invite-only one. Anyone else gets the same refusal as on the subdomain.
+A hostname on a private or shared app asks visitors to sign in. A signed-out visitor goes to rigbox.dev to sign in, then comes straight back to the page they opened. The same people get in as on the app's `*.rigbox.dev` address: only you on a private app, and you plus the emails you listed on a shared one. Anyone else gets the same refusal as on the subdomain.
 
 The first time a visitor signs in on a hostname, rigbox.dev asks them to confirm it, because the site will see their email address. It asks again after 30 days, or sooner if the hostname is verified again, for example after it moves to another app. Sign-in works only once the hostname is **Active**, and Rigbox checks the hostname's DNS again each time someone signs in. If the DNS no longer points to Rigbox, sign-in stops and the hostname shows *no longer points to Rigbox* until you fix it.
 

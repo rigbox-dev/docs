@@ -1,11 +1,11 @@
 ---
 title: Update App Visibility
 api: PUT /apps/{id}/visibility
-description: "Set an app to public, private, or privileged access."
+description: "Set an app to public, private, or shared access."
 ---
 
-Public apps are accessible to anyone with the URL. Private apps require authentication. Privileged apps require authentication for the owner or an allowed email address. For direct HTTP access, send an `X-Rigbox-Key` header with one of your `rb_*` API keys.
+Public apps are accessible to anyone with the URL. Private apps require authentication. Shared apps require authentication for the owner or an allowed email address. For direct HTTP access, send an `X-Rigbox-Key` header with one of your `rb_*` API keys.
 
 <ParamField body="visibility" type="string" required>
-  One of `public`, `private`, or `privileged`
+  One of `public`, `private`, or `shared`
 </ParamField>
