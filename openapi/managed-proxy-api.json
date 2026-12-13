@@ -24,7 +24,7 @@
         "tags": ["Managed Proxy"],
         "summary": "Chat completion (metered, per-subject)",
         "operationId": "managed_chat_completions",
-        "description": "OpenAI-compatible chat completion through the managed proxy.\n\n**Cost in the response:** the settled rigbox-credit cost rides on the response — the `X-Rigbox-Cost-Micro` / `X-Rigbox-Cost-Credits` headers and the `usage.cost_micro` / `usage.cost_credits` body fields (and, for streaming, the final `stream_options.include_usage` chunk). No second `/v1/generation` round-trip. Cost fields are best-effort: present only when upstream reports a cost — absence is not zero.\n\n**Attribution:** set `X-Rigbox-Subject` (wins) or the OpenAI `user` body field to attribute the call to one of your end-users.\n\n**Enforcement:** attach `X-Rigbox-Subject-Budget` and/or `X-Rigbox-Subject-Rate` to have the proxy reject the call (before any spend) once the subject is over its declared cap.\n\nScope: the same applies to `/v1/completions`, `/v1/responses`, and `/v1/embeddings`. `/v1/messages` (Anthropic) and the audio endpoints are not yet metered per-subject.",
+        "description": "OpenAI-compatible chat completion through the managed proxy.\n\n**Cost in the response:** the settled rigbox-credit cost rides on the response — the `X-Rigbox-Cost-Micro` / `X-Rigbox-Cost-Credits` headers and the `usage.cost_micro` / `usage.cost_credits` body fields (and, for streaming, the final `stream_options.include_usage` chunk). No second `/v1/generation` round-trip. Cost fields are best-effort: present only when upstream reports a cost — absence is not zero.\n\n**Attribution:** set `X-Rigbox-Subject` (wins) or the OpenAI `user` body field to attribute the call to one of your end-users.\n\n**Enforcement:** attach `X-Rigbox-Subject-Budget` and/or `X-Rigbox-Subject-Rate` to have the proxy refuse the call (before any spend) once the subject is at its declared limit, or when its spend can't be read (`503 subject_limit_unavailable`).\n\nScope: the same applies to `/v1/completions`, `/v1/responses`, `/v1/embeddings`, Anthropic's `/v1/messages` and the audio endpoints.",
         "parameters": [
           {
             "name": "X-Rigbox-Subject",
@@ -37,14 +37,14 @@
             "name": "X-Rigbox-Subject-Budget",
             "in": "header",
             "required": false,
-            "description": "At most one. Total spend cap for the subject over a rolling window: `<amount>;period=<window>`. `<amount>` is credits (a float) or a request count with a `req` suffix (e.g. `100req`). `<window>` is `5h`/`30m`/`7d` or a bare number of seconds. Requires `X-Rigbox-Subject`. A breach returns `402 subject_over_budget`. Malformed → `400 subject_limit_malformed`.",
+            "description": "At most one. Spend budget for the subject over a rolling window: `<amount>;period=<window>`. `<amount>` is credits (a float) or a request count with a `req` suffix (e.g. `100req`). `<window>` is `5h`/`30m`/`7d` or a bare number of seconds. Needs a subject (`X-Rigbox-Subject` or the `user` field). An unreadable spend returns `503 subject_limit_unavailable`. A breach returns `402 subject_over_budget`. Malformed → `400 subject_limit_malformed`.",
             "schema": { "type": "string", "example": "50;period=30d" }
           },
           {
             "name": "X-Rigbox-Subject-Rate",
             "in": "header",
             "required": false,
-            "description": "May be sent multiple times. A sliding rolling-window rate limit for the subject: `<amount>;window=<window>` (same amount/window grammar as the budget header). Requires `X-Rigbox-Subject`. A breach returns `429 subject_rate_limited` with a `Retry-After` header. Malformed → `400 subject_limit_malformed`.",
+            "description": "May be sent multiple times. A sliding rolling-window rate limit for the subject: `<amount>;window=<window>` (same amount/window grammar as the budget header). Needs a subject (`X-Rigbox-Subject` or the `user` field). An unreadable spend returns `503 subject_limit_unavailable`. A breach returns `429 subject_rate_limited` with a `Retry-After` header. Malformed → `400 subject_limit_malformed`.",
             "schema": { "type": "string", "example": "5;window=1h" }
           }
         ],
@@ -139,6 +139,50 @@
                       "used": { "credits": 5.0, "credits_micro": 5000000 },
                       "resets_at": "2026-06-15T13:00:00Z",
                       "retry_after": 3600
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "501": {
+            "description": "A standalone proxy keeps no usage records, so it can't enforce subject limits: a call with limit headers is refused and not sent.",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SubjectLimitError" },
+                "example": {
+                  "error": {
+                    "code": "subject_limit_unsupported",
+                    "message": "This standalone proxy can't enforce subject budgets or rate limits, so the call was not sent. Remove the X-Rigbox-Subject-Budget and X-Rigbox-Subject-Rate headers, or enforce the limit in your app.",
+                    "type": "rigbox_gateway_error",
+                    "param": null
+                  }
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "The subject's spend couldn't be read (a failed read, or one slower than 5 seconds), so the call was refused before any spend.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": { "type": "integer", "example": 5 }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SubjectLimitError" },
+                "example": {
+                  "error": {
+                    "code": "subject_limit_unavailable",
+                    "message": "The budget for subject 'tenant-42' (50 credits per 2592000s) couldn't be checked, so the call was not sent. Retry in a few seconds.",
+                    "type": "rigbox_gateway_error",
+                    "param": null,
+                    "details": {
+                      "reason": "subject_limit_unavailable",
+                      "subject": "tenant-42",
+                      "limit": { "kind": "credits", "amount": 50.0, "window_seconds": 2592000 },
+                      "retry_after": 5
                     }
                   }
                 }

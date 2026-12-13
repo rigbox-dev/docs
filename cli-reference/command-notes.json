@@ -506,7 +506,7 @@
     ]
   },
   "status": {
-    "description": "Shows account or workspace status in the mode listed below. Remaining managed credits means available wallet funds and total means balance before holds, not a monthly allowance. Older CLI labels and rounded displays can lag the API; exact API microcredits and Billing are authoritative. Paid plans include no AI credits. See /ai/managed-wallet.",
+    "description": "Shows how many workspaces and apps are running. For your credit balance, run `rig limits`. Paid plans include no AI credits. See /ai/managed-wallet.",
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",

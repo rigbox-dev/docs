@@ -6,7 +6,7 @@ description: Use your own AI provider API keys instead of Rigbox-managed credits
 Bring Your Own Keys (BYOK) mode lets you use your own AI provider API keys with Rigbox workspaces. You set the workspace to BYOK mode and provide your provider key as a workspace environment variable - provider requests are billed to your provider account and remain subject to its quotas, rate limits, and available balance.
 
 <Note>
-Every [paid compute plan](/concepts/pricing-and-billing) supports BYOK and includes no AI credits. Provider billing is separate from your paid Rigbox compute subscription. Changing mode does not erase wallet funds, settle open managed holds, or automatically change an existing process's endpoint.
+Every [paid compute plan](/concepts/pricing-and-billing) supports BYOK and includes no AI credits. Provider billing is separate from your paid Rigbox compute subscription. Changing mode does not erase wallet funds, settle open managed reservations, or automatically change an existing process's endpoint.
 </Note>
 
 <Note>
@@ -54,7 +54,7 @@ When you set a BYOK key:
 
 1. **Stored with the workspace** - the value is saved as one of the workspace's environment variables
 2. **Masked by default** - `rig workspace env get` shows secret-shaped values (like `*_API_KEY`) as `<masked>`; pass `--reveal` to print the real value
-3. **Injected at runtime** - the key is exported into the workspace environment, so SDKs pick it up with no extra setup
+3. **Written to the workspace** - the key goes into `/home/developer/.rigbox/.env` and each app's service environment
 4. **Scoped to the workspace** - each workspace has its own environment; changing one does not affect others
 
 Workspace environment values are stored in workspace metadata and written to guest configuration files, including `/home/developer/.rigbox/.env`. Masking CLI output does not encrypt the values or prevent workspace code from reading them. Do not treat this mechanism as a dedicated secret vault.
@@ -73,7 +73,7 @@ Restart processes that loaded the old key. Unsetting it does not revoke the prov
 
 ## Switch Back to Managed Mode
 
-You can switch from BYOK to managed mode at any time. This starts routing through Rigbox-managed credits again:
+You can switch from BYOK to managed mode at any time. Tools use Rigbox-managed credits again once they point at the proxy:
 
 ```bash
 rig workspace ai mode --workspace <workspace_id> managed
@@ -103,8 +103,8 @@ Run `rig ai defaults` with no flags to see the current defaults. Account default
 | Credit tracking | Automatic | N/A (billed by your provider) |
 | Cost | Optional $13 / 1,000-credit pack; paid plans include no AI credits | Your provider billing, separate from paid Rigbox compute |
 | Supported providers | Models and protocols exposed by the managed gateway | Providers supported by your SDK or agent |
-| Usage limits | Available wallet funds after durable holds, plus applicable request limits | Your provider's balance, quotas, and rate limits |
-| Setup time | Instant | Need existing API key |
+| Usage limits | Available wallet funds after durable reservations, plus applicable request limits | Your provider's balance, quotas, and rate limits |
+| Setup | No provider key needed | Need existing API key |
 | Best for | Quick start, prototyping, demos | Production, high volume, specific models |
 
 ## Provider-Specific Examples

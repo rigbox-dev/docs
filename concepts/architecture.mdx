@@ -9,7 +9,7 @@ Rigbox separates platform operations from user code. Workspaces run in micro-VMs
 
 Each workspace is a micro-VM - not a container. This gives you:
 
-- **Dedicated kernel** - each VM boots its own Linux kernel, fully independent from other workspaces
+- **Dedicated kernel** - each VM boots its own Linux kernel, separate from other workspaces
 - **Own filesystem** - isolated ext4 disk; no volume is shared with another workspace
 - **VM networking** - each VM uses a private interface, with platform routing and network controls governing traffic
 - **systemd init** - full Linux userspace with service management
@@ -19,15 +19,15 @@ Code running as root can read and modify that workspace’s files and credential
 
 ## App routing
 
-When you expose a port from a workspace, Rigbox creates a public URL with automatic HTTPS:
+When you expose a port from a workspace, Rigbox gives it an HTTPS URL. A new app is private until you make it public:
 
 ```mermaid
 flowchart LR
-    BROWSER[Browser] -->|HTTPS| SUB["your-app.rigbox.dev"]
+    BROWSER[Browser] -->|HTTPS| SUB["your-app-a1b2c3d4.rigbox.dev"]
     SUB --> VM["Your service\nport 3000"]
 ```
 
-- Each app gets a unique subdomain of the form `<APP_NAME>.rigbox.dev`, where `<APP_NAME>` is the name you chose when creating the app
+- Each app gets a unique subdomain of the form `<APP_NAME>-<WORKSPACE_ID_SUFFIX>.rigbox.dev`: the app name, then the workspace ID without the leading `ws-`
 - HTTPS termination is automatic - your service only needs to listen on HTTP inside the VM
 - Routes are created and removed dynamically as you add or delete apps
 - [Visibility controls](/guides/visibility) determine who can access each app (public, private, or privileged)
@@ -45,7 +45,7 @@ flowchart LR
 
 - Rigbox-managed upstream provider keys stay at the proxy. BYOK credentials you supply are available to your workspace code
 - Token usage is metered and deducted from your credit balance
-- Workspaces export `OPENROUTER_BASE_URL=http://172.16.0.1:9090/v1` and `OPENROUTER_API_KEY` at login so SDKs and CLI tools work out of the box; `rig proxy on` is available for shells/tools that need provider-native compatibility exports
+- Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`. Run `eval "$(rig proxy on)"` to also export `OPENAI_BASE_URL` and a placeholder `OPENAI_API_KEY` for SDKs and tools
 - The proxy fronts an OpenRouter gateway: `/v1/chat/completions`, `/v1/embeddings`, and `/v1/models` for OpenAI-shape clients, plus `/v1/messages` for the native Anthropic shape used by Claude Code; `/brave` exposes Brave Search when configured
 
 See [Managed AI Proxy](/guides/managed-proxy) for usage details and [BYOK](/guides/byok) for using your own keys.
@@ -63,9 +63,11 @@ flowchart LR
 
 The bridge does not trust user-supplied workspace IDs as identity. Rigbox resolves the caller from the VM source IP and the compute node that received the request. This keeps VM identity fixed even if code inside the VM edits local files.
 
-## Regions
+<span id="regions" />
 
-Workspaces run in specific regions. SSH connections to `{region}.rigbox.dev` (e.g., `eu-west-1.rigbox.dev`) connect directly to the region for lowest latency. The base hostname `rigbox.dev` routes to any region but may add latency depending on your location.
+## SSH host
+
+SSH connects straight to the host that runs your workspace, `eu-west-1.rigbox.dev`.
 
 See [SSH Access](/guides/ssh-access) for connection details.
 

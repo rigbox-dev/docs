@@ -13,7 +13,7 @@ Use the [v0.13 CLI](/guides/install-cli) and [authenticate](/cli-reference/authe
 
 ## Workspace Lifecycle
 
-Every workspace moves through a predictable set of states:
+A workspace moves through these main states. While it changes, it can also show `provisioning`, `starting`, `stopping`, `deleting` or `failed`:
 
 <div style={{textAlign: 'center'}}>
 
@@ -22,8 +22,8 @@ stateDiagram-v2
     provisioned --> running : start
     running --> stopped : stop
     stopped --> running : start
-    stopped --> deleted : delete
-    provisioned --> deleted : delete
+    stopped --> [*] : delete
+    provisioned --> [*] : delete
 ```
 
 </div>
@@ -33,10 +33,10 @@ stateDiagram-v2
 | `provisioned` | VM is allocated but not yet booted |
 | `running` | VM is booted and accepting connections |
 | `stopped` | VM is shut down; disk state is preserved |
-| `deleted` | VM and all data are permanently removed |
+| `deleting` | The VM, its disk and its volumes are being removed. Snapshots stay until you delete them |
 
 <Note>
-A stopped workspace retains its disk contents. You can restart it at any time without losing files or installed packages.
+A stopped workspace retains its disk contents. You can start it again later without losing files or installed packages.
 </Note>
 
 ## Creating a Workspace
@@ -47,7 +47,7 @@ Use the [Rigbox CLI](/cli-reference/cli) to create a workspace. Replace `<WORKSP
 rig workspace new --name <WORKSPACE_NAME> --template base --ram 512 --vcpu 1 --disk 3072
 ```
 
-The resource and template flags are optional; `--name` is required. Omit the resource flags to use the selected template’s defaults. If requested resources are below the template or catalog floor, Rigbox raises them before creating the workspace. `rig workspace new` prints the new workspace's ID, status, and connection info on stdout.
+The resource and template flags are optional; `--name` is required. Omit the resource flags to use the selected template’s defaults. If requested resources are below the template or catalog floor, Rigbox raises them before creating the workspace. `rig workspace new` prints the new workspace's ID, size and status. It doesn't start the workspace.
 
 For the underlying HTTP shape, see [Create Workspace](/api-reference/workspaces/create) in the API reference.
 
@@ -69,7 +69,7 @@ Boot a previously-stopped workspace and wait for it to become `running`:
 rig workspace start --workspace <WORKSPACE_NAME_OR_ID>
 ```
 
-`rig workspace start` polls the workspace status internally and returns once the VM is up. If a stopped workspace is below its template or catalog resource floor, Rigbox raises the stored resources before booting. Add `--wait-for-apps` to wait for workspace apps to report active before the command returns. For scripting, `rig workspace ls` prints the current state. See [Start Workspace](/api-reference/workspaces/start) for the API form.
+`rig workspace start` polls the workspace status internally and returns once the VM is up. Add `--wait-for-apps` to wait for workspace apps to report active before the command returns. For scripting, `rig workspace ls` prints the current state. See [Start Workspace](/api-reference/workspaces/start) for the API form.
 
 `rig workspace restart` stops a running workspace, starts it again, and waits the same way.
 
@@ -86,14 +86,14 @@ rig workspace stop --workspace <WORKSPACE_NAME_OR_ID>
 ```
 
 <Tip>
-Stop workspaces you aren't actively using. Stopped workspaces don't consume CPU or RAM resources.
+Stop workspaces you aren't actively using. Stopped workspaces use no CPU time, but their RAM, disk and slot still count toward your plan.
 </Tip>
 
 See [Stop Workspace](/api-reference/workspaces/stop) for the API form.
 
 ## Resizing a Workspace
 
-You can change the RAM, vCPU count, and disk size of a workspace. The workspace must be stopped first.
+You can change a workspace's RAM and vCPU count and grow its disk. A disk can't shrink. The workspace must be stopped first.
 
 ```bash
 rig workspace resize --workspace $WORKSPACE_ID --ram 1024 --vcpu 2 --disk 5120
