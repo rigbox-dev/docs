@@ -1,6 +1,6 @@
 ---
 title: App Visibility
-description: Control who can access your apps with public, private, and privileged modes.
+description: Control who can access your apps with public, private, and shared modes.
 ---
 
 Every app exposed through Rigbox has a **visibility mode** that determines who can access it. By default, apps are private - only you can see them. You can open them up to the world or share them with specific people.
@@ -13,7 +13,7 @@ There are three visibility modes:
 |------|---------------|----------|
 | **Private** | Only the workspace owner | Development, testing, internal tools |
 | **Public** | Anyone with the URL | Demos, public APIs, static sites, documentation |
-| **Privileged** | Owner + specific email addresses | Team collaboration, client previews, staging |
+| **Shared** | Owner + specific email addresses | Team collaboration, client previews, staging |
 
 <Note>
 Private is the default for all newly created apps. You must explicitly change the visibility to make an app accessible to others.
@@ -25,10 +25,10 @@ When a request arrives at an app subdomain (e.g., `<APP_NAME>.rigbox.dev`), Rigb
 
 - **Public**: the request is forwarded immediately with no authentication check.
 - **Private**: the request must include valid authentication matching the workspace owner. Unauthenticated requests receive a 403 response.
-- **Privileged**: the request must include valid authentication for either the workspace owner or a user whose email is in the `allowed_emails` list.
+- **Shared**: the request must include valid authentication for either the workspace owner or a user whose email is in the `allowed_emails` list.
 
 <Tip>
-CORS preflight requests (`OPTIONS` method) are always allowed through regardless of visibility mode. This ensures browser-based applications can function correctly even when the app is private or privileged.
+CORS preflight requests (`OPTIONS` method) are always allowed through regardless of visibility mode. This ensures browser-based applications can function correctly even when the app is private or shared.
 </Tip>
 
 ## Setting Visibility
@@ -51,21 +51,23 @@ See [Update Visibility](/api-reference/apps/update-visibility) for the full requ
 rig app share --app $APP --private
 ```
 
-### Share with Specific People (Privileged)
+<a id="share-with-specific-people-privileged"></a>
 
-Privileged mode lets you grant access to specific email addresses. This is useful for sharing a staging environment with teammates or showing a client preview. Passing `--emails` implies allowlist (privileged) visibility.
+### Share with Specific People
+
+Shared mode lets you grant access to specific email addresses. This is useful for sharing a staging environment with teammates or showing a client preview. Passing `--emails` sets the app to `shared`. In `rig.yaml`, the same list is `visibility: { emails: [...] }`.
 
 ```bash
 rig app share --app $APP --emails alice@example.com,bob@example.com
 ```
 
 <Warning>
-The `--emails` allowlist only applies in privileged mode. Switching the app to `--public` or `--private` clears it.
+The `--emails` allowlist only applies in shared mode. Switching the app to `--public` or `--private` clears it.
 </Warning>
 
 ## Updating the Allowed Emails List
 
-To add or remove people from the privileged access list, run `rig app share --emails` again with the complete list. The list is replaced entirely - it's not additive.
+To add or remove people from the shared access list, run `rig app share --emails` again with the complete list. The list is replaced entirely - it's not additive.
 
 ```bash
 # Add carol to the existing list
@@ -110,7 +112,7 @@ While the app is private, only you can access it. Make changes, test, and refine
 
 ### Share with your team for review
 
-Once you're ready for feedback, switch to privileged mode.
+Once you're ready for feedback, share it with them.
 
 ```bash
 rig app share --app $APP \
@@ -136,7 +138,7 @@ rig app share --app $APP --private
 
 ## Authenticating Requests to Private Apps
 
-When your app is private or privileged, requests from outside the workspace need an `X-Rigbox-Key` header to get through. Use any of your API keys (`rb_*`) as the value. You can create and manage keys on the **Settings > API Tokens** page in the dashboard.
+When your app is private or shared, requests from outside the workspace need an `X-Rigbox-Key` header to get through. Use any of your API keys (`rb_*`) as the value. You can create and manage keys on the **Settings > API Tokens** page in the dashboard.
 
 <CodeGroup>
 ```bash cURL
@@ -167,12 +169,12 @@ This header is only needed for requests arriving from the public internet. Servi
 ## Security Considerations
 
 - **Private apps are not accessible without authentication.** Even if someone knows the subdomain URL, they cannot access a private app.
-- **Privileged mode uses email verification.** Users in the `allowed_emails` list must authenticate through Rigbox to access the app.
+- **Shared mode uses email verification.** Users in the `allowed_emails` list must authenticate through Rigbox to access the app.
 - **Public apps are open to the entire internet.** Only set an app to public if you intend for anyone to access it. Don't expose admin panels, databases, or sensitive services as public.
 - **Visibility changes take effect immediately.** There is no propagation delay - the next request will use the new visibility mode.
 
 <Warning>
-Be careful with public visibility for apps that expose sensitive interfaces (e.g., database clients, admin panels, file browsers). Consider using privileged mode with specific emails instead.
+Be careful with public visibility for apps that expose sensitive interfaces (e.g., database clients, admin panels, file browsers). Consider sharing it with specific emails instead.
 </Warning>
 
 ## Next Steps

@@ -39,7 +39,7 @@ session can be reused; sign in if your session has ended. Rigbox verifies the
 current browser token and provider session before granting access, and you
 choose Continue to app. Opening a tunnel does not itself require a new password
 or MFA check. A CLI API key does not mint a browser viewer session.
-Private and privileged tunnel traffic uses browser access only.
+Private and invited tunnel traffic uses browser access only.
 Keep Rigbox account API keys on the control API; never send them to a tunnel URL.
 Public native HTTP callers can use credentials issued by their local application,
 with the explicit client header described below.
@@ -84,7 +84,7 @@ limitation for the app you are sharing.
 Keep your app's authentication, authorization, CSRF protection, and exact-origin
 checks enabled. Use host-only session cookies, preferably with the `__Host-`
 prefix. These protections belong to your app and do not remove the shared-site
-limitation. Private or privileged Rigbox access controls who reaches the app;
+limitation. Private or invited Rigbox access controls who reaches the app;
 it does not replace the app's own security checks.
 
 ## Choose who can reach it
@@ -96,12 +96,17 @@ rig tunnel share --tunnel TUNNEL_ID --emails colleague@example.com
 rig tunnel share --tunnel TUNNEL_ID --private
 ```
 
-Private access admits only the owner. Privileged access admits the owner and
+Private access admits only the owner. Invited access admits the owner and
 invites verified Rigbox email addresses. A viewer accepts the
 invitation with a verified email, and the permission is then bound to that
 immutable Rigbox user ID. Invitation acceptance does not prove that the person
 will continue owning the mailbox. Viewers can use the whole application; this is
 not a read-only permission or permission to manage the tunnel.
+
+<Note>
+Tunnels call this level invited until they are next worked on, and the tunnel
+API's value for it is `privileged`. Apps call the same level shared.
+</Note>
 
 Public access admits anyone on the internet, including anonymous native HTTP
 callers, and requires a separate confirmation
@@ -117,7 +122,7 @@ the request fails and you must review the new status. It does not retry public
 sharing automatically. You can also select the initial policy before connecting:
 
 ```bash
-rig tunnel --port 3000 --visibility privileged --allow-email colleague@example.com
+rig tunnel --port 3000 --visibility invited --allow-email colleague@example.com
 rig tunnel --port 3000 --visibility public
 ```
 
