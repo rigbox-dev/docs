@@ -92,7 +92,7 @@
             }
           },
           "402": {
-            "description": "The subject is over its declared budget, or this call at its maximum cost, with the subject's calls still running, would take it over. No spend occurs.",
+            "description": "The subject is over its declared budget, or this call at its maximum cost, with the subject's calls still running, would take it over. No spend occurs. When only the running calls stand in the way, `Retry-After` is 5 seconds; otherwise it is the window length.",
             "content": {
               "application/json": {
                 "schema": { "$ref": "#/components/schemas/SubjectLimitError" },
@@ -382,9 +382,13 @@
                   "resets_at": {
                     "type": "string",
                     "format": "date-time",
-                    "description": "Conservative upper bound on when the window clears (now + window length)."
+                    "description": "Conservative upper bound on when the window clears (now + window length). On a 402 that only the subject's running calls caused, now + 5 seconds."
                   },
-                  "retry_after": { "type": "integer", "example": 3600 }
+                  "retry_after": {
+                    "type": "integer",
+                    "description": "Seconds to wait before retrying: the window length, or 5 on a 402 that only the subject's running calls caused.",
+                    "example": 3600
+                  }
                 }
               }
             }
