@@ -37,14 +37,14 @@
             "name": "X-Rigbox-Subject-Budget",
             "in": "header",
             "required": false,
-            "description": "At most one. Spend budget for the subject over a rolling window: `<amount>;period=<window>`. `<amount>` is credits (a float) or a request count with a `req` suffix (e.g. `100req`). `<window>` is `5h`/`30m`/`7d` or a bare number of seconds. Needs a subject (`X-Rigbox-Subject` or the `user` field). The subject's running calls count at their maximum cost until they settle. An unreadable spend returns `503 subject_limit_unavailable`. A call that would take the subject past its budget returns `402 subject_over_budget` before it runs. Malformed → `400 subject_limit_malformed`.",
+            "description": "At most one. Spend budget for the subject over a rolling window: `<amount>;period=<window>`. `<amount>` is credits (a float) or a request count with a `req` suffix (e.g. `100req`). `<window>` is `5h`/`30m`/`7d` or a bare number of seconds. Needs a subject (`X-Rigbox-Subject` or the `user` field). The subject's running calls count at their maximum cost until they settle. An unreadable spend returns `503 subject_limit_unavailable`. A call that would take the subject past its budget returns `402 BUDGET_EXCEEDED` before it runs. Malformed → `400 subject_limit_malformed`.",
             "schema": { "type": "string", "example": "50;period=30d" }
           },
           {
             "name": "X-Rigbox-Subject-Rate",
             "in": "header",
             "required": false,
-            "description": "May be sent multiple times. A sliding rolling-window rate limit for the subject: `<amount>;window=<window>` (same amount/window grammar as the budget header). Needs a subject (`X-Rigbox-Subject` or the `user` field). An unreadable spend returns `503 subject_limit_unavailable`. A breach returns `429 subject_rate_limited` with a `Retry-After` header. Malformed → `400 subject_limit_malformed`.",
+            "description": "May be sent multiple times. A sliding rolling-window rate limit for the subject: `<amount>;window=<window>` (same amount/window grammar as the budget header). Needs a subject (`X-Rigbox-Subject` or the `user` field). An unreadable spend returns `503 subject_limit_unavailable`. A breach returns `429 RATE_LIMITED` with a `Retry-After` header. Malformed → `400 subject_limit_malformed`.",
             "schema": { "type": "string", "example": "5;window=1h" }
           }
         ],
@@ -98,7 +98,7 @@
                 "schema": { "$ref": "#/components/schemas/SubjectLimitError" },
                 "example": {
                   "error": {
-                    "code": "subject_over_budget",
+                    "code": "BUDGET_EXCEEDED",
                     "message": "Subject 'tenant-42' is over its budget: 50 credits per 2592000s.",
                     "type": "rigbox_gateway_error",
                     "param": null,
@@ -128,7 +128,7 @@
                 "schema": { "$ref": "#/components/schemas/SubjectLimitError" },
                 "example": {
                   "error": {
-                    "code": "subject_rate_limited",
+                    "code": "RATE_LIMITED",
                     "message": "Subject 'tenant-42' hit a rate limit: 5 credits per 3600s.",
                     "type": "rigbox_gateway_error",
                     "param": null,
@@ -342,8 +342,8 @@
             "properties": {
               "code": {
                 "type": "string",
-                "enum": ["subject_over_budget", "subject_rate_limited"],
-                "example": "subject_rate_limited"
+                "enum": ["BUDGET_EXCEEDED", "RATE_LIMITED"],
+                "example": "RATE_LIMITED"
               },
               "message": { "type": "string" },
               "type": { "type": "string", "example": "rigbox_gateway_error" },
