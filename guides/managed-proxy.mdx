@@ -269,12 +269,12 @@ curl "$OPENAI_BASE_URL/chat/completions" \
 - **Window** — `5h` / `30m` / `3600` / `7d`.
 - Enforcement needs a subject (`X-Rigbox-Subject` or the `user` field); without one, the limit headers are ignored.
 
-On breach the call is rejected before any spend, with a `Retry-After` header and a structured body. OpenAI SDKs still read `error.message` / `error.code`; `error.details` is the rich payload for your UX:
+On breach the call is rejected before any spend, with a `Retry-After` header and a structured body. OpenAI SDKs still read `error.message` / `error.code`; `error.details` is the rich payload for your UX, and `details.reason` keeps the proxy's own cause (`subject_over_budget` or `subject_rate_limited`):
 
 <CodeGroup>
-```json 429 subject_rate_limited
+```json 429 RATE_LIMITED
 {"error":{
-  "code":"subject_rate_limited",
+  "code":"RATE_LIMITED",
   "message":"Subject 'tenant-42' hit a rate limit: 5 credits per 3600s.",
   "details":{
     "reason":"subject_rate_limited","subject":"tenant-42",
@@ -283,9 +283,9 @@ On breach the call is rejected before any spend, with a `Retry-After` header and
     "resets_at":"2026-06-15T13:00:00Z","retry_after":3600}}}
 ```
 
-```json 402 subject_over_budget
+```json 402 BUDGET_EXCEEDED
 {"error":{
-  "code":"subject_over_budget",
+  "code":"BUDGET_EXCEEDED",
   "message":"Subject 'tenant-42' is over its budget: 50 credits per 2592000s.",
   "details":{
     "reason":"subject_over_budget","subject":"tenant-42",
@@ -307,7 +307,7 @@ On breach the call is rejected before any spend, with a `Retry-After` header and
 
 When the call itself would take the subject past its budget, the 402's message says `would go over its budget with this call`, and `details` adds `reserved` (held for the subject's calls still running) and `estimate` (this call's maximum cost), next to `used` (settled spend). When only the subject's running calls stand in the way, the message says `with the calls it has running` and `Retry-After` is 5 seconds: retry once they finish.
 
-A budget breach returns **402 `subject_over_budget`**, a rate breach **429 `subject_rate_limited`** (budget is evaluated first if several trip), and a malformed limit header **400 `subject_limit_malformed`**. If the subject's spend can't be read (a failed read, or one slower than 5 seconds), the call is refused with **503 `subject_limit_unavailable`** and `Retry-After: 5`. A standalone proxy keeps no usage records, so it refuses a call that carries limit headers with **501 `subject_limit_unsupported`**. The full schema is in the [Chat Completion API reference](/api-reference/managed-proxy/chat-completions).
+A budget breach returns **402 `BUDGET_EXCEEDED`**, a rate breach **429 `RATE_LIMITED`** (budget is evaluated first if several trip), and a malformed limit header **400 `subject_limit_malformed`**. If the subject's spend can't be read (a failed read, or one slower than 5 seconds), the call is refused with **503 `subject_limit_unavailable`** and `Retry-After: 5`. A standalone proxy keeps no usage records, so it refuses a call that carries limit headers with **501 `subject_limit_unsupported`**. The full schema is in the [Chat Completion API reference](/api-reference/managed-proxy/chat-completions).
 
 <Warning>
 Budgets stop metered calls: a call is refused before it runs when its subject is at its budget, when the call could take the subject past it, or when the subject's spend can't be read. A running call counts against the budget at its maximum cost (the request plus `max_tokens` at the model's price; 50 credits for a transcription) until it settles at its real cost, so calls running at the same time can't pass the budget together. If calls near the budget are refused, set or lower `max_tokens`. A provider can still report more usage than the estimate allowed for; that usage is charged as debt. `resets_at` / `retry_after` are about the subject's budget, not wallet renewal. Because your app asserts the subject ID and limits, this guards against ordinary tenant over-spend, not a compromised app process.
