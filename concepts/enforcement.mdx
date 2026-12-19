@@ -1,0 +1,59 @@
+---
+title: "What Rigbox enforces and what it doesn't"
+description: "Where Rigbox runs, what survives a lost host, what depends on Clerk, who can read your secrets, and the boundaries that are not built yet."
+---
+
+Each row below states one thing Rigbox's code or configuration does today, or one thing it does not do. A row changes when Rigbox does. For the isolation model in more detail, see [Security boundaries](/concepts/security).
+
+## Where each component runs
+
+- **Workspaces and apps.** The compute node, which runs your workspaces, sandboxes and apps, the node agent, the AI proxy and the apps' web server, is in France.
+- **Control plane.** The API gateway, the sign-in service and the primary database run on one control-plane host in Canada.
+- **Database copy.** A read replica of the whole database runs on the compute host in France.
+- **No spare.** Rigbox runs one compute node and one control-plane host, so losing either takes that part of Rigbox down until it is restored.
+
+## Recovery targets
+
+- **Database targets.** If the control-plane host is lost, the target is to lose at most 5 minutes of changes (RPO) and to be serving again within 2 hours (RTO), for what the database holds: your account, organizations, keys and settings.
+- **Not measured yet.** No restore drill from the backup archive has been recorded for production, so 5 minutes and 2 hours are targets, not measurements.
+- **Not covered.** The targets do not cover workspace disks, volumes, snapshots or images, which are in the next section, or the loss of both hosts at once.
+- **A replica is not a backup.** The read replica copies a dropped table within a second, so it does not protect against a mistake.
+- **Snapshots are for undo.** A snapshot is a copy of a stopped workspace's disk made on the same node, so it undoes a change and does not recover a lost node.
+
+## Disks and images do not survive their node
+
+- **Workspace disks.** A workspace's disk, its volumes and its snapshots are files on the node that runs it, and nothing copies them to another host, so a lost node loses them. Commit and push your code, and do not keep the only copy of anything in a workspace.
+- **Images and release source.** Images you build and the source of your app releases are stored on the compute node only, and nothing copies them to another host.
+- **Rebuilt, not backed up.** Rigbox's base images and the sandbox golden snapshot are rebuilt from source, not copied anywhere.
+
+## What depends on Clerk
+
+- **Console sign-in.** You sign in to the console through Clerk, so while Clerk is down you cannot sign in to the console.
+- **First CLI login.** `rig login` on a new machine waits for you to approve it in the console, so it needs Clerk too.
+- **Private apps.** A visitor to a private app signs in through the console and then holds an app session for 1 hour, so a visitor without a session cannot open a private app while Clerk is down.
+- **What keeps working.** An API key or deploy token is checked against Rigbox's own database, and the node agent, the AI proxy and the guest agent make no call to Clerk, so the API, the CLI with its key, and running workspaces, sandboxes and apps do not depend on Clerk.
+
+## Who can read your secrets
+
+- **Sealed, once turned on.** When sealing is on, workspace, app and release environment values and GitHub App secrets are stored encrypted with a data key for your organization, which is itself encrypted with a master key kept outside the database, so a copy of the database alone reveals none of them.
+- **Sealing is off in production today.** Until the owner creates the master key on the control-plane host and turns on the `secret_sealing` switch once every node runs the build, production keeps these values as before, and a database copy reveals them.
+- **The node holds no master key.** The compute node receives a box's secrets when the box starts and writes them to the box's memory-backed `/run/rigbox`, and it never holds the master key.
+- **Root on a node reads every box's secrets.** Anyone with root on any compute node can read the secrets of every box, not only the boxes there, because the node's database credential can reassign a box to itself; no planned change closes this.
+- **The internal token reads every secret.** A process on the control-plane host that holds the internal token can read every box's secrets.
+- **A boot needs the control plane.** Every boot of a box with secrets needs the control-plane host, which the node tries three times, so an outage there fails those boots.
+- **Release environment stays on the box's disk.** An app release's environment is written to the box's disk, so it is in every snapshot and image made from that box, until apps get boxes of their own, which is not built.
+- **Older snapshots and images keep plaintext.** Snapshots and images made before sealing keep their `.env` files with the values in them.
+- **Moving a box changes who can open it.** A secret is bound to its organization, so a box moved to another organization cannot open its secrets until they are sealed again under the new one.
+
+## Inside a workspace
+
+- **Workspaces cannot reach each other.** Each workspace is its own micro-VM, and a guest cannot send traffic to another guest, the tailnet, private address ranges or mail port 25, and reaches the node only at the AI proxy, SSH and web ports.
+- **Managed AI keys stay outside.** In managed mode the real AI provider key never enters a workspace, because the proxy adds it as the call leaves.
+- **One boundary per workspace.** Apps are systemd units inside their workspace's VM, and there is no separate VM per app, so generated code shares a kernel, a filesystem and a user with the agent.
+- **Your own AI keys are readable.** When you bring your own AI keys, they are written into the workspace, so code running there can read them.
+- **Apps can read each other's environment.** Every app in a workspace runs as the same user, so each one can read the others' environment.
+
+## Operations that are off or only report
+
+- **Idempotency keys are off.** The gateway replays a repeated request that carries an `Idempotency-Key` only once the master key exists, and passes requests through untouched until then, so a retried create can create twice in production today.
+- **Rowless VMs only page.** A workspace VM running with no database row raises a page and is never stopped, because production runs the policy in report mode, and a VM is stopped after 24 hours only once it is switched to reclaim.
