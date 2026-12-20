@@ -161,7 +161,7 @@ secrets:
   - name: APP_TOKEN
 ```
 
-Application values are separate from the Action's short-lived deployment credential. Rigbox currently stores app environment values as plaintext metadata. Authorized callers can read them through `GET /apps`, `rig app env ls --reveal`, or JSON environment output. The manifest's `secrets` field reads values without committing them to `rig.yaml`; it is **not an encrypted Rigbox secrets store**. Encryption at rest and restricted readback remain separate work.
+Application values are separate from the Action's short-lived deployment credential. Rigbox currently stores app environment values as plaintext metadata. Authorized callers can read them through `GET /apps` or JSON environment output; `rig app env ls` shows secrets by name only. The manifest's `secrets` field reads values without committing them to `rig.yaml`; it is **not an encrypted Rigbox secrets store**. Encryption at rest and restricted readback remain separate work.
 
 ## Results and failures
 

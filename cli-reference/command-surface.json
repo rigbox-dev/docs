@@ -906,7 +906,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Default AI mode: managed or byok",
+          "help": "Default AI mode: managed",
           "id": "mode",
           "long": "mode",
           "num_args": {
@@ -920,8 +920,7 @@
             "MODE"
           ],
           "values": [
-            "managed",
-            "byok"
+            "managed"
           ]
         },
         {
@@ -1116,7 +1115,7 @@
           "required": false
         }
       ],
-      "help": "Show account-level AI defaults, or update them with any flag\n\nUsage: rigbox ai defaults [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -p, --provider <PROVIDER>\n          Default provider: google, openai, or anthropic\n\n  -m, --model <MODEL>\n          Default model id (e.g. claude-sonnet-4-20250514)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --mode <MODE>\n          Default AI mode: managed or byok\n          \n          [possible values: managed, byok]\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Show account-level AI defaults, or update them with any flag\n\nUsage: rigbox ai defaults [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -p, --provider <PROVIDER>\n          Default provider: google, openai, or anthropic\n\n  -m, --model <MODEL>\n          Default model id (e.g. claude-sonnet-4-20250514)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --mode <MODE>\n          Default AI mode: managed\n          \n          [possible values: managed]\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "ai",
         "defaults"
@@ -13800,7 +13799,7 @@
       "usage": "Usage: rigbox app env unset [OPTIONS] --app <APP> <KEYS>..."
     },
     {
-      "about": "List app environment variables",
+      "about": "List app environment variables (secrets by name only)",
       "aliases": [
         "list"
       ],
@@ -13827,25 +13826,23 @@
           "values": []
         },
         {
-          "action": "SetTrue",
+          "action": "Set",
           "aliases": [],
           "conflicts": [],
-          "defaults": [
-            "false"
-          ],
+          "defaults": [],
           "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
+          "help": "Workspace to narrow app name matches",
+          "id": "workspace",
+          "long": "workspace",
           "num_args": {
-            "max": 0,
-            "min": 0
+            "max": 1,
+            "min": 1
           },
           "required": false,
-          "short": "r",
+          "short": "w",
           "short_aliases": [],
           "value_names": [
-            "REVEAL"
+            "WORKSPACE"
           ],
           "values": []
         },
@@ -14034,13 +14031,13 @@
         {
           "arguments": [
             "app",
-            "reveal"
+            "workspace"
           ],
           "id": "Ls",
           "required": false
         }
       ],
-      "help": "List app environment variables\n\nUsage: rigbox app env ls [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "List app environment variables (secrets by name only)\n\nUsage: rigbox app env ls [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Workspace to narrow app name matches\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "app",
         "env",
@@ -28552,7 +28549,7 @@
       "usage": "Usage: rigbox workspace env unset [OPTIONS] --workspace <WORKSPACE> <KEYS>..."
     },
     {
-      "about": "Print workspace environment variables",
+      "about": "Print workspace environment variables (secrets by name only)",
       "aliases": [],
       "arguments": [
         {
@@ -28594,29 +28591,6 @@
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
-          ],
-          "values": []
-        },
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
           ],
           "values": []
         },
@@ -28805,14 +28779,13 @@
         {
           "arguments": [
             "key",
-            "workspace",
-            "reveal"
+            "workspace"
           ],
           "id": "Get",
           "required": false
         }
       ],
-      "help": "Print workspace environment variables\n\nUsage: rigbox workspace env get [OPTIONS] --workspace <WORKSPACE> [KEY]\n\nArguments:\n  [KEY]\n          Single key to fetch (default: print all)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Print workspace environment variables (secrets by name only)\n\nUsage: rigbox workspace env get [OPTIONS] --workspace <WORKSPACE> [KEY]\n\nArguments:\n  [KEY]\n          Single key to fetch (default: print all)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "env",
@@ -28821,7 +28794,7 @@
       "usage": "Usage: rigbox workspace env get [OPTIONS] --workspace <WORKSPACE> [KEY]"
     },
     {
-      "about": "List all workspace environment variables",
+      "about": "List all workspace environment variables (secrets by name only)",
       "aliases": [
         "list"
       ],
@@ -28844,29 +28817,6 @@
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
-          ],
-          "values": []
-        },
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
           ],
           "values": []
         },
@@ -29054,14 +29004,13 @@
       "groups": [
         {
           "arguments": [
-            "workspace",
-            "reveal"
+            "workspace"
           ],
           "id": "Ls",
           "required": false
         }
       ],
-      "help": "List all workspace environment variables\n\nUsage: rigbox workspace env ls [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "List all workspace environment variables (secrets by name only)\n\nUsage: rigbox workspace env ls [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "env",
@@ -29272,7 +29221,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "AI mode: managed or byok",
+          "help": "AI mode: managed",
           "id": "mode",
           "long": null,
           "num_args": {
@@ -29286,8 +29235,7 @@
             "MODE"
           ],
           "values": [
-            "managed",
-            "byok"
+            "managed"
           ]
         },
         {
@@ -29502,7 +29450,7 @@
           "required": false
         }
       ],
-      "help": "Set the workspace AI mode\n\nUsage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>\n\nArguments:\n  <MODE>\n          AI mode: managed or byok\n          \n          [possible values: managed, byok]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Set the workspace AI mode\n\nUsage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>\n\nArguments:\n  <MODE>\n          AI mode: managed\n          \n          [possible values: managed]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "ai",
@@ -29532,29 +29480,6 @@
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
-          ],
-          "values": []
-        },
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
           ],
           "values": []
         },
@@ -29742,14 +29667,13 @@
       "groups": [
         {
           "arguments": [
-            "workspace",
-            "reveal"
+            "workspace"
           ],
           "id": "Show",
           "required": false
         }
       ],
-      "help": "Show AI config for a workspace\n\nUsage: rigbox workspace ai show [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Show AI config for a workspace\n\nUsage: rigbox workspace ai show [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "ai",
@@ -37762,7 +37686,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Default AI mode: managed or byok",
+          "help": "Default AI mode: managed",
           "id": "mode",
           "long": "mode",
           "num_args": {
@@ -37776,8 +37700,7 @@
             "MODE"
           ],
           "values": [
-            "managed",
-            "byok"
+            "managed"
           ]
         },
         {
@@ -37905,7 +37828,7 @@
           "required": false
         }
       ],
-      "help": "Show account-level AI defaults, or update them with any flag\n\nUsage: rigbox ai defaults [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -p, --provider <PROVIDER>\n          Default provider: google, openai, or anthropic\n\n  -m, --model <MODEL>\n          Default model id (e.g. claude-sonnet-4-20250514)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --mode <MODE>\n          Default AI mode: managed or byok\n          \n          [possible values: managed, byok]\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Show account-level AI defaults, or update them with any flag\n\nUsage: rigbox ai defaults [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -p, --provider <PROVIDER>\n          Default provider: google, openai, or anthropic\n\n  -m, --model <MODEL>\n          Default model id (e.g. claude-sonnet-4-20250514)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --mode <MODE>\n          Default AI mode: managed\n          \n          [possible values: managed]\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "ai",
         "defaults"
@@ -42214,7 +42137,7 @@
       "usage": "Usage: rigbox app env unset [OPTIONS] --app <APP> <KEYS>..."
     },
     {
-      "about": "List app environment variables",
+      "about": "List app environment variables (secrets by name only)",
       "aliases": [
         "list"
       ],
@@ -42241,25 +42164,23 @@
           "values": []
         },
         {
-          "action": "SetTrue",
+          "action": "Set",
           "aliases": [],
           "conflicts": [],
-          "defaults": [
-            "false"
-          ],
+          "defaults": [],
           "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
+          "help": "Workspace to narrow app name matches",
+          "id": "workspace",
+          "long": "workspace",
           "num_args": {
-            "max": 0,
-            "min": 0
+            "max": 1,
+            "min": 1
           },
           "required": false,
-          "short": "r",
+          "short": "w",
           "short_aliases": [],
           "value_names": [
-            "REVEAL"
+            "WORKSPACE"
           ],
           "values": []
         },
@@ -42381,13 +42302,13 @@
         {
           "arguments": [
             "app",
-            "reveal"
+            "workspace"
           ],
           "id": "Ls",
           "required": false
         }
       ],
-      "help": "List app environment variables\n\nUsage: rigbox app env ls [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "List app environment variables (secrets by name only)\n\nUsage: rigbox app env ls [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Workspace to narrow app name matches\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "app",
         "env",
@@ -49848,7 +49769,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "AI mode: managed or byok",
+          "help": "AI mode: managed",
           "id": "mode",
           "long": null,
           "num_args": {
@@ -49862,8 +49783,7 @@
             "MODE"
           ],
           "values": [
-            "managed",
-            "byok"
+            "managed"
           ]
         },
         {
@@ -49989,7 +49909,7 @@
           "required": false
         }
       ],
-      "help": "Set the workspace AI mode\n\nUsage: rigbox workspace ai mode [OPTIONS] <MODE>\n\nArguments:\n  <MODE>\n          AI mode: managed or byok\n          \n          [possible values: managed, byok]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Set the workspace AI mode\n\nUsage: rigbox workspace ai mode [OPTIONS] <MODE>\n\nArguments:\n  <MODE>\n          AI mode: managed\n          \n          [possible values: managed]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "ai",
@@ -50001,29 +49921,6 @@
       "about": "Show AI config for this workspace",
       "aliases": [],
       "arguments": [
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
-          ],
-          "values": []
-        },
         {
           "action": "Set",
           "aliases": [],
@@ -50138,16 +50035,8 @@
           "values": []
         }
       ],
-      "groups": [
-        {
-          "arguments": [
-            "reveal"
-          ],
-          "id": "Show",
-          "required": false
-        }
-      ],
-      "help": "Show AI config for this workspace\n\nUsage: rigbox workspace ai show [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "groups": [],
+      "help": "Show AI config for this workspace\n\nUsage: rigbox workspace ai show [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "ai",
@@ -50773,7 +50662,7 @@
       "usage": "Usage: rigbox workspace env unset [OPTIONS] <KEYS>..."
     },
     {
-      "about": "Print env vars (pass a key for a single var)",
+      "about": "Print env vars (pass a key for a single var; secrets by name only)",
       "aliases": [],
       "arguments": [
         {
@@ -50798,29 +50687,6 @@
           "values": []
         },
         {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
-          ],
-          "values": []
-        },
-        {
           "action": "Set",
           "aliases": [],
           "conflicts": [],
@@ -50937,14 +50803,13 @@
       "groups": [
         {
           "arguments": [
-            "key",
-            "reveal"
+            "key"
           ],
           "id": "Get",
           "required": false
         }
       ],
-      "help": "Print env vars (pass a key for a single var)\n\nUsage: rigbox workspace env get [OPTIONS] [KEY]\n\nArguments:\n  [KEY]\n          Single key to fetch (default: print all)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Print env vars (pass a key for a single var; secrets by name only)\n\nUsage: rigbox workspace env get [OPTIONS] [KEY]\n\nArguments:\n  [KEY]\n          Single key to fetch (default: print all)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "env",
@@ -50953,34 +50818,11 @@
       "usage": "Usage: rigbox workspace env get [OPTIONS] [KEY]"
     },
     {
-      "about": "List all env vars",
+      "about": "List all env vars (secrets by name only)",
       "aliases": [
         "list"
       ],
       "arguments": [
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
-          "help": "Show secret values in plaintext",
-          "id": "reveal",
-          "long": "reveal",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": "r",
-          "short_aliases": [],
-          "value_names": [
-            "REVEAL"
-          ],
-          "values": []
-        },
         {
           "action": "Set",
           "aliases": [],
@@ -51095,16 +50937,8 @@
           "values": []
         }
       ],
-      "groups": [
-        {
-          "arguments": [
-            "reveal"
-          ],
-          "id": "Ls",
-          "required": false
-        }
-      ],
-      "help": "List all env vars\n\nUsage: rigbox workspace env ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -r, --reveal\n          Show secret values in plaintext\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "groups": [],
+      "help": "List all env vars (secrets by name only)\n\nUsage: rigbox workspace env ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "workspace",
         "env",

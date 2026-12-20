@@ -1,7 +1,7 @@
 ---
 title: "rig app env ls"
 sidebarTitle: "ls"
-description: "List app environment variables"
+description: "List app environment variables (secrets by name only)"
 ---
 
 Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
@@ -35,7 +35,7 @@ Usage: rigbox app env ls [OPTIONS] --app <APP>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-r, --reveal` | Show secret values in plaintext | Default: false |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -48,7 +48,7 @@ Usage: rigbox app env ls [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-List app environment variables
+List app environment variables (secrets by name only)
 
 Usage: rigbox app env ls [OPTIONS] --app <APP>
 
@@ -64,8 +64,8 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -r, --reveal
-          Show secret values in plaintext
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -99,7 +99,7 @@ Usage: rigbox app env ls [OPTIONS] --app <APP>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-r, --reveal` | Show secret values in plaintext | Default: false |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -109,7 +109,7 @@ Usage: rigbox app env ls [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-List app environment variables
+List app environment variables (secrets by name only)
 
 Usage: rigbox app env ls [OPTIONS] --app <APP>
 
@@ -125,8 +125,8 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -r, --reveal
-          Show secret values in plaintext
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --no-pager
           Do not pipe help output through a pager

@@ -11,6 +11,16 @@ The managed AI proxy lets your workspace code call supported AI providers withou
 
 Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet) for purchases, reservations, legacy balances, and verified renewals.
 
+## If you used byok
+
+byok (bring your own provider key) has been removed, and managed is the only AI mode. When it was removed:
+
+- A workspace that was on byok moved to managed, and the provider keys byok stored for it were deleted. Its model calls now go through this proxy and spend your Rigbox credits.
+- A Hermes Agent app set to "bring my own keys" now uses Rigbox managed AI (OpenRouter, `google/gemini-2.5-pro` by default), so **its model calls now spend your Rigbox credits**. A Firecrawl app set to "bring your own key" has its AI features turned off; turn them back on with the managed option.
+- Keys you set yourself with `rig workspace env set` or a `.env` on a managed workspace were not touched.
+
+To use your own subscription instead of credits, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.
+
 ## Before you begin
 
 Use the [v0.13 CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
