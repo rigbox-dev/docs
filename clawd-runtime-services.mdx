@@ -9,11 +9,11 @@ This page documents how [Clawd](https://clawd.rigbox.dev) uses Rigbox's general-
 
 | API | How Clawd uses it | Guide |
 | --- | --- | --- |
-| [Workspace AI Mode](/api-reference/ai/update-workspace-ai-config) (`PUT /workspaces/{id}/mode`) | Sets managed/BYOK mode for each bot workspace (provider/model are account defaults) | [Managed Proxy](/guides/managed-proxy), [BYOK](/guides/byok) |
+| [Workspace AI Mode](/api-reference/ai/update-workspace-ai-config) (`PUT /workspaces/{id}/mode`) | Sets the AI mode (managed) for each bot workspace (provider/model are account defaults) | [Managed Proxy](/guides/managed-proxy) |
 | [Managed AI Proxy](/guides/managed-proxy) | Routes AI SDK calls through Rigbox's proxy so bot workspaces don't need API keys | [Managed Proxy](/guides/managed-proxy) |
 | [Credits](/api-reference/ai/get-credits) (`GET /users/me/credits`) | Displays credit balance in the Clawd dashboard | [Resource Limits](/concepts/limits) |
 | [AI Usage](/api-reference/ai/get-usage) (`GET /users/me/ai-usage`) | Shows per-day, per-workspace usage breakdown | [Managed Proxy](/guides/managed-proxy) |
-| [AI Defaults](/api-reference/ai/update-defaults) (`PUT /users/me/ai-defaults`) | Lets users set default provider/model for new bot workspaces | [BYOK](/guides/byok) |
+| [AI Defaults](/api-reference/ai/update-defaults) (`PUT /users/me/ai-defaults`) | Lets users set default provider/model for new bot workspaces | [Managed Proxy](/guides/managed-proxy) |
 
 ## How the managed proxy powers Clawd bots
 
@@ -35,17 +35,17 @@ AI configuration is split across two endpoints. A workspace's mode is set with `
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `mode` | `"managed"`, `"byok"`, or `null` | Per-workspace mode; `null` clears the override and falls back to the account default |
+| `mode` | `"managed"` or `null` (`"byok"` is refused with 400) | Per-workspace mode; `null` clears the override and falls back to the account default |
 
 Provider and model are account-level defaults, set with `PUT /users/me/ai-defaults`:
 
 | Field | Type | Description |
 | --- | --- | --- |
-| `default_mode` | `"managed"` or `"byok"` | Default mode for new workspaces |
+| `default_mode` | `"managed"` | Default mode for new workspaces (`"byok"` is refused with 400) |
 | `default_provider` | `"google"`, `"openai"`, `"anthropic"` | Default AI provider |
 | `default_model` | `string` or `null` | Default model identifier |
 
-In BYOK mode, supply your provider key to the workspace as an environment variable (e.g. `ANTHROPIC_API_KEY`) via `POST /workspaces/{id}/env` — there is no `api_key` config field.
+Managed is the only AI mode: the proxy injects the provider key, which never enters the workspace. There is no `api_key` config field.
 
 - Omitted fields keep their current value
 - Set a field to `null` to clear it

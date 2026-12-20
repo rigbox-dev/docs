@@ -221,7 +221,7 @@
     "aider",
     "automate-with-setup-scripts",
     "monitor-credit-usage",
-    "byok-alternative",
+    "use-your-own-subscription",
     "why-rigbox-for-ai-coding",
     "next-steps"
   ],
@@ -253,7 +253,6 @@
     "step-1-provision-a-workspace",
     "step-2-configure-ai",
     "managed-mode-recommended-for-getting-started",
-    "byok-mode",
     "step-3-expose-the-app",
     "reconcile-template-apps",
     "create-a-custom-app-route",
@@ -266,21 +265,6 @@
     "real-world-examples",
     "how-clawd-does-it",
     "how-sandbox-does-it",
-    "next-steps"
-  ],
-  "guides/byok": [
-    "when-to-use-byok",
-    "set-byok-mode",
-    "how-keys-are-stored-and-injected",
-    "clear-a-key",
-    "switch-back-to-managed-mode",
-    "set-defaults-for-new-workspaces",
-    "managed-vs-byok-comparison",
-    "provider-specific-examples",
-    "anthropic-claude",
-    "openai-gpt",
-    "google-gemini",
-    "security-best-practices",
     "next-steps"
   ],
   "guides/catalog": [

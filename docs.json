@@ -139,7 +139,6 @@
               "guides/ai-coding-tools",
               "guides/managed-proxy",
               "ai/managed-wallet",
-              "guides/byok",
               "guides/catalog",
               "ai/spawn",
               "guides/virtual-browser",
@@ -526,5 +525,11 @@
   },
   "interaction": {
     "drilldown": false
-  }
+  },
+  "redirects": [
+    {
+      "source": "/guides/byok",
+      "destination": "/guides/managed-proxy"
+    }
+  ]
 }

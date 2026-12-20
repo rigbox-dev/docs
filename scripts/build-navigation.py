@@ -34,7 +34,7 @@ area('Workspaces and storage',[
  group('Storage',[group('Persistent volumes',['workspaces/volume-management'],'guides/persistent-volumes'),group('Snapshots',['workspaces/snapshot-restore','workspaces/recovery-limits'],'guides/snapshots')]),
  group('Environment',['guides/workspace-services','guides/setup-scripts','guides/service-specs'])]),
 area('AI and tools',[
- group('AI',['ai/overview','guides/ai-coding-tools','guides/managed-proxy','ai/managed-wallet','guides/byok']),
+ group('AI',['ai/overview','guides/ai-coding-tools','guides/managed-proxy','ai/managed-wallet']),
  group('Tools',['guides/catalog','ai/spawn','guides/virtual-browser','guides/firecrawl','guides/architecture-explorer'])]),
 area('Operate and troubleshoot',[
  group('Observe',['operate/overview','operate/app-logs','operate/build-logs','operate/telemetry']),
