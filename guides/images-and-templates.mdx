@@ -29,7 +29,15 @@ Both images are built on Debian 12 (Bookworm) and include Python 3.11. Only `dev
 - git, vim, tmux, curl, wget, jq, ripgrep, sqlite3
 - apt, sudo and nginx (off by default)
 
-It has no Node.js, no compilers (gcc, g++, make) and no GitHub CLI (`gh`). Node.js 22, uv and the C/C++ toolchain are fetched the first time a catalog app, Architecture Explorer or an app install recipe needs them, which needs network access and makes that first run slower. To get them yourself, run `rigbox-ensure-tools node`, `rigbox-ensure-tools uv` or `rigbox-ensure-tools native` inside the workspace. `gh` is not provisioned this way; install it with `apt` or use `dev`.
+It has no Node.js, no compilers (gcc, g++, make) and no GitHub CLI (`gh`). Node.js 22, uv and the C/C++ toolchain are fetched the first time a catalog app, Architecture Explorer or an app install recipe needs them, which needs network access and makes that first run slower. To add them later, run this inside the workspace:
+
+```bash
+rigbox-ensure-tools node       # Node 22, npm, npx, corepack
+rigbox-ensure-tools uv         # uv and uvx
+rigbox-ensure-tools native     # C/C++ compilers and make; new installs add Python headers
+```
+
+Usage is `rigbox-ensure-tools [--group] node|uv|native ...`. `gh` is not provisioned this way; install it with `apt` or use `dev`.
 
 **dev** is base plus:
 - Node.js 22 with npm, and uv
@@ -78,7 +86,7 @@ See [List Templates](/api-reference/templates/list) for the full response schema
 
 ## Which image
 
-Use `base` for a minimal box. Use `dev` if you need Node.js, compilers or `gh` ready at first login. A new workspace defaults to `base`.
+Use `base` for a minimal box: no Node, compilers or GitHub CLI (`gh`). Use `dev` if you need them ready at first login. A new workspace defaults to `base`; the default is set under Settings > Defaults.
 
 - Console: on **Create workspace**, open **Template** and pick **Dev**.
 - CLI: pass `-t dev` (or `--template dev`) to `rig workspace new` or `rig workspace spawn`.
@@ -86,6 +94,8 @@ Use `base` for a minimal box. Use `dev` if you need Node.js, compilers or `gh` r
 ```bash
 rig workspace spawn --name my-project --template dev
 ```
+
+In the console, the base template reads: "No Node, compilers or GitHub CLI (gh). Pick dev, or add them later with rigbox-ensure-tools."
 
 The template cannot be changed after creation.
 
