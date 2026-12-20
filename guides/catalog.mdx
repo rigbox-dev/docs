@@ -181,10 +181,10 @@ A web-based PostgreSQL client with a query editor, table browser, and export fun
 
 ## Image Compatibility
 
-Every catalog app works on both the `base` and `dev` images — both ship Python 3.12 and Node.js 22.
+Every catalog app works on both the `base` and `dev` images. `dev` ships Node.js 22 and uv; on `base` the installer fetches whatever the app needs the first time (network required, slower first install).
 
 <Tip>
-The `base` image has pre-warmed npm caches for Jupyter, Marimo, Streamlit, and Excalidraw. Installation on `base` is significantly faster because those dependencies are already downloaded.
+Installing on `dev` is faster for apps that need Node.js or compilers, because they are already present.
 </Tip>
 
 ## Complete Example: Install VS Code and Jupyter
