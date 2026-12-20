@@ -1,0 +1,60 @@
+---
+title: "What Rigbox enforces and what it doesn't"
+description: "Where Rigbox runs, what survives a lost host, what depends on Clerk, who can read your secrets, and the boundaries that are not built yet."
+---
+
+As of 2026-12-19, written as it will read once the current release is deployed. Each row below states one thing Rigbox's code or configuration does today, or one thing it does not do. Where something is built but not switched on, the row says what turns it on, and a row changes when Rigbox does. For the isolation model in more detail, see [Security boundaries](/concepts/security).
+
+## Where each component runs
+
+- **Workspaces and apps.** The compute node, which runs your workspaces, sandboxes and apps, the node agent, the AI proxy and the apps' web server, is in France.
+- **Control plane.** The API gateway, the sign-in service and the primary database run on one control-plane host in Canada, the machine that serves the API and holds your account data.
+- **Database copy.** A read replica of the whole database runs on the compute host in France.
+- **No spare.** Rigbox runs one compute node and one control-plane host, so losing either takes that part of Rigbox down until it is restored.
+
+## Recovery targets
+
+- **Database targets.** If the control-plane host is lost, the target is to lose at most 5 minutes of changes (RPO) and to be serving again within 2 hours (RTO), for what the database holds: your account, organizations, keys and settings.
+- **Backups are not running yet.** The continuous database archive and nightly base backups are built but not running, and they start once the backup is installed on both hosts and a restore drill is recorded.
+- **Not measured yet.** No restore drill from the backup archive has been recorded, so 5 minutes and 2 hours stay targets until a drill measures them.
+- **Not covered.** The targets do not cover workspace disks, volumes, snapshots or images, which are in the next section, or the loss of both hosts at once.
+- **A replica is not a backup.** The read replica copies a dropped table within a second, so it does not protect against a mistake.
+- **Snapshots are for undo.** A snapshot is a copy of a stopped workspace's disk made on the same node, so it undoes a change and does not recover a lost node.
+
+## Disks and images do not survive their node
+
+- **Workspace disks.** A workspace's disk, its volumes and its snapshots are files on the node that runs it, and nothing copies them to another host, so a lost node loses them. Commit and push your code, and do not keep the only copy of anything in a workspace.
+- **Images and release source.** Images you build and the source of your app releases are stored on the compute node only, and nothing copies them to another host.
+- **Rebuilt, not backed up.** Rigbox's base images and the sandbox starting image are rebuilt from source, so they are not backed up.
+
+## What depends on Clerk
+
+- **Console sign-in.** You sign in to the console through Clerk, so while Clerk is down you cannot sign in, and people already signed in may lose the console too, because a console session is verified against Clerk's keys.
+- **Browser login.** Every browser `rig login` waits for you to approve it in the console, so it needs Clerk; to avoid that, set `RIG_API_KEY`, or run `rig login --import-token` with a key you already have.
+- **Private apps.** A visitor to a private app signs in through the console and then holds an app session for 1 hour, so a visitor without a session cannot open a private app while Clerk is down.
+- **Console-only actions.** The console-only routes, which include `/v1/console/*` and billing changes, need a Clerk session, so they stop while Clerk is down.
+- **What keeps working.** An API key or deploy token is checked against Rigbox's own database, and the node agent, the AI proxy and the guest agent make no call to Clerk, so the API, the CLI with its key, and running workspaces, sandboxes and apps do not depend on Clerk.
+
+## Who can read your secrets
+
+- **Sealed, once turned on.** When sealing is on, workspace, app and release environment values and GitHub App secrets are stored encrypted with a data key for your organization, which is itself encrypted with a master key kept outside the database, so a copy of the database alone reveals none of them.
+- **Sealing is off until the owner turns it on.** Production keeps these values as before until the owner creates the master key on the control-plane host and enables the `secret_sealing` switch once every compute node runs the build, so a copy of the database reveals them until then.
+- **The node holds no master key.** The compute node receives a workspace's or sandbox's secrets when it starts and writes them to its memory-backed `/run/rigbox`, and it never holds the master key.
+- **Root on a node reads every secret.** The compute node holds a read-write credential to the primary database and a full local replica, so anyone with root on it can read every secret directly while sealing is off, and can change any account's rows, and with sealing on can still read every workspace's and sandbox's secrets by reassigning it to the node; nothing on the roadmap through v1 closes this.
+- **Rigbox's own token reads every secret.** Rigbox's services on the control-plane host authenticate to each other with one internal token, so a process there that holds it can read every workspace's and sandbox's secrets.
+- **Every boot needs the control-plane host.** Every boot of a workspace or sandbox needs the control-plane host, because the primary database is there, and with sealing on the node tries it three times for the secrets, so an outage there fails boots.
+- **Release environment stays on the disk.** An app release's environment is written to its workspace's disk, so it is in every snapshot and image made from that workspace, until apps get VMs of their own, which is not built.
+- **Older snapshots and images keep plaintext.** Snapshots and images made before sealing keep their `.env` files with the values in them.
+
+## Inside a workspace
+
+- **Workspaces cannot reach each other.** Each workspace is its own micro-VM, and by the node's firewall configuration a guest cannot send traffic to another guest, the tailnet, private address ranges or mail port 25, and reaches the node only at the AI proxy, SSH and web ports; the measurement of these rules on a production node has not been run yet, so until it is they rest on that configuration.
+- **Managed AI keys stay outside.** In managed mode the real AI provider key never enters a workspace, because the proxy adds it as the call leaves.
+- **One boundary per workspace.** Apps are systemd units inside their workspace's VM, and there is no separate VM per app, so generated code shares a kernel, a filesystem and a user with the agent.
+- **Your own AI keys are readable.** When you bring your own AI keys, they are written into the workspace, so code running there can read them.
+- **Apps can read each other's environment.** Every app in a workspace runs as the same user, so each one can read the others' environment.
+
+## Operations that are off or only report
+
+- **Idempotency keys are off.** The gateway replays a repeated request that carries an `Idempotency-Key` only once the master key exists, and passes requests through untouched until then, so a retried create can create twice until the owner creates the master key.
+- **Leftover workspaces only alert.** A workspace running with no database record, which an error can leave behind, raises an alert and keeps running, and it is stopped after 24 hours only once Rigbox's operator switches that policy from reporting to reclaiming.
