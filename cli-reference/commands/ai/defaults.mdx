@@ -40,7 +40,7 @@ Usage: rigbox ai defaults [OPTIONS]
 | --- | --- | --- |
 | `-p, --provider` | Default provider: google, openai, or anthropic | Value: PROVIDER |
 | `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514) | Value: MODEL |
-| `--mode` | Default AI mode: managed or byok | Value: MODE; Choices: managed, byok |
+| `--mode` | Default AI mode: managed | Value: MODE; Choices: managed |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -76,9 +76,9 @@ Options:
           Read inputs from a JSON file or '-' (stdin)
 
       --mode <MODE>
-          Default AI mode: managed or byok
+          Default AI mode: managed
           
-          [possible values: managed, byok]
+          [possible values: managed]
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -110,7 +110,7 @@ Usage: rigbox ai defaults [OPTIONS]
 | --- | --- | --- |
 | `-p, --provider` | Default provider: google, openai, or anthropic | Value: PROVIDER |
 | `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514) | Value: MODEL |
-| `--mode` | Default AI mode: managed or byok | Value: MODE; Choices: managed, byok |
+| `--mode` | Default AI mode: managed | Value: MODE; Choices: managed |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -140,9 +140,9 @@ Options:
           Filter output with a JMESPath expression
 
       --mode <MODE>
-          Default AI mode: managed or byok
+          Default AI mode: managed
           
-          [possible values: managed, byok]
+          [possible values: managed]
 
       --no-pager
           Do not pipe help output through a pager

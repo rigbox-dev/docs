@@ -1,7 +1,7 @@
 ---
 title: "rig workspace env ls"
 sidebarTitle: "ls"
-description: "List all workspace environment variables"
+description: "List all workspace environment variables (secrets by name only)"
 ---
 
 Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
@@ -35,7 +35,6 @@ Usage: rigbox workspace env ls [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-r, --reveal` | Show secret values in plaintext | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -48,7 +47,7 @@ Usage: rigbox workspace env ls [OPTIONS] --workspace <WORKSPACE>
 <Accordion title="Complete command help">
 
 ```text
-List all workspace environment variables
+List all workspace environment variables (secrets by name only)
 
 Usage: rigbox workspace env ls [OPTIONS] --workspace <WORKSPACE>
 
@@ -63,9 +62,6 @@ Options:
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
-
-  -r, --reveal
-          Show secret values in plaintext
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -98,7 +94,6 @@ Usage: rigbox workspace env ls [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-r, --reveal` | Show secret values in plaintext | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -108,7 +103,7 @@ Usage: rigbox workspace env ls [OPTIONS]
 <Accordion title="Complete command help">
 
 ```text
-List all env vars
+List all env vars (secrets by name only)
 
 Usage: rigbox workspace env ls [OPTIONS]
 
@@ -117,9 +112,6 @@ Options:
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
-
-  -r, --reveal
-          Show secret values in plaintext
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

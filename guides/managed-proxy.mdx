@@ -11,6 +11,16 @@ The managed AI proxy lets your workspace code call supported AI providers withou
 
 Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet) for purchases, reservations, legacy balances, and verified renewals.
 
+## If you used byok
+
+byok (bring your own provider key) has been removed, and managed is the only AI mode. When it was removed:
+
+- A workspace that was on byok moved to managed, and the provider keys byok stored for it were deleted. Its model calls now go through this proxy and spend your Rigbox credits.
+- Hermes-agent and firecrawl apps set up with your own key lose it; managed AI for them is not wired yet (#816), so they run without AI until it is.
+- Keys you set yourself with `rig workspace env set` or a `.env` on a managed workspace were not touched.
+
+To use your own subscription instead of credits, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.
+
 ## Before you begin
 
 Use the [v0.13 CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
@@ -68,7 +78,7 @@ Don't add `/v1` to an Anthropic base URL: the client would request `/v1/v1/messa
 
 ## Credit Tiers
 
-Use `rig limits` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup. BYOK remains available with provider billing.
+Use `rig limits` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup.
 
 One credit represents approximately $0.01 of upstream usage; the pack's markup is not added again at settlement. Existing funds are preserved as a non-expiring opening grant. Legacy Pro Managed receives 2,000 credits per uniquely verified paid period, with no recurring 250-credit free grant or calendar reset. See [the wallet contract](/ai/managed-wallet).
 
@@ -95,7 +105,7 @@ The command suggests provider settings for your agents, with each client's base 
   The proxy intercepts and injects your real upstream key.
 
   If you turn the proxy off inside the workspace (rigbox proxy off), calls fail until you turn it
-  back on or switch to byok with a real key.
+  back on.
 ```
 
 Run inside the workspace, `rig workspace ai mode managed` changes that workspace and prints the same suggestions without `-w`.
@@ -318,7 +328,7 @@ Budgets stop metered calls: a call is refused before it runs when its subject is
 When available funds cannot cover a new managed request's reservation:
 
 1. **API requests return HTTP 402** - the proxy rejects new managed AI calls until credits are available
-2. **Billing offers separate credit purchases** while your paid plan is active, or you can deliberately configure [BYOK](/guides/byok). Upgrading a new compute plan does not include AI credits.
+2. **Billing offers separate credit purchases** while your paid plan is active. Upgrading a new compute plan does not include AI credits.
 3. **Wallet exhaustion alone does not stop non-AI services**. Separate compute entitlement, policy, and resource limits still apply.
 
 <Warning>
@@ -390,6 +400,5 @@ For failures, start with [runtime logs](/operate/app-logs), [health checks](/ope
 
 - [AI Coding Tools](/guides/ai-coding-tools) - use Rigbox credits with Claude Code, Codex, OpenCode, and Kilocode
 - [App Catalog](/guides/catalog#cli-shape-catalog-reference) - install the built-in coding agents with one command
-- [Bring Your Own Keys](/guides/byok) - use provider billing and provider limits
 - [Setup Scripts](/guides/setup-scripts) - automate SDK installation in new workspaces
 - [Service Specs](/guides/service-specs) - run AI-powered services as background daemons

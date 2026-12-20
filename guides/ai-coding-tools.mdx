@@ -236,16 +236,9 @@ For programmatic access (e.g.&nbsp;polling from a CI job), see [Get Credits](/ap
 Agentic tools like Claude Code and Codex can make many API calls per task. Consumption depends on the model, context size, output bounds, and retries. Monitor available and reserved credits when using managed AI. Paid compute plans include no AI credits; see [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet).
 </Warning>
 
-## BYOK Alternative
+## Use your own subscription
 
-If you prefer provider billing, switch to [BYOK mode](/guides/byok) and configure your own key and provider endpoint. Usage remains subject to that provider's quotas, rate limits, and available balance. Flip the workspace mode, then set your provider key as a workspace environment variable:
-
-```bash
-rig workspace ai mode --workspace <workspace_id> byok
-rig workspace env set --workspace <workspace_id> ANTHROPIC_API_KEY=sk-ant-...
-```
-
-Restart the tool in a fresh shell and configure its provider key and endpoint. Verify that no managed base-URL override remains in the tool configuration. With `ANTHROPIC_API_KEY` set, Claude Code's routing script leaves Claude Code on your own key.
+Managed is the only workspace AI mode; `rig workspace ai mode byok` is refused. To use your own subscription instead of Rigbox credits, sign in to the tool itself inside the workspace (for example `/login` in `claude`, or `codex login`). Usage then follows that provider's quotas and rate limits. Claude Code's routing script stops routing it once you are signed in; see [Claude Code](#claude-code).
 
 ## Why Rigbox for AI Coding
 
@@ -270,6 +263,5 @@ For failures, start with [runtime logs](/operate/app-logs), [health checks](/ope
 - [Managed AI Proxy](/guides/managed-proxy) - how the OpenRouter-backed proxy and credit system work in detail
 - [App Catalog → CLI-shape recipes](/guides/catalog#cli-shape-catalog-reference) - what each built-in agent installs and how the routing shims translate env vars
 - [Rigbox CLI](/cli-reference/cli) - manage workspaces, apps, and recipes from the terminal
-- [Bring Your Own Keys](/guides/byok) - use your own provider billing and limits
 - [Setup Scripts](/guides/setup-scripts) - automate tool installation across workspaces
 - [Images & Templates](/guides/images-and-templates) - choose the right base image for coding
