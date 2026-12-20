@@ -16,7 +16,7 @@ Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-an
 byok (bring your own provider key) has been removed, and managed is the only AI mode. When it was removed:
 
 - A workspace that was on byok moved to managed, and the provider keys byok stored for it were deleted. Its model calls now go through this proxy and spend your Rigbox credits.
-- A Hermes Agent app set to "bring my own keys" now uses Rigbox managed AI (OpenRouter, `google/gemini-2.5-pro` by default), so **its model calls now spend your Rigbox credits**. A Firecrawl app set to "bring your own key" has its AI features turned off; turn them back on with the managed option.
+- Hermes-agent and firecrawl apps set up with your own key lose it; managed AI for them is not wired yet (#816), so they run without AI until it is.
 - Keys you set yourself with `rig workspace env set` or a `.env` on a managed workspace were not touched.
 
 To use your own subscription instead of credits, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.
