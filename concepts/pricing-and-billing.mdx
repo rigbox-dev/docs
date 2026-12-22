@@ -73,7 +73,7 @@ Use the billing portal to manage payment methods, invoices, or cancellation. Cap
 
 ## From the CLI
 
-`rig limits` and `rig whoami` show a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through and transition dates, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `payment_required` error code. These need a CLI newer than 0.13.2.
+`rig limits` and `rig whoami` show a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through and transition dates, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code. These need a CLI newer than 0.13.2.
 
 Subscribing, changing a plan or add-on, buying credits and opening the billing portal happen in the console. The CLI doesn't change billing.
 
