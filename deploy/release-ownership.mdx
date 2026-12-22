@@ -35,7 +35,7 @@ App web is deployed by pushes to owner/repo@main through a GitHub connection, so
 
 Any other owner gives `App web belongs to another active deployment`: another local project, or an app no deployment can take over. Deploy under a different name or to another workspace, and keep `.rig.lock` so your project keeps its identity.
 
-When `rig deploy` from your machine is refused because a GitHub connection deploys the apps, it deploys nothing and exits with a `conflict` error. First it stores the values it resolved for the manifest's `secrets` - from your environment and `.env` files - in the connection's [runtime secrets](/guides/github#runtime-secrets), for the names that rig.yaml on the connected branch declares, and lists the names it stored. The next push deploys with them.
+When `rig deploy` from your machine is refused because a GitHub connection deploys the apps, it deploys nothing and exits with a `CONFLICT` error. First it stores the values it resolved for the manifest's `secrets` - from your environment and `.env` files - in the connection's [runtime secrets](/guides/github#runtime-secrets), for the names that rig.yaml on the connected branch declares, and lists the names it stored. The next push deploys with them.
 
 ## Move apps to a GitHub connection
 

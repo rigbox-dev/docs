@@ -60,10 +60,10 @@ For example:
 
 ```text
 $ rig workspace stop -w my-project
-error[unsupported]: `rig workspace stop` isn't available inside a workspace: workspace lifecycle runs from your laptop (`rig workspace stop -w <workspace>`)
+error[UNSUPPORTED_IN_WORKSPACE]: `rig workspace stop` isn't available inside a workspace: workspace lifecycle runs from your laptop (`rig workspace stop -w <workspace>`)
 ```
 
-The command exits with status 1. With `--output json`, the refusal is a single error event with `"code":"unsupported"`, even when the flag comes after the command's own arguments. A command that reaches a route the bridge doesn't serve fails the same way, with one line that names the request.
+The command exits with status 1. With `--output json`, the refusal is a single error event with `"code":"UNSUPPORTED_IN_WORKSPACE"`, even when the flag comes after the command's own arguments. A command that reaches a route the bridge doesn't serve fails the same way, with one line that names the request.
 
 ### Choose the workspace
 
@@ -82,7 +82,7 @@ Options that would clone, re-image, or replace the machine the command runs on r
 
 ```text
 $ rig deploy --workspace staging
-error[unsupported]: inside workspace 'my-project', rig deploy can only deploy into it; deploy to 'staging' from your laptop
+error[UNSUPPORTED_IN_WORKSPACE]: inside workspace 'my-project', rig deploy can only deploy into it; deploy to 'staging' from your laptop
 ```
 
 ### Output, queries, and logs
