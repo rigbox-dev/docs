@@ -3,7 +3,7 @@ title: "What Rigbox enforces and what it doesn't"
 description: "Where Rigbox runs, what survives a lost host, what depends on Clerk, who can read your secrets, and the boundaries that are not built yet."
 ---
 
-As of 2026-12-19, written as it will read once the current release is deployed. Each row below states one thing Rigbox's code or configuration does today, or one thing it does not do. Where something is built but not switched on, the row says what turns it on, and a row changes when Rigbox does. For the isolation model in more detail, see [Security boundaries](/concepts/security).
+As of 2026-12-23. Each row below states one thing Rigbox's code or configuration does today, or one thing it does not do. Where something is built but not switched on, the row says so, and a row changes when Rigbox does. For the isolation model in more detail, see [Security boundaries](/concepts/security).
 
 ## Where each component runs
 
@@ -15,8 +15,9 @@ As of 2026-12-19, written as it will read once the current release is deployed. 
 ## Recovery targets
 
 - **Database targets.** If the control-plane host is lost, the target is to lose at most 5 minutes of changes (RPO) and to be serving again within 2 hours (RTO), for what the database holds: your account, organizations, keys and settings.
-- **Backups are not running yet.** The continuous database archive and nightly base backups are built but not running, and they start once the backup is installed on both hosts and a restore drill is recorded.
-- **Not measured yet.** No restore drill from the backup archive has been recorded, so 5 minutes and 2 hours stay targets until a drill measures them.
+- **A nightly dump today.** The database is dumped once a night to the control-plane host's own disk and each dump is kept for 7 days, so undoing a mistake in the data can lose up to a day of changes, and losing that host loses its dumps with it.
+- **Continuous backup is not running yet.** An encrypted, continuous archive of the database with nightly base backups is built, and it is not running in production yet; until it is, the read replica is the only copy of the database off the control-plane host.
+- **Not measured yet.** No restore has been measured on production, so 5 minutes and 2 hours are targets and not results.
 - **Not covered.** The targets do not cover workspace disks, volumes, snapshots or images, which are in the next section, or the loss of both hosts at once.
 - **A replica is not a backup.** The read replica copies a dropped table within a second, so it does not protect against a mistake.
 - **Snapshots are for undo.** A snapshot is a copy of a stopped workspace's disk made on the same node, so it undoes a change and does not recover a lost node.
@@ -48,11 +49,21 @@ As of 2026-12-19, written as it will read once the current release is deployed. 
 
 ## Inside a workspace
 
-- **Workspaces cannot reach each other.** Each workspace is its own micro-VM, and by the node's firewall configuration a guest cannot send traffic to another guest, the tailnet, private address ranges or mail port 25, and reaches the node only at the AI proxy, SSH and web ports; the measurement of these rules on a production node has not been run yet, so until it is they rest on that configuration.
-- **Managed AI keys stay outside.** In managed mode the real AI provider key never enters a workspace, because the proxy adds it as the call leaves.
+- **Workspaces cannot reach each other.** Each workspace is its own micro-VM, and by the node's firewall configuration a guest cannot send traffic to another guest, private address ranges or mail port 25, and reaches the node only at the AI proxy, SSH and web ports. We measured these rules on a test node and have not measured them on the production node yet.
+- **Workspaces reach the public internet.** Nothing limits which public hosts a workspace or its apps connect to, so code in a workspace can send what it can read to any of them.
+- **The AI provider key stays outside.** The key Rigbox pays the AI provider with never enters a workspace, because the proxy adds it as the call leaves.
 - **One boundary per workspace.** Apps are systemd units inside their workspace's VM, and there is no separate VM per app, so generated code shares a kernel, a filesystem and a user with the agent.
-- **Your own AI keys are readable.** When you bring your own AI keys, they are written into the workspace, so code running there can read them.
+- **What you set is readable.** A key or password that you put in a workspace's or an app's environment can be read by the code that runs in that workspace.
 - **Apps can read each other's environment.** Every app in a workspace runs as the same user, so each one can read the others' environment.
+
+- **Kernel and hypervisor.** Workspaces and sandboxes start on guest kernel 6.1.188 and Firecracker 1.19.0, and a workspace that was already running on 2026-12-23 keeps the versions it started with until you stop and start it.
+
+## Inside a sandbox
+
+- **Selected accounts only.** Sandboxes are open to selected accounts.
+- **Outbound connections are allow-listed.** A sandbox reaches the AI proxy, GitHub, the common package registries and the hosts its organization adds, and the node refuses every other connection and name lookup and records it.
+- **An allowed host is allowed in full.** The list decides which hosts a sandbox reaches and does not look inside the connection, so a sandbox can send any data it holds to a host on the list, including to a repository on GitHub.
+- **Four hours at most.** A sandbox ends after at most 4 hours, and its disk is deleted with it.
 
 ## Operations that are off or only report
 
