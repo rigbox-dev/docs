@@ -3,7 +3,7 @@ title: Images & Templates
 description: Choose the right base image and template for your workspace.
 ---
 
-Every workspace runs on a **base image** - a pre-built Debian 12 root filesystem with tools and runtimes already installed. **Templates** combine an image with default resource settings (RAM, vCPU, disk) so you can deploy in one call.
+Every workspace runs on a **base image** - a pre-built Debian 12 root filesystem. **Templates** combine an image with default resource settings (RAM, vCPU, disk) so you can deploy in one call.
 
 ## Before you begin
 
@@ -15,27 +15,40 @@ Images determine what software is available inside your workspace out of the box
 
 | Image | Size | Includes | Best for |
 |-------|------|----------|----------|
-| `base` | 3 GB | Python 3.12, Node.js 22, uv, git, vim, tmux, GitHub CLI | General development, scripts, web apps |
-| `dev` | 4 GB | Everything in base + Docker CLI, cmake, build tools, strace, gdb, PostgreSQL client | Systems programming, native builds |
+| `base` | 3 GB | Python 3.11 with pip, venv and pipx, git, vim, tmux, curl, apt. No Node, compilers or `gh` | A minimal box; apps that need only Python |
+| `dev` | 4 GB | Everything in base + Node.js 22, uv, gcc/g++/make, cmake, GitHub CLI (`gh`), Jupyter, Docker CLI, strace, gdb, PostgreSQL client | Node, native builds, GitHub work |
 
 <Note>
-Both images are built on Debian 12 (Bookworm) and include Python 3.12 and Node.js 22. Specialized software — VS Code, Jupyter, Architecture Explorer, Virtual Browser, and more — is layered on top of a workspace as [app recipes](/guides/catalog) and [tools](/guides/architecture-explorer), not baked into a dedicated image.
+Both images are built on Debian 12 (Bookworm) and include Python 3.11. Only `dev` ships Node.js, compilers and `gh`. Specialized software — VS Code, Jupyter, Architecture Explorer, Virtual Browser, and more — is layered on top of a workspace as [app recipes](/guides/catalog) and [tools](/guides/architecture-explorer), not baked into a dedicated image.
 </Note>
 
 ### What's in each image
 
-**base** is the right choice for most workloads. It includes:
-- Python 3.12 with `uv` for fast package management
-- Node.js 22 with npm
-- git, vim, tmux, curl, wget, jq
-- GitHub CLI (`gh`)
-- Package caches where included in the selected image revision
+**base** is a minimal box. It includes:
+- Python 3.11 with pip, venv and pipx
+- git, vim, tmux, curl, wget, jq, ripgrep, sqlite3
+- apt, sudo and nginx (off by default)
 
-**dev** adds build tooling on top of base:
-- Docker tooling where provided by the selected image; use the supported build workflow instead of assuming access to a shared host daemon
-- cmake, make, gcc, g++
-- strace, gdb, ltrace for debugging
+It has no Node.js, no compilers (gcc, g++, make) and no GitHub CLI (`gh`). Node.js 22, uv and the C/C++ toolchain are fetched the first time a catalog app, Architecture Explorer or an app install recipe needs them, which needs network access and makes that first run slower. To add them later, run this inside the workspace:
+
+```bash
+rigbox-ensure-tools node       # Node 22, npm, npx, corepack
+rigbox-ensure-tools uv         # uv and uvx
+rigbox-ensure-tools native     # C/C++ compilers and make; new installs add Python headers
+```
+
+Usage is `rigbox-ensure-tools [--group] node|uv|native ...`. `gh` is not provisioned this way; install it with `apt` or use `dev`.
+
+**dev** is base plus:
+- Node.js 22 with npm, and uv
+- gcc, g++, make, cmake and the usual native libraries
+- GitHub CLI (`gh`)
+- Jupyter and Notebook
+- Docker CLI (no daemon; use the supported build workflow instead of assuming access to a shared host daemon)
+- strace, gdb and valgrind for debugging
 - PostgreSQL client (`psql`)
+
+Existing workspaces keep the files they already have. This applies to workspaces created from now on.
 
 ### Listing Available Images
 
@@ -59,9 +72,9 @@ Templates are pre-configured workspace definitions that pair an image with sensi
 
 | Template | Image | RAM | vCPU | Disk | Use case |
 |----------|-------|-----|------|------|----------|
-| `base` | base | 512 MB | 1 | 3 GB | Minimal workspace for scripts and web apps |
-| `dev` | dev | 1 GB | 1 | 4 GB | Developer environment with build tools |
-| `custom-repo` | base | 1 GB | 1 | 3 GB | Clone and run a git repository |
+| `base` | base | 512 MB | 1 | 3 GB | Minimal workspace, no Node, compilers or `gh` |
+| `dev` | dev | 1 GB | 2 | 4 GB | Node, compilers and `gh` preinstalled |
+| `custom-repo` | dev | 1 GB | 2 | 4 GB | Clone and run a git repository |
 
 ### Listing Available Templates
 
@@ -70,6 +83,21 @@ rig template ls
 ```
 
 See [List Templates](/api-reference/templates/list) for the full response schema.
+
+## Which image
+
+Use `base` for a minimal box: no Node, compilers or GitHub CLI (`gh`). Use `dev` if you need them ready at first login. A new workspace defaults to `base`; the default is set under Settings > Defaults.
+
+- Console: on **Create workspace**, open **Template** and pick **Dev**.
+- CLI: pass `-t dev` (or `--template dev`) to `rig workspace new` or `rig workspace spawn`.
+
+```bash
+rig workspace spawn --name my-project --template dev
+```
+
+In the console, the base template reads: "No Node, compilers or GitHub CLI (gh). Pick dev, or add them later with rigbox-ensure-tools."
+
+The template cannot be changed after creation.
 
 ## Choosing the Right Image
 
@@ -81,11 +109,11 @@ Spawn a **dev** workspace and install the tool you need with `rig tools install`
 
 ### Do you need Docker, cmake, or native build tools?
 
-If you're compiling C/C++ code, building Docker images, or need debugging tools like strace and gdb, use the **dev** image.
+If you need Node.js, are compiling C/C++ code, use `gh`, build Docker images, or need strace and gdb, use the **dev** image.
 
 ### For everything else, use base
 
-The **base** image is the starting point for Python, Node.js, and general development.
+The **base** image is a minimal starting point for Python and scripts.
 
 
 <Tip>

@@ -124,10 +124,7 @@ Using a proxy adds latency to every request. Only enable it for sites that activ
 
 ## AI Features
 
-Firecrawl supports LLM-powered extraction, which lets you pull structured data from pages using natural language prompts. To use these features, you need to configure an LLM provider:
-
-- **Managed Credits**: Enable this option to use Rigbox-managed LLM credits. No additional API keys required.
-- **Bring Your Own Key (BYOK)**: Provide your own OpenAI, Anthropic, or other LLM API key in the app settings.
+Firecrawl supports LLM-powered extraction, which lets you pull structured data from pages using natural language prompts. These features use Rigbox-managed AI credits through the AI proxy; no provider API key is needed.
 
 Once configured, you can use Firecrawl's `/scrape` endpoint with the `extract` parameter to pull structured data from pages using a natural language prompt.
 

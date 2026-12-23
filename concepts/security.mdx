@@ -23,7 +23,7 @@ The workspace bridge that carries those commands serves only the calling workspa
 
 ### AI provider keys
 
-[Managed AI](/guides/managed-proxy) routes requests through the platform proxy without requiring your provider key in application code. [BYOK](/guides/byok) means supplying credentials for your own provider. If a credential is injected into the guest or application's environment, code there can read it. Do not claim that environment injection makes a secret inaccessible or guarantees it never reaches disk.
+[Managed AI](/guides/managed-proxy) routes requests through the platform proxy without requiring your provider key in application code. If a credential is injected into the guest or application's environment, code there can read it. Do not claim that environment injection makes a secret inaccessible or guarantees it never reaches disk.
 
 Application `secrets:` are deployment inputs, not a promise of an encrypted application secret store. Treat environment output, app metadata, logs, and process access as potential disclosure paths.
 

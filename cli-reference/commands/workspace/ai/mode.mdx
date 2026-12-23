@@ -32,7 +32,7 @@ Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `mode` | AI mode: managed or byok | Required; Value: MODE; Choices: managed, byok |
+| `mode` | AI mode: managed | Required; Value: MODE; Choices: managed |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -52,9 +52,9 @@ Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>
 
 Arguments:
   <MODE>
-          AI mode: managed or byok
+          AI mode: managed
           
-          [possible values: managed, byok]
+          [possible values: managed]
 
 Options:
       --output <OUTPUT>
@@ -99,7 +99,7 @@ Usage: rigbox workspace ai mode [OPTIONS] <MODE>
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `mode` | AI mode: managed or byok | Required; Value: MODE; Choices: managed, byok |
+| `mode` | AI mode: managed | Required; Value: MODE; Choices: managed |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -115,9 +115,9 @@ Usage: rigbox workspace ai mode [OPTIONS] <MODE>
 
 Arguments:
   <MODE>
-          AI mode: managed or byok
+          AI mode: managed
           
-          [possible values: managed, byok]
+          [possible values: managed]
 
 Options:
       --output <OUTPUT>

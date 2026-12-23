@@ -12,7 +12,7 @@ Use this guide as an API map when building your own Clawd-like experience.
 | Group | What it does | Should you use it in your own app? |
 | --- | --- | --- |
 | Core Rigbox APIs | Workspaces, apps, routing, logs, metrics, snapshots, tools | Yes, these are the foundation |
-| AI Config APIs | AI provider settings, managed/BYOK state, credits, usage | Yes, if you integrate AI providers |
+| AI Config APIs | AI provider settings, managed mode, credits, usage | Yes, if you integrate AI providers |
 | Clawd billing/plan APIs | Checkout, plan switching, portal sessions | Optional; use your own billing stack if preferred |
 
 ## Core Rigbox APIs Used by Clawd
@@ -44,14 +44,13 @@ These are the APIs that manage AI provider configuration:
 | Endpoint | Responsibility |
 | --- | --- |
 | `GET /workspaces/{id}/mode` | Read the workspace's effective AI mode |
-| `PUT /workspaces/{id}/mode` | Set the workspace AI mode (managed/BYOK) |
+| `PUT /workspaces/{id}/mode` | Set the workspace AI mode (`managed` only; `byok` is refused with 400) |
 | `GET /users/me/ai-defaults`, `PUT /users/me/ai-defaults` | Read/set the account default provider and model |
-| `POST /workspaces/{id}/env` | Provide a BYOK provider key as a workspace env var |
 | `GET /users/me/credits` | Managed AI credit balance |
 | `GET /users/me/ai-usage` | AI usage history |
 
 <Note>
-  AI config is split: `PUT /workspaces/{id}/mode` sets a workspace's managed/BYOK mode, and `PUT /users/me/ai-defaults` sets the account-wide default provider and model. There is no combined per-workspace `ai-config` endpoint.
+  AI config is split: `PUT /workspaces/{id}/mode` sets a workspace's AI mode (always `managed`), and `PUT /users/me/ai-defaults` sets the account-wide default provider and model. There is no combined per-workspace `ai-config` endpoint.
 </Note>
 
 ## Billing and Subscriptions
