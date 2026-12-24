@@ -1,0 +1,115 @@
+---
+title: "rig audit"
+sidebarTitle: "audit"
+description: "Read the audit log: who changed what, when and from where"
+---
+
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+
+Use this command from your local terminal. Prints the audit log newest first: who changed what, when, from where and with which API key. It is kept 90 days. See /operate/audit.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig audit --since 7d
+```
+
+Show one member's changes.
+
+```bash
+rig audit --actor ana@example.com --action workspaces.create
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig audit --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox audit [OPTIONS]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--since` | How far back [default: 24h; with --follow, from now] | Value: DURATION |
+| `--max-items` | The most entries to print | Value: N |
+| `--actor` | Only this actor: a member&#x27;s email or user id, an API key&#x27;s name or id, or rigbox<br /><br />A revoked key keeps its rows under its id, so `--actor &lt;key id&gt;` reads what a leaked key did after it is gone. | Value: WHO |
+| `--action` | Only these actions, comma-separated, spelled as their permissions (environments.promote, apps.shell, secrets.update) | Value: ACTION |
+| `-f, --follow` | Stream entries as they&#x27;re written (after --since&#x27;s, when given) | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Read the audit log: who changed what, when and from where
+
+Every write is one row, written in the same transaction as the change, with the values before and after: by a person, a CI identity or Rigbox itself, and the API key that acted when one did. Shells and SSH and exec sessions are rows too. The log is append-only, separate from logs, and its chain is checked daily against a copy on another host. It is kept 90 days, the same on every plan.
+
+Rigbox's own actions are listed under rigbox: a backfill, or a change an operator made from Rigbox's side, with the reason they gave.
+
+Entries print newest first. --since takes a number and a unit (30m, 12h, 7d or 2w); a window longer than 90 days reads 90 days. --output json prints each entry whole, with its request and the values before and after.
+
+--actor keeps one actor's entries: a member's email, an API key's name (what that key did) or rigbox. --action keeps the actions listed, comma-separated and spelled as their permissions: workspaces.create, apps.shell. --follow (-f) prints entries from now on as they are written, until Ctrl-C.
+
+Usage: rigbox audit [OPTIONS]
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --since <DURATION>
+          How far back [default: 24h; with --follow, from now]
+
+      --max-items <N>
+          The most entries to print
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --actor <WHO>
+          Only this actor: a member's email or user id, an API key's name or id, or rigbox
+          
+          A revoked key keeps its rows under its id, so `--actor <key id>` reads what a leaked key did after it is gone.
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --action <ACTION>
+          Only these actions, comma-separated, spelled as their permissions (environments.promote, apps.shell, secrets.update)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+  -f, --follow
+          Stream entries as they're written (after --since's, when given)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

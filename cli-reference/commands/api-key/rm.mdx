@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Revoke an API key"
 ---
 
-Available **local**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -29,14 +29,15 @@ rig api-key rm --help
 ## Local syntax
 
 ```text
-Usage: rigbox api-key rm [OPTIONS] --id <ID>
+Usage: rigbox api-key rm [OPTIONS] <--id <ID>|--name <NAME>>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `--id` | API key id (from `rig api-key ls`) | Required; Value: ID |
+| `--id` | API key id (from `rig api-key ls`) | Value: ID |
+| `-n, --name` | API key name (from `rig api-key ls`) | Value: NAME |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -51,7 +52,7 @@ Usage: rigbox api-key rm [OPTIONS] --id <ID>
 ```text
 Revoke an API key
 
-Usage: rigbox api-key rm [OPTIONS] --id <ID>
+Usage: rigbox api-key rm [OPTIONS] <--id <ID>|--name <NAME>>
 
 Options:
       --id <ID>
@@ -61,6 +62,9 @@ Options:
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
+
+  -n, --name <NAME>
+          API key name (from `rig api-key ls`)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

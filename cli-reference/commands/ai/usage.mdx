@@ -4,7 +4,7 @@ sidebarTitle: "usage"
 description: "Show AI usage history"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -32,6 +32,7 @@ Usage: rigbox ai usage [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
+| `--days` | How many days back to show (default 30) | Value: DAYS |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -49,6 +50,9 @@ Show AI usage history
 Usage: rigbox ai usage [OPTIONS]
 
 Options:
+      --days <DAYS>
+          How many days back to show (default 30)
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
@@ -88,6 +92,7 @@ Usage: rigbox ai usage [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
+| `--days` | How many days back to show (default 30) | Value: DAYS |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -102,6 +107,9 @@ Show AI usage history
 Usage: rigbox ai usage [OPTIONS]
 
 Options:
+      --days <DAYS>
+          How many days back to show (default 30)
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           

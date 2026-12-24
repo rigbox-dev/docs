@@ -242,6 +242,29 @@
     ]
   },
   {
+    "key": "app-release/delete:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app-release",
+      "delete",
+      "--workspace",
+      "WORKSPACE_ID",
+      "--release",
+      "RELEASE_ID"
+    ]
+  },
+  {
+    "key": "app-release/delete:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app-release",
+      "delete",
+      "--help"
+    ]
+  },
+  {
     "key": "app-release/logs:0",
     "mode": "local",
     "argv": [
@@ -305,41 +328,6 @@
       "rig",
       "app-release",
       "rollback",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/domain:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "domain",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/domain/set:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "domain",
-      "set",
-      "--app",
-      "APP_ID",
-      "--domain",
-      "app.example.com"
-    ]
-  },
-  {
-    "key": "app/domain/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "domain",
-      "set",
       "--help"
     ]
   },
@@ -465,6 +453,101 @@
       "rig",
       "app",
       "health",
+      "--help"
+    ]
+  },
+  {
+    "key": "app/hostname:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "ls",
+      "--app",
+      "APP_ID"
+    ]
+  },
+  {
+    "key": "app/hostname:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "--help"
+    ]
+  },
+  {
+    "key": "app/hostname/add:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "add",
+      "--app",
+      "APP_ID",
+      "--hostname",
+      "app.example.com"
+    ]
+  },
+  {
+    "key": "app/hostname/add:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "add",
+      "--help"
+    ]
+  },
+  {
+    "key": "app/hostname/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "ls",
+      "--app",
+      "APP_ID"
+    ]
+  },
+  {
+    "key": "app/hostname/ls:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "app/hostname/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "rm",
+      "--app",
+      "APP_ID",
+      "--hostname",
+      "app.example.com"
+    ]
+  },
+  {
+    "key": "app/hostname/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "hostname",
+      "rm",
       "--help"
     ]
   },
@@ -850,23 +933,33 @@
     ]
   },
   {
-    "key": "app/verify-domain:0",
+    "key": "audit:0",
     "mode": "local",
     "argv": [
       "rig",
-      "app",
-      "verify-domain",
-      "--app",
-      "APP_ID"
+      "audit",
+      "--since",
+      "7d"
     ]
   },
   {
-    "key": "app/verify-domain:1",
+    "key": "audit:1",
     "mode": "local",
     "argv": [
       "rig",
-      "app",
-      "verify-domain",
+      "audit",
+      "--actor",
+      "ana@example.com",
+      "--action",
+      "workspaces.create"
+    ]
+  },
+  {
+    "key": "audit:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "audit",
       "--help"
     ]
   },
@@ -968,6 +1061,50 @@
     ]
   },
   {
+    "key": "ci/connect:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "connect",
+      "--repo",
+      "OWNER/REPO",
+      "--workspace",
+      "WORKSPACE_ID"
+    ]
+  },
+  {
+    "key": "ci/connect:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "connect",
+      "--help"
+    ]
+  },
+  {
+    "key": "ci/disconnect:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "disconnect",
+      "--repo",
+      "OWNER/REPO"
+    ]
+  },
+  {
+    "key": "ci/disconnect:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "disconnect",
+      "--help"
+    ]
+  },
+  {
     "key": "ci/link:0",
     "mode": "local",
     "argv": [
@@ -987,6 +1124,55 @@
       "rig",
       "ci",
       "link",
+      "--help"
+    ]
+  },
+  {
+    "key": "ci/secrets:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "secrets",
+      "set",
+      "--repo",
+      "OWNER/REPO",
+      "--name",
+      "SECRET_NAME"
+    ]
+  },
+  {
+    "key": "ci/secrets:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "secrets",
+      "--help"
+    ]
+  },
+  {
+    "key": "ci/secrets/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "secrets",
+      "set",
+      "--repo",
+      "OWNER/REPO",
+      "--name",
+      "SECRET_NAME"
+    ]
+  },
+  {
+    "key": "ci/secrets/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "secrets",
+      "set",
       "--help"
     ]
   },
@@ -1817,6 +2003,106 @@
     ]
   },
   {
+    "key": "sandbox:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "ls"
+    ]
+  },
+  {
+    "key": "sandbox:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "ls",
+      "--state",
+      "all"
+    ]
+  },
+  {
+    "key": "sandbox/ls:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "rm",
+      "-s",
+      "SANDBOX_NAME",
+      "--dry-run"
+    ]
+  },
+  {
+    "key": "sandbox/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "rm",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/run:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
+      "--name",
+      "tests",
+      "--",
+      "sh",
+      "-c",
+      "./test.sh"
+    ]
+  },
+  {
+    "key": "sandbox/run:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
+      "--dry-run",
+      "--env",
+      "TOKEN=VALUE",
+      "--",
+      "./test.sh"
+    ]
+  },
+  {
+    "key": "sandbox/run:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
+      "--help"
+    ]
+  },
+  {
     "key": "service-spec:0",
     "mode": "local",
     "argv": [
@@ -1843,6 +2129,27 @@
       "rig",
       "service-spec",
       "create",
+      "--help"
+    ]
+  },
+  {
+    "key": "service-spec/get:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "service-spec",
+      "get",
+      "--id",
+      "SPEC_ID"
+    ]
+  },
+  {
+    "key": "service-spec/get:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "service-spec",
+      "get",
       "--help"
     ]
   },
@@ -1942,6 +2249,27 @@
     ]
   },
   {
+    "key": "setup-script/get:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "setup-script",
+      "get",
+      "--id",
+      "SCRIPT_ID"
+    ]
+  },
+  {
+    "key": "setup-script/get:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "setup-script",
+      "get",
+      "--help"
+    ]
+  },
+  {
     "key": "setup-script/ls:0",
     "mode": "local",
     "argv": [
@@ -2012,23 +2340,23 @@
     ]
   },
   {
-    "key": "snapshot/create:0",
+    "key": "snapshot/clone:0",
     "mode": "local",
     "argv": [
       "rig",
       "snapshot",
-      "create",
-      "--workspace",
-      "WORKSPACE_ID"
+      "clone",
+      "--snapshot",
+      "SNAPSHOT_ID"
     ]
   },
   {
-    "key": "snapshot/create:1",
+    "key": "snapshot/clone:1",
     "mode": "local",
     "argv": [
       "rig",
       "snapshot",
-      "create",
+      "clone",
       "--help"
     ]
   },
@@ -2048,6 +2376,29 @@
       "rig",
       "snapshot",
       "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "snapshot/new:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "snapshot",
+      "new",
+      "--workspace",
+      "WORKSPACE_ID",
+      "--name",
+      "before-migration"
+    ]
+  },
+  {
+    "key": "snapshot/new:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "snapshot",
+      "new",
       "--help"
     ]
   },
@@ -2200,6 +2551,25 @@
     ]
   },
   {
+    "key": "ssh/trust:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ssh",
+      "trust"
+    ]
+  },
+  {
+    "key": "ssh/trust:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ssh",
+      "trust",
+      "--help"
+    ]
+  },
+  {
     "key": "status:0",
     "mode": "local",
     "argv": [
@@ -2336,6 +2706,123 @@
     "argv": [
       "rig",
       "tools",
+      "stop",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "--port",
+      "3000"
+    ]
+  },
+  {
+    "key": "tunnel:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "ls"
+    ]
+  },
+  {
+    "key": "tunnel/ls:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel/run:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "run",
+      "--port",
+      "3000"
+    ]
+  },
+  {
+    "key": "tunnel/run:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "run",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel/share:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "share",
+      "--private"
+    ]
+  },
+  {
+    "key": "tunnel/share:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "share",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel/status:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "status"
+    ]
+  },
+  {
+    "key": "tunnel/status:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "status",
+      "--help"
+    ]
+  },
+  {
+    "key": "tunnel/stop:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
+      "stop"
+    ]
+  },
+  {
+    "key": "tunnel/stop:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "tunnel",
       "stop",
       "--help"
     ]
@@ -2533,7 +3020,7 @@
       "workspace",
       "ai",
       "mode",
-      "managed",
+      "credits",
       "--workspace",
       "WORKSPACE_ID"
     ]

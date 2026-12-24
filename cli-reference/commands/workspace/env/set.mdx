@@ -4,7 +4,7 @@ sidebarTitle: "set"
 description: "Set one or more environment variables on a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -32,8 +32,10 @@ Usage: rigbox workspace env set [OPTIONS] --workspace <WORKSPACE> <PAIRS>...
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `pairs` | KEY=VALUE pairs (one or more) | Required; Value: PAIRS |
+| `pairs` | KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has | Required; Value: PAIRS |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `--secret` | Make these keys secrets (values never shown) | Default: false; Conflicts: variable |
+| `--variable` | Make these keys variables (values shown) | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -52,7 +54,7 @@ Usage: rigbox workspace env set [OPTIONS] --workspace <WORKSPACE> <PAIRS>...
 
 Arguments:
   <PAIRS>...
-          KEY=VALUE pairs (one or more)
+          KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has
 
 Options:
       --output <OUTPUT>
@@ -66,8 +68,14 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+      --secret
+          Make these keys secrets (values never shown)
+
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --variable
+          Make these keys variables (values shown)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -97,7 +105,9 @@ Usage: rigbox workspace env set [OPTIONS] <PAIRS>...
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `pairs` | KEY=VALUE pairs (one or more) | Required; Value: PAIRS |
+| `pairs` | KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has | Required; Value: PAIRS |
+| `--secret` | Make these keys secrets (values never shown) | Default: false; Conflicts: variable |
+| `--variable` | Make these keys variables (values shown) | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -113,7 +123,7 @@ Usage: rigbox workspace env set [OPTIONS] <PAIRS>...
 
 Arguments:
   <PAIRS>...
-          KEY=VALUE pairs (one or more)
+          KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has
 
 Options:
       --output <OUTPUT>
@@ -121,8 +131,14 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
+      --secret
+          Make these keys secrets (values never shown)
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+      --variable
+          Make these keys variables (values shown)
 
       --no-pager
           Do not pipe help output through a pager

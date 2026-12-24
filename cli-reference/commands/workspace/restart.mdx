@@ -4,7 +4,7 @@ sidebarTitle: "restart"
 description: "Restart a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. It stops the workspace, starts it again, and waits until it is running. Once the workspace is running, it also sets up SSH access from this machine and prints the short `ssh` alias next to the full command. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
 
@@ -37,6 +37,7 @@ Usage: rigbox workspace restart [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `--no-wait` | Return at once with the Operation instead of waiting until it is done | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -61,6 +62,9 @@ Options:
 
   -w, --workspace <WORKSPACE>
           Workspace name or id
+
+      --no-wait
+          Return at once with the Operation instead of waiting until it is done
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

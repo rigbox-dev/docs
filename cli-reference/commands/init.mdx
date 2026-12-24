@@ -4,7 +4,7 @@ sidebarTitle: "init"
 description: "Scaffold a rig.yaml for the current directory"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Scaffolds `rig.yaml` for the current directory. The app name comes from `--name`, or from the directory name, and is converted to lowercase letters, digits, and dashes (at most 48 characters) so that `rig deploy` accepts it. An existing `rig.yaml` is kept unless you pass `--force`.
 
@@ -42,6 +42,7 @@ Usage: rigbox init [OPTIONS]
 | `-n, --name` | Override the app name (defaults to the directory name); converted to lowercase letters, digits and dashes | Value: NAME |
 | `-p, --port` | Port to expose | Value: PORT; Default: 3000 |
 | `--force` | Overwrite an existing rig.yaml | Default: false |
+| `--multi` | Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on ports counting up from --port | Default: false; Conflicts: name |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -90,6 +91,9 @@ Options:
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --multi
+          Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on ports counting up from --port
+
       --no-pager
           Do not pipe help output through a pager
 
@@ -116,6 +120,7 @@ Usage: rigbox init [OPTIONS]
 | `-n, --name` | Override the app name (defaults to the directory name); converted to lowercase letters, digits and dashes | Value: NAME |
 | `-p, --port` | Port to expose | Value: PORT; Default: 3000 |
 | `--force` | Overwrite an existing rig.yaml | Default: false |
+| `--multi` | Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on ports counting up from --port | Default: false; Conflicts: name |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -157,6 +162,9 @@ Options:
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+      --multi
+          Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on ports counting up from --port
 
   -h, --help
           Print help

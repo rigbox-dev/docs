@@ -4,7 +4,7 @@ sidebarTitle: "snapshot"
 description: "Manage workspace snapshots"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -43,10 +43,11 @@ Manage workspace snapshots
 Usage: rigbox snapshot [OPTIONS] <COMMAND>
 
 Commands:
-  create   Create a workspace snapshot
-  ls       List snapshots (filter by workspace, or all if omitted)
-  restore  Restore a snapshot onto its workspace
-  rm       Delete a snapshot
+  new      Copy a stopped workspace's disk into a snapshot
+  ls       List snapshots, newest first (all, or one workspace's)
+  restore  Copy a snapshot back over the stopped workspace it was taken from
+  clone    Make a new stopped workspace from a snapshot
+  rm       Delete a snapshot (type its name to confirm)
   help     Print this message or the help of the given subcommand(s)
 
 Options:
@@ -103,10 +104,11 @@ Manage workspace snapshots
 Usage: rigbox snapshot [OPTIONS] <COMMAND>
 
 Commands:
-  create   Create a workspace snapshot
-  ls       List snapshots (filter by workspace, or all if omitted)
-  restore  Restore a snapshot onto its workspace
-  rm       Delete a snapshot
+  new      Copy a stopped workspace's disk into a snapshot
+  ls       List snapshots, newest first (all, or one workspace's)
+  restore  Copy a snapshot back over the stopped workspace it was taken from
+  clone    Make a new stopped workspace from a snapshot
+  rm       Delete a snapshot (type its name to confirm)
   help     Print this message or the help of the given subcommand(s)
 
 Options:
@@ -132,7 +134,8 @@ Options:
 
 ## Subcommands
 
-- [create](/cli-reference/commands/snapshot/create)
+- [clone](/cli-reference/commands/snapshot/clone)
 - [ls](/cli-reference/commands/snapshot/ls)
+- [new](/cli-reference/commands/snapshot/new)
 - [restore](/cli-reference/commands/snapshot/restore)
 - [rm](/cli-reference/commands/snapshot/rm)

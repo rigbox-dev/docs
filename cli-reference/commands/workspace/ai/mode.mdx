@@ -1,10 +1,10 @@
 ---
 title: "rig workspace ai mode"
 sidebarTitle: "mode"
-description: "Set the workspace AI mode"
+description: "Set the workspace's AI mode or model, over the organization's"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -13,7 +13,7 @@ Use this command from your local terminal. Workspace-mode syntax, when available
 Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
 
 ```bash
-rig workspace ai mode managed --workspace WORKSPACE_ID
+rig workspace ai mode credits --workspace WORKSPACE_ID
 ```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
@@ -25,14 +25,15 @@ rig workspace ai mode --help
 ## Local syntax
 
 ```text
-Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>
+Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE|--model <MODEL>>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `mode` | AI mode: managed | Required; Value: MODE; Choices: managed |
+| `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
+| `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -46,27 +47,30 @@ Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>
 <Accordion title="Complete command help">
 
 ```text
-Set the workspace AI mode
+Set the workspace's AI mode or model, over the organization's
 
-Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE>
+Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE|--model <MODEL>>
 
 Arguments:
-  <MODE>
-          AI mode: managed
+  [MODE]
+          credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
           
-          [possible values: managed]
+          [possible values: credits, tool]
 
 Options:
+  -m, --model <MODEL>
+          The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+  -w, --workspace <WORKSPACE>
+          Workspace name or id
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -92,14 +96,15 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox workspace ai mode [OPTIONS] <MODE>
+Usage: rigbox workspace ai mode [OPTIONS] <MODE|--model <MODEL>>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `mode` | AI mode: managed | Required; Value: MODE; Choices: managed |
+| `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
+| `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -109,17 +114,20 @@ Usage: rigbox workspace ai mode [OPTIONS] <MODE>
 <Accordion title="Complete command help">
 
 ```text
-Set the workspace AI mode
+Set this workspace's AI mode or model, over the organization's
 
-Usage: rigbox workspace ai mode [OPTIONS] <MODE>
+Usage: rigbox workspace ai mode [OPTIONS] <MODE|--model <MODEL>>
 
 Arguments:
-  <MODE>
-          AI mode: managed
+  [MODE]
+          credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
           
-          [possible values: managed]
+          [possible values: credits, tool]
 
 Options:
+  -m, --model <MODEL>
+          The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           

@@ -4,7 +4,7 @@ sidebarTitle: "setup-script"
 description: "Manage reusable workspace setup scripts"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -44,6 +44,7 @@ Usage: rigbox setup-script [OPTIONS] <COMMAND>
 
 Commands:
   ls      List your setup scripts
+  get     Show one setup script, its body included
   create  Create a new setup script from a local file
   update  Update an existing setup script (--name and/or --file)
   rm      Delete a setup script
@@ -104,6 +105,7 @@ Usage: rigbox setup-script [OPTIONS] <COMMAND>
 
 Commands:
   ls      List your setup scripts
+  get     Show one setup script, its body included
   create  Create a new setup script from a local file
   update  Update an existing setup script (--name and/or --file)
   rm      Delete a setup script
@@ -133,6 +135,7 @@ Options:
 ## Subcommands
 
 - [create](/cli-reference/commands/setup-script/create)
+- [get](/cli-reference/commands/setup-script/get)
 - [ls](/cli-reference/commands/setup-script/ls)
 - [rm](/cli-reference/commands/setup-script/rm)
 - [update](/cli-reference/commands/setup-script/update)

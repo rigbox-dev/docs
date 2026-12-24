@@ -4,7 +4,7 @@ sidebarTitle: "deploy"
 description: "Deploy the project from its rig.yaml"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Deploys the project from the directory containing `rig.yaml`. On your laptop it targets `--workspace`, else the workspace bound in `.rig.lock`, else a new one. Inside a workspace it deploys into that workspace only: naming another workspace, `--bluegreen`, `--promote`, `--reimage`, and image deploys refuse before any work starts.
 
@@ -41,8 +41,10 @@ Usage: rigbox deploy [OPTIONS]
 | `--stage` | Deployment stage. Also loads `.env.&lt;stage&gt;` and `.env.&lt;stage&gt;.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV | Value: STAGE |
 | `--no-env-file` | Skip auto-loading `.env` / `.env.&lt;stage&gt;` files | Default: false |
 | `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn&#x27;t created by this deploy and isn&#x27;t already image-pinned | Default: false |
+| `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn&#x27;t have yet, then starting it again. Volumes attach at boot, so this restarts the workspace&#x27;s apps | Default: false |
 | `--build-only` | Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image | Default: false |
-| `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services | Default: false |
+| `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused | Default: false |
+| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys) | Default: false; Conflicts: build_only, prune_stale, watch, reimage, add_volumes |
 | `--strategy` | Deploy managed app releases or explicitly build a workspace image | Value: STRATEGY; Choices: incremental, image |
 | `--deployment-id` | Stable deployment attempt ID for retries (incremental releases only) | Value: DEPLOYMENT_ID |
 | `--bluegreen` | Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `&lt;suffix&gt;` stages an sibling app at `&lt;base&gt;-&lt;suffix&gt;` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `&lt;app&gt;-pv-&lt;id&gt;.rigbox.dev` — `--promote` then re-homes prod onto it.<br /><br />Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired — open SSH sessions in it don&#x27;t follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `&lt;suffix&gt;` (same workspace, ~1s app restart) so sessions and workspace state survive. | Value: BLUEGREEN |
@@ -61,13 +63,23 @@ Usage: rigbox deploy [OPTIONS]
 ```text
 Deploy the project from its rig.yaml
 
+Each app's source is deployed as it is on disk, leaving out:
+
+- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata
+
+- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly
+
+- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime
+
+Image deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.
+
+Run with -v to see what an incremental release left out and why.
+
 Usage: rigbox deploy [OPTIONS]
 
 Options:
       --from-dir <FROM_DIR>
           Project directory containing rig.yaml. Defaults to cwd
-          
-          [aliases: --from]
 
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
@@ -116,11 +128,17 @@ Options:
       --reimage
           Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned
 
+      --add-volumes
+          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps
+
       --build-only
           Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image
 
       --sync-only
-          Sync every app's files but skip the restart pass — stage code without interrupting the running services
+          Sync every app's files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused
+
+      --dry-run
+          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys)
 
       --strategy <STRATEGY>
           Deploy managed app releases or explicitly build a workspace image
@@ -165,8 +183,10 @@ Usage: rigbox deploy [OPTIONS]
 | `--stage` | Deployment stage. Also loads `.env.&lt;stage&gt;` and `.env.&lt;stage&gt;.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV | Value: STAGE |
 | `--no-env-file` | Skip auto-loading `.env` / `.env.&lt;stage&gt;` files | Default: false |
 | `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn&#x27;t created by this deploy and isn&#x27;t already image-pinned | Default: false |
+| `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn&#x27;t have yet, then starting it again. Volumes attach at boot, so this restarts the workspace&#x27;s apps | Default: false |
 | `--build-only` | Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image | Default: false |
-| `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services | Default: false |
+| `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused | Default: false |
+| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys) | Default: false; Conflicts: build_only, prune_stale, watch, reimage, add_volumes |
 | `--strategy` | Deploy managed app releases or explicitly build a workspace image | Value: STRATEGY; Choices: incremental, image |
 | `--deployment-id` | Stable deployment attempt ID for retries (incremental releases only) | Value: DEPLOYMENT_ID |
 | `--bluegreen` | Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `&lt;suffix&gt;` stages an sibling app at `&lt;base&gt;-&lt;suffix&gt;` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `&lt;app&gt;-pv-&lt;id&gt;.rigbox.dev` — `--promote` then re-homes prod onto it.<br /><br />Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired — open SSH sessions in it don&#x27;t follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `&lt;suffix&gt;` (same workspace, ~1s app restart) so sessions and workspace state survive. | Value: BLUEGREEN |
@@ -182,13 +202,23 @@ Usage: rigbox deploy [OPTIONS]
 ```text
 Deploy the project from its rig.yaml
 
+Each app's source is deployed as it is on disk, leaving out:
+
+- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata
+
+- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly
+
+- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime
+
+Image deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.
+
+Run with -v to see what an incremental release left out and why.
+
 Usage: rigbox deploy [OPTIONS]
 
 Options:
       --from-dir <FROM_DIR>
           Project directory containing rig.yaml. Defaults to cwd
-          
-          [aliases: --from]
 
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
@@ -228,11 +258,17 @@ Options:
       --reimage
           Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned
 
+      --add-volumes
+          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps
+
       --build-only
           Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image
 
       --sync-only
-          Sync every app's files but skip the restart pass — stage code without interrupting the running services
+          Sync every app's files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused
+
+      --dry-run
+          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys)
 
       --strategy <STRATEGY>
           Deploy managed app releases or explicitly build a workspace image

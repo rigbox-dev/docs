@@ -1,12 +1,12 @@
 ---
 title: "rig limits"
 sidebarTitle: "limits"
-description: "Show effective resource limits and current usage"
+description: "Show your organization's limits: use, value and ceiling"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
-Use this command from your local terminal. Limits are pooled across the account, and compute entitlement is separate from the plan label: stopped workspaces keep their configured RAM, storage and slots. From a CLI newer than 0.13.2 the output also has a Billing block (plan, whether compute is allowed, paid-through and transition dates, subscription and add-ons, wallet, and the Billing link), which `--output json` carries as `billing`. Check the limits before retrying a refused allocation; refreshing does not start a workspace. See /concepts/limits and /concepts/pricing-and-billing.
+Use this command from your local terminal. It shows your organization of one's limits: what each uses now, its value (your plan's, or an override Rigbox set) and the ceiling an override can reach. Read-only. To raise a value below its ceiling, write to support@rigbox.dev; past the ceiling is a plan change. Your plan, billing and credits are in `rig whoami`. See /concepts/limits.
 
 ## Examples
 
@@ -39,12 +39,14 @@ Usage: rigbox limits [OPTIONS]
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Show effective resource limits and current usage
+Show your organization's limits: use, value and ceiling
+
+Show your organization's limits: what it uses now, its plan's value and the ceiling an override can reach. Read-only. Near a value with room below its ceiling? Write to support@rigbox.dev for an override; past the ceiling is a plan change.
 
 Usage: rigbox limits [OPTIONS]
 
@@ -73,7 +75,7 @@ Options:
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>
@@ -92,12 +94,14 @@ Usage: rigbox limits [OPTIONS]
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Show effective resource limits and current usage
+Show your organization's limits: use, value and ceiling
+
+Show your organization's limits: what it uses now, its plan's value and the ceiling an override can reach. Read-only. Near a value with room below its ceiling? Write to support@rigbox.dev for an override; past the ceiling is a plan change.
 
 Usage: rigbox limits [OPTIONS]
 
@@ -117,7 +121,7 @@ Options:
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>

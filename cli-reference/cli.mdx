@@ -4,7 +4,7 @@ sidebarTitle: Overview
 description: Find Rigbox commands, flags, execution modes, and examples for Rigbox.
 ---
 
-The `rig` and `rigbox` commands run the same CLI. This reference is generated from CLI revision `824aefd`, which reports its version as **0.13.0-rc.5**.
+The `rig` and `rigbox` commands run the same CLI. This reference is generated from CLI revision `554ecb2`, which reports its version as **0.13.8**.
 
 Start with [installation](/guides/install-cli) and [authentication](/cli-reference/authentication). For a working application, follow the [quickstart](/quickstart).
 
@@ -18,6 +18,7 @@ Choose a command below, then follow its subcommand links. Each page includes its
 - [`rig api-key`](/cli-reference/commands/api-key)
 - [`rig app`](/cli-reference/commands/app)
 - [`rig app-release`](/cli-reference/commands/app-release)
+- [`rig audit`](/cli-reference/commands/audit)
 - [`rig build`](/cli-reference/commands/build)
 - [`rig capacity`](/cli-reference/commands/capacity)
 - [`rig ci`](/cli-reference/commands/ci)
@@ -33,17 +34,21 @@ Choose a command below, then follow its subcommand links. Each page includes its
 - [`rig recipe`](/cli-reference/commands/recipe)
 - [`rig release`](/cli-reference/commands/release)
 - [`rig rollback`](/cli-reference/commands/rollback)
+- [`rig sandbox`](/cli-reference/commands/sandbox)
 - [`rig service-spec`](/cli-reference/commands/service-spec)
 - [`rig setup-script`](/cli-reference/commands/setup-script)
 - [`rig snapshot`](/cli-reference/commands/snapshot)
 - [`rig ssh`](/cli-reference/commands/ssh)
 - [`rig status`](/cli-reference/commands/status)
 - [`rig tools`](/cli-reference/commands/tools)
+- [`rig tunnel`](/cli-reference/commands/tunnel)
 - [`rig uninstall`](/cli-reference/commands/uninstall)
 - [`rig update`](/cli-reference/commands/update)
 - [`rig volume`](/cli-reference/commands/volume)
 - [`rig whoami`](/cli-reference/commands/whoami)
 - [`rig workspace`](/cli-reference/commands/workspace)
+
+`rig org features` and `rig operation` are built from the API spec the CLI carries, so they have no generated page: see [optional features](/concepts/optional-features) and [operations](/build/api-conventions#operations). Commands of an [optional feature](/concepts/optional-features) that is off for you are left out of `rig --help` but still run.
 
 [Configuration and output](/cli-reference/configuration) explains scripting options. [Local versus workspace CLI](/cli-reference/execution-modes) explains which command surface to use.
 
@@ -52,17 +57,15 @@ Choose a command below, then follow its subcommand links. Each page includes its
 ## Local tunnels
 
 [`rig tunnel`](/guides/local-tunnels) requires the signed stable CLI 0.13.1 or
-later and an enabled tunnel service. It gives a fixed loopback service an HTTPS
+later and the `tunnels` [optional feature](/concepts/optional-features). It gives a fixed loopback service an HTTPS
 URL under `rigbox.link`. Start privately and review the whole-app exposure and
 [shared-browser-site limitation](/guides/local-tunnels#shared-browser-site)
 before sharing. Rigbox protects its own access cookies; another tunnel can still
 set parent-domain cookies that interfere with your app's cookies.
 
-The generated command reference above retains its existing source version.
-
 ## Source and coverage
 
-The command tree comes from the CLI's Clap definitions at v0.13.0-rc.5 (revision `824aefd`), including both local and workspace modes. Inside a workspace, some commands parse but refuse with a one-line message saying where they work; their pages say so. Hidden internal commands and Clap's automatically generated `help` routing aliases are excluded; every documented command supports `--help`.
+The command tree comes from the CLI's Clap definitions at v0.13.8 (revision `554ecb2`), including both local and workspace modes. Inside a workspace, some commands parse but refuse with a one-line message saying where they work; their pages say so. Hidden internal commands and Clap's automatically generated `help` routing aliases are excluded; every documented command supports `--help`.
 
 Syntax and flags are generated independently of maintained examples. Examples containing uppercase placeholders require your values. Commands that create, change, or delete resources perform those operations when run; `--help` is always offline.
 

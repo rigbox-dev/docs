@@ -1,0 +1,110 @@
+---
+title: "rig sandbox run"
+sidebarTitle: "run"
+description: "Run a command in a fresh sandbox, then follow it until it exits"
+---
+
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+
+Use this command from your local terminal. Starts a sandbox, follows it until its command exits, and exits with the command's status. It prints the exit status, not the command's output. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox run --name tests -- sh -c './test.sh'
+```
+
+Check what would start, without starting it.
+
+```bash
+rig sandbox run --dry-run --env TOKEN=VALUE -- ./test.sh
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox run --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--env` | A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key | Value: KEY=VALUE |
+| `--env-file` | Values for the run from a .env file, the same way | Value: FILE |
+| `-n, --name` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
+| `--detach` | Print its id and return instead of following it | Default: false |
+| `--dry-run` | Print its shape and what would be sent, and start nothing | Default: false |
+| `command` | What to run, such as make test | Required; Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Run a command in a fresh sandbox, then follow it until it exits
+
+Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
+
+Arguments:
+  <COMMAND>...
+          What to run, such as make test
+
+Options:
+      --env <KEY=VALUE>
+          A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --env-file <FILE>
+          Values for the run from a .env file, the same way
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+  -n, --name <NAME>
+          A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --detach
+          Print its id and return instead of following it
+
+      --dry-run
+          Print its shape and what would be sent, and start nothing
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

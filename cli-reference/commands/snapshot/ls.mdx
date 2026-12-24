@@ -1,10 +1,10 @@
 ---
 title: "rig snapshot ls"
 sidebarTitle: "ls"
-description: "List snapshots (filter by workspace, or all if omitted)"
+description: "List snapshots, newest first (all, or one workspace's)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -22,6 +22,8 @@ Inspect the supported arguments before running this command. Help is offline and
 rig snapshot ls --help
 ```
 
+Aliases: [list](/cli-reference/commands/snapshot/ls).
+
 ## Local syntax
 
 ```text
@@ -32,7 +34,7 @@ Usage: rigbox snapshot ls [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id (default: all snapshots) | Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id (default: every snapshot) | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -45,7 +47,7 @@ Usage: rigbox snapshot ls [OPTIONS]
 <Accordion title="Complete command help">
 
 ```text
-List snapshots (filter by workspace, or all if omitted)
+List snapshots, newest first (all, or one workspace's)
 
 Usage: rigbox snapshot ls [OPTIONS]
 
@@ -56,7 +58,7 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -w, --workspace <WORKSPACE>
-          Workspace name or id (default: all snapshots)
+          Workspace name or id (default: every snapshot)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -92,7 +94,7 @@ Usage: rigbox snapshot ls [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id (default: all snapshots) | Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id (default: every snapshot) | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -102,7 +104,7 @@ Usage: rigbox snapshot ls [OPTIONS]
 <Accordion title="Complete command help">
 
 ```text
-List snapshots (filter by workspace, or all if omitted)
+List snapshots, newest first (all, or one workspace's)
 
 Usage: rigbox snapshot ls [OPTIONS]
 
@@ -113,7 +115,7 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -w, --workspace <WORKSPACE>
-          Workspace name or id (default: all snapshots)
+          Workspace name or id (default: every snapshot)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

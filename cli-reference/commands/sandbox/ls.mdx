@@ -1,0 +1,92 @@
+---
+title: "rig sandbox ls"
+sidebarTitle: "ls"
+description: "List your sandboxes: state, age, spend and result"
+---
+
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+
+Use this command from your local terminal. Lists running sandboxes and those that ended in the last day, with state, age and result. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox ls --state all
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox ls --help
+```
+
+Aliases: [list](/cli-reference/commands/sandbox/ls).
+
+## Local syntax
+
+```text
+Usage: rigbox sandbox ls [OPTIONS]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--state` | running, ended, failed, kept or all [default: running, and ended in the last day] | Value: STATE; Choices: running, ended, failed, kept, all |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+List your sandboxes: state, age, spend and result
+
+Usage: rigbox sandbox ls [OPTIONS]
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --state <STATE>
+          running, ended, failed, kept or all [default: running, and ended in the last day]
+
+          Possible values:
+          - running: Creating, running or ending
+          - ended
+          - failed
+          - kept:    G3 (D71): nothing is kept yet, so it lists none
+          - all
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

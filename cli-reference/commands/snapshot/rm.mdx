@@ -1,10 +1,10 @@
 ---
 title: "rig snapshot rm"
 sidebarTitle: "rm"
-description: "Delete a snapshot"
+description: "Delete a snapshot (type its name to confirm)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -31,15 +31,16 @@ Aliases: [remove](/cli-reference/commands/snapshot/rm).
 ## Local syntax
 
 ```text
-Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-s, --snapshot` | Snapshot id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
+| `--confirm` | The snapshot&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: SNAPSHOT |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -52,9 +53,9 @@ Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT
 <Accordion title="Complete command help">
 
 ```text
-Delete a snapshot
+Delete a snapshot (type its name to confirm)
 
-Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -62,17 +63,20 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id (from `rig snapshot ls`)
+  -w, --workspace <WORKSPACE>
+          The workspace it was taken of; refused when the snapshot is another's
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --confirm <SNAPSHOT>
+          The snapshot's name, typed ahead instead of at the prompt (for scripts)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -95,15 +99,16 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-s, --snapshot` | Snapshot id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
+| `--confirm` | The snapshot&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: SNAPSHOT |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -113,9 +118,9 @@ Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT
 <Accordion title="Complete command help">
 
 ```text
-Delete a snapshot
+Delete a snapshot (type its name to confirm)
 
-Usage: rigbox snapshot rm [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -123,14 +128,17 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id (from `rig snapshot ls`)
+  -w, --workspace <WORKSPACE>
+          The workspace it was taken of; refused when the snapshot is another's
+
+      --confirm <SNAPSHOT>
+          The snapshot's name, typed ahead instead of at the prompt (for scripts)
 
       --no-pager
           Do not pipe help output through a pager

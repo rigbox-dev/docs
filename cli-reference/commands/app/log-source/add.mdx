@@ -4,7 +4,7 @@ sidebarTitle: "add"
 description: "Add a log source to an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -33,6 +33,7 @@ Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --re
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--type` | Source type: systemd_unit, docker_container, or file_path | Required; Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
 | `-n, --name` | Display name shown in log views | Value: NAME |
@@ -65,31 +66,34 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
       --type <SOURCE_TYPE>
           Source type: systemd_unit, docker_container, or file_path
           
           [possible values: systemd_unit, docker_container, file_path]
 
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
 
       --ref <SOURCE_REF>
           Unit name, container name, or absolute file path
 
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
 
   -n, --name <NAME>
           Display name shown in log views
 
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
+      --no-pager
+          Do not pipe help output through a pager
 
       --primary
           Mark this source as primary (default = false)
-
-      --no-pager
-          Do not pipe help output through a pager
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
@@ -111,6 +115,7 @@ Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --re
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--type` | Source type: systemd_unit, docker_container, or file_path | Required; Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
 | `-n, --name` | Display name shown in log views | Value: NAME |
@@ -140,22 +145,25 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
+
+      --no-pager
+          Do not pipe help output through a pager
+
       --type <SOURCE_TYPE>
           Source type: systemd_unit, docker_container, or file_path
           
           [possible values: systemd_unit, docker_container, file_path]
 
-      --no-pager
-          Do not pipe help output through a pager
-
       --ref <SOURCE_REF>
           Unit name, container name, or absolute file path
 
-  -n, --name <NAME>
-          Display name shown in log views
-
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -n, --name <NAME>
+          Display name shown in log views
 
       --primary
           Mark this source as primary (default = false)

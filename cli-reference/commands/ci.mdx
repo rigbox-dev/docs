@@ -1,10 +1,10 @@
 ---
 title: "rig ci"
 sidebarTitle: "ci"
-description: "Manage GitHub Actions deployment bindings"
+description: "Deploy from GitHub: connections and Actions bindings"
 ---
 
-Available **local**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Run this command on your local machine. Inside a workspace, `rig ci` refuses with a one-line message; run it from your laptop.
 
@@ -33,20 +33,25 @@ Usage: rigbox ci [OPTIONS] <COMMAND>
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Manage GitHub Actions deployment bindings
+Deploy from GitHub: connections and Actions bindings
+
+A connection deploys each push to its branch through the Rigbox GitHub App (`connect`, `disconnect`, `secrets`). An Actions binding deploys from a GitHub Actions workflow (`link`, `unlink`). `status` lists both.
 
 Usage: rigbox ci [OPTIONS] <COMMAND>
 
 Commands:
-  link    Bind a GitHub repository to an existing workspace
-  status  Show repository bindings, and GitHub connections with each declared secret's state
-  unlink  Remove a repository binding and revoke its deploy credentials
-  help    Print this message or the help of the given subcommand(s)
+  connect     Connect a GitHub repository to a workspace so a push to its branch deploys
+  disconnect  Remove a GitHub connection; pushes stop deploying
+  secrets     Manage the runtime secrets a GitHub connection deploys with
+  link        Bind a GitHub repository to a workspace for GitHub Actions deploys
+  status      Show repository bindings, and GitHub connections with each declared secret's state
+  unlink      Remove a GitHub Actions binding and revoke its deploy credentials
+  help        Print this message or the help of the given subcommand(s)
 
 Options:
       --output <OUTPUT>
@@ -73,13 +78,16 @@ Options:
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>
 
 ## Subcommands
 
+- [connect](/cli-reference/commands/ci/connect)
+- [disconnect](/cli-reference/commands/ci/disconnect)
 - [link](/cli-reference/commands/ci/link)
+- [secrets](/cli-reference/commands/ci/secrets)
 - [status](/cli-reference/commands/ci/status)
 - [unlink](/cli-reference/commands/ci/unlink)

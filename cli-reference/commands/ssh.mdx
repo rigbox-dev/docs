@@ -4,7 +4,7 @@ sidebarTitle: "ssh"
 description: "Manage SSH public keys for your account"
 ---
 
-Available **local**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Run this command on your local machine. Inside a workspace, `rig ssh` refuses with a one-line message; run it from your laptop. Account SSH keys are never managed from inside a workspace.
 
@@ -43,11 +43,12 @@ Manage SSH public keys for your account
 Usage: rigbox ssh [OPTIONS] <COMMAND>
 
 Commands:
-  ls    List registered SSH public keys
-  add   Register an SSH public key and set up `ssh <workspace>` on this machine
-  rm    Remove a registered SSH public key
-  sync  Push your SSH keys into a workspace
-  help  Print this message or the help of the given subcommand(s)
+  ls     List registered SSH public keys
+  add    Register an SSH public key and set up `ssh <workspace>` on this machine
+  rm     Remove a registered SSH public key
+  sync   Push your SSH keys into a workspace
+  trust  Re-pin the SSH host keys Rigbox serves, after it rotates them
+  help   Print this message or the help of the given subcommand(s)
 
 Options:
       --output <OUTPUT>
@@ -85,3 +86,4 @@ Options:
 - [ls](/cli-reference/commands/ssh/ls)
 - [rm](/cli-reference/commands/ssh/rm)
 - [sync](/cli-reference/commands/ssh/sync)
+- [trust](/cli-reference/commands/ssh/trust)

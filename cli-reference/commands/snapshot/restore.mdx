@@ -1,10 +1,10 @@
 ---
 title: "rig snapshot restore"
 sidebarTitle: "restore"
-description: "Restore a snapshot onto its workspace"
+description: "Copy a snapshot back over the stopped workspace it was taken from"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -29,15 +29,15 @@ rig snapshot restore --help
 ## Local syntax
 
 ```text
-Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot restore [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-s, --snapshot` | Snapshot id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -50,9 +50,9 @@ Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNA
 <Accordion title="Complete command help">
 
 ```text
-Restore a snapshot onto its workspace
+Copy a snapshot back over the stopped workspace it was taken from
 
-Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot restore [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -60,14 +60,14 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id (from `rig snapshot ls`)
+  -w, --workspace <WORKSPACE>
+          The workspace it was taken of; refused when the snapshot is another's
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -93,15 +93,15 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot restore [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-s, --snapshot` | Snapshot id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -111,9 +111,9 @@ Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNA
 <Accordion title="Complete command help">
 
 ```text
-Restore a snapshot onto its workspace
+Copy a snapshot back over the stopped workspace it was taken from
 
-Usage: rigbox snapshot restore [OPTIONS] --workspace <WORKSPACE> --snapshot <SNAPSHOT>
+Usage: rigbox snapshot restore [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -121,14 +121,14 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id (from `rig snapshot ls`)
+  -w, --workspace <WORKSPACE>
+          The workspace it was taken of; refused when the snapshot is another's
 
       --no-pager
           Do not pipe help output through a pager
