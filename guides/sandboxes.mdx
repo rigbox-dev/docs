@@ -112,7 +112,7 @@ rig sandbox run --repo acme/support-desk --branch worker/export-fix --name expor
 | | |
 | --- | --- |
 | Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk |
-| Image | The `base` image: git, curl and Python 3, no Node or compilers |
+| Tools | Claude Code, Codex and Pi. Node.js 22 with npm, `pnpm` and `yarn`. `git`, `gh`, `curl` and Python 3. No compilers. `pnpm` and `yarn` download on first use; the rest is in the image. |
 | User | `developer`, in `/home/developer` |
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
 | Access | No SSH and no shell: the command is the sandbox's whole job |
