@@ -35,7 +35,7 @@ It never falls back to another organization than the one you name:
 - A resource in another one is refused with `INVALID_ARGUMENT`, which says where it is.
 - Tunnels, API keys, setup scripts, service specs, AI defaults and usage, and the recipes you publish are only in your organization of one. Naming a team there is refused.
 - `rig login`, `rig ssh add`, `rig config` and other commands about you or your machine don't take `--org`. `RIG_ORG` doesn't change them. Neither do `rig operation show`, `rig operation cancel` and `rig audit-event show`: an id finds its operation or event in whichever of your organizations it is in.
-- A deploy token works in its own workspace only, whichever organization that is in. A command run with one refuses `--org` and `RIG_ORG`.
+- A deploy token works in its own workspace only. `--org` or `RIG_ORG` may name the organization that workspace is in; with any other, the API refuses the call and nothing is done.
 - `rig org` commands manage an organization itself, so with several to choose from they ask which: `ORG_REQUIRED`.
 
 `rig whoami` lists your organizations and says which one commands act in now.
