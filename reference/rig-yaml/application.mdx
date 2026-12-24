@@ -9,7 +9,7 @@ description: "Define a service or a command-line application."
 | `kind` | `service` by default, or `cli` |
 | `port`, `start` | Required for services; omitted for CLI applications |
 | `install` | Optional dependency installation command |
-| `build` | Optional command after install: a string, or a map of `command` and `env` ([variables for the build alone](/deploy/environments#give-variables-to-the-build)) |
+| `build` | Optional command after install: a string, or a map of `command` and `env` ([variables for the build alone](/deploy/commit-releases#give-variables-to-the-build)) |
 | `health` | `path`, `timeoutSeconds`; `command` for command verification |
 | `restartPolicy` | `always`, `on-failure`, or `no` |
 | `stopTimeoutSeconds` | Seconds the app gets to exit after SIGTERM when a deploy stops or replaces it, 1–3600 (default 15). Incremental deployment only |

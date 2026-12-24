@@ -1,15 +1,15 @@
 ---
-title: "Deploy to an environment"
-description: "Run each app in a box of its own, from the commit you are on, with rig deploy -e."
+title: "Deploy a commit"
+description: "Build the commit you are on into a release with rig deploy -e, and run that release in any environment."
 ---
 
-`rig deploy -e <environment>` builds the commit you are on into a **release** and runs each app of `rig.yaml` in a box of its own. Nothing has to be pushed first, and the same release runs in every environment.
+`rig deploy -e <environment>` builds the commit you are on into a **release** and runs it in that environment. Nothing has to be pushed first, and the same release runs in every environment.
 
 <Note>
 Environments are being opened to accounts in steps. While yours is not open, the command says so and changes nothing.
 </Note>
 
-## Deploy a commit
+## Build and deploy
 
 ```yaml rig.yaml
 name: support-desk
@@ -33,8 +33,6 @@ Commit, then deploy from the directory with `rig.yaml`:
 ```bash
 rig deploy -e staging
 ```
-
-A new name makes the environment. Names are lowercase letters, digits and `-`, such as `staging` or `pr-142`. The deploy ends with each app's address once every app is healthy. If one is not, the environment keeps running what it ran before.
 
 What is built is the commit, never your working copy:
 
@@ -92,7 +90,3 @@ rig build logs <BUILD_ID>
 ```
 
 `rig release ls` shows each release's status, who started it and the environments that run it. When a build fails, the message names the step that failed, the last lines it printed and the build to read.
-
-## What environments do not take yet
-
-An app box's disk is thrown away at every start, so an app that declares `volumes:` is refused. So are catalog apps (`ref:`), `ai:`, `params:`, `credentials:`, `lifecycle:`, `hostnames:`, `health.command:` and any protocol but HTTP. Deploy those [into a workspace](/guides/deploying).
