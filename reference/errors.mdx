@@ -47,7 +47,7 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
   request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
 ```
 
-- Errors go to standard output, like the rest of the CLI's output.
+- Errors go to standard output, like the rest of the CLI's output. `rig sandbox run`, `exec` and `logs` print them on standard error: their standard output is the command's.
 - The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run`, `exec`, `shell` and `wait` exit with the status of the command they ran or waited for.
 - With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
 - When the API can't be reached at all, the code is `UNAVAILABLE`.

@@ -15,22 +15,31 @@ Sandboxes are on for some accounts only. Anyone else gets `403 FEATURE_OFF`: "Sa
 rig sandbox run --name tests -- sh -c 'git clone --depth 1 https://github.com/acme/app && cd app && ./test.sh'
 ```
 
-Everything after `--` is the command. It runs as given, without a shell, so wrap pipes, `&&` and `cd` in `sh -c '…'`. `rig` follows the sandbox until the command exits:
+Everything after `--` is the command. It runs as given, without a shell, so wrap pipes, `&&` and `cd` in `sh -c '…'`. `rig` shows what the command prints until it exits:
 
 ```text
   ∴ starting tests · cold boot, about 2 s
   ✓ sbx-0q1oiwry · tests · default policy · ready in 4.2 s
     1 vCPU · 512 MiB · 1 GiB disk · ends in 3 h 59 min
+Cloning into 'app'...
+2 passed, 1 failed
   ✗ exited 3 · 15 s
 ```
 
-`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. It shows the status and how long the command ran, not the command's output.
+`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. The command's output goes to stdout and everything `rig` says to stderr, so a pipe reads only the command:
+
+```bash
+rig sandbox run -- ./report --json | jq .total
+```
+
+The [end of the output is kept](#read-its-output) for you after the sandbox has gone.
 
 | Flag | What it does |
 | --- | --- |
 | `-n, --name <NAME>` | A name to find it by: 1 to 63 lowercase letters, digits and `-`, starting with a letter. Generated when left out. |
 | `--env <KEY=VALUE>` | A value for the run (repeatable). |
 | `--env-file <FILE>` | Values from a `.env` file. `--env` wins over the file. |
+| `--no-keep-output` | Keep none of its output once it has gone. |
 | `--detach` | Return once the sandbox is ready, after printing its id. |
 | `--dry-run` | Print what would start and what would be sent. Starts nothing. |
 
@@ -50,7 +59,7 @@ A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbo
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
 | Access | No SSH. [Open a shell, run a command or copy files](#work-in-a-running-sandbox) with `rig` while it runs. |
 
-A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and nothing in it is kept: when it ends, its VM and disk are deleted and only its record stays.
+A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and when it ends its VM and disk are deleted. Its record stays, and for a while the end of its output.
 
 ## Work in a running sandbox
 
@@ -71,15 +80,44 @@ rig sandbox wait -s tests
 | `rig sandbox shell` | Opens a terminal, for 30 minutes at most. `--reason` says why, for the audit log. The console's **Shell** opens the same one. |
 | `rig sandbox exec` | Runs one command, prints its output and exits with its status. `-i` pipes your stdin to it. `--timeout` ends it: 10 minutes unless you give one, exit `124`. |
 | `rig sandbox cp` | Copies a file in or out, checked against its SHA-256; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. Links and devices are left out. |
+| `rig sandbox logs` | Shows [what its command prints](#read-its-output), live and after it ended. |
 | `rig sandbox wait` | Waits for the sandbox's own command to end, and exits with its status. It also answers after the sandbox has ended. |
 
-Each one but `wait` is recorded in your audit log. A shell's row holds who, when and the reason given, never what is typed. A command's row holds the command **as given**, its arguments included, so pass a secret as a [value](#values) and not as an argument. A copy's row holds its paths. No output or file content is recorded.
+Each one but `wait` and reading a kept output is recorded in your audit log. A shell's row holds who, when and the reason given, never what is typed. A command's row holds the command **as given**, its arguments included, so pass a secret as a [value](#values) and not as an argument. A copy's row holds its paths. Following its output has a row too. No output or file content is recorded in the audit log.
 
 A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
 
-None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait`, so copy out what you need before its command exits.
+None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait` and `logs`, so copy out what you need before its command exits.
 
 Inside a workspace, `rig sandbox` works the same way: a sandbox started there is yours and counts toward your limits, and the workspace sees only the ones it started.
+
+## Read its output
+
+```bash
+rig sandbox logs -s tests       # what it has printed; once it has ended, the end that was kept
+rig sandbox logs -s tests -f    # what it prints from now on
+```
+
+The command's stdout and stderr are one stream, on `rig`'s stdout. `rig` says what it has to say on stderr.
+
+| | |
+| --- | --- |
+| While it runs | The last 8 MiB it printed can be read. `rig sandbox run` and `logs -f` show 64 MiB at most, then say so; `logs -f` again goes on. |
+| After it ended | The last 256 KiB, for 14 days, among your newest 50 sandboxes. |
+| Who | Only who started it, live or kept. An Owner or Admin of your organization gets a `403`. A workspace reads the sandboxes it started. |
+| Off | `rig sandbox run --no-keep-output` keeps nothing. |
+
+When a command prints faster than your connection takes it, what was lost is counted, never passed over: `40 lines dropped`. On the sandbox's page, the console's **Output** shows the kept end.
+
+### What is taken out of a kept output
+
+Before a kept output leaves the sandbox, each value you gave with `--env` or `--env-file`, and your sign-in with `--auth`, is replaced by its name in brackets, such as `[DATABASE_URL]`. Three things aren't caught:
+
+- A value shorter than 8 characters.
+- A value printed in another form: base64, URL-encoded, or cut into pieces.
+- A secret the command got any other way, such as one it read from a file it downloaded or was given by a service. It is kept if the command prints it.
+
+What you see live isn't changed. For a command that prints secrets, use `--no-keep-output`.
 
 ## What it can reach
 
