@@ -6,7 +6,7 @@ description: "Run every app of a rig.yaml in a box of its own, in staging, produ
 An **environment** runs the apps of one project: `staging`, `production`, or any name you choose. Each app runs in a box of its own, a small virtual machine started from the app's image. No two apps share a box, and none runs in your workspaces or beside your coding agent.
 
 <Note>
-Environments are being opened to accounts in steps. While yours is not open, `rig deploy -e` says so and changes nothing. `rig deploy` without `-e` deploys into a workspace as before.
+Environments need CLI 0.14.0 or later (`rig --version`). They are being opened to accounts in steps: while yours is not open, `rig deploy -e` says so and changes nothing. `rig deploy` without `-e` deploys into a workspace as before.
 </Note>
 
 ## Name and make an environment
