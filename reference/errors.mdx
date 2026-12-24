@@ -48,7 +48,7 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
 ```
 
 - Errors go to standard output, like the rest of the CLI's output.
-- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run` exits with its task's own status.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run`, `exec`, `shell` and `wait` exit with the status of the command they ran or waited for.
 - With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
 - When the API can't be reached at all, the code is `UNAVAILABLE`.
 
@@ -112,5 +112,6 @@ Work that continues after its call is answered (`202`) reports a failure on its 
 | `CANCELLED` | The work was cancelled before it finished. |
 | `WORKSPACE_FAILED` | The workspace's boot failed. The message says why and what to do. |
 | `AGENT_RESTARTED` | The node's agent restarted while the work ran. Run it again. |
+| `SANDBOX_EXITED` | The sandbox has ended, is ending or never started, so no shell, command or copy can run in it. Start another. |
 | `SANDBOX_FAILED` | The sandbox's boot failed. Remove it to free what it holds. |
 | `SNAPSHOT_COPY_FAILED` | A snapshot's copy failed. The message says what was undone. |

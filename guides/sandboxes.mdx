@@ -48,9 +48,36 @@ A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbo
 | Image | The `base` image: git, curl and Python 3, no Node or compilers |
 | User | `developer`, in `/home/developer` |
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
-| Access | No SSH and no shell: the command is the sandbox's whole job |
+| Access | No SSH. [Open a shell, run a command or copy files](#work-in-a-running-sandbox) with `rig` while it runs. |
 
 A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and nothing in it is kept: when it ends, its VM and disk are deleted and only its record stays.
+
+## Work in a running sandbox
+
+A sandbox started with `--detach`, or from another terminal, can be worked in until its command ends:
+
+```bash
+rig sandbox shell -s tests
+rig sandbox exec -s tests -- git -C app status
+rig sandbox cp report.json -s tests:/home/developer/report.json
+rig sandbox cp -r -s tests:/home/developer/app/results ./results
+rig sandbox wait -s tests
+```
+
+`-s` takes an id, a name or a unique prefix. Everything runs as `developer`, and only you can use a sandbox you started.
+
+| Command | What it does |
+| --- | --- |
+| `rig sandbox shell` | Opens a terminal, for 30 minutes at most. `--reason` says why, for the audit log. The console's **Shell** opens the same one. |
+| `rig sandbox exec` | Runs one command, prints its output and exits with its status. `-i` pipes your stdin to it. `--timeout` ends it: 10 minutes unless you give one, exit `124`. |
+| `rig sandbox cp` | Copies a file in or out, checked against its SHA-256; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. Links and devices are left out. |
+| `rig sandbox wait` | Waits for the sandbox's own command to end, and exits with its status. It also answers after the sandbox has ended. |
+
+Opening a shell is recorded in your audit log: who, when and the reason given, never what is typed. A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
+
+None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait`, so copy out what you need before its command exits.
+
+Inside a workspace, `rig sandbox` works the same way: a sandbox started there is yours and counts toward your limits, and the workspace sees only the ones it started.
 
 ## What it can reach
 
