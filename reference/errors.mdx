@@ -1,0 +1,116 @@
+---
+title: "Errors"
+description: "What an error from the Rigbox API or the CLI says, and what to do about each code."
+---
+
+Every error the Rigbox API answers is a problem document ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) sent as `application/problem+json`. Its `code` is stable, and the CLI and the console print it as the API spells it. Its `next_step` says what to do.
+
+```json
+{
+  "type": "https://docs.rigbox.dev/errors/UNAUTHORIZED",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Missing Authorization header",
+  "code": "UNAUTHORIZED",
+  "next_step": "Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.",
+  "request_id": "01a2a5d7-6d95-7572-9c2a-255a7bb6436d",
+  "trace_id": "ed1fa8dc55d24bf693189080cd2ab6fa"
+}
+```
+
+## The error body
+
+| Field | What it holds |
+| --- | --- |
+| `type` | `https://docs.rigbox.dev/errors/` followed by the code. It opens this page. |
+| `title` | The HTTP status's name. |
+| `status` | The HTTP status. |
+| `detail` | What happened, in a sentence or two. |
+| `code` | The refusal's code, in UPPER_SNAKE. One code per refusal. |
+| `next_step` | What to do next: a command, a setting or a wait. |
+| `request_id` | The call's id, the same as the `X-Request-Id` header. Give it to support when you write. |
+| `trace_id` | The call's trace id (32 hex digits). |
+| `details` | Facts a client can act on, when there are some: the limit and its use, the permission refused, the seconds to wait. |
+| `errors` | Only on `INVALID_ARGUMENT` for a request body: one entry per bad field, each with `field` (such as `/name`), `code` (`REQUIRED`, `PATTERN`, `TOO_SHORT`, `TOO_LONG`, `NOT_ONE_OF` or `OUT_OF_RANGE`) and `message`. |
+
+When a service answers without a code of its own, the status decides it: 400 and 422 are `INVALID_ARGUMENT`, 401 `UNAUTHORIZED`, 402 `PAYMENT_REQUIRED`, 403 `FORBIDDEN`, 404 and 410 `NOT_FOUND`, 409 `CONFLICT`, 413 `PAYLOAD_TOO_LARGE`, 429 `RATE_LIMITED`, 502 to 504 `UNAVAILABLE`, and 500 and any other 5xx `INTERNAL_ERROR`. Any other 4xx is named for its status, such as `METHOD_NOT_ALLOWED` for 405.
+
+The [managed AI proxy](/guides/managed-proxy) inside a workspace keeps the error shape AI clients expect: `{"error": {"message", "type", "code", "next_step", "request_id", ...}}`.
+
+## In the CLI
+
+The CLI prints the code, the detail, the next step and the request id:
+
+```text
+error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
+  next: Check the id or name with the resource's list command; it may belong to another organization.
+  request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
+```
+
+- Errors go to standard output, like the rest of the CLI's output.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run` exits with its task's own status.
+- With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
+- When the API can't be reached at all, the code is `UNAVAILABLE`.
+
+The CLI retries on its own where waiting helps: a read refused with 429 after the seconds in `Retry-After` (up to 30 s), a `502` to `504` from a hop that didn't reach the API, and a create still running under the same `Idempotency-Key`. Every call it makes carries an `Idempotency-Key`, so a retry never does the work twice.
+
+## Waiting and retrying
+
+- `429` answers carry `Retry-After` in seconds. A request-rate `429` also carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`.
+- `CAPACITY_UNAVAILABLE` carries `Retry-After` when waiting can help, usually 30 s.
+- A `LIMIT_REACHED` answer has no `Retry-After`: waiting doesn't free a limit. Free what the detail names first.
+- Send a write again with the same `Idempotency-Key` to get the first answer back instead of doing it twice. See [API conventions](/build/api-conventions#retry-safely).
+
+## Codes
+
+| Code | Status | What it means | What to do |
+| --- | --- | --- | --- |
+| `INVALID_ARGUMENT` | 400 | A parameter or field is wrong. `errors` names each bad field. | Fix what the detail or `errors` names and send it again. |
+| `CONFIRMATION_REQUIRED` | 400 | A delete that needs the resource's name typed back didn't get it. | Send `confirm` with the resource's exact name. |
+| `NOT_UPDATABLE` | 400 | The change sets something that is fixed once the resource is made. | Leave the field out, or make a new resource with the value you want. |
+| `VALIDATE_ONLY_UNSUPPORTED` | 400 | `validate_only=true` on a change that can't be checked without running it. Nothing ran. | Send it without `validate_only` to make the change. |
+| `UNAUTHORIZED` | 401 | No valid session or API key. | Run `rig login`, or send `Authorization: Bearer rb_...`. |
+| `PAYMENT_REQUIRED` | 402 | The action needs a plan, credit, or a team's paid checkout. | Open [Billing](https://rigbox.dev/settings/billing), then retry. |
+| `RESOURCE_LIMIT_EXCEEDED` | 402 | A create or resize would go past your plan's RAM, disk, vCPUs or workspace count. The detail says the limit and what is in use. | Free some, or change plan. See [resource limits](/concepts/limits#when-a-limit-refuses). |
+| `BUDGET_EXCEEDED` | 402 | A metered AI call would go past the organization's monthly AI budget, or a sandbox's $5 AI budget. | Raise the monthly budget with `rig ai defaults --budget <USD>`, or wait for it to reset at the start of the month (UTC). A sandbox's budget lasts its life: start a new sandbox. |
+| `FORBIDDEN` | 403 | You lack the permission, or the resource is another organization's. `details.permission` names it. | Ask an Owner of the organization. |
+| `ROLE_REQUIRED` | 403 | Your role in the team doesn't allow it. The detail names who can. | Ask one of the Owners or Admins it names. See [teams](/concepts/teams#roles). |
+| `FEATURE_OFF` | 403 | An optional feature is off for the organization. | Turn it on in **Settings › Optional features** or with `rig org features set --<feature>`. See [optional features](/concepts/optional-features). |
+| `CREATOR_LEFT_TEAM` | 403 | The workspace runs on the plan of the member who made it, and they have left the team. | Make the workspace again as a current member. Its disk is kept. |
+| `TEAMS_NOT_OPEN` | 403 | Teams can't be bought yet. Nothing was made and nobody was charged. | Write to support@rigbox.dev to hear when they open. |
+| `EMAIL_UNVERIFIED` | 403 | The invitation is for an email your account hasn't verified. | Sign in at rigbox.dev with that email to verify it, then accept again. |
+| `POLICY_DENIED` | 403 | The organization's policy refuses a value. The detail names the setting and where it comes from. | Change the request to fit the policy. |
+| `ALWAYS_BLOCKED` | 403 | An address Rigbox always blocks: the metadata address, private ranges or the host's own. | Use a public address. |
+| `NOT_FOUND` | 404 | No resource with this id in the organization you act in, or no such route. | Check the id with the resource's list command. It may be in another organization. |
+| `METHOD_NOT_ALLOWED` | 405 | The route doesn't take this method. | Use a method the `Allow` header lists. |
+| `CONFLICT` | 409 | The resource's state refuses the call, or a name is taken. | Read it again and retry against its current state, or pick another name. |
+| `ALREADY_EXISTS` | 409 | The name is taken. An organization's name is unique across Rigbox. | Pick another name. |
+| `NAME_TAKEN` | 409 | The name is another resource's in the organization. | Pick another name. |
+| `WORKSPACE_BUSY` | 409 | A snapshot is copying the workspace's disk. The detail names the operation. | Wait for it with `rig operation show`, then retry. |
+| `IDEMPOTENCY_IN_FLIGHT` | 409 | A call with this `Idempotency-Key` is still running. | Wait for the first call to finish, then retry once. |
+| `LAST_OWNER` | 409 | It would leave a team with members but no Owner. The detail names whom to make Owner. | Make another member an Owner first. |
+| `INVITATION_EXPIRED` | 409 | The invitation's 7 days have passed. | Ask an Owner or Admin to invite you again. |
+| `PRECONDITION_FAILED` | 412 | `If-Match` names a version the resource is no longer at. Nothing was written. | Read it again, then send the change with its new `ETag`. |
+| `PAYLOAD_TOO_LARGE` | 413 | The body is larger than the route reads. | Send a smaller body. |
+| `IDEMPOTENCY_MISMATCH` | 422 | This `Idempotency-Key` was used with a different request. | Use a new key for a new request. |
+| `RATE_LIMITED` | 429 | Too many calls in a minute. `details.limit` is `api_requests`. | Wait the seconds in `Retry-After`. |
+| `LIMIT_REACHED` | 429 | A limit is in use: running sandboxes, the RAM they draw from, or a team's 20 members. The detail names it. | Free what the detail names, or change plan. |
+| `INTERNAL_ERROR` | 500 | Something failed on Rigbox's side. | Try again. If it keeps failing, give support the `request_id`. |
+| `UNAVAILABLE` | 502–504 | A service didn't answer, or the database didn't answer in time. | Try again in a few seconds. |
+| `CAPACITY_UNAVAILABLE` | 503 | No node has room right now. Nothing was changed. | Retry after `Retry-After`. |
+
+`BYOK_REMOVED` answers a request for the removed byok AI mode; its detail names the command that switches to Rigbox credits.
+
+`ORG_REQUIRED` comes from the CLI, not the API: `rig org` commands need `--org` or `RIG_ORG` when you're in more than one organization.
+
+## Errors of an operation
+
+Work that continues after its call is answered (`202`) reports a failure on its [operation](/build/api-conventions#operations) instead, in the operation's `error`:
+
+| Code | What it means |
+| --- | --- |
+| `CANCELLED` | The work was cancelled before it finished. |
+| `WORKSPACE_FAILED` | The workspace's boot failed. The message says why and what to do. |
+| `AGENT_RESTARTED` | The node's agent restarted while the work ran. Run it again. |
+| `SANDBOX_FAILED` | The sandbox's boot failed. Remove it to free what it holds. |
+| `SNAPSHOT_COPY_FAILED` | A snapshot's copy failed. The message says what was undone. |

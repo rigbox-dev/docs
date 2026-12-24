@@ -1,0 +1,80 @@
+---
+title: "Teams"
+description: "Organizations, roles, invitations, and whose plan a team's work runs on."
+---
+
+Everything you make on Rigbox belongs to an **organization**. Every account has its own, an *organization of one*, named after the part of your email before the `@`. A **team** is an organization with members, each with a role.
+
+<Note>
+You can't make a team yourself yet: **New organization** says "Teams aren't open yet". You can join a team you're invited to, and Rigbox gives a team to some accounts. Write to support@rigbox.dev to hear when teams open.
+</Note>
+
+## Switch organizations
+
+The console works in one organization at a time. Open the account menu at the foot of the sidebar to see every organization you're in, each with **Team** or **Just you** and your role, and pick one. The pages that follow show that organization's workspaces, apps and settings.
+
+CLI 0.13.8 works in your organization of one. Only `rig org` commands take `--org <NAME>` (or `RIG_ORG`), and they need it when you're in more than one organization. Use the console or the API for work in a team.
+
+The API acts in your organization of one unless the request names another with the `Rig-Organization` header, which takes the organization's id or name:
+
+```bash
+curl https://api.rigbox.dev/api/v1/workspaces \
+  -H "Authorization: Bearer $RIGBOX_API_KEY" \
+  -H "Rig-Organization: acme"
+```
+
+`GET /v1/organizations` lists the organizations you're in, with your role in each.
+
+## Roles
+
+| | Owner | Admin | Member |
+| --- | --- | --- | --- |
+| Make, start, stop and delete their own workspaces and apps | Yes | Yes | Yes |
+| Act on another member's workspaces and apps | Yes | Yes | No |
+| Invite people, revoke invitations, change roles, remove members | Yes | Yes, except Owners | No |
+| Make someone an Owner, or invite one | Yes | No | No |
+| Rename the team, turn [optional features](/concepts/optional-features) on or off, read Billing | Yes | Yes | No |
+
+A shell, a command run in a workspace and an SSH login belong to the member who made the workspace. Nobody else gets them, not even an Owner.
+
+A call your role doesn't allow is refused with `403 ROLE_REQUIRED`, and the error names the Owners and Admins who can do it.
+
+A team with other members always keeps an Owner. To step down as the last one, make another member an Owner first; until then `409 LAST_OWNER` names whom to promote.
+
+## Invite people
+
+An Owner or Admin invites from **Settings › Members**, by email and role (Member unless you pick another).
+
+1. The invitation comes with a link. Rigbox doesn't email it: copy it and send it to them yourself.
+2. They open the link signed in with that email and press **Join** followed by the team's name. The page says who invited them, their role, when the invitation ends, and who pays for their seat.
+3. Only an account that has verified that email can accept. Anyone else gets a not-found, or `403 EMAIL_UNVERIFIED` while the email isn't verified yet.
+
+An invitation lasts 7 days, then answers `409 INVITATION_EXPIRED`; invite again. An email has one open invitation per team: to send a new one, revoke the old one first. A team holds at most 20 members and open invitations together.
+
+## Leave a team
+
+Open **Settings › General** in the team and choose **Leave** followed by the team's name. You lose access at once. Your workspaces in it stay with the team, and your SSH keys leave the team's workspaces you made. To come back, an Owner or Admin invites you again.
+
+Removing a member has the same effect. A team can't be deleted yet.
+
+## Whose plan a team's work runs on
+
+| | Counts against |
+| --- | --- |
+| A workspace a member makes in the team | The plan and limits of the member who made it |
+| Its AI calls | The credits of the member who made it |
+| A sandbox | Sandboxes don't run in a team yet |
+
+A workspace you make in a team belongs to the team, and its Owners and Admins see it. It still runs on your own plan: with no plan of your own, the create is refused with `402` and a link to Billing. A Member sees only their own workspaces in the team.
+
+When the member who made a workspace leaves, it can no longer start and its AI calls stop, with `403 CREATOR_LEFT_TEAM`. Its disk is kept; a current member makes the workspace again.
+
+A team has no credits, usage or AI settings of its own yet: the API answers `404` for them.
+
+A sandbox run in a team is refused with `409 CONFLICT`. Run it in your organization of one. See [sandboxes](/guides/sandboxes).
+
+## A team given by Rigbox
+
+Rigbox gives a team to some accounts. Such a team is active as soon as it is made, with no checkout, and nobody is billed for it or its seats. The organization and its invitations show `given_by: "Rigbox"`, and its Billing page says "Given by Rigbox. Nobody is billed for this team."
+
+Its name follows the rule for every organization: 1 to 63 lowercase letters, digits and `-`, starting with a letter, and unique across Rigbox.
