@@ -20,7 +20,7 @@ Everything after `--` is the command. It runs as given, without a shell, so wrap
 ```text
   ∴ starting tests · cold boot, about 2 s
   ✓ sbx-0q1oiwry · tests · default policy · ready in 4.2 s
-    1 vCPU · 512 MiB · 1 GiB disk · ends in 3 h 59 min
+    1 vCPU · 1 GiB · 2 GiB disk · ends in 3 h 59 min
   ✗ exited 3 · 15 s
 ```
 
@@ -55,7 +55,7 @@ The repository is cloned to `/work` on a new branch, `worker/export-fix`, and th
     It can push to acme/support-desk, its main branch too, unless a
     branch ruleset stops it: https://github.com/acme/support-desk/settings/rules
   ✓ sbx-3n5r1xbe · export-fix · default policy · ready in 3.1 s
-    1 vCPU · 512 MiB · 1 GiB disk · ends in 4 h
+    1 vCPU · 1 GiB · 2 GiB disk · ends in 4 h
     acme/support-desk at 4c1e9a0 (main) · git and gh signed in
 ```
 
@@ -111,11 +111,13 @@ rig sandbox run --repo acme/support-desk --branch worker/export-fix --name expor
 
 | | |
 | --- | --- |
-| Size | 1 vCPU, 512 MiB of RAM and a 1 GiB disk, on every plan |
+| Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk |
 | Image | The `base` image: git, curl and Python 3, no Node or compilers |
 | User | `developer`, in `/home/developer` |
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
 | Access | No SSH and no shell: the command is the sandbox's whole job |
+
+A Starter sandbox has 512 MiB of memory. That is enough for an agent to clone a repository, edit it and install its packages. To type-check or build a large TypeScript project, use Developer or Pro, whose sandboxes have 1 GiB.
 
 A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and nothing in it is kept: when it ends, its VM and disk are deleted and only its record stays.
 
@@ -161,10 +163,10 @@ rig sandbox rm -s tests
 | Plan | Running sandboxes |
 | --- | --- |
 | Starter, or no paid plan | 1 |
-| Developer | 3 |
+| Developer | 2 |
 | Pro | 6 |
 
-Starting, running and failed sandboxes count. Each also takes 512 MiB from your account's RAM, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
+Starting, running and failed sandboxes count. Each also takes its RAM, 1 GiB or Starter's 512 MiB, from your account's, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
 
 ```text
 error[LIMIT_REACHED]: 6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.
