@@ -3,7 +3,7 @@ title: "Core concepts"
 description: "Understand the resources you create when you deploy on Rigbox."
 ---
 
-A **workspace** is a Linux micro-VM with its own kernel, filesystem, and resource allocation. An **app** is a service or CLI tool installed inside a workspace. Several apps can share a workspace.
+A **workspace** is a Linux micro-VM with its own kernel, filesystem, and resource allocation. An **app** is a service or CLI tool installed inside a workspace. Several apps can share a workspace. A **sandbox** is a micro-VM that runs one command, then goes. Everything you make belongs to an **organization**: your own, or a [team](/concepts/teams) you're in.
 
 ## From source to a running app
 
@@ -27,6 +27,7 @@ flowchart LR
 | Persistent volume | Databases, uploads, and other mutable data | Separate disk; needs its own backup |
 | Snapshot | A stopped workspace's root disk | Does not capture attached volumes or memory |
 | Recipe | A versioned, reusable application definition | Publishing is separate from deploying |
+| [Sandbox](/guides/sandboxes) | One command in a fresh VM, such as a test run or an untrusted script | Nothing is kept when it ends |
 
 ## Choose your next step
 

@@ -9,7 +9,7 @@ import PaidPricingStatus from '/snippets/paid-pricing.mdx';
 <PaidPricingStatus />
 
 <Note>
-Readable with an API key, so scripts and `rig limits` / `rig whoami` can show billing state. See [pricing and billing](/concepts/pricing-and-billing#integration-and-retry-behavior).
+Readable with an API key, so scripts and `rig whoami` can show billing state. See [pricing and billing](/concepts/pricing-and-billing#integration-and-retry-behavior).
 </Note>
 
 Read the latest 100 account-owned ledger entries, newest first. Funding, charge, and reservation changes have different meanings: `credits` changes wallet balance and `held_delta` changes reserved funds. Historical grant and purchase labels do not prove a remaining purchased-versus-included allocation. Fractional and negative values must be preserved. The generated response schema is generic JSON.

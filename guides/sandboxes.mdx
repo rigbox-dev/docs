@@ -1,0 +1,106 @@
+---
+title: "Sandboxes"
+description: "Run one command in a fresh, short-lived micro-VM, then it goes."
+---
+
+A **sandbox** runs one command in a fresh micro-VM of its own and is removed when the command ends. Use it for work you don't want near your workspaces: a test run, an untrusted script, an agent's task.
+
+<Note>
+Sandboxes are on for some accounts only. Anyone else gets `403 FEATURE_OFF`: "Sandboxes are off for your account. Write to support@rigbox.dev to turn them on." Sandboxes don't run in a [team](/concepts/teams) yet.
+</Note>
+
+## Run a command
+
+```bash
+rig sandbox run --name tests -- sh -c 'git clone --depth 1 https://github.com/acme/app && cd app && ./test.sh'
+```
+
+Everything after `--` is the command. It runs as given, without a shell, so wrap pipes, `&&` and `cd` in `sh -c '…'`. `rig` follows the sandbox until the command exits:
+
+```text
+  ∴ starting tests · cold boot, about 2 s
+  ✓ sbx-0q1oiwry · tests · default policy · ready in 4.2 s
+    1 vCPU · 512 MiB · 1 GiB disk · ends in 3 h 59 min
+  ✗ exited 3 · 15 s
+```
+
+`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. It shows the status and how long the command ran, not the command's output.
+
+| Flag | What it does |
+| --- | --- |
+| `-n, --name <NAME>` | A name to find it by: 1 to 63 lowercase letters, digits and `-`, starting with a letter. Generated when left out. |
+| `--env <KEY=VALUE>` | A value for the run (repeatable). |
+| `--env-file <FILE>` | Values from a `.env` file. `--env` wins over the file. |
+| `--detach` | Return once the sandbox is ready, after printing its id. |
+| `--dry-run` | Print what would start and what would be sent. Starts nothing. |
+
+### Values
+
+Each value reaches the command as an environment variable and as a file, `/run/rigbox/values/<KEY>`, readable only by the user the command runs as. Rigbox keeps values nowhere: the sandbox's record and its audit row name the keys, never the values.
+
+A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbox's, and variables that change how the loader or the shell starts (such as `LD_PRELOAD` or `BASH_ENV`) are refused.
+
+## What a sandbox is
+
+| | |
+| --- | --- |
+| Size | 1 vCPU, 512 MiB of RAM and a 1 GiB disk, on every plan |
+| Image | The `base` image: git, curl and Python 3, no Node or compilers |
+| User | `developer`, in `/home/developer` |
+| Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
+| Access | No SSH and no shell: the command is the sandbox's whole job |
+
+A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and nothing in it is kept: when it ends, its VM and disk are deleted and only its record stays.
+
+## What it can reach
+
+A sandbox runs under the **default policy**. It reaches:
+
+- GitHub: `github.com`, `api.github.com`, `codeload.github.com`, `raw.githubusercontent.com`, `ghcr.io` and GitHub's download hosts
+- The package registries and installers: npm and Yarn, JSR, PyPI, crates.io and rustup, the Go proxy, Debian's mirrors, RubyGems, Maven and Gradle, NuGet, pub.dev, Hex, Node.js and Playwright's downloads
+- The [managed AI proxy](/guides/managed-proxy), paid from your credits and capped at $5 for the sandbox's life
+
+Everything else is refused, including the rest of the internet and Rigbox's own API. A name outside the policy doesn't resolve; a connection to an address outside it is refused. It never reaches the cloud metadata address, private networks, the host's services, other workspaces or sandboxes, or SMTP on port 25, and it can't use a DNS resolver other than its own.
+
+You can't change the policy yet.
+
+## How it ends
+
+| What happened | `ended_by` |
+| --- | --- |
+| The command exited | `exited` |
+| You removed it | `removed` |
+| It reached its lifetime | `lifetime` |
+| Rigbox stopped it: its VM died, its plan lapsed or its node was lost | `rigbox` |
+
+At its lifetime, or when you remove it, the command gets `SIGTERM` and 60 seconds to finish, then the sandbox goes. A command stopped that way exits `143`. A sandbox ends on time even if its node's agent restarts.
+
+A sandbox that fails to start stays, in state `failed`, until you remove it. It counts toward your running sandboxes until then.
+
+## List and remove
+
+```bash
+rig sandbox ls
+rig sandbox ls --state failed
+rig sandbox rm -s tests
+```
+
+`rig sandbox ls` shows running sandboxes and those that ended in the last day, each with its state, age and result (`exit 3`). `--state` takes `running`, `ended`, `failed` or `all`. The console's **Sandboxes** page lists them too.
+
+`rig sandbox rm -s` takes an id, a name or a unique prefix, and can be repeated. It asks first; pass `--force` to skip the question, or `--dry-run` to see what it would do. An ended sandbox has nothing left to remove: its record stays.
+
+## Limits
+
+| Plan | Running sandboxes |
+| --- | --- |
+| Starter, or no paid plan | 1 |
+| Developer | 3 |
+| Pro | 6 |
+
+Starting, running and failed sandboxes count. Each also takes 512 MiB from your account's RAM, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
+
+```text
+error[LIMIT_REACHED]: 6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.
+```
+
+When no node has room, a run is refused with `503 CAPACITY_UNAVAILABLE` and nothing starts; retry after the seconds it gives. `rig limits` shows your running sandboxes and the sandbox lifetime. See [resource limits](/concepts/limits).

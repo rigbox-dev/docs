@@ -1,38 +1,43 @@
 ---
-title: "rig app verify-domain"
-sidebarTitle: "verify-domain"
-description: "Re-check DNS for an app custom domain"
+title: "rig snapshot new"
+sidebarTitle: "new"
+description: "Copy a stopped workspace's disk into a snapshot"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
+Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Copies a stopped workspace's disk into a snapshot and waits for the copy. `create` is an alias. See /guides/snapshots.
 
 ## Examples
 
 Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
 
 ```bash
-rig app verify-domain --app APP_ID
+rig snapshot new --workspace WORKSPACE_ID --name before-migration
 ```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
 
 ```bash
-rig app verify-domain --help
+rig snapshot new --help
 ```
+
+Aliases: [create](/cli-reference/commands/snapshot/new).
 
 ## Local syntax
 
 ```text
-Usage: rigbox app verify-domain [OPTIONS] --app <APP>
+Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-n, --name` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time) | Value: NAME |
+| `--description` | What it was taken for (at most 256 characters) | Value: DESCRIPTION |
+| `--no-wait` | Return once the copy has started instead of waiting for it | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -45,18 +50,21 @@ Usage: rigbox app verify-domain [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-Re-check DNS for an app custom domain
+Copy a stopped workspace's disk into a snapshot
 
-Usage: rigbox app verify-domain [OPTIONS] --app <APP>
+Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
 
 Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
+
+  -w, --workspace <WORKSPACE>
+          Workspace name or id
+
+  -n, --name <NAME>
+          Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -64,8 +72,14 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --description <DESCRIPTION>
+          What it was taken for (at most 256 characters)
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+      --no-wait
+          Return once the copy has started instead of waiting for it
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
@@ -85,14 +99,17 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox app verify-domain [OPTIONS] --app <APP>
+Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-n, --name` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time) | Value: NAME |
+| `--description` | What it was taken for (at most 256 characters) | Value: DESCRIPTION |
+| `--no-wait` | Return once the copy has started instead of waiting for it | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -102,24 +119,33 @@ Usage: rigbox app verify-domain [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-Re-check DNS for an app custom domain
+Copy a stopped workspace's disk into a snapshot
 
-Usage: rigbox app verify-domain [OPTIONS] --app <APP>
+Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
 
 Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
 
+  -w, --workspace <WORKSPACE>
+          Workspace name or id
+
+  -n, --name <NAME>
+          Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time)
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+      --description <DESCRIPTION>
+          What it was taken for (at most 256 characters)
+
       --no-pager
           Do not pipe help output through a pager
+
+      --no-wait
+          Return once the copy has started instead of waiting for it
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

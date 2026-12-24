@@ -4,4 +4,6 @@ openapi: "/openapi/rigbox-api.json DELETE /api/v1/workspaces/{id}"
 description: Permanently delete a workspace and all associated data.
 ---
 
-<Warning>This is irreversible. All apps, snapshots, and data in the workspace will be destroyed.</Warning>
+<Warning>This is irreversible. The workspace, its apps, its disk and any volumes on it are destroyed. Its snapshots stay, under Snapshots.</Warning>
+
+Name the workspace in the `confirm` query parameter, such as `DELETE /api/v1/workspaces/ws-abc123?confirm=my-project`. Without it the answer is `400 CONFIRMATION_REQUIRED`. The delete answers `202` with its [operation](/build/api-conventions#operations) in `Location`, done once the workspace is gone.

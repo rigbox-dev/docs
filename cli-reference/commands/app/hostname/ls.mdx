@@ -1,31 +1,41 @@
 ---
-title: "rig app domain"
-sidebarTitle: "domain"
-description: "Manage app custom domain"
+title: "rig app hostname ls"
+sidebarTitle: "ls"
+description: "List an app's hostnames and the status of each"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
-Run this command in an authenticated local terminal or inside a workspace; see the availability above.
+Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Lists an app's hostnames and the status of each. See /guides/custom-domains.
 
 ## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig app hostname ls --app APP_ID
+```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
 
 ```bash
-rig app domain --help
+rig app hostname ls --help
 ```
+
+Aliases: [list](/cli-reference/commands/app/hostname/ls).
 
 ## Local syntax
 
 ```text
-Usage: rigbox app domain [OPTIONS] <COMMAND>
+Usage: rigbox app hostname ls [OPTIONS] --app <APP>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
+| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -38,15 +48,14 @@ Usage: rigbox app domain [OPTIONS] <COMMAND>
 <Accordion title="Complete command help">
 
 ```text
-Manage app custom domain
+List an app's hostnames and the status of each
 
-Usage: rigbox app domain [OPTIONS] <COMMAND>
-
-Commands:
-  set   Set a custom domain for an app
-  help  Print this message or the help of the given subcommand(s)
+Usage: rigbox app hostname ls [OPTIONS] --app <APP>
 
 Options:
+  -a, --app <APP>
+          App name, id, or subdomain
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
@@ -54,6 +63,9 @@ Options:
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -79,13 +91,15 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox app domain [OPTIONS] <COMMAND>
+Usage: rigbox app hostname ls [OPTIONS] --app <APP>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
+| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -95,15 +109,14 @@ Usage: rigbox app domain [OPTIONS] <COMMAND>
 <Accordion title="Complete command help">
 
 ```text
-Manage app custom domain
+List an app's hostnames and the status of each
 
-Usage: rigbox app domain [OPTIONS] <COMMAND>
-
-Commands:
-  set   Set a custom domain for an app
-  help  Print this message or the help of the given subcommand(s)
+Usage: rigbox app hostname ls [OPTIONS] --app <APP>
 
 Options:
+  -a, --app <APP>
+          App name, id, or subdomain
+
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
@@ -111,6 +124,9 @@ Options:
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --no-pager
           Do not pipe help output through a pager
@@ -123,7 +139,3 @@ Options:
 ```
 
 </Accordion>
-
-## Subcommands
-
-- [set](/cli-reference/commands/app/domain/set)

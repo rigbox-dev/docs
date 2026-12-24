@@ -3,6 +3,10 @@ title: Virtual Browser
 description: Run a remote Chromium or Firefox browser accessible from your own browser.
 ---
 
+<Note>
+`rig tools` is part of the `tools` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --tools` or under **Settings › Optional features**.
+</Note>
+
 Virtual Browser lets you run a full Chromium or Firefox browser inside your workspace and control it remotely from your own browser. It uses a headless display server with VNC streaming - you see and interact with the remote browser as if it were running locally.
 
 ## Use Cases

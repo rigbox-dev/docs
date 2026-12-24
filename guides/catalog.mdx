@@ -3,6 +3,10 @@ title: Catalog Apps
 description: Install pre-packaged apps like VS Code, Jupyter, and Streamlit in one call.
 ---
 
+<Note>
+`rig recipe` is part of the `registry` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --registry` or under **Settings › Optional features**.
+</Note>
+
 The Rigbox app catalog provides curated, pre-packaged applications that you can install into a workspace with sufficient resources with a single CLI command. Service recipes declare their runtime, route, and health checks; CLI recipes install an executable. Review each recipe’s configuration and resource requirements before installation.
 
 ## Before you begin

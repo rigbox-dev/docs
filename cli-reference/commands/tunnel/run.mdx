@@ -1,0 +1,118 @@
+---
+title: "rig tunnel run"
+sidebarTitle: "run"
+description: "Run a tunnel to one local port until Ctrl-C"
+---
+
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+
+Use this command from your local terminal. Runs a tunnel to one local port until Ctrl-C. See /guides/local-tunnels.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig tunnel run --port 3000
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig tunnel run --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox tunnel run [OPTIONS] --port <PORT>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-p, --port` | Local port on literal 127.0.0.1; no other destination is allowed | Required; Value: PORT |
+| `--https` | Validate TLS when connecting to the local service | Default: false |
+| `--tls-server-name` | Certificate hostname for local HTTPS (defaults to localhost) | Value: HOSTNAME |
+| `--ca-cert` | PEM certificate authority for local HTTPS; validation stays enabled | Value: FILE |
+| `--acknowledge-exposure` | Confirm the app has no file browser, shell or debug console (needed without a terminal, where rig can&#x27;t ask) | Default: false |
+| `--visibility` | Who can open the tunnel (default: only you) | Value: VISIBILITY; Default: private; Choices: private, public, invited |
+| `--allow-email` | Invite someone by their Rigbox email; repeat with --visibility invited | Value: EMAIL |
+| `--acknowledge-public` | Accept public access to this target and session | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Run a tunnel to one local port until Ctrl-C
+
+Usage: rigbox tunnel run [OPTIONS] --port <PORT>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -p, --port <PORT>
+          Local port on literal 127.0.0.1; no other destination is allowed
+
+      --https
+          Validate TLS when connecting to the local service
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --tls-server-name <HOSTNAME>
+          Certificate hostname for local HTTPS (defaults to localhost)
+
+      --ca-cert <FILE>
+          PEM certificate authority for local HTTPS; validation stays enabled
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --acknowledge-exposure
+          Confirm the app has no file browser, shell or debug console (needed without a terminal, where rig can't ask)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --visibility <VISIBILITY>
+          Who can open the tunnel (default: only you)
+
+          Possible values:
+          - private: Only you
+          - public:  Anyone on the internet
+          - invited: You and the people you invite by email
+          
+          [default: private]
+
+      --allow-email <EMAIL>
+          Invite someone by their Rigbox email; repeat with --visibility invited
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+      --acknowledge-public
+          Accept public access to this target and session
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

@@ -173,23 +173,6 @@
     ]
   },
   {
-    "group": "Access Control",
-    "pages": [
-      "api-reference/access-control/search-principals",
-      "api-reference/access-control/list-bindings",
-      "api-reference/access-control/create-binding",
-      "api-reference/access-control/update-binding",
-      "api-reference/access-control/delete-binding",
-      "api-reference/access-control/get-tags",
-      "api-reference/access-control/put-tags",
-      "api-reference/access-control/get-throttle-binding",
-      "api-reference/access-control/put-throttle-binding",
-      "api-reference/access-control/list-throttle-presets",
-      "api-reference/access-control/list-role-presets",
-      "api-reference/access-control/simulate"
-    ]
-  },
-  {
     "group": "Roadmap",
     "pages": [
       "api-reference/roadmap/get-votes",

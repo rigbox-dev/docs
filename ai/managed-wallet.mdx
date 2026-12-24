@@ -21,10 +21,10 @@ For example, a 100-credit balance with 12 credits reserved has 88 available cred
 
 Billing shows available and reserved credits and the latest 100 ledger entries. Entries distinguish pack purchases, preserved opening funds, verified legacy paid-period grants, reservations, settled usage, cancellations, and adjustments. This is a combined wallet: historical labels do not establish a remaining purchased-versus-included spending split.
 
-Use the [credits API](/api-reference/ai/get-credits) or `rig limits` for the available balance and balance before reservations:
+Use the [credits API](/api-reference/ai/get-credits) or `rig whoami` for the available balance and balance before reservations:
 
 ```bash
-rig limits
+rig whoami
 rig api GET /v1/users/me/credits
 ```
 

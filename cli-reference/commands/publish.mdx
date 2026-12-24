@@ -4,7 +4,7 @@ sidebarTitle: "publish"
 description: "Publish the project to the community registry"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -39,6 +39,7 @@ Usage: rigbox publish [OPTIONS]
 | `--app` | Publish only the named child app (multi-app projects); skips the workspace definition | Value: APP |
 | `--from-manifest` | Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind` | Value: FROM_MANIFEST |
 | `-n, --dry-run` | Print the rendered manifest(s) without calling the API | Default: false |
+| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition&#x27;s visibility. Multi-app projects only | Default: false; Conflicts: app, from_manifest |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -58,8 +59,6 @@ Usage: rigbox publish [OPTIONS]
 Options:
       --from-dir <FROM_DIR>
           Project directory containing rig.yaml. Defaults to cwd
-          
-          [aliases: --from]
 
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
@@ -102,6 +101,9 @@ Options:
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
+      --inline
+          Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only
+
   -h, --help
           Print help
 ```
@@ -125,6 +127,7 @@ Usage: rigbox publish [OPTIONS]
 | `--app` | Publish only the named child app (multi-app projects); skips the workspace definition | Value: APP |
 | `--from-manifest` | Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind` | Value: FROM_MANIFEST |
 | `-n, --dry-run` | Print the rendered manifest(s) without calling the API | Default: false |
+| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition&#x27;s visibility. Multi-app projects only | Default: false; Conflicts: app, from_manifest |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -141,8 +144,6 @@ Usage: rigbox publish [OPTIONS]
 Options:
       --from-dir <FROM_DIR>
           Project directory containing rig.yaml. Defaults to cwd
-          
-          [aliases: --from]
 
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
@@ -175,6 +176,9 @@ Options:
 
   -n, --dry-run
           Print the rendered manifest(s) without calling the API
+
+      --inline
+          Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only
 
   -h, --help
           Print help

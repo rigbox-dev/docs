@@ -1,0 +1,42 @@
+---
+title: "Audit log"
+description: "Who changed what, when, from where and with which key."
+---
+
+Every change in your organization is one row in the audit log, written in the same transaction as the change: who made it, the action, the resource, the address it came from and the API key it used. Shells, SSH sessions and commands run in a workspace are rows too, and so are refused calls. Rigbox's own changes, such as a limit override, are listed under `rigbox` with the reason given.
+
+The log is append-only and kept for 90 days on every plan.
+
+## Read it
+
+In the console, open **Audit** under Observability, or a resource's **Activity** tab. From the CLI:
+
+```bash
+rig audit                                     # the last 24 hours, newest first
+rig audit --since 7d
+rig audit --actor ana@example.com
+rig audit --action workspaces.create,apps.shell
+rig audit --follow                            # new entries as they are written, until Ctrl-C
+```
+
+```text
+acme · last 2 h · 1 entry
+
+  WHEN:    5 min
+  WHO:     ana@example.com
+  ACTION:  sandboxes.create
+  TARGET:  sbx-0q1oiwry
+  FROM:    203.0.113.7  with API key CLI login
+```
+
+| Flag | What it does |
+| --- | --- |
+| `--since <DURATION>` | How far back: a number and `m`, `h`, `d` or `w`, such as `12h` or `2w`. A window past 90 days reads 90 days. |
+| `--actor <WHO>` | One actor: a member's email or user id, an API key's name or id, or `rigbox`. A revoked key's rows stay under its id. |
+| `--action <ACTION>` | Only these actions, comma-separated, spelled as permissions: `workspaces.create`, `apps.shell`, `secrets.update`. |
+| `--max-items <N>` | The most entries to print. |
+| `-f, --follow` | Keep printing entries as they're written. |
+
+`--output json` prints each entry whole: its `request_id` and `trace_id`, the request, the values before and after, and the result.
+
+The API is `GET /v1/audit-events`, newest first, paged with `next_cursor`.

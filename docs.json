@@ -24,7 +24,9 @@
               "quickstart",
               "guides/install-cli",
               "concepts/core",
-              "concepts/pricing-and-billing"
+              "concepts/pricing-and-billing",
+              "concepts/teams",
+              "concepts/optional-features"
             ]
           },
           {
@@ -32,6 +34,7 @@
             "pages": [
               "deploy/overview",
               "guides/deploying",
+              "deploy/environments",
               "deploy/commit-releases",
               {
                 "group": "GitHub",
@@ -111,6 +114,7 @@
                 "expanded": false
               },
               "guides/images-and-templates",
+              "guides/sandboxes",
               {
                 "group": "Persistent volumes",
                 "pages": [
@@ -154,6 +158,7 @@
               "operate/app-logs",
               "operate/build-logs",
               "operate/telemetry",
+              "operate/audit",
               "operate/health",
               "operate/deployment",
               "operate/github",
@@ -197,6 +202,7 @@
               "build/deploy-monitor",
               "guides/build-hosting-platform",
               "build/api-conventions",
+              "reference/errors",
               "concepts/architecture",
               "concepts/security",
               "verification/paid-pricing",
@@ -225,23 +231,6 @@
                   "api-reference/api-keys/list",
                   "api-reference/api-keys/create",
                   "api-reference/api-keys/delete"
-                ]
-              },
-              {
-                "group": "Access Control",
-                "pages": [
-                  "api-reference/access-control/search-principals",
-                  "api-reference/access-control/list-bindings",
-                  "api-reference/access-control/create-binding",
-                  "api-reference/access-control/update-binding",
-                  "api-reference/access-control/delete-binding",
-                  "api-reference/access-control/get-tags",
-                  "api-reference/access-control/put-tags",
-                  "api-reference/access-control/get-throttle-binding",
-                  "api-reference/access-control/put-throttle-binding",
-                  "api-reference/access-control/list-throttle-presets",
-                  "api-reference/access-control/list-role-presets",
-                  "api-reference/access-control/simulate"
                 ]
               }
             ]
@@ -531,6 +520,38 @@
     {
       "source": "/guides/byok",
       "destination": "/guides/managed-proxy"
+    },
+    {
+      "source": "/api",
+      "destination": "/api-reference/overview"
+    },
+    {
+      "source": "/errors",
+      "destination": "/reference/errors"
+    },
+    {
+      "source": "/errors/:slug*",
+      "destination": "/reference/errors"
+    },
+    {
+      "source": "/api-reference/access-control/:slug*",
+      "destination": "/concepts/teams"
+    },
+    {
+      "source": "/cli-reference/commands/snapshot/create",
+      "destination": "/cli-reference/commands/snapshot/new"
+    },
+    {
+      "source": "/cli-reference/commands/app/domain/:slug*",
+      "destination": "/cli-reference/commands/app/hostname"
+    },
+    {
+      "source": "/cli-reference/commands/app/domain",
+      "destination": "/cli-reference/commands/app/hostname"
+    },
+    {
+      "source": "/cli-reference/commands/app/verify-domain",
+      "destination": "/cli-reference/commands/app/hostname"
     }
   ]
 }

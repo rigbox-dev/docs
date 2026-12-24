@@ -4,7 +4,7 @@ sidebarTitle: "update"
 description: "Update an app log source"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -33,6 +33,7 @@ Usage: rigbox app log-source update [OPTIONS] --app <APP> --source <SOURCE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--type` | Replace the source type | Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Replace the source ref (unit, container, or file path) | Value: SOURCE_REF |
@@ -67,25 +68,28 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --source <SOURCE>
+          Log source id (from `rig app log-source ls`)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
 
       --type <SOURCE_TYPE>
           Replace the source type
           
           [possible values: systemd_unit, docker_container, file_path]
 
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
 
       --ref <SOURCE_REF>
           Replace the source ref (unit, container, or file path)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
 
   -n, --name <NAME>
           Replace the display name
@@ -96,11 +100,11 @@ Options:
       --primary
           Mark as primary
 
-      --not-primary
-          Mark as non-primary
-
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+      --not-primary
+          Mark as non-primary
 
   -h, --help
           Print help
@@ -119,6 +123,7 @@ Usage: rigbox app log-source update [OPTIONS] --app <APP> --source <SOURCE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--type` | Replace the source type | Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Replace the source ref (unit, container, or file path) | Value: SOURCE_REF |
@@ -150,22 +155,25 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --no-pager
           Do not pipe help output through a pager
+
+      --source <SOURCE>
+          Log source id (from `rig app log-source ls`)
 
       --type <SOURCE_TYPE>
           Replace the source type
           
           [possible values: systemd_unit, docker_container, file_path]
 
-      --ref <SOURCE_REF>
-          Replace the source ref (unit, container, or file path)
-
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+      --ref <SOURCE_REF>
+          Replace the source ref (unit, container, or file path)
 
   -n, --name <NAME>
           Replace the display name

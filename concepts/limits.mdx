@@ -28,17 +28,63 @@ The CPU usage field represents admitted allocation, not a sampled utilization pe
 
 ## Check your limits
 
-Show your current plan limits and usage:
+Every limit belongs to an organization. `rig limits` shows your organization of one's, with what it uses now, its value and its ceiling:
 
 ```bash
 rig limits
 ```
 
-The output includes maximum allowance and current usage, and, from a CLI newer than 0.13.2, a **Billing** block with your plan, transition date, subscription and wallet. `rig limits --output json` carries the same as a `billing` object.
+```text
+acme · Pro · an organization of one
+LIMIT                        USE          VALUE         CEILING
+RAM                          6 GiB        8 GiB         16 GiB
+Sustained CPU                2 cores      2 cores       4 cores
+Disk                         21 GiB       60 GiB        120 GiB
+Running vCPUs                4            8             16
+Workspaces                   3            4             8
+Running sandboxes            0 sandboxes  6 sandboxes   12 sandboxes
+Workspace requests a minute  0            180           180
+Sandbox lifetime             —            4 hours       4 hours
+Audit kept                   —            90 days       90 days
+Near a value with room below its ceiling? Write to support@rigbox.dev for an
+override; past the ceiling is a plan change.
+```
 
-The limits API also reports `compute_allowed`, `entitlement_status`, `pricing_transition_until`, `billing_paid_through`, and `billing_revision`. CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores represent one core of sustained CPU time. A plan label alone is not permission to allocate resources.
+- **Value** is what you can use: your plan's, add-ons included, or an override Rigbox set for you, marked `(override)`.
+- **Ceiling** is the most an override can reach on your plan. Past it is a plan change. Starter's ceiling is Developer's values, Developer's is Pro's, and Pro's is twice Pro's.
+- Limits are read-only to you. To raise a value below its ceiling, write to support@rigbox.dev. Every override is recorded in the [audit log](/operate/audit) with who made it.
 
-See [Get User Limits](/api-reference/ai/get-limits) for the full response schema.
+`rig limits --output json` gives each limit's `name`, `title`, `description`, `value`, `use`, `floor` (the plan's value), `ceiling` and `unit`. The same list is `GET /v1/limits`, and the console shows it under **Settings › Limits**.
+
+| Limit | What it counts |
+| --- | --- |
+| `ram` | The RAM each workspace and app is given, running or stopped. Each sandbox draws its 512 MiB from it too. |
+| `sustained_cpu` | The CPU running workspaces share, in thousandths of a core |
+| `disk` | Workspace disks, volumes, snapshots and images |
+| `running_vcpus` | vCPUs of running workspaces |
+| `workspaces` | Workspaces, running or stopped |
+| `running_sandboxes` | [Sandboxes](/guides/sandboxes) starting, running or failed |
+| `api_requests` | Calls to your workspaces a minute. Apps get 240, API keys 120, sign-in 120 and the rest of the API 180. |
+| `sandbox_lifetime` | How long a sandbox lives, 4 hours on every plan |
+| `audit_retention` | How long the audit log keeps an event, 90 days on every plan |
+
+The sandbox limits show only while sandboxes are on for your account. Your plan, billing state and AI credits are under **Billing** in `rig whoami`.
+
+The older account view, `GET /v1/users/me/limits`, still answers with `compute_allowed`, `entitlement_status`, `pricing_transition_until`, `billing_paid_through` and `billing_revision`. Its CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores are one core. A plan label alone is not permission to allocate resources. See [Get User Limits](/api-reference/ai/get-limits).
+
+## When a limit refuses
+
+A refusal names the limit, what it holds and what to do. The [error reference](/reference/errors) lists every code.
+
+| Over | Answer | Example |
+| --- | --- | --- |
+| RAM, disk, running vCPUs or workspaces | `402 RESOURCE_LIMIT_EXCEEDED` | `RAM budget exceeded. Account limit is 8192 MB total, currently using 6144 MB. 2048 MB remaining.` |
+| The size one workspace may have | `402 RESOURCE_LIMIT_EXCEEDED` | `Your plan allows up to 4 vCPUs per workspace; this asks for 8.` |
+| Running sandboxes | `429 LIMIT_REACHED` | `6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.` |
+| The RAM a sandbox needs | `429 LIMIT_REACHED` | The RAM in use, and the workspaces or sandboxes to stop |
+| Request rate | `429 RATE_LIMITED` | How many calls your organization made in the last minute, and `Retry-After` |
+
+`details` carries the numbers: for `RESOURCE_LIMIT_EXCEEDED`, the `resource`, `limit`, `current` and `requested`; for `LIMIT_REACHED` and `RATE_LIMITED`, the `limit` by its name in `rig limits`. A vCPU refusal that only a stopping workspace holds answers `409 CONFLICT` and says to try again in a few seconds.
 
 ## Workspace resources
 
@@ -108,9 +154,7 @@ Shows daily totals and totals for each workspace.
 
 ## Rate limits
 
-API requests can be rate-limited. Treat the response and any `Retry-After` header as authoritative instead of assuming a fixed rate across endpoints.
-
-When rate-limited, the API returns `429 Too Many Requests`. Implement exponential backoff in your client:
+Calls are counted per organization a minute, by kind of call (the `api_requests` row of `rig limits`). Past the rate, the API answers `429 RATE_LIMITED` with `Retry-After` in seconds, and `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`. Wait the seconds it asks, then send the request again. The CLI does this for you on reads.
 
 ```python
 import time
@@ -120,8 +164,7 @@ def api_call(url, headers, max_retries=3):
     for attempt in range(max_retries):
         resp = requests.get(url, headers=headers)
         if resp.status_code == 429:
-            wait = 2 ** attempt
-            time.sleep(wait)
+            time.sleep(int(resp.headers.get("Retry-After", 2 ** attempt)))
             continue
         return resp
     raise Exception("Rate limited after retries")
@@ -135,7 +178,7 @@ def api_call(url, headers, max_retries=3):
 rig capacity
 ```
 
-Inspect the returned availability before provisioning. Capacity is a point-in-time observation, not a reservation.
+Inspect the returned availability before provisioning. Capacity is a point-in-time observation, not a reservation. A create or start that no node can hold right now answers `503 CAPACITY_UNAVAILABLE`, changes nothing, and gives a `Retry-After`, usually 30 s.
 
 Plans and add-ons are ceilings on shared hosts, not dedicated capacity promises. Admission checks node memory, sustained CPU, storage commitments, and fresh capacity observations. A full host or stale observation can refuse allocation even while your account has unused allowance. Renewing an existing subscription does not itself allocate a full plan's resources.
 

@@ -1,31 +1,31 @@
 ---
-title: "rig app domain set"
-sidebarTitle: "set"
-description: "Set a custom domain for an app"
+title: "rig app hostname rm"
+sidebarTitle: "rm"
+description: "Remove a hostname from an app; it stops serving right away"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
+Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Removes a hostname from an app; it stops serving right away. See /guides/custom-domains.
 
 ## Examples
 
 Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
 
 ```bash
-rig app domain set --app APP_ID --domain app.example.com
+rig app hostname rm --app APP_ID --hostname app.example.com
 ```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
 
 ```bash
-rig app domain set --help
+rig app hostname rm --help
 ```
 
 ## Local syntax
 
 ```text
-Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
+Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
 ```
 
 ### Arguments and flags
@@ -33,7 +33,9 @@ Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-d, --domain` | Domain to attach (e.g. app.example.com) | Required; Value: DOMAIN |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
+| `--hostname` | Hostname to remove | Required; Value: HOSTNAME |
+| `-f, --force` | Skip the confirmation prompt | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -46,9 +48,9 @@ Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
 <Accordion title="Complete command help">
 
 ```text
-Set a custom domain for an app
+Remove a hostname from an app; it stops serving right away
 
-Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
+Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
 
 Options:
   -a, --app <APP>
@@ -59,17 +61,23 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -d, --domain <DOMAIN>
-          Domain to attach (e.g. app.example.com)
-
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --hostname <HOSTNAME>
+          Hostname to remove
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+  -f, --force
+          Skip the confirmation prompt
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
@@ -89,7 +97,7 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
+Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
 ```
 
 ### Arguments and flags
@@ -97,7 +105,9 @@ Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-d, --domain` | Domain to attach (e.g. app.example.com) | Required; Value: DOMAIN |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
+| `--hostname` | Hostname to remove | Required; Value: HOSTNAME |
+| `-f, --force` | Skip the confirmation prompt | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -107,9 +117,9 @@ Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
 <Accordion title="Complete command help">
 
 ```text
-Set a custom domain for an app
+Remove a hostname from an app; it stops serving right away
 
-Usage: rigbox app domain set [OPTIONS] --app <APP> --domain <DOMAIN>
+Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
 
 Options:
   -a, --app <APP>
@@ -120,14 +130,20 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -d, --domain <DOMAIN>
-          Domain to attach (e.g. app.example.com)
-
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
+
+      --hostname <HOSTNAME>
+          Hostname to remove
+
       --no-pager
           Do not pipe help output through a pager
+
+  -f, --force
+          Skip the confirmation prompt
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

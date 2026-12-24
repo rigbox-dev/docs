@@ -4,7 +4,7 @@ sidebarTitle: "service-spec"
 description: "Manage account-level service specs"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -44,6 +44,7 @@ Usage: rigbox service-spec [OPTIONS] <COMMAND>
 
 Commands:
   ls      List your service specs
+  get     Show one service spec: its command, environment (secrets by name) and systemd unit
   create  Create a new service spec from a YAML file
   update  Update an existing service spec from a YAML file
   rm      Delete a service spec
@@ -104,6 +105,7 @@ Usage: rigbox service-spec [OPTIONS] <COMMAND>
 
 Commands:
   ls      List your service specs
+  get     Show one service spec: its command, environment (secrets by name) and systemd unit
   create  Create a new service spec from a YAML file
   update  Update an existing service spec from a YAML file
   rm      Delete a service spec
@@ -133,6 +135,7 @@ Options:
 ## Subcommands
 
 - [create](/cli-reference/commands/service-spec/create)
+- [get](/cli-reference/commands/service-spec/get)
 - [ls](/cli-reference/commands/service-spec/ls)
 - [rm](/cli-reference/commands/service-spec/rm)
 - [update](/cli-reference/commands/service-spec/update)

@@ -1,0 +1,104 @@
+---
+title: "Environments"
+description: "Run every app of a rig.yaml in a box of its own, in staging, production or any environment you name."
+---
+
+An **environment** runs the apps of one project: `staging`, `production`, or any name you choose. Each app runs in a box of its own, a small virtual machine started from the app's image. No two apps share a box, and none runs in your workspaces or beside your coding agent.
+
+<Note>
+Environments are being opened to accounts in steps. While yours is not open, `rig deploy -e` says so and changes nothing. `rig deploy` without `-e` deploys into a workspace as before.
+</Note>
+
+## Name and make an environment
+
+The first deploy makes the environment. There is nothing to create before it:
+
+```bash
+rig deploy -e staging
+```
+
+- The **project** is the `name:` of the root `rig.yaml`, or the name of its directory without one.
+- An **environment** name has up to 20 characters, and an **app** name up to 30: lowercase letters, digits and `-`, starting with a letter. Both follow the same rule because the app's name is part of its URL.
+- An environment stays in the region its first deploy chose.
+
+The console and the CLI write an environment as `staging · support-desk`: the environment, then its project. Each app keeps one URL in each environment, `https://<app>-<id>.rigbox.dev`, from one deploy to the next.
+
+## What an app gets
+
+| In `rig.yaml` | In its box |
+| --- | --- |
+| `port:` | The port it must listen on, on `0.0.0.0`. It is given as `PORT` too. |
+| `start:` | The command that runs it. |
+| `env:`, `secrets:` | Its variables, read when you deploy. `.env.staging` is read too for `-e staging`. |
+| `visibility:` | Who may open it: `private` (the default), `shared` or `public`. |
+| `health:` | How a deploy tells that it works. See [When an app is not healthy](#when-an-app-is-not-healthy). |
+| `limits.memoryMaxMb:` | The memory of its box, at least 512 MiB, which is also the default. |
+| `dependsOn:` | The URL of each app it names, as `RIGBOX_<NAME>_URL`. That app must be `public`. |
+
+A box has 1 vCPU. Its memory and disk come out of your plan's, like a workspace's.
+
+**The disk does not last.** A box starts from the image every time, so a file the app writes is gone after a restart. Keep data in a service outside the box.
+
+There is no SSH into a box. Read an app's output with `rig app logs`.
+
+## What a deploy does
+
+1. It checks that all the apps fit your plan together. If they do not, nothing starts and nothing changes.
+2. It starts a new box for each app that changed. An app whose image and settings are the same keeps its box.
+3. It waits until every new app is healthy.
+4. It moves all of them to their new boxes together, so visitors never meet half of a deploy.
+5. It lets the old boxes finish the requests they have, for up to 5 minutes, then removes them.
+
+A deploy changes only the apps you deploy, so an app you take out of `rig.yaml` keeps running until you [remove it](#look-after-an-environment).
+
+One deploy of an environment runs at a time. While it runs, its apps cannot be stopped or edited. Open WebSockets are closed when the apps move, so a client should reconnect.
+
+`rig.yaml` decides how an app runs. A change made by hand, for example to its visibility, is put back by the next deploy.
+
+## When an app is not healthy
+
+With `health.path`, an app is healthy when that path answers with a status below 500. Without it, the app is healthy when its port takes a connection.
+
+```yaml
+health:
+  path: /healthz
+  timeoutSeconds: 90
+```
+
+An app that is not healthy in time (60 seconds unless you set `timeoutSeconds`) fails the whole deploy. The environment goes on running what it ran before, and the new boxes are removed.
+
+| Code | What happened | What to do |
+| --- | --- | --- |
+| `NOTHING_LISTENING` | The app started, but its port or health path did not answer in time. The message ends with the app's last output. | Listen on `0.0.0.0` and the port in `rig.yaml`, or allow more time. |
+| `BOX_FAILED` | A box did not start, or it stopped before the deploy was done. | Read the message, then deploy again. |
+| `DEPLOY_TIMED_OUT` | The deploy did not finish in time. | Deploy again. |
+
+## When a deploy is taken back
+
+Rigbox checks each new box once more after the apps have moved. If one has stopped, the deploy is **taken back**: every app returns to the box it left, with the port and visibility it had there, and the deploy fails. The old boxes are still running at that point, so there is nothing to build or start.
+
+Once a deploy is live, Rigbox does not take it back. If a box crashes later, it is started again from the same image, first after 5 seconds and then less often, up to every 5 minutes. To return to an earlier version, deploy that commit again.
+
+## Look after an environment
+
+```bash
+rig app ls -e staging
+rig app logs web -e staging
+rig app rm web -e staging
+```
+
+`rig app rm` removes the app, its URL and its box. While the app is still in `rig.yaml`, the next deploy brings it back.
+
+## What environments do not take yet
+
+A deploy that uses one of these is refused before anything is built, and the message names the app and the field:
+
+- `volumes:`, because the disk does not last
+- catalog apps (`ref:`) and CLI apps (`kind: cli`)
+- `ai:` and `credentials:`
+- `params:`, `lifecycle:` and `executables:`
+- `hostnames:`, and any `protocol:` other than `http`
+- `health.command:`; use `health.path`
+- `dependsOn:` an app that is not `public`
+
+Teams cannot deploy to environments yet. Deploy these apps [into a workspace](/guides/deploying) with `rig deploy`, without `-e`.

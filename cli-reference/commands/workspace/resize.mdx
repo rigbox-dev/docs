@@ -4,7 +4,7 @@ sidebarTitle: "resize"
 description: "Resize workspace resources"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal or inside a workspace. Inside a workspace, `--workspace` defaults to that workspace.
 
@@ -40,6 +40,8 @@ Usage: rigbox workspace resize [OPTIONS] --workspace <WORKSPACE>
 | `--ram` | New RAM allotment in MB | Value: RAM |
 | `--vcpu` | New vCPU count (minimum: 1) | Value: VCPU |
 | `--disk` | New disk size in MB | Value: DISK |
+| `--stop` | Stop a running workspace so it can be resized (it stays stopped) | Default: false; Conflicts: restart |
+| `--restart` | Stop a running workspace, resize it and start it again | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -86,8 +88,14 @@ Options:
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --stop
+          Stop a running workspace so it can be resized (it stays stopped)
+
       --no-pager
           Do not pipe help output through a pager
+
+      --restart
+          Stop a running workspace, resize it and start it again
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`

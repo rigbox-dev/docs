@@ -133,17 +133,26 @@ The app detail page in the dashboard includes this header automatically in the U
 
 ## Access control
 
-Rigbox supports fine-grained RBAC for multi-user accounts via the [Access Control API](/api-reference/access-control/list-bindings). This feature is currently in preview and available to select accounts.
+A key acts as the account that made it, in its organization of one. To act in a [team](/concepts/teams), send the `Rig-Organization` header; what the key can do there follows your role. A call the role doesn't allow answers `403 ROLE_REQUIRED`, naming who can.
 
 ## Error responses
 
-| Status | Description |
-| --- | --- |
-| `401 Unauthorized` | Missing, expired, or invalid credential |
-| `403 Forbidden` | Valid auth but insufficient permissions for the requested resource |
+| Status | Code | When |
+| --- | --- | --- |
+| `401` | `UNAUTHORIZED` | The credential is missing, expired or not valid |
+| `403` | `FORBIDDEN` | The credential is valid, but lacks the permission or the resource is another organization's |
 
 ```json
 {
-  "message": "Missing Authorization header"
+  "type": "https://docs.rigbox.dev/errors/UNAUTHORIZED",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Missing Authorization header",
+  "code": "UNAUTHORIZED",
+  "next_step": "Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.",
+  "request_id": "01a2a5d7-6d95-7572-9c2a-255a7bb6436d",
+  "trace_id": "ed1fa8dc55d24bf693189080cd2ab6fa"
 }
 ```
+
+See [errors](/reference/errors) for every code.

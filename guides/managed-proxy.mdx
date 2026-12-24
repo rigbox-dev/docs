@@ -29,7 +29,7 @@ Start the target workspace first and verify its identity with `rig workspace ls`
 
 ## How It Works
 
-Every workspace can reach the proxy at `http://172.16.0.1:9090` from inside the VM. When managed mode is active, SDK requests configured to use this endpoint pass through that bridge-local proxy, which fronts an OpenRouter gateway. The proxy:
+Every workspace can reach the proxy at `http://172.16.0.1:9090` from inside the VM. When the workspace's AI mode is `credits`, SDK requests configured to use this endpoint pass through that bridge-local proxy, which fronts an OpenRouter gateway. The proxy:
 
 1. Receives the request addressed to the proxy by your workspace code
 2. Resolves the workspace from the VM's source IP on the compute bridge
@@ -78,7 +78,7 @@ Don't add `/v1` to an Anthropic base URL: the client would request `/v1/v1/messa
 
 ## Credit Tiers
 
-Use `rig limits` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup.
+Use `rig whoami` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup.
 
 One credit represents approximately $0.01 of upstream usage; the pack's markup is not added again at settlement. Existing funds are preserved as a non-expiring opening grant. Legacy Pro Managed receives 2,000 credits per uniquely verified paid period, with no recurring 250-credit free grant or calendar reset. See [the wallet contract](/ai/managed-wallet).
 
@@ -86,29 +86,28 @@ One credit represents approximately $0.01 of upstream usage; the pack's markup i
 
 ### With the CLI
 
-Set a workspace to managed mode with `rig workspace ai mode`:
+A workspace's AI mode is `credits` (model calls go through this proxy and are paid in Rigbox credits) or `tool` (each tool uses its own sign-in, and nothing is metered). The organization's mode applies unless the workspace sets its own:
 
 ```bash
-rig workspace ai mode --workspace <workspace_id> managed
+rig workspace ai mode --workspace <workspace_id> credits
 ```
-
-The command suggests provider settings for your agents, with each client's base URL:
 
 ```text
-✓ my-project → managed
-
-  Point your agent's provider env at the proxy (Rigbox credits). Suggested:
-    rig workspace env set OPENAI_BASE_URL=http://172.16.0.1:9090/v1 OPENAI_API_KEY=managed-by-rigbox -w my-project
-    rig workspace env set ANTHROPIC_BASE_URL=http://172.16.0.1:9090 ANTHROPIC_API_KEY=managed-by-rigbox -w my-project
-
-  OpenAI-compatible clients take the /v1 base; Anthropic clients add /v1/messages themselves.
-  The proxy intercepts and injects your real upstream key.
-
-  If you turn the proxy off inside the workspace (rigbox proxy off), calls fail until you turn it
-  back on.
+✓ my-project → credits · model google/gemini-2.5-pro
+  Model calls go through the Rigbox AI proxy and are paid in Rigbox credits.
+  A mode change reaches my-project at its next start.
 ```
 
-Run inside the workspace, `rig workspace ai mode managed` changes that workspace and prints the same suggestions without `-w`.
+`rig workspace ai show --workspace <workspace_id>` shows the workspace's mode and model and where each comes from. Inside the workspace, `rig workspace ai mode credits` changes that workspace without `-w`. `managed` is now `credits`.
+
+The organization's AI defaults hold its provider, model, mode and a monthly budget for metered calls:
+
+```bash
+rig ai defaults --mode credits --budget 50
+rig ai defaults --budget none
+```
+
+A metered call that would pass the budget is refused with `402 BUDGET_EXCEEDED`; the budget resets at the start of each month (UTC).
 
 Provider and model are account-level defaults. `rig ai defaults` with no flags shows them; pass flags to change them:
 
@@ -154,10 +153,10 @@ eval "$(rig proxy off)"
 The fastest path is the CLI:
 
 ```bash
-rig limits
+rig whoami
 ```
 
-`rig limits` prints your available credits, reserved credits, and balance; inside a workspace, `rig proxy status` prints available credits, balance, and mode. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
+`rig whoami` prints your available credits, reserved credits, and balance under **Billing**; inside a workspace, `rig proxy status` prints available credits, balance, and mode. An older CLI can retain historical bucket labels or rounded values. `remaining` and `total` are not monthly allowances; exact microcredit fields and the authenticated wallet projection are authoritative. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
 
 ## View Usage Breakdown
 
@@ -337,12 +336,12 @@ If you have a long-running agent or automated pipeline, it will start receiving 
 
 ## End-to-End Example
 
-Here is a complete flow: activate managed mode, make an AI call from inside the workspace, then check remaining credits.
+Here is a complete flow: set a workspace to Rigbox credits, make an AI call from inside the workspace, then check remaining credits.
 
-**Step 1 - Activate managed mode for a workspace:**
+**Step 1 - Set a workspace to Rigbox credits:**
 
 ```bash
-rig workspace ai mode --workspace ws_abc123 managed
+rig workspace ai mode --workspace ws_abc123 credits
 rig ai defaults --provider google --model google/gemini-2.5-flash-lite
 ```
 

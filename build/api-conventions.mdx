@@ -1,6 +1,6 @@
 ---
 title: "API conventions"
-description: "Handle authentication, identifiers, pagination, and asynchronous work."
+description: "Authentication, organizations, paging, operations, safe retries, dry runs and errors."
 ---
 
 ## URLs and credentials
@@ -9,19 +9,57 @@ The public HTTP base is `https://api.rigbox.dev/api/v1`. Send `Authorization: Be
 
 The VM-local managed AI proxy is a separate interface. Its base URL, caller identity, and protocol differ from the account API. Do not send personal account keys to it.
 
+## Organizations
+
+A call acts in your organization of one. To act in a [team](/concepts/teams), name it in the `Rig-Organization` header, by id or name.
+
 ## Identifiers and collections
 
-Persist returned IDs and treat them as opaque. Read each endpoint's response envelope: not every list is a bare array. Follow its `next_cursor` when present, stopping when there is no next page. Do not infer URLs or IDs from a user-visible name.
+Persist returned IDs and treat them as opaque. Do not infer URLs or IDs from a user-visible name.
 
-## Asynchronous operations
+Read each endpoint's response envelope: not every list is a bare array. A paged list answers `items` and `next_cursor`. Pass `next_cursor` unchanged as `cursor` to read the next page, and stop when there is none; `max_results` sets the page size. A cursor no page gave answers `400 INVALID_ARGUMENT`.
 
-Creation, installation, and activation may continue after the HTTP response. Poll the documented resource status with bounded backoff, show progress, and distinguish readiness from request acceptance. Treat an unknown result after a transport failure as ambiguous, not automatically failed.
+## Operations
 
-Use idempotency keys only on operations that support them. Do not invent a general header or retry guarantee across the API.
+A call whose work continues after it answers returns `202 Accepted` with a `Location` header and an **operation**. Starting, stopping, restarting, retrying and deleting a workspace do, and so do creating, restoring and cloning a snapshot, and starting and deleting a sandbox. Follow the operation until `done` is `true`; then it holds either `response` or `error` (see [errors of an operation](/reference/errors#errors-of-an-operation)).
+
+```bash
+rig operation ls
+rig operation show <OPERATION>
+rig operation cancel <OPERATION>
+```
+
+The API is `GET /v1/operations` (filter with `target`), `GET /v1/operations/{id}` and `POST /v1/operations/{id}/cancel`. Operations are kept 7 days. Only the person who started one, or an Owner or Admin of its organization, can cancel it.
+
+Other work, such as installs and app activation, still continues behind its own status. Poll the documented resource status with bounded backoff, show progress, and tell readiness apart from acceptance. Treat an unknown result after a transport failure as ambiguous, not failed.
+
+## Retry safely
+
+Send an `Idempotency-Key` header, 1 to 255 visible ASCII characters, on a `POST` or `DELETE` you may need to send again. For 24 hours, the same key with the same request returns the first answer, marked `Idempotent-Replayed: true`, instead of doing the work twice.
+
+- While the first call is still running, the same key answers `409 IDEMPOTENCY_IN_FLIGHT`. Wait, then retry once.
+- The same key with a different request answers `422 IDEMPOTENCY_MISMATCH`. Use a new key for a new request.
+- A refusal (`4xx`, including `429`) frees the key, so a corrected request can reuse it. A `500` or `504` is kept and replayed.
+
+The CLI sends a key on every call and keeps it across its own retries.
+
+## Dry runs
+
+Add `?validate_only=true` to a change to check it without making it. It runs the checks the real call would, then answers `200` with what would change, and writes nothing:
+
+```json
+{ "validate_only": true, "action": "...", "target": "...", "before": {}, "after": {} }
+```
+
+A change that can't be checked without running it answers `400 VALIDATE_ONLY_UNSUPPORTED`. The CLI's `--dry-run` uses this where it is available.
+
+## Versions
+
+Some resources answer with an `ETag`: an organization's settings and AI settings, members, invitations, limits, snapshots and sandboxes. Send it back in `If-Match` on an update or delete, and the call is refused with `412 PRECONDITION_FAILED` if the resource changed since you read it; nothing is written. Read it again and resend. Without `If-Match`, the write goes ahead.
 
 ## Errors and streaming
 
-Handle authentication, authorization, validation, conflict, and rate-limit errors distinctly. A rejected request requires a correction or permission change; repeated retries do not fix it. Follow any returned retry guidance.
+Every error is `application/problem+json` with a stable `code`, a `next_step` and the call's `request_id`, which is also the `X-Request-Id` header on every answer. Handle the codes distinctly: a refused request needs a correction or a permission change, and repeating it doesn't help. Wait the seconds in `Retry-After` when an answer gives it. See [errors](/reference/errors).
 
 Log streams use their endpoint-specific protocol and parameters. Close streams when the user leaves the page and sanitize application log content before embedding it in your UI.
 

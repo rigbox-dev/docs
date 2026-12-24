@@ -29,13 +29,6 @@
     "root": "cli-reference/commands/app",
     "pages": [
       {
-        "group": "domain",
-        "root": "cli-reference/commands/app/domain",
-        "pages": [
-          "cli-reference/commands/app/domain/set"
-        ]
-      },
-      {
         "group": "env",
         "root": "cli-reference/commands/app/env",
         "pages": [
@@ -46,6 +39,15 @@
       },
       "cli-reference/commands/app/expose-port",
       "cli-reference/commands/app/health",
+      {
+        "group": "hostname",
+        "root": "cli-reference/commands/app/hostname",
+        "pages": [
+          "cli-reference/commands/app/hostname/add",
+          "cli-reference/commands/app/hostname/ls",
+          "cli-reference/commands/app/hostname/rm"
+        ]
+      },
       {
         "group": "log-source",
         "root": "cli-reference/commands/app/log-source",
@@ -73,8 +75,7 @@
       "cli-reference/commands/app/rm",
       "cli-reference/commands/app/share",
       "cli-reference/commands/app/start",
-      "cli-reference/commands/app/stop",
-      "cli-reference/commands/app/verify-domain"
+      "cli-reference/commands/app/stop"
     ]
   },
   {
@@ -82,11 +83,13 @@
     "root": "cli-reference/commands/app-release",
     "pages": [
       "cli-reference/commands/app-release/activate",
+      "cli-reference/commands/app-release/delete",
       "cli-reference/commands/app-release/logs",
       "cli-reference/commands/app-release/ls",
       "cli-reference/commands/app-release/rollback"
     ]
   },
+  "cli-reference/commands/audit",
   {
     "group": "build",
     "root": "cli-reference/commands/build",
@@ -101,7 +104,16 @@
     "group": "ci",
     "root": "cli-reference/commands/ci",
     "pages": [
+      "cli-reference/commands/ci/connect",
+      "cli-reference/commands/ci/disconnect",
       "cli-reference/commands/ci/link",
+      {
+        "group": "secrets",
+        "root": "cli-reference/commands/ci/secrets",
+        "pages": [
+          "cli-reference/commands/ci/secrets/set"
+        ]
+      },
       "cli-reference/commands/ci/status",
       "cli-reference/commands/ci/unlink"
     ]
@@ -171,10 +183,20 @@
   },
   "cli-reference/commands/rollback",
   {
+    "group": "sandbox",
+    "root": "cli-reference/commands/sandbox",
+    "pages": [
+      "cli-reference/commands/sandbox/ls",
+      "cli-reference/commands/sandbox/rm",
+      "cli-reference/commands/sandbox/run"
+    ]
+  },
+  {
     "group": "service-spec",
     "root": "cli-reference/commands/service-spec",
     "pages": [
       "cli-reference/commands/service-spec/create",
+      "cli-reference/commands/service-spec/get",
       "cli-reference/commands/service-spec/ls",
       "cli-reference/commands/service-spec/rm",
       "cli-reference/commands/service-spec/update"
@@ -185,6 +207,7 @@
     "root": "cli-reference/commands/setup-script",
     "pages": [
       "cli-reference/commands/setup-script/create",
+      "cli-reference/commands/setup-script/get",
       "cli-reference/commands/setup-script/ls",
       "cli-reference/commands/setup-script/rm",
       "cli-reference/commands/setup-script/update"
@@ -194,8 +217,9 @@
     "group": "snapshot",
     "root": "cli-reference/commands/snapshot",
     "pages": [
-      "cli-reference/commands/snapshot/create",
+      "cli-reference/commands/snapshot/clone",
       "cli-reference/commands/snapshot/ls",
+      "cli-reference/commands/snapshot/new",
       "cli-reference/commands/snapshot/restore",
       "cli-reference/commands/snapshot/rm"
     ]
@@ -207,7 +231,8 @@
       "cli-reference/commands/ssh/add",
       "cli-reference/commands/ssh/ls",
       "cli-reference/commands/ssh/rm",
-      "cli-reference/commands/ssh/sync"
+      "cli-reference/commands/ssh/sync",
+      "cli-reference/commands/ssh/trust"
     ]
   },
   "cli-reference/commands/status",
@@ -220,6 +245,17 @@
       "cli-reference/commands/tools/launch",
       "cli-reference/commands/tools/ls",
       "cli-reference/commands/tools/stop"
+    ]
+  },
+  {
+    "group": "tunnel",
+    "root": "cli-reference/commands/tunnel",
+    "pages": [
+      "cli-reference/commands/tunnel/ls",
+      "cli-reference/commands/tunnel/run",
+      "cli-reference/commands/tunnel/share",
+      "cli-reference/commands/tunnel/status",
+      "cli-reference/commands/tunnel/stop"
     ]
   },
   "cli-reference/commands/uninstall",

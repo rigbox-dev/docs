@@ -277,7 +277,7 @@
     ]
   },
   "limits": {
-    "description": "Use this command from your local terminal. Limits are pooled across the account, and compute entitlement is separate from the plan label: stopped workspaces keep their configured RAM, storage and slots. From a CLI newer than 0.13.2 the output also has a Billing block (plan, whether compute is allowed, paid-through and transition dates, subscription and add-ons, wallet, and the Billing link), which `--output json` carries as `billing`. Check the limits before retrying a refused allocation; refreshing does not start a workspace. See /concepts/limits and /concepts/pricing-and-billing.",
+    "description": "Use this command from your local terminal. It shows your organization of one's limits: what each uses now, its value (your plan's, or an override Rigbox set) and the ceiling an override can reach. Read-only. To raise a value below its ceiling, write to support@rigbox.dev; past the ceiling is a plan change. Your plan, billing and credits are in `rig whoami`. See /concepts/limits.",
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
@@ -506,7 +506,7 @@
     ]
   },
   "status": {
-    "description": "Shows how many workspaces and apps are running. For your credit balance, run `rig limits`. Paid plans include no AI credits. See /ai/managed-wallet.",
+    "description": "Shows how many workspaces and apps are running. For your credit balance, run `rig whoami`. Paid plans include no AI credits. See /ai/managed-wallet.",
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
@@ -550,7 +550,7 @@
     ]
   },
   "whoami": {
-    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. From a CLI newer than 0.13.2 it also shows your Billing block (plan, transition date, subscription and wallet), the same as `rig limits`, and `--output json` carries it as `billing`. A command the platform refuses for payment (402) says what went over and links to Billing settings. See /concepts/pricing-and-billing.",
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. From a CLI newer than 0.13.2 it also shows your Billing block (plan, transition date, subscription and wallet) and `--output json` carries it as `billing`. A command the platform refuses for payment (402) says what went over and links to Billing settings. See /concepts/pricing-and-billing.",
     "examples": [
       {
         "description": "Verify the active identity.",
@@ -701,41 +701,6 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig app health --help"
-      }
-    ]
-  },
-  "app/verify-domain": {
-    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.",
-    "examples": [
-      {
-        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig app verify-domain --app APP_ID"
-      },
-      {
-        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
-        "command": "rig app verify-domain --help"
-      }
-    ]
-  },
-  "app/domain": {
-    "description": "Run this command in an authenticated local terminal or inside a workspace; see the availability above.",
-    "examples": [
-      {
-        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
-        "command": "rig app domain --help"
-      }
-    ]
-  },
-  "app/domain/set": {
-    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.",
-    "examples": [
-      {
-        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig app domain set --app APP_ID --domain app.example.com"
-      },
-      {
-        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
-        "command": "rig app domain set --help"
       }
     ]
   },
@@ -935,19 +900,6 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig snapshot --help"
-      }
-    ]
-  },
-  "snapshot/create": {
-    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.",
-    "examples": [
-      {
-        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig snapshot create --workspace WORKSPACE_ID"
-      },
-      {
-        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
-        "command": "rig snapshot create --help"
       }
     ]
   },
@@ -1566,7 +1518,7 @@
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig workspace ai mode managed --workspace WORKSPACE_ID"
+        "command": "rig workspace ai mode credits --workspace WORKSPACE_ID"
       },
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
@@ -1932,6 +1884,339 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig proxy path --help"
+      }
+    ]
+  },
+  "audit": {
+    "description": "Use this command from your local terminal. Prints the audit log newest first: who changed what, when, from where and with which API key. It is kept 90 days. See /operate/audit.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig audit --since 7d"
+      },
+      {
+        "description": "Show one member's changes.",
+        "command": "rig audit --actor ana@example.com --action workspaces.create"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig audit --help"
+      }
+    ]
+  },
+  "sandbox": {
+    "description": "Use this command from your local terminal. A sandbox runs one command in a fresh micro-VM and is removed when the command ends. Sandboxes are on for some accounts only. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox ls"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox --help"
+      }
+    ]
+  },
+  "sandbox/run": {
+    "description": "Use this command from your local terminal. Starts a sandbox, follows it until its command exits, and exits with the command's status. It prints the exit status, not the command's output. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox run --name tests -- sh -c './test.sh'"
+      },
+      {
+        "description": "Check what would start, without starting it.",
+        "command": "rig sandbox run --dry-run --env TOKEN=VALUE -- ./test.sh"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox run --help"
+      }
+    ]
+  },
+  "sandbox/ls": {
+    "description": "Use this command from your local terminal. Lists running sandboxes and those that ended in the last day, with state, age and result. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox ls --state all"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox ls --help"
+      }
+    ]
+  },
+  "sandbox/rm": {
+    "description": "Use this command from your local terminal. Deletes sandboxes by id, name or unique prefix. A running command gets SIGTERM and 60 seconds to finish first. An ended sandbox's record stays. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox rm -s SANDBOX_NAME --dry-run"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox rm --help"
+      }
+    ]
+  },
+  "snapshot/new": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Copies a stopped workspace's disk into a snapshot and waits for the copy. `create` is an alias. See /guides/snapshots.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig snapshot new --workspace WORKSPACE_ID --name before-migration"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig snapshot new --help"
+      }
+    ]
+  },
+  "snapshot/clone": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Makes a new stopped workspace from a snapshot. See /guides/snapshots.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig snapshot clone --snapshot SNAPSHOT_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig snapshot clone --help"
+      }
+    ]
+  },
+  "app/hostname": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Manages the hostnames that serve an app. See /guides/custom-domains.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig app hostname ls --app APP_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig app hostname --help"
+      }
+    ]
+  },
+  "app/hostname/add": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Adds a hostname to an app and prints the DNS records it needs. See /guides/custom-domains.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig app hostname add --app APP_ID --hostname app.example.com"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig app hostname add --help"
+      }
+    ]
+  },
+  "app/hostname/ls": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Lists an app's hostnames and the status of each. See /guides/custom-domains.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig app hostname ls --app APP_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig app hostname ls --help"
+      }
+    ]
+  },
+  "app/hostname/rm": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Removes a hostname from an app; it stops serving right away. See /guides/custom-domains.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig app hostname rm --app APP_ID --hostname app.example.com"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig app hostname rm --help"
+      }
+    ]
+  },
+  "app-release/delete": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Deletes a retained app release record and queues its artifact cleanup.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig app-release delete --workspace WORKSPACE_ID --release RELEASE_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig app-release delete --help"
+      }
+    ]
+  },
+  "ci/connect": {
+    "description": "Use this command from your local terminal. Connects a GitHub repository to a workspace so a push to its branch deploys. See /guides/github.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig ci connect --repo OWNER/REPO --workspace WORKSPACE_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig ci connect --help"
+      }
+    ]
+  },
+  "ci/disconnect": {
+    "description": "Use this command from your local terminal. Removes a GitHub connection; pushes stop deploying. See /guides/github.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig ci disconnect --repo OWNER/REPO"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig ci disconnect --help"
+      }
+    ]
+  },
+  "ci/secrets": {
+    "description": "Use this command from your local terminal. Manages the runtime secrets a GitHub connection deploys with. See /guides/github.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig ci secrets set --repo OWNER/REPO --name SECRET_NAME"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig ci secrets --help"
+      }
+    ]
+  },
+  "ci/secrets/set": {
+    "description": "Use this command from your local terminal. Stores one secret's value for a GitHub connection, read from standard input. See /guides/github.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig ci secrets set --repo OWNER/REPO --name SECRET_NAME"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig ci secrets set --help"
+      }
+    ]
+  },
+  "service-spec/get": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Shows one service spec: its command, its environment (secrets by name only) and its systemd unit. Service specs are an optional feature. See /guides/service-specs.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig service-spec get --id SPEC_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig service-spec get --help"
+      }
+    ]
+  },
+  "setup-script/get": {
+    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Shows one setup script, its body included. Setup scripts are an optional feature. See /guides/setup-scripts.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig setup-script get --id SCRIPT_ID"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig setup-script get --help"
+      }
+    ]
+  },
+  "ssh/trust": {
+    "description": "Use this command from your local terminal. Re-pins the SSH host keys Rigbox serves, after Rigbox rotates them. See /guides/ssh-access.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig ssh trust"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig ssh trust --help"
+      }
+    ]
+  },
+  "tunnel": {
+    "description": "Use this command from your local terminal. Shares one local service through a tunnel at a rigbox.link address. Tunnels are an optional feature. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel --port 3000"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel --help"
+      }
+    ]
+  },
+  "tunnel/run": {
+    "description": "Use this command from your local terminal. Runs a tunnel to one local port until Ctrl-C. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel run --port 3000"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel run --help"
+      }
+    ]
+  },
+  "tunnel/ls": {
+    "description": "Use this command from your local terminal. Lists your local tunnels. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel ls"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel ls --help"
+      }
+    ]
+  },
+  "tunnel/status": {
+    "description": "Use this command from your local terminal. Shows a tunnel's target, status and access policy. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel status"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel status --help"
+      }
+    ]
+  },
+  "tunnel/stop": {
+    "description": "Use this command from your local terminal. Stops a tunnel and revokes its connector. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel stop"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel stop --help"
+      }
+    ]
+  },
+  "tunnel/share": {
+    "description": "Use this command from your local terminal. Sets a tunnel's access: private, public, or invited emails. See /guides/local-tunnels.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig tunnel share --private"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig tunnel share --help"
       }
     ]
   }

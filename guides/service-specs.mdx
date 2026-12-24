@@ -3,6 +3,10 @@ title: Service Specs
 description: Define long-running background services that start automatically in your workspaces.
 ---
 
+<Note>
+`rig service-spec` is part of the `service_specs` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --service-specs` or under **Settings › Optional features**.
+</Note>
+
 Service specs define long-running background processes that run inside your workspaces. Each spec becomes a systemd unit file, giving you process management, automatic restarts, and log capture out of the box.
 
 ## Before you begin

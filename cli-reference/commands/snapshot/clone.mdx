@@ -1,39 +1,39 @@
 ---
-title: "rig snapshot create"
-sidebarTitle: "create"
-description: "Create a workspace snapshot"
+title: "rig snapshot clone"
+sidebarTitle: "clone"
+description: "Make a new stopped workspace from a snapshot"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
+Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Makes a new stopped workspace from a snapshot. See /guides/snapshots.
 
 ## Examples
 
 Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
 
 ```bash
-rig snapshot create --workspace WORKSPACE_ID
+rig snapshot clone --snapshot SNAPSHOT_ID
 ```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
 
 ```bash
-rig snapshot create --help
+rig snapshot clone --help
 ```
 
 ## Local syntax
 
 ```text
-Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-n, --name` | Snapshot name (default: auto-generated) | Value: NAME |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-n, --name` | The new workspace&#x27;s name (default: the snapshot&#x27;s name and -clone) | Value: NAME |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -46,9 +46,9 @@ Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
 <Accordion title="Complete command help">
 
 ```text
-Create a workspace snapshot
+Make a new stopped workspace from a snapshot
 
-Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -56,11 +56,11 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
   -n, --name <NAME>
-          Snapshot name (default: auto-generated)
+          The new workspace's name (default: the snapshot's name and -clone)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -89,15 +89,15 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-n, --name` | Snapshot name (default: auto-generated) | Value: NAME |
+| `-s, --snapshot` | Snapshot name or id (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-n, --name` | The new workspace&#x27;s name (default: the snapshot&#x27;s name and -clone) | Value: NAME |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -107,9 +107,9 @@ Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
 <Accordion title="Complete command help">
 
 ```text
-Create a workspace snapshot
+Make a new stopped workspace from a snapshot
 
-Usage: rigbox snapshot create [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 
 Options:
       --output <OUTPUT>
@@ -117,11 +117,11 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
+  -s, --snapshot <SNAPSHOT>
+          Snapshot name or id (from `rig snapshot ls`)
 
   -n, --name <NAME>
-          Snapshot name (default: auto-generated)
+          The new workspace's name (default: the snapshot's name and -clone)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

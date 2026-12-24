@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Remove an app log source"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -37,6 +37,7 @@ Usage: rigbox app log-source rm [OPTIONS] --app <APP> --source <SOURCE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -66,11 +67,14 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --source <SOURCE>
+          Log source id (from `rig app log-source ls`)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -101,6 +105,7 @@ Usage: rigbox app log-source rm [OPTIONS] --app <APP> --source <SOURCE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -127,11 +132,14 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --no-pager
           Do not pipe help output through a pager
+
+      --source <SOURCE>
+          Log source id (from `rig app log-source ls`)
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

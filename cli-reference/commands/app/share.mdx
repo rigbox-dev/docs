@@ -1,10 +1,10 @@
 ---
 title: "rig app share"
 sidebarTitle: "share"
-description: "Set app visibility (public, private, or emails)"
+description: "Set app visibility (public, private, or shared with emails)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -22,6 +22,8 @@ Inspect the supported arguments before running this command. Help is offline and
 rig app share --help
 ```
 
+Aliases: [visibility](/cli-reference/commands/app/share).
+
 ## Local syntax
 
 ```text
@@ -33,9 +35,10 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
+| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
 | `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
 | `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
-| `--emails` | Share with these emails (comma-separated). Implies allowlist visibility | Value: EMAILS; Conflicts: public, private |
+| `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -48,9 +51,9 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-Set app visibility (public, private, or emails)
+Set app visibility (public, private, or shared with emails)
 
-Pick exactly one mode: --public           visible to everyone --private          visible only to you --emails a,b,c     allowlist of specific emails
+Pick exactly one mode: --public           visible to everyone --private          visible only to you --emails a,b,c     shared with these emails only
 
 Usage: rigbox app share [OPTIONS] --app <APP>
 
@@ -63,23 +66,26 @@ Options:
           
           [possible values: human, json, yaml, text, table]
 
-      --public
-          Make the app public (visible to everyone)
-
       --query <JMESPATH>
           Filter output with a JMESPath expression
+
+  -w, --workspace <WORKSPACE>
+          Workspace to narrow app name matches
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
-      --private
-          Make the app private (visible only to you)
+      --public
+          Make the app public (visible to everyone)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
+      --private
+          Make the app private (visible only to you)
+
       --emails <EMAILS>
-          Share with these emails (comma-separated). Implies allowlist visibility
+          Share with these emails (comma-separated). Sets the app to shared visibility
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
@@ -109,7 +115,7 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
 | `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
-| `--emails` | Share with these emails (comma-separated). Implies allowlist visibility | Value: EMAILS; Conflicts: public, private |
+| `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -119,7 +125,7 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 <Accordion title="Complete command help">
 
 ```text
-Set app visibility (public, private, or emails)
+Set app visibility (public, private, or shared with emails)
 
 Usage: rigbox app share [OPTIONS] --app <APP>
 
@@ -145,7 +151,7 @@ Options:
           Make the app private (visible only to you)
 
       --emails <EMAILS>
-          Share with these emails (comma-separated). Implies allowlist visibility
+          Share with these emails (comma-separated). Sets the app to shared visibility
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

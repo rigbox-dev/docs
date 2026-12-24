@@ -1,0 +1,107 @@
+---
+title: "rig ci connect"
+sidebarTitle: "connect"
+description: "Connect a GitHub repository to a workspace so a push to its branch deploys"
+---
+
+Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+
+Use this command from your local terminal. Connects a GitHub repository to a workspace so a push to its branch deploys. See /guides/github.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig ci connect --repo OWNER/REPO --workspace WORKSPACE_ID
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig ci connect --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox ci connect [OPTIONS] --repo <REPO> --workspace <WORKSPACE>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--repo` | GitHub owner/repository | Required; Value: REPO |
+| `--workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `--branch` | Branch whose pushes deploy (default: the repository&#x27;s default branch) | Value: BRANCH |
+| `--path` | rig.yaml path in the repository, when it has more than one | Value: PATH |
+| `--strategy` | How a push deploys: incremental (sync the source) or image (rebuild) | Value: STRATEGY; Choices: incremental, image |
+| `--allow-reimage` | Allow image deploys to replace the workspace&#x27;s root disk | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Connect a GitHub repository to a workspace so a push to its branch deploys
+
+Uses the Rigbox GitHub App and the rig.yaml committed on the branch, as it is. If GitHub hasn't authorized the app for the repository's owner, or the app can't see the repository, this opens GitHub in your browser and waits (from a terminal only).
+
+Usage: rigbox ci connect [OPTIONS] --repo <REPO> --workspace <WORKSPACE>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --repo <REPO>
+          GitHub owner/repository
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --workspace <WORKSPACE>
+          Workspace name or id
+
+      --branch <BRANCH>
+          Branch whose pushes deploy (default: the repository's default branch)
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --path <PATH>
+          rig.yaml path in the repository, when it has more than one
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --strategy <STRATEGY>
+          How a push deploys: incremental (sync the source) or image (rebuild)
+          
+          [possible values: incremental, image]
+
+      --allow-reimage
+          Allow image deploys to replace the workspace's root disk
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

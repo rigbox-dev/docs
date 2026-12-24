@@ -1,10 +1,10 @@
 ---
 title: "rig ai defaults"
 sidebarTitle: "defaults"
-description: "Show account-level AI defaults, or update them with any flag"
+description: "Show your organization's AI defaults, or update them with any flag"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 With no flags, shows your account's default AI mode, provider, and model. Passing `--mode`, `--provider`, or `--model` changes only those fields. Inside a workspace the defaults can be read but not changed.
 
@@ -38,9 +38,10 @@ Usage: rigbox ai defaults [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-p, --provider` | Default provider: google, openai, or anthropic | Value: PROVIDER |
-| `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514) | Value: MODEL |
-| `--mode` | Default AI mode: managed | Value: MODE; Choices: managed |
+| `-p, --provider` | Default provider: google, openai, or anthropic. Alone, it takes that provider&#x27;s default model | Value: PROVIDER |
+| `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514). Alone, it sets the provider to the model&#x27;s own | Value: MODEL |
+| `--mode` | How model calls are paid: credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
+| `--budget` | The organization&#x27;s monthly AI budget, in dollars; budgets stop metered calls. `none` removes it | Value: USD |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -53,7 +54,7 @@ Usage: rigbox ai defaults [OPTIONS]
 <Accordion title="Complete command help">
 
 ```text
-Show account-level AI defaults, or update them with any flag
+Show your organization's AI defaults, or update them with any flag
 
 Usage: rigbox ai defaults [OPTIONS]
 
@@ -64,10 +65,10 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -p, --provider <PROVIDER>
-          Default provider: google, openai, or anthropic
+          Default provider: google, openai, or anthropic. Alone, it takes that provider's default model
 
   -m, --model <MODEL>
-          Default model id (e.g. claude-sonnet-4-20250514)
+          Default model id (e.g. claude-sonnet-4-20250514). Alone, it sets the provider to the model's own
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -76,9 +77,12 @@ Options:
           Read inputs from a JSON file or '-' (stdin)
 
       --mode <MODE>
-          Default AI mode: managed
+          How model calls are paid: credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
           
-          [possible values: managed]
+          [possible values: credits, tool]
+
+      --budget <USD>
+          The organization's monthly AI budget, in dollars; budgets stop metered calls. `none` removes it
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -108,9 +112,10 @@ Usage: rigbox ai defaults [OPTIONS]
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-p, --provider` | Default provider: google, openai, or anthropic | Value: PROVIDER |
-| `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514) | Value: MODEL |
-| `--mode` | Default AI mode: managed | Value: MODE; Choices: managed |
+| `-p, --provider` | Default provider: google, openai, or anthropic. Alone, it takes that provider&#x27;s default model | Value: PROVIDER |
+| `-m, --model` | Default model id (e.g. claude-sonnet-4-20250514). Alone, it sets the provider to the model&#x27;s own | Value: MODEL |
+| `--mode` | How model calls are paid: credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
+| `--budget` | The organization&#x27;s monthly AI budget, in dollars; budgets stop metered calls. `none` removes it | Value: USD |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -120,7 +125,7 @@ Usage: rigbox ai defaults [OPTIONS]
 <Accordion title="Complete command help">
 
 ```text
-Show account-level AI defaults, or update them with any flag
+Show your organization's AI defaults, or update them with any flag
 
 Usage: rigbox ai defaults [OPTIONS]
 
@@ -131,21 +136,24 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -p, --provider <PROVIDER>
-          Default provider: google, openai, or anthropic
+          Default provider: google, openai, or anthropic. Alone, it takes that provider's default model
 
   -m, --model <MODEL>
-          Default model id (e.g. claude-sonnet-4-20250514)
+          Default model id (e.g. claude-sonnet-4-20250514). Alone, it sets the provider to the model's own
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
       --mode <MODE>
-          Default AI mode: managed
+          How model calls are paid: credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
           
-          [possible values: managed]
+          [possible values: credits, tool]
 
       --no-pager
           Do not pipe help output through a pager
+
+      --budget <USD>
+          The organization's monthly AI budget, in dollars; budgets stop metered calls. `none` removes it
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

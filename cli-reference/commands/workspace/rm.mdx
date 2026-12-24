@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Delete a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.0-rc.5` (`824aefd6ad16`).
+Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
 
 Use this command from your local terminal. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
 
@@ -37,7 +37,8 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-f, --force` | Skip the deletion prompt | Default: false |
+| `-f, --force` | Skip typing the name (it is still sent to confirm the delete) | Default: false |
+| `--no-wait` | Return at once with the Operation instead of waiting until it is done | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -64,13 +65,16 @@ Options:
           Workspace name or id
 
   -f, --force
-          Skip the deletion prompt
+          Skip typing the name (it is still sent to confirm the delete)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --no-wait
+          Return at once with the Operation instead of waiting until it is done
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -101,7 +105,7 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-f, --force` | Skip the deletion prompt | Default: false |
+| `-f, --force` | Skip typing the name (it is still sent to confirm the delete) | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -125,7 +129,7 @@ Options:
           Workspace name or id
 
   -f, --force
-          Skip the deletion prompt
+          Skip typing the name (it is still sent to confirm the delete)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
