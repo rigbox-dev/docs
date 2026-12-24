@@ -47,7 +47,7 @@ A tool signed in with your own subscription uses that provider's billing, quotas
 
 ## Existing accounts
 
-Accounts that existed before paid plans launched keep their access until **25 November 2026 at 08:01 UTC**, 30 days after the rollout. Billing, `rig limits` and `rig whoami` show your own deadline. A new account gets neither a transition nor a trial.
+Accounts that existed before paid plans launched keep their access until **25 November 2026 at 08:01 UTC**, 30 days after the rollout. Billing and `rig whoami` show your own deadline. A new account gets neither a transition nor a trial.
 
 Previously held AI balances become a non-expiring opening grant. Existing paid subscriptions retain their legacy subscription and resource allowance until the customer explicitly changes plan. Legacy Pro Managed receives **2,000 credits for each uniquely verified paid subscription period**; there is no additional recurring 250-credit free grant or calendar reset. A subscription status label or month boundary alone does not prove a funded renewal.
 
@@ -73,7 +73,7 @@ Use the billing portal to manage payment methods, invoices, or cancellation. Cap
 
 ## From the CLI
 
-`rig limits` and `rig whoami` show a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through and transition dates, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code. These need a CLI newer than 0.13.2.
+`rig whoami` shows a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through and transition dates, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code. These need a CLI newer than 0.13.2.
 
 Subscribing, changing a plan or add-on, buying credits and opening the billing portal happen in the console. The CLI doesn't change billing.
 

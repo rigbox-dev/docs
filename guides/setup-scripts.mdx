@@ -3,6 +3,10 @@ title: Setup Scripts
 description: Automate workspace initialization with reusable bash scripts.
 ---
 
+<Note>
+`rig setup-script` is part of the `setup_scripts` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --setup-scripts` or under **Settings › Optional features**.
+</Note>
+
 Setup scripts are bash scripts that run automatically when a workspace starts. They let you define reproducible environments - install packages, clone repos, seed databases, configure tools - so every workspace boots into a ready-to-use state.
 
 ## Before you begin

@@ -227,7 +227,7 @@ pip install aider-chat
 AI coding tools can consume credits quickly — especially agentic tools that make many API calls in a loop. Monitor your balance:
 
 ```bash
-rig limits
+rig whoami
 ```
 
 For programmatic access (e.g.&nbsp;polling from a CI job), see [Get Credits](/api-reference/ai/get-credits).
@@ -238,7 +238,7 @@ Agentic tools like Claude Code and Codex can make many API calls per task. Consu
 
 ## Use your own subscription
 
-Managed is the only workspace AI mode; `rig workspace ai mode byok` is refused. To use your own subscription instead of Rigbox credits, sign in to the tool itself inside the workspace (for example `/login` in `claude`, or `codex login`). Usage then follows that provider's quotas and rate limits. Claude Code's routing script stops routing it once you are signed in; see [Claude Code](#claude-code).
+A workspace's AI mode is `credits` (Rigbox credits, metered) or `tool` (the tool's own sign-in, not metered); byok was removed. To use your own subscription instead of Rigbox credits, set the workspace to `tool` with `rig workspace ai mode --workspace <workspace_id> tool` and sign in to the tool itself inside the workspace (for example `/login` in `claude`, or `codex login`). Usage then follows that provider's quotas and rate limits. Claude Code's routing script stops routing it once you are signed in; see [Claude Code](#claude-code).
 
 ## Why Rigbox for AI Coding
 

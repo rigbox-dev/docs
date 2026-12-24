@@ -3,6 +3,10 @@ title: "Local tunnels"
 description: "Local website tunnels, access controls, and exposure risks."
 ---
 
+<Note>
+`rig tunnel` is part of the `tunnels` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --tunnels` or under **Settings › Optional features**.
+</Note>
+
 <Info>
 Use the signed CLI 0.13.1 or later. Tunnels give a local service an HTTPS URL under
 `rigbox.link` without deploying the app. Start privately and review what the app
