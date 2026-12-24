@@ -1,0 +1,98 @@
+---
+title: "Deploy to an environment"
+description: "Run each app in a box of its own, from the commit you are on, with rig deploy -e."
+---
+
+`rig deploy -e <environment>` builds the commit you are on into a **release** and runs each app of `rig.yaml` in a box of its own. Nothing has to be pushed first, and the same release runs in every environment.
+
+<Note>
+Environments are being opened to accounts in steps. While yours is not open, the command says so and changes nothing.
+</Note>
+
+## Deploy a commit
+
+```yaml rig.yaml
+name: support-desk
+apps:
+  web:
+    path: web
+    port: 3000
+    install: npm ci
+    build: npm run build
+    start: npm start
+    health: { path: /healthz }
+  api:
+    path: api
+    port: 8080
+    install: npm ci
+    start: node server.js
+```
+
+Commit, then deploy from the directory with `rig.yaml`:
+
+```bash
+rig deploy -e staging
+```
+
+A new name makes the environment. Names are lowercase letters, digits and `-`, such as `staging` or `pr-142`. The deploy ends with each app's address once every app is healthy. If one is not, the environment keeps running what it ran before.
+
+What is built is the commit, never your working copy:
+
+- Files you changed and did not commit are named and left out. `rig.yaml` is read from the commit too.
+- Only files Rigbox does not have yet are uploaded.
+- `.rigignore` leaves committed files out. A committed `.env` goes into the image, so keep secrets out of Git.
+- A submodule must be checked out, and a Git LFS file downloaded. The deploy names the one that is missing.
+- An app's source is at most 20,000 files and 1 GiB, and a file at most 256 MiB.
+
+Check first what a deploy would do. The server answers, and nothing is built or changed:
+
+```bash
+rig deploy -e staging --dry-run
+```
+
+## When an app is built again
+
+A release has one image for each app. An app's image is made from its files, its `install:`, `build:`, `build.env:` and `start:`, and the base image. When none of those changed, the app is not built again: not for the same commit, not for another environment, and not for a new commit that left it alone. When it is built, the deploy says why.
+
+Ports, health checks, visibility, limits and `env:` belong to the deploy, so changing them builds nothing.
+
+## Give variables to the build
+
+`install:` and `build:` do not get the app's `env:` or `secrets:`. Those can differ between environments, and a value baked into an image would follow it from staging into production. The deploy prints the names the build does not get.
+
+For a value the build itself needs, use `build.env:`:
+
+```yaml
+web:
+  build:
+    command: npm run build
+    env:
+      NODE_OPTIONS: --max-old-space-size=1536
+```
+
+`build.env:` values are the same in every environment. They are committed, and they show in the release, so a name that is also in `secrets:` is refused. A name can be in both `env:` and `build.env:`, each with its own value.
+
+## Build again with `--rebuild`
+
+A build can pass and still be wrong, for example when a package registry served a broken file. Build every app of the deploy again:
+
+```bash
+rig deploy -e staging --rebuild
+```
+
+This makes a new release, and later deploys of the same commit use it. The older release stays available for whatever still runs it.
+
+## Follow a deploy
+
+A build box runs one app at a time. While a build waits, the deploy says for what. Ctrl-C stops the CLI, not the build: run the same command again to pick it up.
+
+```bash
+rig release ls --project support-desk
+rig build logs <BUILD_ID>
+```
+
+`rig release ls` shows each release's status, who started it and the environments that run it. When a build fails, the message names the step that failed, the last lines it printed and the build to read.
+
+## What environments do not take yet
+
+An app box's disk is thrown away at every start, so an app that declares `volumes:` is refused. So are catalog apps (`ref:`), `ai:`, `params:`, `credentials:`, `lifecycle:`, `hostnames:`, `health.command:` and any protocol but HTTP. Deploy those [into a workspace](/guides/deploying).

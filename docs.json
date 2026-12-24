@@ -32,6 +32,7 @@
             "pages": [
               "deploy/overview",
               "guides/deploying",
+              "deploy/environments",
               {
                 "group": "GitHub",
                 "pages": [
