@@ -33,6 +33,7 @@ curl https://api.rigbox.dev/api/v1/workspaces \
 | Act on another member's workspaces and apps | Yes | Yes | No |
 | Invite people, revoke invitations, change roles, remove members | Yes | Yes, except Owners | No |
 | Make someone an Owner, or invite one | Yes | No | No |
+| Delete the team, or restore it | Yes | No | No |
 | Rename the team, turn [optional features](/concepts/optional-features) on or off, read Billing | Yes | Yes | No |
 
 A shell, a command run in a workspace and an SSH login belong to the member who made the workspace. Nobody else gets them, not even an Owner.
@@ -55,7 +56,31 @@ An invitation lasts 7 days, then answers `409 INVITATION_EXPIRED`; invite again.
 
 Open **Settings › General** in the team and choose **Leave** followed by the team's name. You lose access at once. Your workspaces in it stay with the team, and your SSH keys leave the team's workspaces you made. To come back, an Owner or Admin invites you again.
 
-Removing a member has the same effect. A team can't be deleted yet.
+Removing a member has the same effect.
+
+## Delete a team
+
+An Owner deletes a team from **Settings › General**, by typing its name. It has to be empty first: while it still holds workspaces, sandboxes, apps, volumes, snapshots or tunnels, the delete is refused with `409 CONFLICT`, which says what it holds and how to remove it. A team that pays for its Team plan can't be deleted yet.
+
+Every member loses access at once, its open invitations end, and its name is free for anyone to take. Whoever was working in it is moved to their own organization.
+
+An Owner can restore it for 30 days, from **Settings › Organizations**. It comes back with its members and their roles; if its name was taken meanwhile, it comes back as its old name and its id. After 30 days it's purged and can't be restored.
+
+A team still waiting for its checkout can be deleted too. Its checkout closes, so nobody pays for it, and there is nothing to restore.
+
+You can't delete your organization of one: it goes when you [delete your account](https://rigbox.dev/settings).
+
+With the API:
+
+```bash
+curl -X DELETE "https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa?confirm=acme" \
+  -H "Authorization: Bearer $RIGBOX_API_KEY"
+
+curl -X POST https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa/restore \
+  -H "Authorization: Bearer $RIGBOX_API_KEY"
+```
+
+`GET /v1/organizations?state=deleted` lists the ones you can restore. Without the exact name in `confirm`, the delete answers `400 CONFIRMATION_REQUIRED`.
 
 ## Whose plan a team's work runs on
 
