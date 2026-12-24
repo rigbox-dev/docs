@@ -48,7 +48,7 @@ A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbo
 rig sandbox run --repo acme/support-desk --name export-fix -- ./fix-and-push.sh
 ```
 
-The repository is cloned to `/work` on a new branch, `worker/export-fix`, and the command starts there. `git` and `gh` are already signed in, so it can push that branch and open a pull request with `gh pr create`. The `base` image has `git` and no `gh`.
+The repository is cloned to `/work` on a new branch, `worker/export-fix`, and the command starts there. `git` and `gh` are already signed in, so it can push that branch and open a pull request with `gh pr create`.
 
 ```text
   ∴ starting export-fix · cold boot, about 3 s
@@ -69,6 +69,8 @@ GitHub limits a token to a repository, not to a branch. Without a ruleset that r
 </Warning>
 
 You need write access to the repository on GitHub yourself. A repository Rigbox can't reach for you is refused before anything starts, with `422 GITHUB_REPO_UNAVAILABLE` and what to do.
+
+Start it from your own computer or the console: a sandbox started from inside a workspace can't name a repository, so code running there never gets push access to the repositories you connected.
 
 ### What its token can do
 
