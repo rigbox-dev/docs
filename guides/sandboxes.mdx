@@ -73,7 +73,9 @@ rig sandbox wait -s tests
 | `rig sandbox cp` | Copies a file in or out, checked against its SHA-256; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. Links and devices are left out. |
 | `rig sandbox wait` | Waits for the sandbox's own command to end, and exits with its status. It also answers after the sandbox has ended. |
 
-Opening a shell is recorded in your audit log: who, when and the reason given, never what is typed. A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
+Each one but `wait` is recorded in your audit log. A shell's row holds who, when and the reason given, never what is typed. A command's row holds the command **as given**, its arguments included, so pass a secret as a [value](#values) and not as an argument. A copy's row holds its paths. No output or file content is recorded.
+
+A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
 
 None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait`, so copy out what you need before its command exits.
 
