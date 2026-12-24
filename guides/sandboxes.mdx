@@ -26,11 +26,7 @@ Cloning into 'app'...
   ✗ exited 3 · 15 s
 ```
 
-`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. The command's output goes to stdout and everything `rig` says to stderr, so a pipe reads only the command:
-
-```bash
-rig sandbox run -- ./report --json | jq .total
-```
+`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. The command's stdout and stderr come as one stream, on `rig`'s stdout; everything `rig` says goes to stderr. Ctrl-C stops `rig`, not the sandbox: it goes on, and `rig` says how to follow it and how to end it.
 
 The [end of the output is kept](#read-its-output) for you after the sandbox has gone.
 
@@ -98,11 +94,11 @@ rig sandbox logs -s tests       # what it has printed; once it has ended, the en
 rig sandbox logs -s tests -f    # what it prints from now on
 ```
 
-The command's stdout and stderr are one stream, on `rig`'s stdout. `rig` says what it has to say on stderr.
+The command's stdout and stderr are one stream, on `rig`'s stdout. `rig` says what it has to say on stderr. With `--output json`, `logs -f` prints one JSON object for each line, as it comes.
 
 | | |
 | --- | --- |
-| While it runs | The last 8 MiB it printed can be read. `rig sandbox run` and `logs -f` show 64 MiB at most, then say so; `logs -f` again goes on. |
+| While it runs | The last 8 MiB it printed can be read. `rig sandbox run` and `logs -f` show 64 MiB at most, then say so; `logs -f` again shows what it prints from then on. |
 | After it ended | The last 256 KiB, for 14 days, among your newest 50 sandboxes. |
 | Who | Only who started it, live or kept. An Owner or Admin of your organization gets a `403`. A workspace reads the sandboxes it started. |
 | Off | `rig sandbox run --no-keep-output` keeps nothing. |
