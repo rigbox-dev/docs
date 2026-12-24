@@ -42,6 +42,7 @@ What is built is the commit, never your working copy:
 - Only files Rigbox does not have yet are uploaded.
 - `.rigignore` leaves committed files out. A committed `.env` goes into the image, so keep secrets out of Git.
 - A submodule must be checked out, and a Git LFS file downloaded. The deploy names the one that is missing.
+- A symbolic link stays a link, as in Git. One that points outside the app's directory is allowed, and finds only what the app's own box has there.
 - An app's source is at most 20,000 files and 1 GiB, and a file at most 256 MiB.
 
 Check first what a deploy would do. The server answers, and nothing is built or changed:
