@@ -51,7 +51,7 @@ There is no SSH into a box. Read an app's output with `rig app logs`.
 
 A deploy changes only the apps you deploy, so an app you take out of `rig.yaml` keeps running until you [remove it](#look-after-an-environment).
 
-One deploy of an environment runs at a time. While it runs, its apps cannot be stopped or edited. Open WebSockets are closed when the apps move, so a client should reconnect.
+One deploy of an environment runs at a time. While it runs, its apps cannot be stopped or edited. Requests and WebSockets already open stay with the old release until they end, for up to 5 minutes, so a client should reconnect. If the deploy opens an app to fewer people, its open connections end within seconds.
 
 `rig.yaml` decides how an app runs. A change made by hand, for example to its visibility, is put back by the next deploy.
 
