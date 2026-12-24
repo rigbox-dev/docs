@@ -55,6 +55,10 @@ One deploy of an environment runs at a time. While it runs, its apps cannot be s
 
 `rig.yaml` decides how an app runs. A change made by hand, for example to its visibility, is put back by the next deploy.
 
+A deploy that lets fewer people open an app, such as one that makes a public app private, does so as soon as it is accepted, for the version still running too. If it fails, the app is as open as before. One that lets more people in does when it is live.
+
+You can still close an app by hand while it deploys: it takes effect at once and holds however that deploy ends. To open it to more people, wait for the deploy to finish.
+
 ## When an app is not healthy
 
 With `health.path`, an app is healthy when that path answers with a status below 500. Without it, the app is healthy when its port takes a connection.
@@ -71,6 +75,7 @@ An app that is not healthy in time (60 seconds unless you set `timeoutSeconds`) 
 | --- | --- | --- |
 | `NOTHING_LISTENING` | The app started, but its port or health path did not answer in time. The message ends with the app's last output. | Listen on `0.0.0.0` and the port in `rig.yaml`, or allow more time. |
 | `BOX_FAILED` | A box did not start, or it stopped before the deploy was done. | Read the message, then deploy again. |
+| `ROUTES_NOT_PUBLISHED` | The deploy lets fewer people open an app, and that could not take effect at once. | Deploy again. |
 | `DEPLOY_TIMED_OUT` | The deploy did not finish in time. | Deploy again. |
 
 ## When a deploy is taken back
