@@ -11,7 +11,7 @@ The VM-local managed AI proxy is a separate interface. Its base URL, caller iden
 
 ## Organizations
 
-A call acts in your organization of one. To act in a [team](/concepts/teams), name it in the `Rig-Organization` header, by id or name.
+A call acts in your organization of one. To act in a [team](/concepts/teams), name it in the `Rig-Organization` header, by id or name. A resource in another organization than the one named is refused with `400 INVALID_ARGUMENT`, and nothing is done.
 
 ## Identifiers and collections
 
