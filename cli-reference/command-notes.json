@@ -1925,6 +1925,10 @@
         "command": "rig sandbox run --name tests -- sh -c './test.sh'"
       },
       {
+        "description": "Work on a GitHub repository, on a new branch, with git and gh signed in to it alone.",
+        "command": "rig sandbox run --repo OWNER/REPO --name export-fix -- ./fix-and-push.sh"
+      },
+      {
         "description": "Check what would start, without starting it.",
         "command": "rig sandbox run --dry-run --env TOKEN=VALUE -- ./test.sh"
       },
@@ -1957,6 +1961,58 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig sandbox rm --help"
+      }
+    ]
+  },
+  "sandbox/shell": {
+    "description": "Opens a terminal in a running sandbox, for 30 minutes at most. Opening one is recorded in your audit log; what is typed is not. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox shell -s SANDBOX_NAME"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox shell --help"
+      }
+    ]
+  },
+  "sandbox/exec": {
+    "description": "Runs one command in a running sandbox, prints its output and exits with its status. `-i` pipes your stdin to it. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox exec -s SANDBOX_NAME -- git status"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox exec --help"
+      }
+    ]
+  },
+  "sandbox/cp": {
+    "description": "Copies a file into a running sandbox or out of one; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox cp -s SANDBOX_NAME:/home/developer/report.json report.json"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox cp --help"
+      }
+    ]
+  },
+  "sandbox/wait": {
+    "description": "Waits for a sandbox's own command to end, and exits with its status. It also answers after the sandbox has ended. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox wait -s SANDBOX_NAME"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox wait --help"
       }
     ]
   },

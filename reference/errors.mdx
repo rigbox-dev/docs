@@ -48,7 +48,7 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
 ```
 
 - Errors go to standard output, like the rest of the CLI's output.
-- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run` exits with its task's own status.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run`, `exec`, `shell` and `wait` exit with the status of the command they ran or waited for.
 - With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
 - When the API can't be reached at all, the code is `UNAVAILABLE`.
 
@@ -97,6 +97,8 @@ The CLI retries on its own where waiting helps: a read refused with 429 after th
 | `LIMIT_REACHED` | 429 | A limit is in use: running sandboxes, the RAM they draw from, or a team's 20 members. The detail names it. | Free what the detail names, or change plan. |
 | `INTERNAL_ERROR` | 500 | Something failed on Rigbox's side. | Try again. If it keeps failing, give support the `request_id`. |
 | `UNAVAILABLE` | 502–504 | A service didn't answer, or the database didn't answer in time. | Try again in a few seconds. |
+| `GITHUB_REPO_UNAVAILABLE` | 422 | The Rigbox GitHub app can't reach the repository for you, or you can't push to it. | Take the step the detail names, then run it again. |
+| `GITHUB_UNAVAILABLE` | 503 | GitHub didn't answer, or its rate limit is used up. Nothing was started. | Try again in a few minutes. |
 | `CAPACITY_UNAVAILABLE` | 503 | No node has room right now. Nothing was changed. | Retry after `Retry-After`. |
 
 `BYOK_REMOVED` answers a request for the removed byok AI mode; its detail names the command that switches to Rigbox credits.
@@ -112,5 +114,6 @@ Work that continues after its call is answered (`202`) reports a failure on its 
 | `CANCELLED` | The work was cancelled before it finished. |
 | `WORKSPACE_FAILED` | The workspace's boot failed. The message says why and what to do. |
 | `AGENT_RESTARTED` | The node's agent restarted while the work ran. Run it again. |
+| `SANDBOX_EXITED` | The sandbox has ended, is ending or never started, so no shell, command or copy can run in it. Start another. |
 | `SANDBOX_FAILED` | The sandbox's boot failed. Remove it to free what it holds. |
 | `SNAPSHOT_COPY_FAILED` | A snapshot's copy failed. The message says what was undone. |
