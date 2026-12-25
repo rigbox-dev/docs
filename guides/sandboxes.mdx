@@ -40,6 +40,7 @@ The [end of the output is kept](#read-its-output) for you after the sandbox has 
 | `--env <KEY=VALUE>` | A value for the run (repeatable). |
 | `--env-file <FILE>` | Values from a `.env` file. `--env` wins over the file. |
 | `--no-keep-output` | Keep none of its output once it has gone. |
+| `--keep <DURATION>` | Keep its disk after the command exits, such as `7d` or `36h`, so that you can [resume it](#keep-a-sandboxs-disk-and-resume-it). |
 | `--detach` | Return once the sandbox is ready, after printing its id. |
 | `--dry-run` | Print what would start and what would be sent. Starts nothing. |
 
@@ -154,7 +155,7 @@ Each one but `wait` and reading a kept output is recorded in your audit log. A s
 
 A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
 
-None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait` and `logs`, so copy out what you need before its command exits.
+None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait` and `logs`, which treat a kept sandbox as ended too, so copy out what you need before its command exits.
 
 Inside a workspace, `rig sandbox` works the same way: a sandbox started there is yours and counts toward your limits, and the workspace sees only the ones it started.
 
@@ -185,6 +186,45 @@ Before a kept output leaves the sandbox, each value you gave with `--env` or `--
 - A secret the command got any other way, such as one it read from a file it downloaded or was given by a service. It is kept if the command prints it.
 
 What you see live isn't changed. For a command that prints secrets, use `--no-keep-output`.
+
+## Keep a sandbox's disk, and resume it
+
+```bash
+rig sandbox run --keep 7d --name checkout-fix -- ./fix.sh
+```
+
+`--keep` keeps the sandbox's disk after its command exits: your checkout, what you installed, and your tool's own files, such as `~/.claude`. It takes hours or days, `36h` or `7d`, up to the most your organization's policy allows (7 days). `rig` says until when:
+
+```text
+  ✗ exited 3 · 18 min
+  ∴ its disk is kept until Dec 31 · rig sandbox resume -s sbx-1
+```
+
+Start it again with `rig sandbox resume`. It boots that disk again, on the node it was on. Add a command after `--` to run it, and `rig` shows what it prints and exits with its status, as `run` does:
+
+```bash
+rig sandbox resume -s checkout-fix -- ./fix.sh --again
+```
+
+Without a command, the sandbox starts and runs nothing until you [open a shell or run a command](#work-in-a-running-sandbox) in it.
+
+Only the disk is kept. Rigbox kept neither the values you passed with `--env` nor a tool's sign-in you passed with `--auth`, so they aren't there. `rig` says which are missing before it goes on:
+
+```text
+  ∴ resuming checkout-fix · its kept disk · cold boot, about 3 s
+  ∴ DATABASE_URL isn't set: Rigbox kept no copy of its value
+  ∴ it runs on Rigbox credits: your Claude sign-in isn't kept
+```
+
+Files your command wrote are kept as they are: if it wrote a password to disk, the password is on the kept disk.
+
+`--dry-run` says where it would boot and checks your limits, and starts nothing:
+
+```bash
+rig sandbox resume -s checkout-fix --dry-run
+```
+
+A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if its node is lost. It stays on its node only and Rigbox has no second copy, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#codes). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
 
 ## What it can reach
 
@@ -219,9 +259,9 @@ rig sandbox ls --state failed
 rig sandbox rm -s tests
 ```
 
-`rig sandbox ls` shows running sandboxes and those that ended in the last day, each with its state, age and result (`exit 3`). `--state` takes `running`, `ended`, `failed` or `all`. The console's **Sandboxes** page lists them too.
+`rig sandbox ls` shows running sandboxes and those that ended in the last day, each with its state, age and result (`exit 3`). It lists [kept sandboxes](#keep-a-sandboxs-disk-and-resume-it) beside them, with the day their disk goes (`exit 3 · kept until Dec 31`). `--state` takes `running`, `ended`, `failed`, `kept` or `all`; `--state kept` lists the kept ones alone. A resumed sandbox's age counts from its last start. The console's **Sandboxes** page lists them too.
 
-`rig sandbox rm -s` takes an id, a name or a unique prefix, and can be repeated. It asks first; pass `--force` to skip the question, or `--dry-run` to see what it would do. An ended sandbox has nothing left to remove: its record stays.
+`rig sandbox rm -s` takes an id, a name or a unique prefix, and can be repeated. It asks first; pass `--force` to skip the question, or `--dry-run` to see what it would do. An ended sandbox has nothing left to remove: its record stays. Removing a kept sandbox deletes its disk, and `rig` says first that it can't be resumed after that.
 
 ## Limits
 
