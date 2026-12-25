@@ -1925,6 +1925,10 @@
         "command": "rig sandbox run --name tests -- sh -c './test.sh'"
       },
       {
+        "description": "Work on a GitHub repository, on a new branch, with git and gh signed in to it alone.",
+        "command": "rig sandbox run --repo OWNER/REPO --name export-fix -- ./fix-and-push.sh"
+      },
+      {
         "description": "Check what would start, without starting it.",
         "command": "rig sandbox run --dry-run --env TOKEN=VALUE -- ./test.sh"
       },

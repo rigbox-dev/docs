@@ -97,6 +97,8 @@ The CLI retries on its own where waiting helps: a read refused with 429 after th
 | `LIMIT_REACHED` | 429 | A limit is in use: running sandboxes, the RAM they draw from, or a team's 20 members. The detail names it. | Free what the detail names, or change plan. |
 | `INTERNAL_ERROR` | 500 | Something failed on Rigbox's side. | Try again. If it keeps failing, give support the `request_id`. |
 | `UNAVAILABLE` | 502–504 | A service didn't answer, or the database didn't answer in time. | Try again in a few seconds. |
+| `GITHUB_REPO_UNAVAILABLE` | 422 | The Rigbox GitHub app can't reach the repository for you, or you can't push to it. | Take the step the detail names, then run it again. |
+| `GITHUB_UNAVAILABLE` | 503 | GitHub didn't answer, or its rate limit is used up. Nothing was started. | Try again in a few minutes. |
 | `CAPACITY_UNAVAILABLE` | 503 | No node has room right now. Nothing was changed. | Retry after `Retry-After`. |
 
 `BYOK_REMOVED` answers a request for the removed byok AI mode; its detail names the command that switches to Rigbox credits.

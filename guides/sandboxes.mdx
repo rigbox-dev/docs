@@ -20,7 +20,7 @@ Everything after `--` is the command. It runs as given, without a shell, so wrap
 ```text
   ∴ starting tests · cold boot, about 2 s
   ✓ sbx-0q1oiwry · tests · default policy · ready in 4.2 s
-    1 vCPU · 512 MiB · 1 GiB disk · ends in 3 h 59 min
+    1 vCPU · 1 GiB · 2 GiB disk · ends in 3 h 59 min
   ✗ exited 3 · 15 s
 ```
 
@@ -28,6 +28,8 @@ Everything after `--` is the command. It runs as given, without a shell, so wrap
 
 | Flag | What it does |
 | --- | --- |
+| `--repo <OWNER/REPO>` | Work on a GitHub repository. See [Work on a repository](#work-on-a-repository). |
+| `--branch <BRANCH>` | The branch to start from. The repository's default branch when left out. |
 | `-n, --name <NAME>` | A name to find it by: 1 to 63 lowercase letters, digits and `-`, starting with a letter. Generated when left out. |
 | `--env <KEY=VALUE>` | A value for the run (repeatable). |
 | `--env-file <FILE>` | Values from a `.env` file. `--env` wins over the file. |
@@ -40,15 +42,82 @@ Each value reaches the command as an environment variable and as a file, `/run/r
 
 A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbox's, and variables that change how the loader or the shell starts (such as `LD_PRELOAD` or `BASH_ENV`) are refused.
 
+## Work on a repository
+
+```bash
+rig sandbox run --repo acme/support-desk --name export-fix -- ./fix-and-push.sh
+```
+
+The repository is cloned to `/work` on a new branch, `worker/export-fix`, and the command starts there. `git` and `gh` are already signed in, so it can push that branch and open a pull request with `gh pr create`.
+
+```text
+  ∴ starting export-fix · cold boot, about 3 s
+    It can push to acme/support-desk, its main branch too, unless a
+    branch ruleset stops it: https://github.com/acme/support-desk/settings/rules
+  ✓ sbx-3n5r1xbe · export-fix · default policy · ready in 3.1 s
+    1 vCPU · 1 GiB · 2 GiB disk · ends in 4 h
+    acme/support-desk at 4c1e9a0 (main) · git and gh signed in
+```
+
+### Before the first run
+
+1. [Connect GitHub](/guides/github#connect-in-the-console) in **Settings → GitHub**, with the Rigbox app installed on the repository.
+2. Add a branch ruleset if a sandbox must not push to your main branch. On GitHub, open the repository's **Settings → Rules → Rulesets**, make a **New branch ruleset**, target the default branch and turn on **Require a pull request before merging** with at least one required approval. With none, a sandbox could merge its own pull request. Leave the Rigbox app out of the bypass list.
+
+<Warning>
+GitHub limits a token to a repository, not to a branch. Without a ruleset that requires an approval, a sandbox can change `main`.
+</Warning>
+
+You need write access to the repository on GitHub yourself. A repository Rigbox can't reach for you is refused before anything starts, with `422 GITHUB_REPO_UNAVAILABLE` and what to do.
+
+Start it from your own computer or the console: a sandbox started from inside a workspace can't name a repository, so code running there never gets push access to the repositories you connected.
+
+### What its token can do
+
+Each sandbox gets a GitHub token of its own:
+
+| | |
+| --- | --- |
+| Repository | The one you named. GitHub refuses it anywhere else. |
+| Permissions | Contents and pull requests: write. Issues and metadata: read. |
+| Lifetime | One hour, renewed while the sandbox runs and revoked when it ends |
+
+Any program in the sandbox can read the token, from `/run/rigbox/github-token`: that is how `git` and `gh` get it. So its scope is your protection. Anything a sandbox runs can change that repository's branches and pull requests, and nothing else on GitHub. It can't change workflow files in `.github/workflows`: GitHub refuses that push.
+
+Rigbox keeps no copy. Your audit log names the repository and the permissions, never the token.
+
+### Who shows up on GitHub
+
+| | Author |
+| --- | --- |
+| Commits | You, at your GitHub no-reply address. A run started with an API key outside `rig` commits as the Rigbox app. |
+| Pull requests and comments | The Rigbox app |
+
+### When access ends early
+
+If you lose write access, disconnect GitHub, leave the organization or uninstall the app, the token is revoked while the sandbox runs. The command goes on. `git push` then fails with the reason, and the sandbox's page and record show it. Rigbox checks your write access on GitHub each time it renews the token, so that can take up to 45 minutes; the others take seconds.
+
+A repository that is renamed keeps working. One moved to another account does not.
+
+### Continue a branch
+
+Pushed commits stay on GitHub when the sandbox goes. Start another from its branch to go on:
+
+```bash
+rig sandbox run --repo acme/support-desk --branch worker/export-fix --name export-fix-2 -- ./address-review.sh
+```
+
 ## What a sandbox is
 
 | | |
 | --- | --- |
-| Size | 1 vCPU, 512 MiB of RAM and a 1 GiB disk, on every plan |
-| Image | The `base` image: git, curl and Python 3, no Node or compilers |
+| Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk |
+| Tools | Claude Code, Codex and Pi. Node.js 22 with npm, `pnpm` and `yarn`. `git`, `gh`, `curl` and Python 3. No compilers. `pnpm` and `yarn` download on first use; the rest is in the image. |
 | User | `developer`, in `/home/developer` |
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
 | Access | No SSH. [Open a shell, run a command or copy files](#work-in-a-running-sandbox) with `rig` while it runs. |
+
+A Starter sandbox has 512 MiB of memory. That is enough for an agent to clone a repository, edit it and install its packages. To type-check or build a large TypeScript project, use Developer or Pro, whose sandboxes have 1 GiB.
 
 A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and nothing in it is kept: when it ends, its VM and disk are deleted and only its record stays.
 
@@ -123,10 +192,10 @@ rig sandbox rm -s tests
 | Plan | Running sandboxes |
 | --- | --- |
 | Starter, or no paid plan | 1 |
-| Developer | 3 |
+| Developer | 2 |
 | Pro | 6 |
 
-Starting, running and failed sandboxes count. Each also takes 512 MiB from your account's RAM, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
+Starting, running and failed sandboxes count. Each also takes its RAM, 1 GiB or Starter's 512 MiB, from your account's, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
 
 ```text
 error[LIMIT_REACHED]: 6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.
