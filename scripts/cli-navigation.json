@@ -198,6 +198,7 @@
       "cli-reference/commands/sandbox/exec",
       "cli-reference/commands/sandbox/logs",
       "cli-reference/commands/sandbox/ls",
+      "cli-reference/commands/sandbox/resume",
       "cli-reference/commands/sandbox/rm",
       "cli-reference/commands/sandbox/run",
       "cli-reference/commands/sandbox/shell",
@@ -234,7 +235,8 @@
       "cli-reference/commands/snapshot/ls",
       "cli-reference/commands/snapshot/new",
       "cli-reference/commands/snapshot/restore",
-      "cli-reference/commands/snapshot/rm"
+      "cli-reference/commands/snapshot/rm",
+      "cli-reference/commands/snapshot/set"
     ]
   },
   {
@@ -273,6 +275,7 @@
   },
   "cli-reference/commands/uninstall",
   "cli-reference/commands/update",
+  "cli-reference/commands/validate",
   {
     "group": "volume",
     "root": "cli-reference/commands/volume",

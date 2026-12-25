@@ -4,7 +4,7 @@ sidebarTitle: "run"
 description: "Run a command in a fresh sandbox, showing what it prints until it exits"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
 
 Use this command from your local terminal. Starts a sandbox, shows what its command prints until it exits, and exits with the command's status. The command's stdout and stderr come as one stream on stdout, everything rig says goes to stderr. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.
 
@@ -51,6 +51,7 @@ Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
 | `--env-file` | Values for the run from a .env file, the same way | Value: FILE |
 | `-n, --name` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
 | `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days | Default: false |
+| `--keep` | Keep its disk after it exits, for rig sandbox resume, up to your policy&#x27;s keep days [default: not kept] | Value: DURATION |
 | `--detach` | Print its id and return instead of following it | Default: false |
 | `--dry-run` | Print its shape and what would be sent, and start nothing | Default: false |
 | `command` | What to run, such as make test | Required; Value: COMMAND |
@@ -124,11 +125,14 @@ Options:
       --org <ORG>
           Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
-      --detach
-          Print its id and return instead of following it
+      --keep <DURATION>
+          Keep its disk after it exits, for rig sandbox resume, up to your policy's keep days [default: not kept]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+      --detach
+          Print its id and return instead of following it
 
       --dry-run
           Print its shape and what would be sent, and start nothing
@@ -156,6 +160,7 @@ Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
 | `--env-file` | Values for the run from a .env file, the same way | Value: FILE |
 | `-n, --name` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
 | `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days | Default: false |
+| `--keep` | Keep its disk after it exits, for rig sandbox resume, up to your policy&#x27;s keep days [default: not kept] | Value: DURATION |
 | `--detach` | Print its id and return instead of following it | Default: false |
 | `--dry-run` | Print its shape and what would be sent, and start nothing | Default: false |
 | `command` | What to run, such as make test | Required; Value: COMMAND |
@@ -215,6 +220,9 @@ Options:
 
       --no-keep-output
           Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days
+
+      --keep <DURATION>
+          Keep its disk after it exits, for rig sandbox resume, up to your policy's keep days [default: not kept]
 
       --detach
           Print its id and return instead of following it

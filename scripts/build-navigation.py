@@ -28,10 +28,10 @@ area('Deploy applications',[
 area('Configure applications',[
  group('Configuration',['configure/overview','configure/environment','configure/secrets','configure/parameters','configure/commands','configure/health']),
  group('Networking',['guides/visibility','guides/expose-and-route','guides/local-tunnels','guides/custom-domains']),
- group('Manifest reference',[group('rig.yaml',['reference/rig-yaml/application','reference/rig-yaml/workspace','reference/rig-yaml/source','reference/rig-yaml/configuration','reference/rig-yaml/deployment'],'reference/rig-yaml')])]),
+ group('Manifest reference',[group('rig.yaml',['reference/rig-yaml/application','reference/rig-yaml/workspace','reference/rig-yaml/source','reference/rig-yaml/configuration','reference/rig-yaml/deployment','reference/rig-yaml/validate'],'reference/rig-yaml')])]),
 area('Workspaces and storage',[
  group('Workspaces',['workspaces/overview','guides/workspaces','concepts/limits',group('SSH',['workspaces/ssh-keys','workspaces/file-transfer'],'guides/ssh-access'),'guides/images-and-templates']),
- group('Sandboxes',['guides/sandboxes']),group('Storage',[group('Persistent volumes',['workspaces/volume-management'],'guides/persistent-volumes'),group('Snapshots',['workspaces/snapshot-restore','workspaces/recovery-limits'],'guides/snapshots')]),
+ group('Sandboxes',['guides/sandboxes','guides/network-access']),group('Storage',[group('Persistent volumes',['workspaces/volume-management'],'guides/persistent-volumes'),group('Snapshots',['workspaces/snapshot-restore','workspaces/recovery-limits'],'guides/snapshots')]),
  group('Environment',['guides/workspace-services','guides/setup-scripts','guides/service-specs'])]),
 area('AI and tools',[
  group('AI',['ai/overview','guides/ai-coding-tools','guides/managed-proxy','ai/managed-wallet']),

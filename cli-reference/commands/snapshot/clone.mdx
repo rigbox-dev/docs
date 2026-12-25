@@ -4,7 +4,7 @@ sidebarTitle: "clone"
 description: "Make a new stopped workspace from a snapshot"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Makes a new stopped workspace from a snapshot. See /guides/snapshots.
 
@@ -13,7 +13,7 @@ Use this command from your local terminal. Workspace-mode syntax, when available
 Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
 
 ```bash
-rig snapshot clone --snapshot SNAPSHOT_ID
+rig snapshot clone --snapshot SNAPSHOT_ID --name NEW_NAME
 ```
 
 Inspect the supported arguments before running this command. Help is offline and does not modify resources.
@@ -25,7 +25,7 @@ rig snapshot clone --help
 ## Local syntax
 
 ```text
-Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT> --name <NAME>
 ```
 
 ### Arguments and flags
@@ -33,7 +33,9 @@ Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
-| `-n, --name` | The new workspace&#x27;s name (default: the snapshot&#x27;s name and -clone) | Value: NAME |
+| `-n, --name` | The new workspace&#x27;s name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Required; Value: NAME |
+| `--yes` | Skip the confirmation (none is asked: a clone replaces nothing) | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -49,7 +51,7 @@ Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 ```text
 Make a new stopped workspace from a snapshot
 
-Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT> --name <NAME>
 
 Options:
       --output <OUTPUT>
@@ -61,7 +63,7 @@ Options:
           Snapshot id, name or unique prefix (from `rig snapshot ls`)
 
   -n, --name <NAME>
-          The new workspace's name (default: the snapshot's name and -clone)
+          The new workspace's name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -69,8 +71,14 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --yes
+          Skip the confirmation (none is asked: a clone replaces nothing)
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
@@ -93,7 +101,7 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT> --name <NAME>
 ```
 
 ### Arguments and flags
@@ -101,7 +109,9 @@ Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
-| `-n, --name` | The new workspace&#x27;s name (default: the snapshot&#x27;s name and -clone) | Value: NAME |
+| `-n, --name` | The new workspace&#x27;s name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Required; Value: NAME |
+| `--yes` | Skip the confirmation (none is asked: a clone replaces nothing) | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -113,7 +123,7 @@ Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
 ```text
 Make a new stopped workspace from a snapshot
 
-Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT>
+Usage: rigbox snapshot clone [OPTIONS] --snapshot <SNAPSHOT> --name <NAME>
 
 Options:
       --output <OUTPUT>
@@ -125,13 +135,19 @@ Options:
           Snapshot id, name or unique prefix (from `rig snapshot ls`)
 
   -n, --name <NAME>
-          The new workspace's name (default: the snapshot's name and -clone)
+          The new workspace's name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
       --no-pager
           Do not pipe help output through a pager
+
+      --yes
+          Skip the confirmation (none is asked: a clone replaces nothing)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

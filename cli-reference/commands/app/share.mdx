@@ -4,7 +4,7 @@ sidebarTitle: "share"
 description: "Set app visibility (public, private, or shared with emails)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -39,6 +39,7 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 | `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
 | `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
 | `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -91,6 +92,9 @@ Options:
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --no-pager
           Do not pipe help output through a pager
 
@@ -120,6 +124,7 @@ Usage: rigbox app share [OPTIONS] --app <APP>
 | `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
 | `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
 | `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -159,6 +164,9 @@ Options:
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -h, --help
           Print help

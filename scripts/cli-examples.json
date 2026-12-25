@@ -2212,6 +2212,29 @@
     ]
   },
   {
+    "key": "sandbox/resume:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "resume",
+      "--sandbox",
+      "SANDBOX",
+      "--",
+      "COMMAND"
+    ]
+  },
+  {
+    "key": "sandbox/resume:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "resume",
+      "--help"
+    ]
+  },
+  {
     "key": "sandbox/rm:0",
     "mode": "local",
     "argv": [
@@ -2574,7 +2597,9 @@
       "snapshot",
       "clone",
       "--snapshot",
-      "SNAPSHOT_ID"
+      "SNAPSHOT_ID",
+      "--name",
+      "NEW_NAME"
     ]
   },
   {
@@ -2672,6 +2697,29 @@
       "rig",
       "snapshot",
       "rm",
+      "--help"
+    ]
+  },
+  {
+    "key": "snapshot/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "snapshot",
+      "set",
+      "--snapshot",
+      "SNAPSHOT",
+      "--name",
+      "NEW_NAME"
+    ]
+  },
+  {
+    "key": "snapshot/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "snapshot",
+      "set",
       "--help"
     ]
   },
@@ -3095,6 +3143,24 @@
     "argv": [
       "rig",
       "update",
+      "--help"
+    ]
+  },
+  {
+    "key": "validate:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "validate",
+      "rig.yaml"
+    ]
+  },
+  {
+    "key": "validate:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "validate",
       "--help"
     ]
   },

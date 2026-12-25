@@ -1,0 +1,153 @@
+---
+title: "rig sandbox resume"
+sidebarTitle: "resume"
+description: "Boot a kept sandbox's disk again, on its node, and run a command in it"
+---
+
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
+
+Use this command from your local terminal. Boots a kept sandbox's disk again, on its node, and runs a command in it. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox resume --sandbox SANDBOX -- COMMAND
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox resume --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox sandbox resume [OPTIONS] --sandbox <SANDBOX> [-- <COMMAND>...]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | A kept sandbox: id, name or unique prefix | Required; Value: SANDBOX |
+| `--dry-run` | Print where it would boot and the limit check, and start nothing | Default: false |
+| `command` | What to run in it [optional: without one it runs nothing until rig sandbox exec or shell] | Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Boot a kept sandbox's disk again, on its node, and run a command in it
+
+Usage: rigbox sandbox resume [OPTIONS] --sandbox <SANDBOX> [-- <COMMAND>...]
+
+Arguments:
+  [COMMAND]...
+          What to run in it [optional: without one it runs nothing until rig sandbox exec or shell]
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          A kept sandbox: id, name or unique prefix
+
+      --dry-run
+          Print where it would boot and the limit check, and start nothing
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox sandbox resume [OPTIONS] --sandbox <SANDBOX> [-- <COMMAND>...]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | A kept sandbox: id, name or unique prefix | Required; Value: SANDBOX |
+| `--dry-run` | Print where it would boot and the limit check, and start nothing | Default: false |
+| `command` | What to run in it [optional: without one it runs nothing until rig sandbox exec or shell] | Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Boot a kept sandbox's disk again, on its node, and run a command in it
+
+Usage: rigbox sandbox resume [OPTIONS] --sandbox <SANDBOX> [-- <COMMAND>...]
+
+Arguments:
+  [COMMAND]...
+          What to run in it [optional: without one it runs nothing until rig sandbox exec or shell]
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          A kept sandbox: id, name or unique prefix
+
+      --dry-run
+          Print where it would boot and the limit check, and start nothing
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

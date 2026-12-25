@@ -4,9 +4,9 @@ sidebarTitle: "ls"
 description: "List your sandboxes: state, age, spend and result"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
 
-Use this command from your local terminal. Lists running sandboxes and those that ended in the last day, with state, age and result. See /guides/sandboxes.
+Use this command from your local terminal. Lists running sandboxes, kept ones and those that ended in the last day, with state, age and result. See /guides/sandboxes.
 
 ## Examples
 
@@ -65,7 +65,7 @@ Options:
           - running: Creating, running or ending
           - ended
           - failed
-          - kept:    G3 (D71): nothing is kept yet, so it lists none
+          - kept:    Ended, with its disk kept for `rig sandbox resume`
           - all
 
       --query <JMESPATH>
@@ -132,7 +132,7 @@ Options:
           - running: Creating, running or ending
           - ended
           - failed
-          - kept:    G3 (D71): nothing is kept yet, so it lists none
+          - kept:    Ended, with its disk kept for `rig sandbox resume`
           - all
 
       --query <JMESPATH>

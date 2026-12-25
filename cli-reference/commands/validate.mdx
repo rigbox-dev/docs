@@ -1,0 +1,165 @@
+---
+title: "rig validate"
+sidebarTitle: "validate"
+description: "Check a rig.yaml here, without deploying it"
+---
+
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
+
+Use this command from your local terminal or inside a workspace. Checks a rig.yaml without signing in or sending anything, and says each problem's line and column. See /reference/rig-yaml/validate.
+
+## Examples
+
+Run from your local terminal. This command reads the file and changes nothing.
+
+```bash
+rig validate rig.yaml
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig validate --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox validate [OPTIONS] [FILE]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `file` | File to check | Value: FILE; Default: rig.yaml |
+| `-e, --environment` | Also check what an environment asks, whose apps run each in a box of its own (rig deploy -e NAME) | Value: NAME |
+| `-w, --workspace` | Also check what a workspace asks, where the apps run side by side | Default: false; Conflicts: environment |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Check a rig.yaml here, without deploying it
+
+Every problem says its line, what is wrong and what to write. It needs no sign-in and sends nothing; `rig deploy` starts with the same check.
+
+Exits 0 when the file is fine, 1 when it has problems and 2 when it can't be read.
+
+Usage: rigbox validate [OPTIONS] [FILE]
+
+Arguments:
+  [FILE]
+          File to check
+          
+          [default: rig.yaml]
+
+Options:
+  -e, --environment <NAME>
+          Also check what an environment asks, whose apps run each in a box of its own (rig deploy -e NAME)
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+  -w, --workspace
+          Also check what a workspace asks, where the apps run side by side
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox validate [OPTIONS] [FILE]
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `file` | File to check | Value: FILE; Default: rig.yaml |
+| `-e, --environment` | Also check what an environment asks, whose apps run each in a box of its own (rig deploy -e NAME) | Value: NAME |
+| `-w, --workspace` | Also check what a workspace asks, where the apps run side by side | Default: false; Conflicts: environment |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Check a rig.yaml here, without deploying it
+
+Every problem says its line, what is wrong and what to write. It needs no sign-in and sends nothing; `rig deploy` starts with the same check.
+
+Exits 0 when the file is fine, 1 when it has problems and 2 when it can't be read.
+
+Usage: rigbox validate [OPTIONS] [FILE]
+
+Arguments:
+  [FILE]
+          File to check
+          
+          [default: rig.yaml]
+
+Options:
+  -e, --environment <NAME>
+          Also check what an environment asks, whose apps run each in a box of its own (rig deploy -e NAME)
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+  -w, --workspace
+          Also check what a workspace asks, where the apps run side by side
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

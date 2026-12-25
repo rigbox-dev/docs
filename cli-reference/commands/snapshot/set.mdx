@@ -1,0 +1,159 @@
+---
+title: "rig snapshot set"
+sidebarTitle: "set"
+description: "Rename a snapshot, or change its description"
+---
+
+Available **local and workspace**. Reference source: CLI `0.15.0` (`7efbd2328a09`).
+
+Use this command from your local terminal. Renames a snapshot or changes its description. See /guides/snapshots.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig snapshot set --snapshot SNAPSHOT --name NEW_NAME
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig snapshot set --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox snapshot set [OPTIONS] --snapshot <SNAPSHOT> <--name <NAME>|--description <TEXT>>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-n, --name` | A new name, unique among what it was taken of; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
+| `--description` | A line shown beside it; &#x27;&#x27; clears it | Value: TEXT |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Rename a snapshot, or change its description
+
+Usage: rigbox snapshot set [OPTIONS] --snapshot <SNAPSHOT> <--name <NAME>|--description <TEXT>>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --snapshot <SNAPSHOT>
+          Snapshot id, name or unique prefix (from `rig snapshot ls`)
+
+  -n, --name <NAME>
+          A new name, unique among what it was taken of; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --description <TEXT>
+          A line shown beside it; '' clears it
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox snapshot set [OPTIONS] --snapshot <SNAPSHOT> <--name <NAME>|--description <TEXT>>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
+| `-n, --name` | A new name, unique among what it was taken of; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
+| `--description` | A line shown beside it; &#x27;&#x27; clears it | Value: TEXT |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Rename a snapshot, or change its description
+
+Usage: rigbox snapshot set [OPTIONS] --snapshot <SNAPSHOT> <--name <NAME>|--description <TEXT>>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --snapshot <SNAPSHOT>
+          Snapshot id, name or unique prefix (from `rig snapshot ls`)
+
+  -n, --name <NAME>
+          A new name, unique among what it was taken of; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --description <TEXT>
+          A line shown beside it; '' clears it
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
