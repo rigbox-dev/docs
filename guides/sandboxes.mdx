@@ -200,7 +200,7 @@ rig sandbox run --keep 7d --name checkout-fix -- ./fix.sh
   ∴ its disk is kept until Dec 31 · rig sandbox resume -s sbx-1
 ```
 
-Start it again with `rig sandbox resume`. It boots that disk again, on the node it was on. Add a command after `--` to run it, and `rig` shows what it prints and exits with its status, as `run` does:
+Start it again with `rig sandbox resume`. It boots that disk again. Add a command after `--` to run it, and `rig` shows what it prints and exits with its status, as `run` does:
 
 ```bash
 rig sandbox resume -s checkout-fix -- ./fix.sh --again
@@ -224,7 +224,7 @@ Files your command wrote are kept as they are: if it wrote a password to disk, t
 rig sandbox resume -s checkout-fix --dry-run
 ```
 
-A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if its node is lost. It stays on its node only and Rigbox has no second copy, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#codes). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
+A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if the server that holds it is lost. Rigbox has no second copy of it, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#codes). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
 
 ## What it can reach
 

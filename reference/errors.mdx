@@ -88,7 +88,7 @@ The CLI retries on its own where waiting helps: a read refused with 429 after th
 | `NAME_TAKEN` | 409 | The name is another resource's in the organization. | Pick another name. |
 | `WORKSPACE_BUSY` | 409 | A snapshot is copying the workspace's disk. The detail names the operation. | Wait for it with `rig operation show`, then retry. |
 | `IDEMPOTENCY_IN_FLIGHT` | 409 | A call with this `Idempotency-Key` is still running. | Wait for the first call to finish, then retry once. |
-| `SANDBOX_DISK_GONE` | 410 | The sandbox's disk is no longer there: its keep time passed, it was removed, its node was lost, or it was never kept. `details.branch` is the branch it pushed to. | Start a new sandbox on that branch. See [keep a sandbox's disk](/guides/sandboxes#keep-a-sandboxs-disk-and-resume-it). |
+| `SANDBOX_DISK_GONE` | 410 | The sandbox's disk is no longer there: its keep time passed, it was removed, the server that held it was lost, or it was never kept. `details.branch` is the branch it pushed to. | Start a new sandbox on that branch. See [keep a sandbox's disk](/guides/sandboxes#keep-a-sandboxs-disk-and-resume-it). |
 | `LAST_OWNER` | 409 | It would leave a team with members but no Owner. The detail names whom to make Owner. | Make another member an Owner first. |
 | `INVITATION_EXPIRED` | 409 | The invitation's 7 days have passed. | Ask an Owner or Admin to invite you again. |
 | `PRECONDITION_FAILED` | 412 | `If-Match` names a version the resource is no longer at. Nothing was written. | Read it again, then send the change with its new `ETag`. |
