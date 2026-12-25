@@ -41,6 +41,43 @@ rig snapshot ls
 
 Use the command's actual output envelope and size fields rather than assuming a bare JSON array or fixed unit. See [snapshot commands](/cli-reference/commands/snapshot).
 
+## Clone a snapshot into a new workspace
+
+```bash
+rig snapshot clone -s node-22-upgrade -n ana-dev-2
+rig workspace start -w ana-dev-2
+```
+
+`rig snapshot clone` makes a new, stopped workspace from a snapshot's disk. `--name` (`-n`) is required: Rigbox doesn't make a name up. The clone has the size of the workspace the snapshot is of and counts in your organization's RAM and disk like any workspace, so a clone that doesn't fit is refused before anything is copied.
+
+```text
+  ✓ ana-dev-2 (ws-t6c2m8pb) made, as ana-dev was 3 days ago · stopped
+    without the credentials of firecrawl, n8n: install them there again
+    next: rig workspace start -w ana-dev-2
+```
+
+`rig` says which workspace the clone is of (`ana-dev` above) and how old the snapshot is, and which apps to install again. With `--output json` the answer is the operation's own: `workspace`, `name`, `cloned_from` and `credentials_removed`.
+
+`--dry-run` says what the clone would make, or why it can't, and changes nothing.
+
+What the clone has and hasn't:
+
+- It has every file the snapshot holds, including tools you signed in to in the old workspace. Sign out there first if the copy shouldn't have them.
+- It has its own id, name, host name, address, machine id and SSH host keys.
+- Catalog apps that made themselves a password or token when you installed them don't work there until you install them again. The answer lists them.
+- It doesn't have what Rigbox keeps beside the disk: apps, hostnames, variables, secrets and volumes. Set those again on the new workspace.
+
+A clone that fails leaves no workspace behind: clone the snapshot again.
+
+## Rename a snapshot or change its description
+
+```bash
+rig snapshot set -s node-22-upgrade --name before-node-22
+rig snapshot set -s before-node-22 --description 'Node 22, before the migration'
+```
+
+Its id and what it holds don't change. `--description ''` clears the description. `--dry-run` asks Rigbox and changes nothing.
+
 ## Restore a Snapshot
 
 Follow [restore a workspace snapshot](/workspaces/snapshot-restore). Restoring overwrites the root disk but does not rewind volume-backed databases.
@@ -65,7 +102,7 @@ Capture a stopped workspace before changing its system environment. Test that th
 
 ### Experiment Branching
 
-Use a checkpoint to undo root-filesystem changes in the same workspace. This endpoint is not a cross-workspace cloning workflow.
+Use a checkpoint to undo root-filesystem changes in the same workspace, or [clone it](#clone-a-snapshot-into-a-new-workspace) to try the change in a new one.
 
 ### Disaster Recovery
 
@@ -83,7 +120,7 @@ The create/list/start commands above checkpoint the root disk. For the restorati
 
 - Stop the workspace before snapshot or restore.
 - Only the root filesystem is included, not attached volumes or memory.
-- Restore is scoped to the original workspace.
+- Restore is scoped to the original workspace. To use a snapshot elsewhere, clone it.
 - A new snapshot replaces the prior checkpoint.
 
 ## Next Steps
