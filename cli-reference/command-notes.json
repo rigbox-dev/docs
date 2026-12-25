@@ -1939,7 +1939,7 @@
     ]
   },
   "sandbox/ls": {
-    "description": "Use this command from your local terminal. Lists running sandboxes and those that ended in the last day, with state, age and result. See /guides/sandboxes.",
+    "description": "Use this command from your local terminal. Lists running sandboxes, kept ones and those that ended in the last day, with state, age and result. See /guides/sandboxes.",
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
@@ -2051,7 +2051,7 @@
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig snapshot clone --snapshot SNAPSHOT_ID"
+        "command": "rig snapshot clone --snapshot SNAPSHOT_ID --name NEW_NAME"
       },
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
@@ -2337,6 +2337,45 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig egress allow --help"
+      }
+    ]
+  },
+  "validate": {
+    "description": "Use this command from your local terminal or inside a workspace. Checks a rig.yaml without signing in or sending anything, and says each problem's line and column. See /reference/rig-yaml/validate.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. This command reads the file and changes nothing.",
+        "command": "rig validate rig.yaml"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig validate --help"
+      }
+    ]
+  },
+  "sandbox/resume": {
+    "description": "Use this command from your local terminal. Boots a kept sandbox's disk again, on its node, and runs a command in it. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox resume --sandbox SANDBOX -- COMMAND"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox resume --help"
+      }
+    ]
+  },
+  "snapshot/set": {
+    "description": "Use this command from your local terminal. Renames a snapshot or changes its description. See /guides/snapshots.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig snapshot set --snapshot SNAPSHOT --name NEW_NAME"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig snapshot set --help"
       }
     ]
   }
