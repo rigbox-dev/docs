@@ -1918,7 +1918,7 @@
     ]
   },
   "sandbox/run": {
-    "description": "Use this command from your local terminal. Starts a sandbox, follows it until its command exits, and exits with the command's status. It prints the exit status, not the command's output. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.",
+    "description": "Use this command from your local terminal. Starts a sandbox, shows what its command prints until it exits, and exits with the command's status. The command's stdout and stderr come as one stream on stdout, everything rig says goes to stderr. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.",
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
@@ -2000,6 +2000,23 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig sandbox cp --help"
+      }
+    ]
+  },
+  "sandbox/logs": {
+    "description": "Reads a sandbox's output: what it has printed while it runs, with `-f` what it prints from now on, and once it has ended the last 256 KiB, kept for 14 days. Only who started the sandbox can read it. See /guides/sandboxes.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig sandbox logs -s SANDBOX_NAME"
+      },
+      {
+        "description": "Follow a running sandbox.",
+        "command": "rig sandbox logs -s SANDBOX_NAME -f"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig sandbox logs --help"
       }
     ]
   },
