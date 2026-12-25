@@ -18,13 +18,15 @@ rig sandbox run --name tests -- sh -c 'git clone --depth 1 https://github.com/ac
 Everything after `--` is the command. It runs as given, without a shell, so wrap pipes, `&&` and `cd` in `sh -c '…'`. `rig` shows what the command prints until it exits:
 
 ```text
-  ∴ starting tests · cold boot, about 2 s
-  ✓ sbx-0q1oiwry · tests · default policy · ready in 4.2 s
+  ∴ starting tests · restore from a snapshot, about 1 s
+  ✓ sbx-0q1oiwry · tests · default policy · ready in 2.2 s
     1 vCPU · 1 GiB · 2 GiB disk · ends in 3 h 59 min
 Cloning into 'app'...
 2 passed, 1 failed
   ✗ exited 3 · 15 s
 ```
+
+The first line says how the sandbox starts and about how long that takes. A small sandbox on Pro and up (1 vCPU, 1 GiB) is restored from a snapshot of a freshly booted sandbox, which holds nothing of yours or anyone else's: each one gets its own random numbers, machine ID and clock before your command runs. Starter's 512 MiB sandboxes and `medium` ones boot cold, and so does any other when there is no snapshot to use. The line then says `cold boot`: the same sandbox, a few seconds later.
 
 `rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. The command's stdout and stderr come as one stream, on `rig`'s stdout; everything `rig` says goes to stderr. Ctrl-C stops `rig`, not the sandbox: it goes on, and `rig` says how to follow it and how to end it.
 
