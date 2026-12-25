@@ -6,7 +6,7 @@ description: "Run one command in a fresh, short-lived micro-VM, then it goes."
 A **sandbox** runs one command in a fresh micro-VM of its own and is removed when the command ends. Use it for work you don't want near your workspaces: a test run, an untrusted script, an agent's task.
 
 <Note>
-Sandboxes are on for some accounts only. Anyone else gets `403 FEATURE_OFF`: "Sandboxes are off for your account. Write to support@rigbox.dev to turn them on." Sandboxes don't run in a [team](/concepts/teams) yet.
+Sandboxes are on for some accounts only. Anyone else gets `403 FEATURE_OFF`: "Sandboxes are off for your account. Write to support@rigbox.dev to turn them on." To run one in a team, name it: `rig --org acme sandbox run`. See [sandboxes in a team](/concepts/teams#sandboxes-in-a-team).
 </Note>
 
 ## Run a command

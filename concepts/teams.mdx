@@ -13,7 +13,36 @@ You can't make a team yourself yet: **New organization** says "Teams aren't open
 
 The console works in one organization at a time. Open the account menu at the foot of the sidebar to see every organization you're in, each with **Team** or **Just you** and your role, and pick one. The pages that follow show that organization's workspaces, apps and settings.
 
-CLI 0.13.8 works in your organization of one. Only `rig org` commands take `--org <NAME>` (or `RIG_ORG`), and they need it when you're in more than one organization. Use the console or the API for work in a team.
+### In the CLI
+
+Every command takes `--org <NAME>`, by name or id:
+
+```bash
+rig --org acme sandbox run -- make test
+export RIG_ORG=acme      # for a shell or a CI job
+```
+
+A command acts in the first of these it finds:
+
+1. `--org`.
+2. `RIG_ORG`.
+3. The organization of the project's workspace in `.rig.lock`, or of a resource you name by its whole id.
+4. Your organization of one. Joining a team never changes what a script does.
+
+It never falls back to another organization than the one you name:
+
+- One you're not in, or have left, is refused: `You're not in an organization called acme-team. Yours: acme, ana`.
+- A resource in another one is refused with `INVALID_ARGUMENT`, which says where it is.
+- Tunnels, API keys, setup scripts, service specs, AI defaults and usage, and the recipes you publish are only in your organization of one. Naming a team there is refused.
+- `rig login`, `rig ssh add`, `rig config` and other commands about you or your machine don't take `--org`. `RIG_ORG` doesn't change them. Neither do `rig operation show`, `rig operation cancel` and `rig audit-event show`: an id finds its operation or event in whichever of your organizations it is in.
+- A deploy token works in its own workspace only. `--org` or `RIG_ORG` may name the organization that workspace is in; with any other, the API refuses the call and nothing is done.
+- `rig org` commands manage an organization itself, so with several to choose from they ask which: `ORG_REQUIRED`.
+
+`rig whoami` lists your organizations and says which one commands act in now.
+
+`rig limits` shows your own limits in a team too, and says so: what you make there counts against your own plan.
+
+### In the API
 
 The API acts in your organization of one unless the request names another with the `Rig-Organization` header, which takes the organization's id or name:
 
@@ -23,7 +52,7 @@ curl https://api.rigbox.dev/api/v1/workspaces \
   -H "Rig-Organization: acme"
 ```
 
-`GET /v1/organizations` lists the organizations you're in, with your role in each.
+`GET /v1/organizations` lists the organizations you're in, with your role in each. An organization you're not in answers `404 NOT_FOUND`, and a workspace, app, snapshot, build or sandbox that is in another organization than the one named answers `400 INVALID_ARGUMENT`.
 
 ## Roles
 
@@ -31,12 +60,13 @@ curl https://api.rigbox.dev/api/v1/workspaces \
 | --- | --- | --- | --- |
 | Make, start, stop and delete their own workspaces and apps | Yes | Yes | Yes |
 | Act on another member's workspaces and apps | Yes | Yes | No |
+| See and end another member's sandboxes | Yes | Yes | No |
 | Invite people, revoke invitations, change roles, remove members | Yes | Yes, except Owners | No |
 | Make someone an Owner, or invite one | Yes | No | No |
 | Delete the team, or restore it | Yes | No | No |
 | Rename the team, turn [optional features](/concepts/optional-features) on or off, read Billing | Yes | Yes | No |
 
-A shell, a command run in a workspace and an SSH login belong to the member who made the workspace. Nobody else gets them, not even an Owner.
+A shell, a command, a file copy and an SSH login belong to the member who made the workspace or the sandbox. Nobody else gets them, not even an Owner.
 
 A call your role doesn't allow is refused with `403 ROLE_REQUIRED`, and the error names the Owners and Admins who can do it.
 
@@ -88,7 +118,8 @@ curl -X POST https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa/restore \
 | --- | --- |
 | A workspace a member makes in the team | The plan and limits of the member who made it |
 | Its AI calls | The credits of the member who made it |
-| A sandbox | Sandboxes don't run in a team yet |
+| A sandbox a member runs in the team, and its AI calls | The plan, limits and credits of the member who runs it |
+| The hosts a team's sandboxes may reach | The team's allowed hosts |
 
 A workspace you make in a team belongs to the team, and its Owners and Admins see it. It still runs on your own plan: with no plan of your own, the create is refused with `402` and a link to Billing. A Member sees only their own workspaces in the team.
 
@@ -96,7 +127,11 @@ When the member who made a workspace leaves, it can no longer start and its AI c
 
 A team has no credits, usage or AI settings of its own yet: the API answers `404` for them.
 
-A sandbox run in a team is refused with `409 CONFLICT`. Run it in your organization of one. See [sandboxes](/guides/sandboxes).
+## Sandboxes in a team
+
+`rig --org acme sandbox run` starts a sandbox that belongs to acme and is bound by acme's allowed hosts, wherever you start it from. `rig --org acme egress show` lists them. The hosts you allowed in your own organization don't apply to it.
+
+Owners and Admins see every member's sandboxes in `rig --org acme sandbox ls` and can end one with `rig --org acme sandbox rm`. A Member sees only their own. When someone leaves the team, their running sandboxes there lose their AI calls and an Owner or Admin can end them.
 
 ## A team given by Rigbox
 
