@@ -2085,6 +2085,21 @@
       "rig",
       "sandbox",
       "run",
+      "--repo",
+      "OWNER/REPO",
+      "--name",
+      "export-fix",
+      "--",
+      "./fix-and-push.sh"
+    ]
+  },
+  {
+    "key": "sandbox/run:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
       "--dry-run",
       "--env",
       "TOKEN=VALUE",
@@ -2093,7 +2108,7 @@
     ]
   },
   {
-    "key": "sandbox/run:2",
+    "key": "sandbox/run:3",
     "mode": "local",
     "argv": [
       "rig",

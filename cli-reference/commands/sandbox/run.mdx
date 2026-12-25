@@ -16,6 +16,12 @@ Run from your local terminal. Replace uppercase placeholders with your own value
 rig sandbox run --name tests -- sh -c './test.sh'
 ```
 
+Work on a GitHub repository, on a new branch, with git and gh signed in to it alone.
+
+```bash
+rig sandbox run --repo OWNER/REPO --name export-fix -- ./fix-and-push.sh
+```
+
 Check what would start, without starting it.
 
 ```bash
