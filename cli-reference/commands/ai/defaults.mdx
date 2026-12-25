@@ -4,7 +4,7 @@ sidebarTitle: "defaults"
 description: "Show your organization's AI defaults, or update them with any flag"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 With no flags, shows your account's default AI mode, provider, and model. Passing `--mode`, `--provider`, or `--model` changes only those fields. Inside a workspace the defaults can be read but not changed.
 
@@ -48,6 +48,7 @@ Usage: rigbox ai defaults [OPTIONS]
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -92,6 +93,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`

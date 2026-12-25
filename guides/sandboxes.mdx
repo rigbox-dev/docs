@@ -194,7 +194,7 @@ A sandbox runs under the **default policy**. It reaches:
 
 Everything else is refused, including the rest of the internet and Rigbox's own API. A name outside the policy doesn't resolve; a connection to an address outside it is refused. It never reaches the cloud metadata address, private networks, the host's services, other workspaces or sandboxes, or SMTP on port 25, and it can't use a DNS resolver other than its own.
 
-You can't change the policy yet.
+To let it reach another host, add the host to your organization's policy with `rig egress allow`. See [network access](/guides/network-access).
 
 ## How it ends
 

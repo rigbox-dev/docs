@@ -1,10 +1,10 @@
 ---
 title: "rig release ls"
 sidebarTitle: "ls"
-description: "List releases for a workspace"
+description: "List a project's releases, newest first: status, who started each, where it runs"
 ---
 
-Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -27,29 +27,35 @@ Aliases: [list](/cli-reference/commands/release/ls).
 ## Local syntax
 
 ```text
-Usage: rigbox release ls [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox release ls [OPTIONS]
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | List the image releases pinned to this workspace instead | Value: WORKSPACE; Conflicts: project, environment, status, max_items, starting_token |
+| `--project` | Project [default: the rig.yaml here, else every project] | Value: PROJECT |
+| `-e, --environment` | Only releases this environment has run | Value: ENVIRONMENT |
+| `--status` | building, failed or ready [default: all] | Value: STATUS; Choices: building, failed, ready |
+| `--max-items` | Stop after N releases and print the token to resume from | Value: MAX_ITEMS |
+| `--starting-token` | Resume from a token an earlier --max-items printed | Value: STARTING_TOKEN |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
 <Accordion title="Complete command help">
 
 ```text
-List releases for a workspace
+List a project's releases, newest first: status, who started each, where it runs
 
-Usage: rigbox release ls [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox release ls [OPTIONS]
 
 Options:
       --output <OUTPUT>
@@ -58,7 +64,10 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -w, --workspace <WORKSPACE>
-          Workspace name or id
+          List the image releases pinned to this workspace instead
+
+      --project <PROJECT>
+          Project [default: the rig.yaml here, else every project]
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -66,14 +75,31 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+  -e, --environment <ENVIRONMENT>
+          Only releases this environment has run
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+      --status <STATUS>
+          building, failed or ready [default: all]
+          
+          [possible values: building, failed, ready]
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --max-items <MAX_ITEMS>
+          Stop after N releases and print the token to resume from
+
       --no-pager
           Do not pipe help output through a pager
+
+      --starting-token <STARTING_TOKEN>
+          Resume from a token an earlier --max-items printed
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`

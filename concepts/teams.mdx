@@ -129,7 +129,7 @@ A team has no credits, usage or AI settings of its own yet: the API answers `404
 
 ## Sandboxes in a team
 
-`rig --org acme sandbox run` starts a sandbox that belongs to acme and is bound by acme's allowed hosts, wherever you start it from. `rig --org acme egress show` lists them. The hosts you allowed in your own organization don't apply to it.
+`rig --org acme sandbox run` starts a sandbox that belongs to acme and is bound by acme's allowed hosts, wherever you start it from. `rig --org acme egress show --policy default` lists them. The hosts you allowed in your own organization don't apply to it.
 
 Owners and Admins see every member's sandboxes in `rig --org acme sandbox ls` and can end one with `rig --org acme sandbox rm`. A Member sees only their own. When someone leaves the team, their running sandboxes there lose their AI calls and an Owner or Admin can end them.
 

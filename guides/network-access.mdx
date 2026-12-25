@@ -1,0 +1,47 @@
+---
+title: "Network access"
+description: "The hosts your sandboxes and builds can reach, and how to allow another."
+---
+
+A sandbox or a build reaches GitHub, the common package registries and the AI gateway. To let it reach another host, add the host to your organization's policy:
+
+```bash
+rig egress allow --policy default --host sentry.io
+```
+
+Running sandboxes and builds reach it within seconds. `rig egress show --policy default` lists every allowed host with who added it, and what was refused in the last 24 hours.
+
+These rules cover sandboxes and builds, not workspaces or the apps in them.
+
+## What you can allow
+
+| Entry | Allows |
+| --- | --- |
+| `sentry.io` | That name only |
+| `*.sentry.io` | Every name under it, not `sentry.io` itself |
+| `203.0.113.9` | That address only |
+| `db.example.com:5432` | One port of a host |
+
+A policy holds at most 100 entries. Owners and Admins can change it; every member can read it. Each organization has its own: in a [team](/concepts/teams), `rig --org acme egress allow` changes acme's.
+
+To take a host away, use **Egress** in the console or `PATCH /api/v1/egress-policies/default` with the hosts to keep. Open connections to it are cut.
+
+## What is always blocked
+
+Private and local addresses, `localhost`, `*.internal`, and ports 25, 53 and 853. No policy opens them.
+
+## When something can't connect
+
+`rig egress show` names each refused destination and why:
+
+- **Not in the policy**: allow the host.
+- **Always blocked**: no policy opens it.
+- **Answered with a private address**: an allowed name points to a private address, which stays blocked.
+- **Asked another resolver**: use the sandbox's own DNS, not one set in your code.
+- **Dialled after its answer expired**: look the name up again before you connect.
+
+For one sandbox, use `rig egress show --sandbox tests`. A build whose source is on a host you haven't allowed stops before it fetches, and its error has the command to run.
+
+## What this doesn't stop
+
+The policy guards against accidents, not against code that wants to send your data out. GitHub and the package registries take uploads, and an allowed host can carry anything.

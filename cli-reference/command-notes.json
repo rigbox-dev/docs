@@ -1257,7 +1257,7 @@
     ]
   },
   "deploy": {
-    "description": "Deploys the project from the directory containing `rig.yaml`. On your laptop it targets `--workspace`, else the workspace bound in `.rig.lock`, else a new one. Inside a workspace it deploys into that workspace only: naming another workspace, `--bluegreen`, `--promote`, `--reimage`, and image deploys refuse before any work starts.",
+    "description": "Deploys the project from the directory containing `rig.yaml`. On your laptop it targets `--workspace`, else the workspace bound in `.rig.lock`, else a new one. Inside a workspace it deploys into that workspace only: naming another workspace, `--bluegreen`, `--promote`, `--reimage`, and image deploys refuse before any work starts. `-e` is on for some accounts only; anyone else gets `403 FEATURE_OFF`.",
     "examples": [
       {
         "description": "Deploy the project from the local directory containing rig.yaml. Review the deployment strategy before running.",
@@ -2290,6 +2290,53 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig tunnel share --help"
+      }
+    ]
+  },
+  "egress": {
+    "description": "Use this command from your local terminal. Sandboxes and builds reach only the hosts your organization allows. Every other connection is blocked and listed. See /guides/network-access.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig egress show --policy default"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig egress --help"
+      }
+    ]
+  },
+  "egress/show": {
+    "description": "Use this command from your local terminal. Shows the allowed hosts of the organization's default policy, or of one sandbox, and the connections that were blocked, up to 24 hours back. Read-only. See /guides/network-access.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig egress show --policy default"
+      },
+      {
+        "description": "Show one sandbox's hosts and what it was blocked from in the last hour.",
+        "command": "rig egress show --sandbox SANDBOX_NAME --since 1h"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig egress show --help"
+      }
+    ]
+  },
+  "egress/allow": {
+    "description": "Use this command from your local terminal. Adds a host to the organization's default policy, at once in every running sandbox too. `*.example.com` allows the subdomains, `example.com:5432` one port. In a team, only an Owner or Admin can add one. See /guides/network-access.",
+    "examples": [
+      {
+        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
+        "command": "rig egress allow --policy default --host api.example.com"
+      },
+      {
+        "description": "See the request and what would change, and change nothing.",
+        "command": "rig egress allow --policy default --host api.example.com --dry-run"
+      },
+      {
+        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
+        "command": "rig egress allow --help"
       }
     ]
   }

@@ -4,7 +4,7 @@ sidebarTitle: "spawn"
 description: "Create and start a workspace in one step"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Once the workspace is running, it also sets up SSH access from this machine and prints the short `ssh` alias next to the full command. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
 
@@ -39,8 +39,8 @@ Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
 | `-d, --disk` | Disk size in MB (raised to template+catalog floor if lower) | Value: DISK |
 | `-c, --catalog` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref &lt;id&gt;` | Value: CATALOG |
 | `--env` | Workspace-level environment variable in `KEY=VALUE` form (repeatable) | Value: ENV |
-| `--setup-script-id` | Setup-script id to attach at first boot (repeatable; from `rig setup-script ls`) | Value: SETUP_SCRIPT_IDS |
-| `--service-spec-id` | Service-spec id to attach at first boot (repeatable; from `rig service-spec ls`) | Value: SERVICE_SPEC_IDS |
+| `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
+| `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
 | `--app-param` | Catalog-app parameter in `catalog_id:key=value` form (repeatable) | Value: APP_PARAMS |
 | `--wait-for-apps` | Wait until every catalog app is active (default: on when --catalog is set) | Default: false |
 | `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset) | Default: false |
@@ -50,6 +50,7 @@ Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -102,14 +103,17 @@ Options:
       --env <ENV>
           Workspace-level environment variable in `KEY=VALUE` form (repeatable)
 
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+      --setup-script-id <SETUP_SCRIPT_IDS>
+          Setup script to attach at first boot, by id, name or unique prefix (repeatable)
+
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
-      --setup-script-id <SETUP_SCRIPT_IDS>
-          Setup-script id to attach at first boot (repeatable; from `rig setup-script ls`)
-
       --service-spec-id <SERVICE_SPEC_IDS>
-          Service-spec id to attach at first boot (repeatable; from `rig service-spec ls`)
+          Service spec to attach at first boot, by id, name or unique prefix (repeatable)
 
       --app-param <APP_PARAMS>
           Catalog-app parameter in `catalog_id:key=value` form (repeatable)
@@ -143,8 +147,8 @@ Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
 | `-d, --disk` | Disk size in MB (raised to template+catalog floor if lower) | Value: DISK |
 | `-c, --catalog` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref &lt;id&gt;` | Value: CATALOG |
 | `--env` | Workspace-level environment variable in `KEY=VALUE` form (repeatable) | Value: ENV |
-| `--setup-script-id` | Setup-script id to attach at first boot (repeatable; from `rig setup-script ls`) | Value: SETUP_SCRIPT_IDS |
-| `--service-spec-id` | Service-spec id to attach at first boot (repeatable; from `rig service-spec ls`) | Value: SERVICE_SPEC_IDS |
+| `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
+| `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
 | `--app-param` | Catalog-app parameter in `catalog_id:key=value` form (repeatable) | Value: APP_PARAMS |
 | `--wait-for-apps` | Wait until every catalog app is active (default: on when --catalog is set) | Default: false |
 | `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset) | Default: false |
@@ -198,10 +202,10 @@ Options:
           Workspace-level environment variable in `KEY=VALUE` form (repeatable)
 
       --setup-script-id <SETUP_SCRIPT_IDS>
-          Setup-script id to attach at first boot (repeatable; from `rig setup-script ls`)
+          Setup script to attach at first boot, by id, name or unique prefix (repeatable)
 
       --service-spec-id <SERVICE_SPEC_IDS>
-          Service-spec id to attach at first boot (repeatable; from `rig service-spec ls`)
+          Service spec to attach at first boot, by id, name or unique prefix (repeatable)
 
       --app-param <APP_PARAMS>
           Catalog-app parameter in `catalog_id:key=value` form (repeatable)

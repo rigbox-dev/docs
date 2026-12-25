@@ -4,7 +4,7 @@ sidebarTitle: "delete"
 description: "Delete a retained app release record and queue artifact cleanup"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Deletes a retained app release record and queues its artifact cleanup.
 
@@ -35,13 +35,14 @@ Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RE
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
-| `--release` | Non-current app release ID | Required; Value: RELEASE |
+| `--release` | Non-current app release id or unique prefix | Required; Value: RELEASE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -65,7 +66,7 @@ Options:
           Filter output with a JMESPath expression
 
       --release <RELEASE>
-          Non-current app release ID
+          Non-current app release id or unique prefix
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
@@ -78,6 +79,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
@@ -99,7 +103,7 @@ Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RE
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
-| `--release` | Non-current app release ID | Required; Value: RELEASE |
+| `--release` | Non-current app release id or unique prefix | Required; Value: RELEASE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -126,7 +130,7 @@ Options:
           Filter output with a JMESPath expression
 
       --release <RELEASE>
-          Non-current app release ID
+          Non-current app release id or unique prefix
 
       --no-pager
           Do not pipe help output through a pager

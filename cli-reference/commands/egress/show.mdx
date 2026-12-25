@@ -1,0 +1,103 @@
+---
+title: "rig egress show"
+sidebarTitle: "show"
+description: "Show what a sandbox or the default policy may reach, and what was blocked"
+---
+
+Available **local**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+
+Use this command from your local terminal. Shows the allowed hosts of the organization's default policy, or of one sandbox, and the connections that were blocked, up to 24 hours back. Read-only. See /guides/network-access.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig egress show --policy default
+```
+
+Show one sandbox's hosts and what it was blocked from in the last hour.
+
+```bash
+rig egress show --sandbox SANDBOX_NAME --since 1h
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig egress show --help
+```
+
+Aliases: [get](/cli-reference/commands/egress/show).
+
+## Local syntax
+
+```text
+Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | One sandbox, by id, name or unique prefix: its allowed hosts and its blocked connections | Value: SANDBOX; Conflicts: policy |
+| `--policy` | The organization&#x27;s policy, which every sandbox and build uses: default | Value: POLICY |
+| `--since` | How far back to show what was blocked, up to the 24 h that are kept [default: 24h] | Value: DURATION |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Show what a sandbox or the default policy may reach, and what was blocked
+
+Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          One sandbox, by id, name or unique prefix: its allowed hosts and its blocked connections
+
+      --policy <POLICY>
+          The organization's policy, which every sandbox and build uses: default
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --since <DURATION>
+          How far back to show what was blocked, up to the 24 h that are kept [default: 24h]
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

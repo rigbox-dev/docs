@@ -1,0 +1,153 @@
+---
+title: "rig sandbox logs"
+sidebarTitle: "logs"
+description: "Read a sandbox's output: what it has printed, or the end of it that was kept"
+---
+
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+
+Reads a sandbox's output: what it has printed while it runs, with `-f` what it prints from now on, and once it has ended the last 256 KiB, kept for 14 days. Only who started the sandbox can read it. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox logs -s SANDBOX_NAME
+```
+
+Follow a running sandbox.
+
+```bash
+rig sandbox logs -s SANDBOX_NAME -f
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox logs --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox sandbox logs [OPTIONS] --sandbox <SANDBOX>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | Sandbox id, name or unique prefix | Required; Value: SANDBOX |
+| `-f, --follow` | Follow in real time | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Read a sandbox's output: what it has printed, or the end of it that was kept
+
+While it runs, this prints what its command has printed so far, up to its last 8 MiB; with -f, what it prints from now on. Once it has ended, the last 256 KiB, kept for 14 days among your newest 50, with the values you gave the run shown as [KEY]. Only who started it can read it.
+
+Usage: rigbox sandbox logs [OPTIONS] --sandbox <SANDBOX>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          Sandbox id, name or unique prefix
+
+  -f, --follow
+          Follow in real time
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox sandbox logs [OPTIONS] --sandbox <SANDBOX>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | Sandbox id, name or unique prefix | Required; Value: SANDBOX |
+| `-f, --follow` | Follow in real time | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Read a sandbox's output: what it has printed, or the end of it that was kept
+
+While it runs, this prints what its command has printed so far, up to its last 8 MiB; with -f, what it prints from now on. Once it has ended, the last 256 KiB, kept for 14 days among your newest 50, with the values you gave the run shown as [KEY]. Only who started it can read it.
+
+Usage: rigbox sandbox logs [OPTIONS] --sandbox <SANDBOX>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          Sandbox id, name or unique prefix
+
+  -f, --follow
+          Follow in real time
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

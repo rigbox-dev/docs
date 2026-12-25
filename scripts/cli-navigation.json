@@ -130,6 +130,14 @@
     ]
   },
   "cli-reference/commands/deploy",
+  {
+    "group": "egress",
+    "root": "cli-reference/commands/egress",
+    "pages": [
+      "cli-reference/commands/egress/allow",
+      "cli-reference/commands/egress/show"
+    ]
+  },
   "cli-reference/commands/init",
   "cli-reference/commands/limits",
   "cli-reference/commands/login",
@@ -186,9 +194,14 @@
     "group": "sandbox",
     "root": "cli-reference/commands/sandbox",
     "pages": [
+      "cli-reference/commands/sandbox/cp",
+      "cli-reference/commands/sandbox/exec",
+      "cli-reference/commands/sandbox/logs",
       "cli-reference/commands/sandbox/ls",
       "cli-reference/commands/sandbox/rm",
-      "cli-reference/commands/sandbox/run"
+      "cli-reference/commands/sandbox/run",
+      "cli-reference/commands/sandbox/shell",
+      "cli-reference/commands/sandbox/wait"
     ]
   },
   {

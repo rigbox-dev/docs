@@ -1,10 +1,10 @@
 ---
 title: "rig sandbox run"
 sidebarTitle: "run"
-description: "Run a command in a fresh sandbox, then follow it until it exits"
+description: "Run a command in a fresh sandbox, showing what it prints until it exits"
 ---
 
-Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Starts a sandbox, shows what its command prints until it exits, and exits with the command's status. The command's stdout and stderr come as one stream on stdout, everything rig says goes to stderr. `--dry-run` prints what would start and sends nothing. See /guides/sandboxes.
 
@@ -44,9 +44,13 @@ Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
 
 | Argument | Description | Details |
 | --- | --- | --- |
+| `--repo` | Work on this GitHub repository: cloned to /work on a new branch, worker/&lt;name&gt;, with git and gh signed in to it alone | Value: OWNER/REPO |
+| `--branch` | Branch to start from [default: the repository&#x27;s default branch] | Value: BRANCH |
+| `--auth` | Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it | Value: TOOL; Choices: claude, codex, pi |
 | `--env` | A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key | Value: KEY=VALUE |
 | `--env-file` | Values for the run from a .env file, the same way | Value: FILE |
 | `-n, --name` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
+| `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days | Default: false |
 | `--detach` | Print its id and return instead of following it | Default: false |
 | `--dry-run` | Print its shape and what would be sent, and start nothing | Default: false |
 | `command` | What to run, such as make test | Required; Value: COMMAND |
@@ -56,13 +60,16 @@ Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Run a command in a fresh sandbox, then follow it until it exits
+Run a command in a fresh sandbox, showing what it prints until it exits
+
+The command's stdout and stderr come as one stream, on stdout; all that rig says goes to stderr. The last 256 KiB of the output stays after the sandbox has gone, for 14 days, for you alone: rig sandbox logs reads it. The values you give with --env and --env-file, and your sign-in with --auth, are taken out of what is kept, those of 8 characters or more. A secret the command gets any other way is kept if it prints it.
 
 Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
 
@@ -71,28 +78,143 @@ Arguments:
           What to run, such as make test
 
 Options:
-      --env <KEY=VALUE>
-          A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key
-
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
 
-      --env-file <FILE>
-          Values for the run from a .env file, the same way
+      --repo <OWNER/REPO>
+          Work on this GitHub repository: cloned to /work on a new branch, worker/<name>, with git and gh signed in to it alone
+
+      --branch <BRANCH>
+          Branch to start from [default: the repository's default branch]
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+      --auth <TOOL>
+          Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it
+          
+          [possible values: claude, codex, pi]
+
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --env <KEY=VALUE>
+          A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key
+
+      --env-file <FILE>
+          Values for the run from a .env file, the same way
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
 
   -n, --name <NAME>
           A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
 
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
+      --no-pager
+          Do not pipe help output through a pager
+
+      --no-keep-output
+          Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+      --detach
+          Print its id and return instead of following it
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+      --dry-run
+          Print its shape and what would be sent, and start nothing
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--repo` | Work on this GitHub repository: cloned to /work on a new branch, worker/&lt;name&gt;, with git and gh signed in to it alone | Value: OWNER/REPO |
+| `--branch` | Branch to start from [default: the repository&#x27;s default branch] | Value: BRANCH |
+| `--auth` | Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it | Value: TOOL; Choices: claude, codex, pi |
+| `--env` | A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key | Value: KEY=VALUE |
+| `--env-file` | Values for the run from a .env file, the same way | Value: FILE |
+| `-n, --name` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Value: NAME |
+| `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days | Default: false |
+| `--detach` | Print its id and return instead of following it | Default: false |
+| `--dry-run` | Print its shape and what would be sent, and start nothing | Default: false |
+| `command` | What to run, such as make test | Required; Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Run a command in a fresh sandbox, showing what it prints until it exits
+
+The command's stdout and stderr come as one stream, on stdout; all that rig says goes to stderr. The last 256 KiB of the output stays after the sandbox has gone, for 14 days, for you alone: rig sandbox logs reads it. The values you give with --env and --env-file, and your sign-in with --auth, are taken out of what is kept, those of 8 characters or more. A secret the command gets any other way is kept if it prints it.
+
+Usage: rigbox sandbox run [OPTIONS] -- <COMMAND>...
+
+Arguments:
+  <COMMAND>...
+          What to run, such as make test
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --repo <OWNER/REPO>
+          Work on this GitHub repository: cloned to /work on a new branch, worker/<name>, with git and gh signed in to it alone
+
+      --branch <BRANCH>
+          Branch to start from [default: the repository's default branch]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --auth <TOOL>
+          Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it
+          
+          [possible values: claude, codex, pi]
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --env <KEY=VALUE>
+          A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+      --env-file <FILE>
+          Values for the run from a .env file, the same way
+
+  -n, --name <NAME>
+          A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
+
+      --no-keep-output
+          Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days
 
       --detach
           Print its id and return instead of following it
@@ -100,17 +222,8 @@ Options:
       --dry-run
           Print its shape and what would be sent, and start nothing
 
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>

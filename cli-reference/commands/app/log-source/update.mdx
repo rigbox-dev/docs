@@ -4,7 +4,7 @@ sidebarTitle: "update"
 description: "Update an app log source"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -34,7 +34,7 @@ Usage: rigbox app log-source update [OPTIONS] --app <APP> --source <SOURCE>
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
+| `--source` | Log source id, name or unique prefix (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--type` | Replace the source type | Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Replace the source ref (unit, container, or file path) | Value: SOURCE_REF |
 | `-n, --name` | Replace the display name | Value: NAME |
@@ -46,6 +46,7 @@ Usage: rigbox app log-source update [OPTIONS] --app <APP> --source <SOURCE>
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -75,7 +76,7 @@ Options:
           Read inputs from a JSON file or '-' (stdin)
 
       --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+          Log source id, name or unique prefix (from `rig app log-source ls`)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -97,14 +98,17 @@ Options:
       --no-pager
           Do not pipe help output through a pager
 
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
       --primary
           Mark as primary
 
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
       --not-primary
           Mark as non-primary
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
           Print help
@@ -124,7 +128,7 @@ Usage: rigbox app log-source update [OPTIONS] --app <APP> --source <SOURCE>
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
+| `--source` | Log source id, name or unique prefix (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--type` | Replace the source type | Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
 | `--ref` | Replace the source ref (unit, container, or file path) | Value: SOURCE_REF |
 | `-n, --name` | Replace the display name | Value: NAME |
@@ -162,7 +166,7 @@ Options:
           Do not pipe help output through a pager
 
       --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+          Log source id, name or unique prefix (from `rig app log-source ls`)
 
       --type <SOURCE_TYPE>
           Replace the source type

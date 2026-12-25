@@ -1,10 +1,10 @@
 ---
 title: "rig workspace rm"
 sidebarTitle: "rm"
-description: "Delete a workspace"
+description: "Delete a workspace (type its name to confirm)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
 
@@ -37,7 +37,7 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-f, --force` | Skip typing the name (it is still sent to confirm the delete) | Default: false |
+| `--confirm` | The workspace&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: WORKSPACE |
 | `--no-wait` | Return at once with the Operation instead of waiting until it is done | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -45,13 +45,14 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Delete a workspace
+Delete a workspace (type its name to confirm)
 
 Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 
@@ -64,8 +65,8 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
-  -f, --force
-          Skip typing the name (it is still sent to confirm the delete)
+      --confirm <WORKSPACE>
+          The workspace's name, typed ahead instead of at the prompt (for scripts)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -84,6 +85,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
@@ -105,7 +109,7 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-f, --force` | Skip typing the name (it is still sent to confirm the delete) | Default: false |
+| `--confirm` | The workspace&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: WORKSPACE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -115,7 +119,7 @@ Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 <Accordion title="Complete command help">
 
 ```text
-Delete a workspace
+Delete a workspace (type its name to confirm)
 
 Usage: rigbox workspace rm [OPTIONS] --workspace <WORKSPACE>
 
@@ -128,8 +132,8 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
-  -f, --force
-          Skip typing the name (it is still sent to confirm the delete)
+      --confirm <WORKSPACE>
+          The workspace's name, typed ahead instead of at the prompt (for scripts)
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

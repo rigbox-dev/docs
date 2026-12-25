@@ -4,7 +4,7 @@ sidebarTitle: "workspace"
 description: "Manage workspace lifecycle and configuration"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -32,6 +32,7 @@ Usage: rigbox workspace [OPTIONS] <COMMAND>
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -46,7 +47,7 @@ Commands:
   ls         List all workspaces in your account
   spawn      Create and start a workspace in one step
   new        Create a new workspace without starting it
-  rm         Delete a workspace
+  rm         Delete a workspace (type its name to confirm)
   cancel     Cancel an in-progress workspace creation
   retry      Retry a workspace that failed during creation
   restart    Restart a workspace
@@ -83,6 +84,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
@@ -129,7 +133,7 @@ Commands:
   resize     Resize workspace resources
   restart    Restart a workspace
   retry      Retry a workspace that failed during creation
-  rm         Delete a workspace
+  rm         Delete a workspace (type its name to confirm)
   services   List background services tracked in the workspace
   spawn      Create and start a workspace in one step
   ssh-info   Print this workspace's SSH connection info

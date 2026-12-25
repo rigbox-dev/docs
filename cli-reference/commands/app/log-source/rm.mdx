@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Remove an app log source"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -38,13 +38,14 @@ Usage: rigbox app log-source rm [OPTIONS] --app <APP> --source <SOURCE>
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
+| `--source` | Log source id, name or unique prefix (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -74,7 +75,7 @@ Options:
           Read inputs from a JSON file or '-' (stdin)
 
       --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+          Log source id, name or unique prefix (from `rig app log-source ls`)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -84,6 +85,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
@@ -106,7 +110,7 @@ Usage: rigbox app log-source rm [OPTIONS] --app <APP> --source <SOURCE>
 | --- | --- | --- |
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--source` | Log source id (from `rig app log-source ls`) | Required; Value: SOURCE |
+| `--source` | Log source id, name or unique prefix (from `rig app log-source ls`) | Required; Value: SOURCE |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -139,7 +143,7 @@ Options:
           Do not pipe help output through a pager
 
       --source <SOURCE>
-          Log source id (from `rig app log-source ls`)
+          Log source id, name or unique prefix (from `rig app log-source ls`)
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

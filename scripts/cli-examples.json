@@ -1362,6 +1362,97 @@
     ]
   },
   {
+    "key": "egress:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "show",
+      "--policy",
+      "default"
+    ]
+  },
+  {
+    "key": "egress:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "--help"
+    ]
+  },
+  {
+    "key": "egress/allow:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "allow",
+      "--policy",
+      "default",
+      "--host",
+      "api.example.com"
+    ]
+  },
+  {
+    "key": "egress/allow:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "allow",
+      "--policy",
+      "default",
+      "--host",
+      "api.example.com",
+      "--dry-run"
+    ]
+  },
+  {
+    "key": "egress/allow:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "allow",
+      "--help"
+    ]
+  },
+  {
+    "key": "egress/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "show",
+      "--policy",
+      "default"
+    ]
+  },
+  {
+    "key": "egress/show:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "show",
+      "--sandbox",
+      "SANDBOX_NAME",
+      "--since",
+      "1h"
+    ]
+  },
+  {
+    "key": "egress/show:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "show",
+      "--help"
+    ]
+  },
+  {
     "key": "init:0",
     "mode": "local",
     "argv": [
@@ -2021,6 +2112,85 @@
     ]
   },
   {
+    "key": "sandbox/cp:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "cp",
+      "-s",
+      "SANDBOX_NAME:/home/developer/report.json",
+      "report.json"
+    ]
+  },
+  {
+    "key": "sandbox/cp:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "cp",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/exec:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "exec",
+      "-s",
+      "SANDBOX_NAME",
+      "--",
+      "git",
+      "status"
+    ]
+  },
+  {
+    "key": "sandbox/exec:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "exec",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/logs:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "logs",
+      "-s",
+      "SANDBOX_NAME"
+    ]
+  },
+  {
+    "key": "sandbox/logs:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "logs",
+      "-s",
+      "SANDBOX_NAME",
+      "-f"
+    ]
+  },
+  {
+    "key": "sandbox/logs:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "logs",
+      "--help"
+    ]
+  },
+  {
     "key": "sandbox/ls:0",
     "mode": "local",
     "argv": [
@@ -2114,6 +2284,48 @@
       "rig",
       "sandbox",
       "run",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/shell:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "shell",
+      "-s",
+      "SANDBOX_NAME"
+    ]
+  },
+  {
+    "key": "sandbox/shell:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "shell",
+      "--help"
+    ]
+  },
+  {
+    "key": "sandbox/wait:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "wait",
+      "-s",
+      "SANDBOX_NAME"
+    ]
+  },
+  {
+    "key": "sandbox/wait:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "wait",
       "--help"
     ]
   },

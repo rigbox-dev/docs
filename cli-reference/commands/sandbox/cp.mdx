@@ -1,0 +1,163 @@
+---
+title: "rig sandbox cp"
+sidebarTitle: "cp"
+description: "Copy files into a running sandbox, or out of one"
+---
+
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+
+Copies a file into a running sandbox or out of one; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox cp -s SANDBOX_NAME:/home/developer/report.json report.json
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox cp --help
+```
+
+Aliases: [copy](/cli-reference/commands/sandbox/cp).
+
+## Local syntax
+
+```text
+Usage: rig sandbox cp [OPTIONS] <SRC> <DST>  (one side is -s <SANDBOX>:<PATH>)
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | The sandbox&#x27;s side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination | Required; Value: SANDBOX&gt;:&lt;PATH |
+| `local` | The other side: a file or directory here | Required; Value: LOCAL |
+| `-r, --recursive` | Copy a directory and what it holds | Default: false |
+| `--dry-run` | Print what would be copied where, and copy nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Copy files into a running sandbox, or out of one
+
+Usage: rig sandbox cp [OPTIONS] <SRC> <DST>  (one side is -s <SANDBOX>:<PATH>)
+
+Arguments:
+  <LOCAL>
+          The other side: a file or directory here
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>:<PATH>
+          The sandbox's side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+  -r, --recursive
+          Copy a directory and what it holds
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --dry-run
+          Print what would be copied where, and copy nothing
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rig sandbox cp [OPTIONS] <SRC> <DST>  (one side is -s <SANDBOX>:<PATH>)
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | The sandbox&#x27;s side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination | Required; Value: SANDBOX&gt;:&lt;PATH |
+| `local` | The other side: a file or directory here | Required; Value: LOCAL |
+| `-r, --recursive` | Copy a directory and what it holds | Default: false |
+| `--dry-run` | Print what would be copied where, and copy nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Copy files into a running sandbox, or out of one
+
+Usage: rig sandbox cp [OPTIONS] <SRC> <DST>  (one side is -s <SANDBOX>:<PATH>)
+
+Arguments:
+  <LOCAL>
+          The other side: a file or directory here
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>:<PATH>
+          The sandbox's side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+  -r, --recursive
+          Copy a directory and what it holds
+
+      --dry-run
+          Print what would be copied where, and copy nothing
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

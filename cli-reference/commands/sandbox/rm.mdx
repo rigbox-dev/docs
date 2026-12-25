@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Delete sandboxes; a running task gets SIGTERM and 60 s to finish first"
 ---
 
-Available **local**. Reference source: CLI `0.13.8` (`554ecb2fd60c`).
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
 
 Use this command from your local terminal. Deletes sandboxes by id, name or unique prefix. A running command gets SIGTERM and 60 seconds to finish first. An ended sandbox's record stays. See /guides/sandboxes.
 
@@ -43,6 +43,7 @@ Usage: rigbox sandbox rm [OPTIONS] --sandbox <SANDBOX>
 | `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
 | `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
 | `-h, --help` | Print help |  |
 
@@ -83,8 +84,67 @@ Options:
       --no-pager
           Do not pipe help output through a pager
 
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox sandbox rm [OPTIONS] --sandbox <SANDBOX>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | Sandbox id, name or unique prefix (repeatable) | Required; Value: SANDBOX |
+| `-f, --force` | Skip the confirmation | Default: false |
+| `--dry-run` | Print the requests, and change nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Delete sandboxes; a running task gets SIGTERM and 60 s to finish first
+
+Usage: rigbox sandbox rm [OPTIONS] --sandbox <SANDBOX>
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          Sandbox id, name or unique prefix (repeatable)
+
+  -f, --force
+          Skip the confirmation
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --dry-run
+          Print the requests, and change nothing
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
 
   -h, --help
           Print help

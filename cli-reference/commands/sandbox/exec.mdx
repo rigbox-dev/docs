@@ -1,0 +1,177 @@
+---
+title: "rig sandbox exec"
+sidebarTitle: "exec"
+description: "Run one command in a running sandbox and return its output and exit code"
+---
+
+Available **local and workspace**. Reference source: CLI `0.14.0` (`e66d6dbe1623`).
+
+Runs one command in a running sandbox, prints its output and exits with its status. `-i` pipes your stdin to it. See /guides/sandboxes.
+
+## Examples
+
+Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+
+```bash
+rig sandbox exec -s SANDBOX_NAME -- git status
+```
+
+Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+
+```bash
+rig sandbox exec --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox sandbox exec [OPTIONS] --sandbox <SANDBOX> -- <COMMAND>...
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | Sandbox id, name or unique prefix | Required; Value: SANDBOX |
+| `-i, --interactive` | Pipe this terminal&#x27;s stdin to the command, so a harness here drives one in the sandbox | Default: false |
+| `--timeout` | Stop the command after this long, such as 90s, 10m or 2h | Value: DURATION; Default: 10m |
+| `--dry-run` | Print what would run where, and run nothing | Default: false |
+| `command` | What to run, such as make test | Required; Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Run one command in a running sandbox and return its output and exit code
+
+A process it leaves in the background, such as a server, keeps running after it exits, until the sandbox goes. When the command runs past --timeout, or this rig goes or loses its connection, its processes are ended, those too.
+
+Usage: rigbox sandbox exec [OPTIONS] --sandbox <SANDBOX> -- <COMMAND>...
+
+Arguments:
+  <COMMAND>...
+          What to run, such as make test
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          Sandbox id, name or unique prefix
+
+  -i, --interactive
+          Pipe this terminal's stdin to the command, so a harness here drives one in the sandbox
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --timeout <DURATION>
+          Stop the command after this long, such as 90s, 10m or 2h
+          
+          [default: 10m]
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --dry-run
+          Print what would run where, and run nothing
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox sandbox exec [OPTIONS] --sandbox <SANDBOX> -- <COMMAND>...
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-s, --sandbox` | Sandbox id, name or unique prefix | Required; Value: SANDBOX |
+| `-i, --interactive` | Pipe this terminal&#x27;s stdin to the command, so a harness here drives one in the sandbox | Default: false |
+| `--timeout` | Stop the command after this long, such as 90s, 10m or 2h | Value: DURATION; Default: 10m |
+| `--dry-run` | Print what would run where, and run nothing | Default: false |
+| `command` | What to run, such as make test | Required; Value: COMMAND |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Run one command in a running sandbox and return its output and exit code
+
+A process it leaves in the background, such as a server, keeps running after it exits, until the sandbox goes. When the command runs past --timeout, or this rig goes or loses its connection, its processes are ended, those too.
+
+Usage: rigbox sandbox exec [OPTIONS] --sandbox <SANDBOX> -- <COMMAND>...
+
+Arguments:
+  <COMMAND>...
+          What to run, such as make test
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+  -s, --sandbox <SANDBOX>
+          Sandbox id, name or unique prefix
+
+  -i, --interactive
+          Pipe this terminal's stdin to the command, so a harness here drives one in the sandbox
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --timeout <DURATION>
+          Stop the command after this long, such as 90s, 10m or 2h
+          
+          [default: 10m]
+
+      --dry-run
+          Print what would run where, and run nothing
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>
