@@ -235,4 +235,6 @@ Starting, running and failed sandboxes count. Each also takes its RAM, 1 GiB or 
 error[LIMIT_REACHED]: 6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.
 ```
 
+A sandbox you remove holds its RAM until it is gone, up to a minute while its command ends. If a new one doesn't fit until then, the refusal names the sandbox being removed and has a `Retry-After`.
+
 When no node has room, a run is refused with `503 CAPACITY_UNAVAILABLE` and nothing starts; retry after the seconds it gives. `rig limits` shows your running sandboxes and the sandbox lifetime. See [resource limits](/concepts/limits).

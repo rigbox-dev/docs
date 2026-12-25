@@ -58,7 +58,7 @@ The CLI retries on its own where waiting helps: a read refused with 429 after th
 
 - `429` answers carry `Retry-After` in seconds. A request-rate `429` also carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`.
 - `CAPACITY_UNAVAILABLE` carries `Retry-After` when waiting can help, usually 30 s.
-- A `LIMIT_REACHED` answer has no `Retry-After`: waiting doesn't free a limit. Free what the detail names first.
+- A `LIMIT_REACHED` answer has a `Retry-After` only when the room is about to be free, as while a sandbox is being removed: wait that long and try again. Without one, waiting doesn't free a limit: free what the detail names first.
 - Send a write again with the same `Idempotency-Key` to get the first answer back instead of doing it twice. See [API conventions](/build/api-conventions#retry-safely).
 
 ## Codes

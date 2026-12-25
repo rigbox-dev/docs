@@ -51,7 +51,7 @@ Add `?validate_only=true` to a change to check it without making it. It runs the
 { "validate_only": true, "action": "...", "target": "...", "before": {}, "after": {} }
 ```
 
-A change that can't be checked without running it answers `400 VALIDATE_ONLY_UNSUPPORTED`. The CLI's `--dry-run` uses this where it is available.
+A change that can't be checked without running it answers `400 VALIDATE_ONLY_UNSUPPORTED`. A delete that needs `confirm` needs it here too. The API reference lists `validate_only` on every change that takes it. The CLI's `--dry-run` uses this where it is available.
 
 ## Versions
 

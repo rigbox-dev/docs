@@ -24,7 +24,7 @@ Image builds also reserve temporary RAM and disk against the account while the b
 
 Workspace processor count is distinct from available host CPU time. A Developer account's two running workspaces share one sustained core; they do not receive one dedicated core each. Extra workspace slots and RAM do not increase sustained CPU. Active compute for one account must remain on one node until distributed account CPU enforcement is available.
 
-The CPU usage field represents admitted allocation, not a sampled utilization percentage. Use workspace metrics to observe actual activity. An already running workspace can retain its earlier child CPU ceiling after a plan change until you explicitly restart it; Billing does not restart it for you.
+The CPU usage field represents admitted allocation, not a sampled utilization percentage. Use workspace metrics to observe actual activity. Changing to a larger plan gives your running workspaces its CPU within seconds, without a restart. A workspace keeps the number of vCPUs it started with: to use more, stop it, raise its vCPUs and start it.
 
 ## Check your limits
 
@@ -71,6 +71,20 @@ override; past the ceiling is a plan change.
 The sandbox limits show only while sandboxes are on for your account. Your plan, billing state and AI credits are under **Billing** in `rig whoami`.
 
 The older account view, `GET /v1/users/me/limits`, still answers with `compute_allowed`, `entitlement_status`, `pricing_transition_until`, `billing_paid_through` and `billing_revision`. Its CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores are one core. A plan label alone is not permission to allocate resources. See [Get User Limits](/api-reference/ai/get-limits).
+
+## What one account may use at once
+
+These keep one account from filling a machine that others share. They are the same on every plan.
+
+| What | At once | Past it |
+| --- | --- | --- |
+| AI calls | 64 running, and 200 MiB of requests not yet answered | Waits up to 2 seconds, then `429 RATE_LIMITED` with `Retry-After` |
+| Calls to Rigbox from inside your workspaces | 8 | The same |
+| New network connections of a workspace or sandbox | 100 a second, after a first burst of 1,000 | New connections time out; open ones go on |
+| Open network connections of a workspace or sandbox | 2,000 | The same |
+| Disk reads and writes of a workspace | 120 MiB a second | They wait |
+
+A refused AI call wasn't sent and wasn't charged. A request without a `Content-Length` counts as 50 MiB until it has arrived. A UDP exchange, such as a DNS lookup, counts as open for 30 seconds after its last packet.
 
 ## When a limit refuses
 

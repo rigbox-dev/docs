@@ -26,6 +26,8 @@ A policy holds at most 100 entries. Owners and Admins can change it; every membe
 
 To take a host away, use **Egress** in the console or `PATCH /api/v1/egress-policies/default` with the hosts to keep. Open connections to it are cut.
 
+A host opens for connections that ask for it by name. As a connection opens, Rigbox reads the server name of its TLS hello or the host of its first HTTP request, and refuses it if you haven't allowed that host, even at an address you have. It checks a connection once and decrypts nothing: later requests on an open connection can name another host. An address entry opens everything at that address.
+
 ## What is always blocked
 
 Private and local addresses, `localhost`, `*.internal`, and ports 25, 53 and 853. No policy opens them.
@@ -39,9 +41,10 @@ Private and local addresses, `localhost`, `*.internal`, and ports 25, 53 and 853
 - **Answered with a private address**: an allowed name points to a private address, which stays blocked.
 - **Asked another resolver**: use the sandbox's own DNS, not one set in your code.
 - **Dialled after its answer expired**: look the name up again before you connect.
+- **Named no host that can be read**: the connection reached an allowed address without saying which host it wanted. Turn on the server name (SNI) in your client. HTTP/3 (QUIC) is always refused this way, and clients fall back to HTTP/2.
 
 For one sandbox, use `rig egress show --sandbox tests`. A build whose source is on a host you haven't allowed stops before it fetches, and its error has the command to run.
 
 ## What this doesn't stop
 
-The policy guards against accidents, not against code that wants to send your data out. GitHub and the package registries take uploads, and an allowed host can carry anything.
+The policy guards against accidents, not against code that wants to send your data out. GitHub and the package registries take uploads, and code can ask an allowed host's CDN for another site inside the encrypted connection.
