@@ -48,6 +48,14 @@ If the API answers an upload or a status check with a temporary error (502, 503 
 
 <Note>`.rigignore`, the `-v` list of left-out files, and these retries need a CLI newer than 0.13.2. Earlier versions already skip git-ignored files inside a work tree.</Note>
 
+### What a deploy checks
+
+Before it does anything else, `rig deploy` checks `rig.yaml` with the same rules as [`rig validate`](/reference/rig-yaml/validate). It lists every problem at once on stderr, each with its line and column, and stops before it uploads anything.
+
+A key Rigbox doesn't know is an error. It used to be left out without a word. With `--app`, only what is wrong with that app stops the deploy, and `--strategy` counts in place of the strategy the file names. Keys at the top that begin with `x-` are yours, for YAML anchors.
+
+Run `rig validate` to see the same list without deploying.
+
 ## 3. Check the result
 
 ```bash

@@ -23,7 +23,10 @@ visibility: public
 | [Source and dependencies](/reference/rig-yaml/source) | Local paths, Git source, app dependencies, cache declarations |
 | [Configuration](/reference/rig-yaml/configuration) | Environment, secrets, generated credentials, parameters |
 | [Deployment strategy](/reference/rig-yaml/deployment) | Incremental versus image selection and restrictions |
+| [Check a rig.yaml](/reference/rig-yaml/validate) | `rig validate`, and what it refuses |
 
 For a multi-app project, put local app fields under each name-keyed entry with `path`. A published `ref` entry selects a recipe instead of local source; `path` and `ref` are mutually exclusive. Do not mix root `start`/`port` with `apps`.
+
+A key Rigbox doesn't know is an error, not ignored: [check the file](/reference/rig-yaml/validate) with `rig validate` before you deploy. Top-level keys that begin with `x-` are yours, for YAML anchors.
 
 See [local deployment](/guides/deploying) for a workflow rather than field lookup. This reference targets v0.13; [deployment strategies](/deploy/overview) explains changed deployment behavior.

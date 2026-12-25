@@ -90,7 +90,8 @@
                   "reference/rig-yaml/workspace",
                   "reference/rig-yaml/source",
                   "reference/rig-yaml/configuration",
-                  "reference/rig-yaml/deployment"
+                  "reference/rig-yaml/deployment",
+                  "reference/rig-yaml/validate"
                 ],
                 "expanded": false
               }

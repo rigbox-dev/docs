@@ -1,0 +1,130 @@
+---
+title: "Check a rig.yaml"
+sidebarTitle: "Validate"
+description: "rig validate checks a rig.yaml without signing in or sending anything, and says the line, what is wrong and what to write."
+---
+
+`rig validate` reads a `rig.yaml` and checks it. It needs no sign-in, sends nothing and builds nothing, so you can run it before you commit, or in a job that has no key.
+
+```bash
+rig validate
+```
+
+With no argument it reads `rig.yaml` in the current directory. Name another file to check that one:
+
+```bash
+rig validate deploy/rig.yaml
+```
+
+A file that is fine says so and exits 0:
+
+```text
+rig.yaml is fine.
+```
+
+## What it prints
+
+Every problem is one line: the file, the line and the column, what is wrong, and what to write instead. All of them come at once, so you fix the file in one pass.
+
+```text
+rig.yaml:3:3: apps.web has no path. Write path: ./web, its directory, or ref: with a recipe.
+rig.yaml:3:3: apps.web has no start. Write start: with the command that runs it.
+2 problems. Nothing was built or changed.
+```
+
+| Exit status | Meaning |
+| --- | --- |
+| `0` | The file is fine. |
+| `1` | The file has problems. |
+| `2` | The file can't be read: it isn't there, or it can't be opened. |
+
+`rig validate --output json` lists the problems instead, as `problems`. Each has `line`, `column`, `key` (the key it is about, such as `apps.web.port`), `code`, `wrong` and `fix`. `more` says whether there are others that weren't named.
+
+`-w` also checks what a deploy into a workspace asks of the file.
+
+`rig deploy` runs the same check before it does anything else, and refuses a file with problems. See [what a deploy checks](/guides/deploying#what-a-deploy-checks).
+
+## A key Rigbox doesn't know is refused
+
+A key that Rigbox doesn't know used to be ignored in silence. It is an error now.
+
+Rigbox read the file, found a key it had no use for, and left it out. A misspelled `visibility` was never read, so the app got the visibility you didn't write, and nothing said so. A misspelled `port` or `health` did the same. Now the key is named with its line and, where it can tell, the key you meant.
+
+Keys at the top of the file that begin with `x-` are yours, and Rigbox never reads them. Use them for YAML anchors:
+
+```yaml
+x-env: &shared { MODE: fast, REGION: eu }
+name: support-desk
+apps:
+  web: { path: ./web, port: 3000, start: node server.js, env: *shared }
+  api: { path: ./api, port: 4000, start: python api.py, env: *shared }
+```
+
+## Three refusals and their fixes
+
+### A key that is spelled wrong
+
+```yaml
+name: support-desk
+apps:
+  web:
+    path: ./web
+    port: 3000
+    start: node server.js
+    health: { pth: / }
+    depends-on: [api]
+```
+
+```text
+rig.yaml:7:15: apps.web.health.pth is no key of health. Write path.
+rig.yaml:8:5: apps.web.depends-on is no key of an app. Write dependsOn.
+2 problems. Nothing was built or changed.
+```
+
+Write the key the line says. A key with no near match is named and you are sent to the [list of keys](/reference/rig-yaml/application): remove it, or look up the one you meant.
+
+### An app that has no start or no port
+
+```yaml
+name: support-desk
+apps:
+  web:
+    port: 3000
+  api:
+    path: ./api
+    port:
+    start: ""
+```
+
+```text
+rig.yaml:3:3: apps.web has no path. Write path: ./web, its directory, or ref: with a recipe.
+rig.yaml:3:3: apps.web has no start. Write start: with the command that runs it.
+rig.yaml:7:5: apps.api has no port. Write port: 3000, the one it listens on.
+rig.yaml:8:12: apps.api.start is blank. Write text.
+4 problems. Nothing was built or changed.
+```
+
+Add what each line asks for: a `path`, a `start` command and the `port` the app listens on.
+
+### An app that waits for one that isn't there
+
+```yaml
+name: support-desk
+apps:
+  web: { path: ./web, port: 3000, start: node server.js, dependsOn: [api, mailer, web] }
+  api: { path: ./api, port: 4000, start: python api.py, dependsOn: [db] }
+  db: { path: ./db, port: 5000, start: ./db, dependsOn: [web] }
+```
+
+```text
+rig.yaml:3:75: apps.web depends on mailer, which this rig.yaml doesn't have. Write one of its apps: api, db.
+rig.yaml:3:83: apps.web depends on itself. Remove it.
+rig.yaml:4:69: These apps wait for each other: api → db → web → api. Remove one of the dependencies.
+3 problems. Nothing was built or changed.
+```
+
+Name only apps that are in the file, and break any loop: one of the apps has to start without the others.
+
+## Secrets are never printed
+
+A name under `secrets:` is a name, never a value. If what you wrote there looks like a key itself (`sk_live_…`, `ghp_…`, or 20 characters or more with lowercase letters and digits mixed), `rig validate` says only its line and column, so that the value doesn't reach your terminal or a CI log. Put the name of the variable there, such as `STRIPE_KEY`, and give its value when you deploy. See [secrets](/configure/secrets).
