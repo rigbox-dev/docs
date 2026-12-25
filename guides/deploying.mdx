@@ -52,7 +52,7 @@ If the API answers an upload or a status check with a temporary error (502, 503 
 
 Before it does anything else, `rig deploy` checks `rig.yaml` with the same rules as [`rig validate`](/reference/rig-yaml/validate). It lists every problem at once on stderr, each with its line and column, and stops before it uploads anything.
 
-A key Rigbox doesn't know is an error. It used to be left out without a word. With `--app`, only what is wrong with that app stops the deploy, and `--strategy` counts in place of the strategy the file names. Keys at the top that begin with `x-` are yours, for YAML anchors.
+A key Rigbox doesn't know is an error. It used to be left out without a word. With `--app`, the rules are asked of that app alone. The deploy still reads the whole file, so another app it can't read, such as one with `port: x` or without a `path:` or `ref:`, stops it too and is named with its line. `--strategy` counts in place of the strategy the file names. Keys at the top that begin with `x-` are yours, for YAML anchors.
 
 Run `rig validate` to see the same list without deploying.
 
