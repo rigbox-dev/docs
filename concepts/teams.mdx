@@ -72,6 +72,16 @@ A call your role doesn't allow is refused with `403 ROLE_REQUIRED`, and the erro
 
 A team with other members always keeps an Owner. To step down as the last one, make another member an Owner first; until then `409 LAST_OWNER` names whom to promote.
 
+## Look before you change a team
+
+Every command that changes an organization, its members or its invitations takes `--dry-run`. It prints the request and what Rigbox says it would change, and changes nothing. When the change wouldn't pass, it exits 1 and says why.
+
+```bash
+rig --org acme org leave --dry-run
+```
+
+The commands are `rig org new`, `set`, `rm`, `restore` and `leave`, `rig org member set` and `rm`, and `rig org invite new`, `rm` and `accept`.
+
 ## Invite people
 
 An Owner or Admin invites from **Settings › Members**, by email and role (Member unless you pick another).
@@ -87,6 +97,8 @@ An invitation lasts 7 days, then answers `409 INVITATION_EXPIRED`; invite again.
 Open **Settings › General** in the team and choose **Leave** followed by the team's name. You lose access at once. Your workspaces in it stay with the team, and your SSH keys leave the team's workspaces you made. To come back, an Owner or Admin invites you again.
 
 Removing a member has the same effect.
+
+What a member made in the team stays with the team. `rig account delete --dry-run` says, before you delete your account, which Owner takes over what you made in a team.
 
 ## Delete a team
 

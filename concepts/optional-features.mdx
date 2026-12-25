@@ -3,7 +3,7 @@ title: "Optional features"
 description: "Turn the features few people use on or off for your organization."
 ---
 
-Some features are optional. Each is on or off per organization. An off feature's pages leave the console and its commands leave `rig --help`; its API answers `403 FEATURE_OFF`, which names the feature and how to turn it on. Its data is kept for when it is back on.
+Some features are optional. Each is on or off per organization. An off feature's pages leave the console and its commands and flags leave `rig --help`, each group's help and shell completions, and a group with none left goes too; its API answers `403 FEATURE_OFF`, which names the feature and how to turn it on. Its data is kept for when it is back on. A command you still type runs, and Rigbox's answer says how to turn its feature on.
 
 | Feature | What it turns on |
 | --- | --- |
@@ -16,8 +16,10 @@ Some features are optional. Each is on or off per organization. An off feature's
 | `agents_app` | The Rigbox Agents app |
 | `sandbox_app` | The standalone Sandbox app at sandbox.rigbox.dev |
 | `roadmap` | Roadmap votes |
+| `workspace_apps` | Deploying apps into a workspace |
+| `bluegreen_previews` | [Bluegreen previews](/guides/bluegreen): a copy of a workspace to try a deploy in before it takes over |
 
-A feature you haven't chosen follows Rigbox's default for your account: on if you used it in the 90 days before it became optional, or if Rigbox turned it on for you, else off. Your own choice wins over both.
+A feature you haven't chosen follows Rigbox's default for your account: on if you used it in the 90 days before it became optional, or if Rigbox turned it on for you, else off. Your own choice wins over both. `workspace_apps` and `bluegreen_previews` are on for every account for now.
 
 ## See and change them
 
@@ -29,7 +31,7 @@ rig org features set --tunnels --dry-run   # what would change, nothing written
 rig org features set --tunnels --no-tools
 ```
 
-`--<feature>` turns one on and `--no-<feature>` turns it off; a feature with `_` in its name takes `-`, such as `--service-specs`. When you're in more than one organization, name one with `--org <NAME>` or `RIG_ORG`.
+`--<feature>` turns one on and `--no-<feature>` turns it off; a feature with `_` in its name takes `-`, such as `--service-specs`, `--workspace-apps` or `--bluegreen-previews`. When you're in more than one organization, name one with `--org <NAME>` or `RIG_ORG`.
 
 In a team, only Owners and Admins change features. Each change is a row in the [audit log](/operate/audit). Turning `tunnels` off stops a running `rig tunnel` at its next lease.
 
