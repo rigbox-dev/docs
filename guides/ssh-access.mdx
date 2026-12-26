@@ -218,7 +218,14 @@ This returns the keys currently in the workspace's `authorized_keys` file.
 
 ### Rename a key
 
-Rename a key in the console under **Settings → SSH Keys**, or with the API. Workspaces keep accepting it.
+Workspaces keep accepting a key you rename. With CLI 0.16.0:
+
+```text
+$ rig ssh set --key laptop --name ana-laptop
+  ✓ laptop is now ana-laptop
+```
+
+`--key` takes the key's name, its id or its `SHA256:…` fingerprint. Add `--dry-run` to check first. You can also rename it in the console under **Settings → SSH Keys**, or with the API:
 
 ```bash
 curl -X PATCH https://api.rigbox.dev/api/v1/ssh-keys/laptop \

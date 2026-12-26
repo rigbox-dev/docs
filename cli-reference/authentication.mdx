@@ -37,7 +37,7 @@ rig workspace ls
 For GitHub deployments, use [GitHub Actions OIDC credentials](/guides/github-actions). For other backend services or agents that need account API access, create an API key. An API key (`rb_…`) is shown once, when it is made: Rigbox keeps only its hash. Unless you limit it, it does whatever you may, in your whole account. Create one from the [dashboard](https://rigbox.dev) under **Settings → API Keys**, or with the CLI:
 
 ```bash
-rig api-key create --name ci-runner   # plaintext printed once — copy it now
+rig api-key new --name ci-runner   # plaintext printed once — copy it now
 rig api-key ls
 rig api-key rm --id <KEY_ID>
 ```
@@ -50,12 +50,27 @@ A key's name is 1 to 63 lowercase letters, digits and `-`, starting with a lette
 
 ### Give a key only what it needs
 
-Choose both when you make the key. They can't be changed later: make another key instead.
+Choose them when you make the key. They can't be changed later: make another key instead.
 
 - **What it may do.** With the sandbox policy `default`, the key [runs sandboxes](/guides/sandboxes) and nothing else. It can't see your workspaces, your apps or your other keys.
+- **Where it acts.** With `--project`, the key acts in that one project. It can deploy and release there, read its apps, logs, builds and audit log, and run sandboxes in it. It can do nothing in another project, in your workspaces or on the account itself. Its sandboxes work on the repositories the project's environments deploy from, once somebody has deployed from there with their own sign-in. Projects come with [environments](/deploy/environments).
 - **When it ends.** From that day calls with it answer `401 API_KEY_EXPIRED`. Without a day it never ends.
 
-Set them in the console under **Settings → API Keys**, or with the API. This makes a key that only runs sandboxes and ends on 1 March 2027:
+Set them with the CLI. Each command prints the key once, alone on stdout, so `KEY=$(rig api-key new …)` works:
+
+```text
+$ rig api-key new -n coordinator --policy default
+  ✓ coordinator · acme · runs sandboxes under the default policy and
+    nothing else · no expiry. Shown once; store it now:
+  rb_<new key, shown once>
+$ rig api-key new -n deploy-billing --project billing-api --expires 90d
+  ✓ deploy-billing · billing-api · expires in 90 days
+  rb_<new key, shown once>
+```
+
+`--expires` takes hours, days or weeks: `12h`, `90d`, `2w`. `--dry-run` checks the command and makes no key. These flags need CLI 0.16.0.
+
+The console has the same choices under **Settings → API Keys**, and so has the API. This makes a key that only runs sandboxes and ends on 1 March 2027:
 
 ```bash
 curl -X POST https://api.rigbox.dev/api/v1/api-keys \
@@ -76,9 +91,18 @@ Check that the answer has the `policy` and `expires_at` you asked for before you
 
 1. Make a new key.
 2. Switch what uses the old one to it.
-3. Delete the old one with `rig api-key rm --id <KEY_ID>`. Calls with it answer `401` from then on. Sandboxes it started keep running until they end.
+3. Delete the old one with `rig api-key rm -n <NAME>`. Calls with it answer `401` from then on. Sandboxes it started keep running until they end.
 
-To rename a key, open it in the console or use [Rename API Key](/api-reference/api-keys/update). It keeps working.
+`rig api-key ls` marks a key that ends soon.
+
+To rename a key, name it with `--key`. It keeps working:
+
+```text
+$ rig api-key set --key ci-deploy --name ci-deploy-old
+  ✓ ci-deploy is now ci-deploy-old
+```
+
+`--key` takes the key's name or id, never the key itself.
 
 To authenticate raw HTTP calls from a non-Rigbox client, all API keys use the `rb_` prefix in a `Bearer` header:
 

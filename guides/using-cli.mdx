@@ -63,6 +63,23 @@ rig app health --app <APP_NAME> --output json
 
 Use `--query` to select values from structured output, and consult [global flags](/cli-reference/cli#global-flags) for input files and persistent output settings.
 
+## Check a change before you make it
+
+From CLI 0.16.0, more commands take `--dry-run`. Rigbox runs the same permission, validation and limit checks and says what would change. Nothing is written:
+
+```text
+$ rig ssh add --name laptop --key ~/.ssh/id_ed25519.pub --dry-run
+  POST /v1/ssh-keys
+  would add laptop
+$ rig snapshot rm -w ana-dev -s before-upgrade --dry-run
+  DELETE /v1/snapshots/snap-4t8w1n6c
+  would delete before-upgrade (snap-4t8w1n6c)
+```
+
+It works for changes to apps and their variables, app releases, workspaces, volumes, snapshots, API keys, SSH keys and environments. A check that fails prints the error the change would get and exits 1.
+
+Inside a workspace, `--dry-run` is refused before anything is sent, with `VALIDATE_ONLY_UNSUPPORTED`. Run it from your computer. The API has the same check: see [dry runs](/build/api-conventions#dry-runs).
+
 ## Inside a workspace
 
 Every workspace has the CLI preinstalled, signed in as the workspace itself. You do not need to run `rig login`. The same commands work there as on your machine, acting on the current workspace, so an agent or script in the workspace can deploy, read logs, and query the API:

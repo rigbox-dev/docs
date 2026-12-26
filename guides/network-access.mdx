@@ -1,6 +1,6 @@
 ---
 title: "Network access"
-description: "The hosts your sandboxes and builds can reach, and how to allow another."
+description: "The hosts your sandboxes, builds and apps can reach, and how to allow another."
 ---
 
 A sandbox or a build reaches GitHub, the common package registries and the AI gateway. To let it reach another host, add the host to your organization's policy:
@@ -11,7 +11,7 @@ rig egress allow --policy default --host sentry.io
 
 Running sandboxes and builds reach it within seconds. `rig egress show --policy default` lists every allowed host with who added it, and what was refused in the last 24 hours.
 
-These rules cover sandboxes and builds, not workspaces or the apps in them.
+These rules cover sandboxes and builds, not workspaces or the apps in them. The apps of an environment have [a list of their own](#what-your-apps-reach).
 
 ## What you can allow
 
@@ -44,6 +44,43 @@ Private and local addresses, `localhost`, `*.internal`, and ports 25, 53 and 853
 - **Named no host that can be read**: the connection reached an allowed address without saying which host it wanted. Turn on the server name (SNI) in your client. HTTP/3 (QUIC) is always refused this way, and clients fall back to HTTP/2.
 
 For one sandbox, use `rig egress show --sandbox tests`. A build whose source is on a host you haven't allowed stops before it fetches, and its error has the command to run.
+
+## What your apps reach
+
+An app of an [environment](/deploy/environments) can call any host on the internet until you enforce its list. Mail (port 25), private addresses and other customers' machines stay closed. List the hosts an app needs in `rig.yaml`:
+
+```yaml
+apps:
+  api:
+    egress: [api.stripe.com, "*.sentry.io"]
+```
+
+The list ships with a deploy, so each release carries its own. To add a host, change `rig.yaml` and deploy: `rig egress allow` refuses an app's host with `APP_HOSTS_IN_RIG_YAML`.
+
+Until you enforce it, the list blocks nothing. See each host an app called that isn't in it:
+
+```bash
+rig egress show -a api -e production
+```
+
+The console's **Egress** page shows them too. A listed host is shown there if the app looked its name up once and went on using the address after the answer ran out. Look the name up again before connecting, as most clients do, or list the address.
+
+When the list is complete, enforce it:
+
+```bash
+rig egress enforce -e production
+```
+
+It shows what would have been blocked in the last 7 days and asks first. Running apps follow within a minute, without a restart, and connections to hosts that aren't listed are cut:
+
+```text
+✓ production enforces egress: undeclared hosts are blocked and logged
+  To go back: rig egress enforce -e production --observe
+```
+
+Add `--dry-run` to see what would be blocked and stop there. In a script, add `--yes`: without a terminal the command refuses otherwise. Project maintainers and the organization's Owners and Admins can enforce a list and go back.
+
+These commands need CLI 0.16.0.
 
 ## What this doesn't stop
 
