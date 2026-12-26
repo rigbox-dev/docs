@@ -119,7 +119,7 @@ rig sandbox run --repo acme/support-desk --branch worker/export-fix --name expor
 
 | | |
 | --- | --- |
-| Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk |
+| Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk. On Developer and Pro, `medium` has 2 vCPUs, 4 GiB and a 20 GiB disk: pick it in the console, or send `size` to the API. |
 | Tools | Claude Code, Codex and Pi. Node.js 22 with npm, `pnpm` and `yarn`. `git`, `gh`, `curl` and Python 3. No compilers. `pnpm` and `yarn` download on first use; the rest is in the image. A workspace's own tools aren't in it: no `rig`, no Architecture Explorer, no Virtual Browser. |
 | User | `developer`, in `/home/developer` |
 | Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
