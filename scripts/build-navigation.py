@@ -2,6 +2,7 @@
 """Build the curated native Mintlify navigation with the generated CLI tree."""
 import argparse
 import json
+import re
 from pathlib import Path
 
 def group(label,pages,root=None):
@@ -45,11 +46,12 @@ area('Examples',[
 area('CLI reference',[
  group('Use the CLI',['cli-reference/cli','cli-reference/authentication','guides/using-cli','cli-reference/configuration','cli-reference/execution-modes'])]),
 area('Build on Rigbox',[
- group('Integrate',['build/overview','build/quickstart','build/workspace-lifecycle','build/deploy-monitor','guides/build-hosting-platform','build/api-conventions','reference/errors']),
+ group('Integrate',['build/overview','build/quickstart','build/workspace-lifecycle','build/deploy-monitor','guides/build-hosting-platform','build/api-conventions']),
  group('Platform',['concepts/architecture','concepts/security','verification/paid-pricing']),
  group('First-party integrations',['sandbox-api-surface','clawd-api-surface','clawd-runtime-services'])])]
 api_groups=[group('Start',['api-reference/overview']),group('Access',[api['API Keys']]),group('Workspaces',[api['Workspaces'],api['Workspace Services'],api['SSH Keys']]),group('Applications and releases',[api['Apps'],api['App Logs'],group('App releases',[f'api-reference/app-releases/{x}' for x in ['list','create','get','activate','logs']]),api['Local tunnels']]),group('Storage',[api['Snapshots']]),group('AI and tools',[api['AI'],api['Managed Proxy'],api['Tools']]),group('Registry',[api['App Catalog'],api['Templates'],api['Setup Scripts'],api['Service Specs']]),group('Account and platform',[api['User Settings'],api['Roadmap'],api['System']])]
 api_groups[-1]['pages'].insert(0,group('Billing',[f'api-reference/billing/{name}' for name in ['catalog','subscription-status','create-checkout','change','cancel-scheduled','credit-pack-checkout','wallet-history','operation-status','create-portal']]))
+api_groups.append(group('Catalogs',['reference/errors','reference/permissions','reference/events']))
 extra=Path('scripts/deployment-api-navigation.json')
 if extra.exists():
  for name,pages in json.loads(extra.read_text())['groups'].items():
@@ -70,6 +72,12 @@ def separate_overviews(node):
  elif isinstance(node,list):
   for value in node:separate_overviews(value)
 separate_overviews(j['navigation'])
+# A problem's `type` is https://docs.rigbox.dev/errors/{CODE}. Mintlify fills no
+# parameter into a destination's anchor, so each code has a row; the last one
+# opens the page at its top for a code the page doesn't have yet.
+codes=re.findall(r'^<a id="([A-Z_]+)"></a>|^\| <a id="([A-Z_]+)"></a>',Path('reference/errors.mdx').read_text(),re.M)
+others=[r for r in j['redirects'] if not r['source'].startswith('/errors/')]
+j['redirects']=others+[{'source':f'/errors/{a or b}','destination':f'/reference/errors#{a or b}'} for a,b in codes]+[{'source':'/errors/:slug*','destination':'/reference/errors'}]
 parser=argparse.ArgumentParser()
 parser.add_argument('--check',action='store_true')
 args=parser.parse_args()

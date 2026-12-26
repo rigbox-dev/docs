@@ -224,7 +224,7 @@ Files your command wrote are kept as they are: if it wrote a password to disk, t
 rig sandbox resume -s checkout-fix --dry-run
 ```
 
-A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if the server that holds it is lost. Rigbox has no second copy of it, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#codes). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
+A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if the server that holds it is lost. Rigbox has no second copy of it, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#SANDBOX_DISK_GONE). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
 
 ## What it can reach
 

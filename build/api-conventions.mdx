@@ -21,7 +21,7 @@ Read each endpoint's response envelope: not every list is a bare array. A paged 
 
 ## Operations
 
-A call whose work continues after it answers returns `202 Accepted` with a `Location` header and an **operation**. Starting, stopping, restarting, retrying and deleting a workspace do, and so do creating, restoring and cloning a snapshot, and starting and deleting a sandbox. Follow the operation until `done` is `true`; then it holds either `response` or `error` (see [errors of an operation](/reference/errors#errors-of-an-operation)).
+A call whose work continues after it answers returns `202 Accepted` with a `Location` header and an **operation**. Starting, stopping, restarting, retrying and deleting a workspace do, and so do creating, restoring and cloning a snapshot, and starting and deleting a sandbox. Follow the operation until `done` is `true`; then it holds either `response` or `error` (see [the codes an operation fails with](/reference/errors#operations)).
 
 ```bash
 rig operation ls
@@ -63,9 +63,48 @@ Rigbox may add operations, fields, enum values and error codes to `/v1` at any t
 
 Rigbox removes nothing without 90 days of notice. An operation or field that is going away answers with a `Deprecation` header, and with a `Sunset` header that has the day it stops. The CLI warns once on stderr when a command uses an API with an end date: update it with `rig update`.
 
-## Errors and streaming
+## Errors
 
-Every error is `application/problem+json` with a stable `code`, a `next_step` and the call's `request_id`, which is also the `X-Request-Id` header on every answer. Handle the codes distinctly: a refused request needs a correction or a permission change, and repeating it doesn't help. Wait the seconds in `Retry-After` when an answer gives it. See [errors](/reference/errors).
+Every error is a problem document ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) sent as `application/problem+json`:
+
+```json
+{
+  "type": "https://docs.rigbox.dev/errors/UNAUTHORIZED",
+  "title": "Unauthorized",
+  "status": 401,
+  "detail": "Missing Authorization header",
+  "code": "UNAUTHORIZED",
+  "next_step": "Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.",
+  "request_id": "01a2a5d7-6d95-7572-9c2a-255a7bb6436d",
+  "trace_id": "ed1fa8dc55d24bf693189080cd2ab6fa"
+}
+```
+
+| Field | What it holds |
+| --- | --- |
+| `type` | `https://docs.rigbox.dev/errors/` followed by the code. It opens the [list of codes](/reference/errors). |
+| `title` | The HTTP status's name. |
+| `status` | The HTTP status. |
+| `detail` | What happened, in a sentence or two. |
+| `code` | The refusal's code, in UPPER_SNAKE. Its meaning never changes. |
+| `next_step` | What to do next: a command, a setting or a wait. |
+| `request_id` | The call's id, the same as the `X-Request-Id` header. Give it to support when you write. |
+| `trace_id` | The call's trace id (32 hex digits). |
+| `details` | Facts a client can act on, when there are some: the limit and its use, the permission refused, the seconds to wait. |
+| `errors` | Only on `INVALID_ARGUMENT` for a request body: one entry per bad field, each with `field` (such as `/name`), `code` and `message`. |
+
+Handle the codes distinctly: a refused request needs a correction or a permission change, and repeating it doesn't help. [Error codes](/reference/errors) lists every code with what to do, and [permissions](/reference/permissions) what each call checks.
+
+The [managed AI proxy](/guides/managed-proxy) inside a workspace keeps the error shape AI clients expect: `{"error": {"message", "type", "code", "next_step", "request_id", ...}}`.
+
+### Waiting and retrying
+
+- `429` answers carry `Retry-After` in seconds. A request-rate `429` also carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`.
+- `CAPACITY_UNAVAILABLE` carries `Retry-After` when waiting can help, usually 30 s.
+- A `LIMIT_REACHED` answer has a `Retry-After` only when the room is about to be free, as while a sandbox is being removed: wait that long and try again. Without one, waiting doesn't free a limit: free what the detail names first.
+- Send a write again with the same `Idempotency-Key` to get the first answer back instead of doing it twice. See [retry safely](#retry-safely).
+
+## Streaming
 
 Log streams use their endpoint-specific protocol and parameters. Close streams when the user leaves the page and sanitize application log content before embedding it in your UI.
 

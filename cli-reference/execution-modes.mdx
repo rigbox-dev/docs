@@ -97,6 +97,24 @@ The bridge acts for the workspace's owner but serves only what code inside one w
 
 `rig update` updates the CLI in a workspace in place, and workspaces also update it on their own every day. When a newer release is out, commands print a notice pointing at `rig update`. See [Update the CLI](/guides/install-cli#inside-a-workspace).
 
+## When a command fails
+
+The CLI prints the [error's code](/reference/errors), the detail, the next step and the request id:
+
+```text
+error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
+  next: Check the id or name with the resource's list command; it may belong to another organization.
+  request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
+```
+
+- Errors go to standard output, like the rest of the CLI's output. `rig sandbox run`, `exec` and `logs` print them on standard error: their standard output is the command's.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run`, `exec`, `shell` and `wait` exit with the status of the command they ran or waited for.
+- With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
+- When the API can't be reached at all, the code is `UNAVAILABLE`.
+- `ORG_REQUIRED` comes from the CLI, not the API: `rig org` commands need `--org` or `RIG_ORG` when you're in more than one organization.
+
+The CLI retries on its own where waiting helps: a read refused with 429 after the seconds in `Retry-After` (up to 30 s), a `502` to `504` from a hop that didn't reach the API, and a create still running under the same `Idempotency-Key`. Every call it makes carries an `Idempotency-Key`, so a retry never does the work twice.
+
 ## Resolve a command mismatch
 
 Run `rig --version` and `rig COMMAND --help` in the terminal where the command failed. Check the mode section on that command's reference page. A workspace's installed version may differ from your local installation; run `rig update` in the workspace to bring it up to date. This reference describes CLI v0.13.0-rc.5 (revision `824aefd`).

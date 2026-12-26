@@ -1,120 +1,717 @@
 ---
-title: "Errors"
-description: "What an error from the Rigbox API or the CLI says, and what to do about each code."
+title: "Error codes"
+description: "Every error code Rigbox answers: what it means and what to do."
 ---
 
-Every error the Rigbox API answers is a problem document ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)) sent as `application/problem+json`. Its `code` is stable, and the CLI and the console print it as the API spells it. Its `next_step` says what to do.
+{/* Written by scripts/docs/catalogs.py in the Rigbox repository, from the code. Edit the texts there. */}
 
-```json
-{
-  "type": "https://docs.rigbox.dev/errors/UNAUTHORIZED",
-  "title": "Unauthorized",
-  "status": 401,
-  "detail": "Missing Authorization header",
-  "code": "UNAUTHORIZED",
-  "next_step": "Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.",
-  "request_id": "01a2a5d7-6d95-7572-9c2a-255a7bb6436d",
-  "trace_id": "ed1fa8dc55d24bf693189080cd2ab6fa"
-}
-```
+A refused call answers `application/problem+json`. Its `code` is one of these and never changes its meaning. `detail` says what happened to your call, and `next_step` what to do about it.
 
-## The error body
+Work that goes on after its call was answered fails with a code too: see [operations](#operations), [failed boots](#failed-boots) and the [AI gateway](#ai-gateway).
 
-| Field | What it holds |
-| --- | --- |
-| `type` | `https://docs.rigbox.dev/errors/` followed by the code. It opens this page. |
-| `title` | The HTTP status's name. |
-| `status` | The HTTP status. |
-| `detail` | What happened, in a sentence or two. |
-| `code` | The refusal's code, in UPPER_SNAKE. One code per refusal. |
-| `next_step` | What to do next: a command, a setting or a wait. |
-| `request_id` | The call's id, the same as the `X-Request-Id` header. Give it to support when you write. |
-| `trace_id` | The call's trace id (32 hex digits). |
-| `details` | Facts a client can act on, when there are some: the limit and its use, the permission refused, the seconds to wait. |
-| `errors` | Only on `INVALID_ARGUMENT` for a request body: one entry per bad field, each with `field` (such as `/name`), `code` (`REQUIRED`, `PATTERN`, `TOO_SHORT`, `TOO_LONG`, `NOT_ONE_OF` or `OUT_OF_RANGE`) and `message`. |
+## API
 
-When a service answers without a code of its own, the status decides it: 400 and 422 are `INVALID_ARGUMENT`, 401 `UNAUTHORIZED`, 402 `PAYMENT_REQUIRED`, 403 `FORBIDDEN`, 404 and 410 `NOT_FOUND`, 409 `CONFLICT`, 413 `PAYLOAD_TOO_LARGE`, 429 `RATE_LIMITED`, 502 to 504 `UNAVAILABLE`, and 500 and any other 5xx `INTERNAL_ERROR`. Any other 4xx is named for its status, such as `METHOD_NOT_ALLOWED` for 405.
+<a id="ACCOUNT_LINK_REQUIRED"></a>
 
-The [managed AI proxy](/guides/managed-proxy) inside a workspace keeps the error shape AI clients expect: `{"error": {"message", "type", "code", "next_step", "request_id", ...}}`.
+### ACCOUNT_LINK_REQUIRED
 
-## In the CLI
+`409` Your sign-in has the email address of an account it isn't linked to yet.
 
-The CLI prints the code, the detail, the next step and the request id:
+**What to do:** Sign in at https://rigbox.dev and follow the steps there to link your sign-in to the account.
 
-```text
-error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
-  next: Check the id or name with the resource's list command; it may belong to another organization.
-  request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
-```
+**Answered by:** Any call can.
 
-- Errors go to standard output, like the rest of the CLI's output. `rig sandbox run`, `exec` and `logs` print them on standard error: their standard output is the command's.
-- The exit status is 2 for `UNAUTHORIZED` and 1 for any other error. `rig sandbox run`, `exec`, `shell` and `wait` exit with the status of the command they ran or waited for.
-- With `--output json` an error is one line: `{"event":"error","code":…,"message":…,"next_step":…,"request_id":…}`. `--query` doesn't apply to it.
-- When the API can't be reached at all, the code is `UNAVAILABLE`.
+<a id="ACCOUNT_RECOVERY_REQUIRED"></a>
 
-The CLI retries on its own where waiting helps: a read refused with 429 after the seconds in `Retry-After` (up to 30 s), a `502` to `504` from a hop that didn't reach the API, and a create still running under the same `Idempotency-Key`. Every call it makes carries an `Idempotency-Key`, so a retry never does the work twice.
+### ACCOUNT_RECOVERY_REQUIRED
 
-## Waiting and retrying
+`409` The account is an old one that has to be recovered with support before it can do this.
 
-- `429` answers carry `Retry-After` in seconds. A request-rate `429` also carries `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`.
-- `CAPACITY_UNAVAILABLE` carries `Retry-After` when waiting can help, usually 30 s.
-- A `LIMIT_REACHED` answer has a `Retry-After` only when the room is about to be free, as while a sandbox is being removed: wait that long and try again. Without one, waiting doesn't free a limit: free what the detail names first.
-- Send a write again with the same `Idempotency-Key` to get the first answer back instead of doing it twice. See [API conventions](/build/api-conventions#retry-safely).
+**What to do:** Write to support@rigbox.dev to have the account recovered.
 
-## Codes
+**Answered by:** `GET /v1/tunnels`, `POST /v1/tunnels`, `GET /v1/tunnels/{id}`, `PATCH /v1/tunnels/{id}/policy`, `DELETE /v1/tunnels/{id}/record`.
+
+<a id="ALREADY_EXISTS"></a>
+
+### ALREADY_EXISTS
+
+`409` The name is another resource's of its kind in the organization (an organization's, a subdomain's or a community username's, across Rigbox), or the person is a member or invited already.
+
+**What to do:** Pick another name and send the request again.
+
+**Answered by:** 35 of the API's 266 calls. The API reference names it on each.
+
+<a id="ALWAYS_BLOCKED"></a>
+
+### ALWAYS_BLOCKED
+
+`403` An address the platform always blocks: the metadata address, the tailnet, private ranges or the host's own.
+
+**What to do:** Leave the address out: no policy can open it.
+
+**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`.
+
+<a id="AMBIGUOUS_REFERENCE"></a>
+
+### AMBIGUOUS_REFERENCE
+
+`400` The name or the start of an id is that of several resources; details.candidates names each.
+
+**What to do:** Use more of the id, or the whole id, of one of details.candidates.
+
+**Answered by:** 118 of the API's 266 calls. The API reference names it on each.
+
+<a id="API_KEY_EXPIRED"></a>
+
+### API_KEY_EXPIRED
+
+`401` The API key is past the day it was made to expire on, which the detail names.
+
+**What to do:** Make a new key (rig api-key new) and use it instead.
+
+**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+
+<a id="APP_HOSTS_IN_RIG_YAML"></a>
+
+### APP_HOSTS_IN_RIG_YAML
+
+`422` An app's outside hosts live in its rig.yaml, so each release carries them: add the host under egress there and deploy.
+
+**What to do:** Add the host to the app's egress in rig.yaml and deploy.
+
+**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`.
+
+<a id="BYOK_REMOVED"></a>
+
+### BYOK_REMOVED
+
+`400` byok, the AI mode that kept a provider key in a workspace, is gone.
+
+**What to do:** Run the command the detail names to use managed AI, then retry.
+
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+
+<a id="CAPACITY_UNAVAILABLE"></a>
+
+### CAPACITY_UNAVAILABLE
+
+`503` No node has room right now; Retry-After says when to ask again.
+
+**What to do:** Wait the seconds in Retry-After, then send the request again. If there is none, give support the request_id.
+
+**Answered by:** 17 of the API's 266 calls. The API reference names it on each.
+
+<a id="CONFIRMATION_REQUIRED"></a>
+
+### CONFIRMATION_REQUIRED
+
+`400` A typed-tier delete without confirm equal to the resource's name.
+
+**What to do:** Send confirm with the resource's exact name to delete it.
+
+**Answered by:** `DELETE /v1/environments/{id}`, `DELETE /v1/members/{id}`, `DELETE /v1/organizations/{id}`, `DELETE /v1/projects/{id}`, `DELETE /v1/snapshots/{id}`, `DELETE /v1/workspaces/{id}`.
+
+<a id="CONFLICT"></a>
+
+### CONFLICT
+
+`409` The resource's state refuses the call.
+
+**What to do:** Read the resource again, then retry against its current state.
+
+**Answered by:** 108 of the API's 266 calls. The API reference names it on each.
+
+<a id="CREATOR_LEFT_TEAM"></a>
+
+### CREATOR_LEFT_TEAM
+
+`403` The workspace runs on the plan of the member who made it, and its AI on their credits while the team doesn't pay for it, and they have left the team.
+
+**What to do:** Have an Owner take the workspace over on the team's Members page, within 30 days of the member leaving.
+
+**Answered by:** `PATCH /v1/workspaces/{id}`, `POST /v1/workspaces/{id}/restart`, `POST /v1/workspaces/{id}/retry`, `POST /v1/workspaces/{id}/start`.
+
+<a id="EMAIL_UNVERIFIED"></a>
+
+### EMAIL_UNVERIFIED
+
+`403` The call needs control of the email, verified now, and the account's isn't.
+
+**What to do:** Sign in with that email address to verify it, then send the request again.
+
+**Answered by:** `POST /v1/invitations/{id}/accept`.
+
+<a id="ENVIRONMENT_PROTECTED"></a>
+
+### ENVIRONMENT_PROTECTED
+
+`409` The environment is protected; an Owner or Admin unprotects it first.
+
+**What to do:** Have an Owner or Admin unprotect the environment, then send the request again.
+
+**Answered by:** `DELETE /v1/environments/{id}`.
+
+<a id="FEATURE_OFF"></a>
+
+### FEATURE_OFF
+
+`403` An optional feature is off for the organization: the problem names it and the organization.
+
+**What to do:** Do what the detail says, then send the request again.
+
+**Answered by:** 79 of the API's 266 calls. The API reference names it on each.
+
+<a id="FORBIDDEN"></a>
+
+### FORBIDDEN
+
+`403` The caller lacks the operation's permission, or the resource is another organization's.
+
+**What to do:** Ask an owner of the organization for the permission the detail or details.permission names.
+
+**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+
+<a id="GITHUB_REPO_UNAVAILABLE"></a>
+
+### GITHUB_REPO_UNAVAILABLE
+
+`422` The Rigbox GitHub app can't reach the repository for the caller, or the caller can't push to it.
+
+**What to do:** Do what the detail says, then send the request again.
+
+**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`.
+
+<a id="GITHUB_UNAVAILABLE"></a>
+
+### GITHUB_UNAVAILABLE
+
+`503` GitHub didn't answer, or its rate limit is used up; nothing was started.
+
+**What to do:** Send the request again in a few minutes.
+
+**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`.
+
+<a id="IDEMPOTENCY_IN_FLIGHT"></a>
+
+### IDEMPOTENCY_IN_FLIGHT
+
+`409` A call with this Idempotency-Key is still running.
+
+**What to do:** Wait for the first call with this Idempotency-Key to finish, then retry it once.
+
+**Answered by:** 103 of the API's 266 calls. The API reference names it on each.
+
+<a id="IDEMPOTENCY_MISMATCH"></a>
+
+### IDEMPOTENCY_MISMATCH
+
+`422` This Idempotency-Key was used with a different body.
+
+**What to do:** Send this body with a new Idempotency-Key, or repeat the first body.
+
+**Answered by:** 103 of the API's 266 calls. The API reference names it on each.
+
+<a id="INTERNAL_ERROR"></a>
+
+### INTERNAL_ERROR
+
+`500` Something failed inside Rigbox.
+
+**What to do:** Try again; if it keeps failing, give support the request_id.
+
+**Answered by:** Any call can.
+
+<a id="INVALID_ARGUMENT"></a>
+
+### INVALID_ARGUMENT
+
+`400` A parameter or field is not one this operation takes; errors[] names each bad field.
+
+**What to do:** Fix the field the detail names and send the request again.
+
+**Answered by:** 247 of the API's 266 calls. The API reference names it on each.
+
+<a id="INVITATION_EXPIRED"></a>
+
+### INVITATION_EXPIRED
+
+`409` The invitation's 7 days passed; an Owner or Admin invites again.
+
+**What to do:** Ask an Owner or Admin of the organization to invite you again.
+
+**Answered by:** `POST /v1/invitations/{id}/accept`.
+
+<a id="LAST_OWNER"></a>
+
+### LAST_OWNER
+
+`409` It would leave an organization with other members without an Owner; the problem names whom to make one first.
+
+**What to do:** If the organization has other members, make one of them an Owner first, then send the request again.
+
+**Answered by:** `DELETE /v1/auth/account`, `DELETE /v1/members/{id}`, `PATCH /v1/members/{id}`, `POST /v1/members/{id}/leave`.
+
+<a id="LIMIT_REACHED"></a>
+
+### LIMIT_REACHED
+
+`429` A limit of the plan is used up, or the call asks past it.
+
+**What to do:** Free what the detail names, or change plan under Billing.
+
+**Answered by:** 23 of the API's 266 calls. The API reference names it on each.
+
+<a id="METHOD_NOT_ALLOWED"></a>
+
+### METHOD_NOT_ALLOWED
+
+`405` The path exists and doesn't take this HTTP method.
+
+**What to do:** Use a method the Allow header lists.
+
+**Answered by:** Any call can.
+
+<a id="NODE_UNAVAILABLE"></a>
+
+### NODE_UNAVAILABLE
+
+`503` The machine that holds the resource can't answer right now, or is being updated.
+
+**What to do:** Send the request again in a minute.
+
+**Answered by:** Any call can.
+
+<a id="NOT_AN_OWNER"></a>
+
+### NOT_AN_OWNER
+
+`409` What a former member made goes only to an Owner; the problem names the organization's Owners.
+
+**What to do:** Choose one of details.owners, or make the member an Owner first.
+
+**Answered by:** `DELETE /v1/members/{id}`, `POST /v1/members/{id}/transfer`.
+
+<a id="NOT_FOUND"></a>
+
+### NOT_FOUND
+
+`404` No resource with this id or name in the caller's organization.
+
+**What to do:** Check the id or name with the resource's list command; it may belong to another organization.
+
+**Answered by:** 182 of the API's 266 calls. The API reference names it on each.
+
+<a id="NOT_UPDATABLE"></a>
+
+### NOT_UPDATABLE
+
+`400` The update changes a property set only when the resource is made.
+
+**What to do:** Leave the field out, or make a new resource with the value you want.
+
+**Answered by:** `PATCH /v1/api-keys/{id}`, `PATCH /v1/snapshots/{id}`, `PATCH /v1/ssh-keys/{id}`, `PATCH /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}/ai`, `PATCH /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/env`.
+
+<a id="OPERATION_NOT_CANCELLABLE"></a>
+
+### OPERATION_NOT_CANCELLABLE
+
+`409` Only a workspace that is being created can be cancelled, and the operation is something else or has finished.
+
+**What to do:** Do what the detail says instead, or wait for the operation to finish.
+
+**Answered by:** `POST /v1/operations/{id}/cancel`.
+
+<a id="ORGANIZATION_HAS_MEMBERS"></a>
+
+### ORGANIZATION_HAS_MEMBERS
+
+`409` The organization has other members, and every plan but Team is for one person.
+
+**What to do:** Remove the other members first (rig org member rm), then change the plan.
+
+**Answered by:** A plan change in the console.
+
+<a id="PAYLOAD_TOO_LARGE"></a>
+
+### PAYLOAD_TOO_LARGE
+
+`413` The body is larger than the route reads, or a copy larger than the disk its sandbox has left.
+
+**What to do:** Send a smaller body.
+
+**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `POST /v1/sandboxes/{id}/copy`, `POST /v1/snapshots`.
+
+<a id="PAYMENT_REQUIRED"></a>
+
+### PAYMENT_REQUIRED
+
+`402` There is no paid plan for this: the account has none, or the organization's checkout isn't done and details carries its URL.
+
+**What to do:** Add credit or change plan under Billing, then retry.
+
+**Answered by:** 28 of the API's 266 calls. The API reference names it on each.
+
+<a id="POLICY_DENIED"></a>
+
+### POLICY_DENIED
+
+`403` The organization's policy refuses it: a field a level above it set, named with its source.
+
+**What to do:** Ask for what the policy allows, or ask an Owner or Admin to change it.
+
+**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`.
+
+<a id="PRECONDITION_FAILED"></a>
+
+### PRECONDITION_FAILED
+
+`412` If-Match names a version the resource is no longer at: read it again, then send the change with its new ETag.
+
+**What to do:** Read the resource again, then send the change with its new ETag in If-Match.
+
+**Answered by:** 27 of the API's 266 calls. The API reference names it on each.
+
+<a id="PROJECT_NOT_EMPTY"></a>
+
+### PROJECT_NOT_EMPTY
+
+`409` The project still has environments; the problem names each one to delete first.
+
+**What to do:** Delete the environments the detail names, then delete the project.
+
+**Answered by:** `DELETE /v1/projects/{id}`.
+
+<a id="PROJECT_RENAMED"></a>
+
+### PROJECT_RENAMED
+
+`409` The project was renamed and rig.yaml still has its old name; the problem says the new one.
+
+**What to do:** Put the new name in rig.yaml, then send the request again.
+
+**Answered by:** `POST /v1/releases`.
+
+<a id="PROVIDER_MODE_NOT_READY"></a>
+
+### PROVIDER_MODE_NOT_READY
+
+`422` Provider mode can't be chosen until every machine Rigbox runs is ready for it.
+
+**What to do:** Send the request again in a few minutes.
+
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+
+<a id="PROVIDER_NOT_SET"></a>
+
+### PROVIDER_NOT_SET
+
+`422` Provider mode has no key to use: the organization never set one, or removed the one for this model's provider.
+
+**What to do:** Set the provider's key, or use credits mode.
+
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+
+<a id="PROVIDER_REJECTED"></a>
+
+### PROVIDER_REJECTED
+
+`422` Anthropic or OpenAI refuses the organization's own API key.
+
+**What to do:** Set a key the provider takes.
+
+**Answered by:** `PATCH /v1/ai-providers/{id}`.
+
+<a id="RATE_LIMITED"></a>
+
+### RATE_LIMITED
+
+`429` Too many calls; wait the seconds in Retry-After.
+
+**What to do:** Wait the seconds in Retry-After, then send the request again.
+
+**Answered by:** Every call.
+
+<a id="REQUEST_TIMEOUT"></a>
+
+### REQUEST_TIMEOUT
+
+`408` The connection broke off or was too slow before the whole request arrived.
+
+**What to do:** Send the request again; if it keeps timing out, check the connection.
+
+**Answered by:** Any call can.
+
+<a id="ROLE_REQUIRED"></a>
+
+### ROLE_REQUIRED
+
+`403` The caller's role in the organization lacks the permission; the problem names who holds it.
+
+**What to do:** Ask whom the detail names to do it, or an Owner to change your role.
+
+**Answered by:** 111 of the API's 266 calls. The API reference names it on each.
+
+<a id="SANDBOX_DISK_GONE"></a>
+
+### SANDBOX_DISK_GONE
+
+`410` A resume of a sandbox whose disk was not kept, or is gone: at its keep time, with a delete or with its node.
+
+**What to do:** Start a new sandbox: from the branch the detail names, when it names one.
+
+**Answered by:** `POST /v1/sandboxes/{id}/resume`.
+
+<a id="SANDBOX_EXITED"></a>
+
+### SANDBOX_EXITED
+
+`409` The sandbox has ended or is ending, and a shell, a command and a copy need it running.
+
+**What to do:** Start a new sandbox, or resume this one if its disk was kept.
+
+**Answered by:** `POST /v1/sandboxes/{id}/copy`, `POST /v1/sandboxes/{id}/exec`, `POST /v1/sandboxes/{id}/follow`, `POST /v1/sandboxes/{id}/shell`.
+
+<a id="SOURCE_NOT_UPLOADED"></a>
+
+### SOURCE_NOT_UPLOADED
+
+`409` The release needs building and files of its source aren't uploaded yet.
+
+**What to do:** Upload the files as the detail says, then send the request again.
+
+**Answered by:** `POST /v1/releases`.
+
+<a id="TAKEN_DOWN"></a>
+
+### TAKEN_DOWN
+
+`403` Rigbox stopped the box after a report about it, and keeps it as it is until that is settled.
+
+**What to do:** Answer our email about it, or write to support@rigbox.dev.
+
+**Answered by:** 32 of the API's 266 calls. The API reference names it on each.
+
+<a id="TEAMS_NOT_OPEN"></a>
+
+### TEAMS_NOT_OPEN
+
+`403` Teams aren't on sale yet, so none was made and nobody was charged.
+
+**What to do:** Write to support@rigbox.dev to hear when teams open.
+
+**Answered by:** `POST /v1/organizations`.
+
+<a id="TOOL_AUTH_MISSING"></a>
+
+### TOOL_AUTH_MISSING
+
+`400` The run names a tool's sign-in and brings none; the problem names the command that prints it.
+
+**What to do:** Run the command the detail names, then send what it prints with the request.
+
+**Answered by:** `POST /v1/sandboxes`.
+
+<a id="TUNNEL_RECORD_ACTIVE"></a>
+
+### TUNNEL_RECORD_ACTIVE
+
+`409` The tunnel is still open, and only a stopped one's record can be deleted.
+
+**What to do:** Stop the tunnel, then delete its record.
+
+**Answered by:** `DELETE /v1/tunnels/{id}/record`.
+
+<a id="UNAUTHORIZED"></a>
+
+### UNAUTHORIZED
+
+`401` No valid session or API key.
+
+**What to do:** Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.
+
+**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+
+<a id="UNAVAILABLE"></a>
+
+### UNAVAILABLE
+
+`503` A part of Rigbox didn't answer in time.
+
+**What to do:** Try again in a few seconds; if it keeps failing, give support the request_id.
+
+**Answered by:** Any call can.
+
+<a id="UNSUPPORTED_IN_WORKSPACE"></a>
+
+### UNSUPPORTED_IN_WORKSPACE
+
+`404` The call was made from inside a workspace, which can't make it.
+
+**What to do:** Run it from your own machine.
+
+**Answered by:** Any call can.
+
+<a id="UNSUPPORTED_MEDIA_TYPE"></a>
+
+### UNSUPPORTED_MEDIA_TYPE
+
+`415` The body was sent without Content-Type: application/json.
+
+**What to do:** Send the body as application/json.
+
+**Answered by:** Any call can.
+
+<a id="VALIDATE_ONLY_UNSUPPORTED"></a>
+
+### VALIDATE_ONLY_UNSUPPORTED
+
+`400` validate_only=true on a change that can't be checked without running it; nothing ran.
+
+**What to do:** Leave validate_only out to make the change.
+
+**Answered by:** 64 of the API's 266 calls. The API reference names it on each.
+
+<a id="VOLUME_UNAVAILABLE"></a>
+
+### VOLUME_UNAVAILABLE
+
+`503` The new workspace's data volume couldn't be made, so neither was the workspace.
+
+**What to do:** Send the request again.
+
+**Answered by:** `POST /v1/workspaces`.
+
+<a id="WORKSPACE_BUSY"></a>
+
+### WORKSPACE_BUSY
+
+`409` A snapshot or a download is using the workspace's disk; the problem names the Operation to wait for.
+
+**What to do:** Wait for the operation the detail names to finish, then send the request again.
+
+**Answered by:** `POST /v1/snapshots`, `POST /v1/snapshots/{id}/restore`, `DELETE /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}/ai`, `GET /v1/workspaces/{id}/archive`, `PATCH /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/resources`, `POST /v1/workspaces/{id}/retry`, `POST /v1/workspaces/{id}/start`.
+
+<a id="WORKSPACE_HELD"></a>
+
+### WORKSPACE_HELD
+
+`403` Rigbox stopped the workspace because it flooded or scanned the network, and neither it nor a clone of its snapshots can start until Rigbox lets it.
+
+**What to do:** Write to support@rigbox.dev and name the workspace; only Rigbox lets it start.
+
+**Answered by:** `POST /v1/snapshots/{id}/clone`, `POST /v1/workspaces/{id}/retry`, `POST /v1/workspaces/{id}/start`.
+
+<a id="WORKSPACE_STOPPING"></a>
+
+### WORKSPACE_STOPPING
+
+`409` The workspace is still stopping, or the call fits only once others have stopped; the problem names them.
+
+**What to do:** Wait until the workspace has stopped, then send the request again if you still need it.
+
+**Answered by:** 42 of the API's 266 calls. The API reference names it on each.
+
+<a id="ai-gateway"></a>
+
+## AI gateway
+
+The address your AI calls go to answers in the provider's error shape: the code is `error.code`. A refused call costs nothing.
+
+It also answers `CREATOR_LEFT_TEAM`, `FORBIDDEN`, `NOT_FOUND`, `PROVIDER_NOT_SET`, `PROVIDER_REJECTED`, `RATE_LIMITED`, `REQUEST_TIMEOUT`, `UNAUTHORIZED`, `UNAVAILABLE`, which mean what they do above.
 
 | Code | Status | What it means | What to do |
 | --- | --- | --- | --- |
-| `INVALID_ARGUMENT` | 400 | A parameter or field is wrong. `errors` names each bad field. | Fix what the detail or `errors` names and send it again. |
-| `CONFIRMATION_REQUIRED` | 400 | A delete that needs the resource's name typed back didn't get it. | Send `confirm` with the resource's exact name. |
-| `NOT_UPDATABLE` | 400 | The change sets something that is fixed once the resource is made. | Leave the field out, or make a new resource with the value you want. |
-| `VALIDATE_ONLY_UNSUPPORTED` | 400 | `validate_only=true` on a change that can't be checked without running it. Nothing ran. | Send it without `validate_only` to make the change. |
-| `UNAUTHORIZED` | 401 | No valid session or API key. | Run `rig login`, or send `Authorization: Bearer rb_...`. |
-| `PAYMENT_REQUIRED` | 402 | The action needs a plan, credit, or a team's paid checkout. | Open [Billing](https://rigbox.dev/settings/billing), then retry. |
-| `RESOURCE_LIMIT_EXCEEDED` | 402 | A create or resize would go past your plan's RAM, disk, vCPUs or workspace count. The detail says the limit and what is in use. | Free some, or change plan. See [resource limits](/concepts/limits#when-a-limit-refuses). |
-| `BUDGET_EXCEEDED` | 402 | A metered AI call would go past the organization's monthly AI budget, or a sandbox's $5 AI budget. | Raise the monthly budget with `rig ai defaults --budget <USD>`, or wait for it to reset at the start of the month (UTC). A sandbox's budget lasts its life: start a new sandbox. |
-| `FORBIDDEN` | 403 | You lack the permission, or the resource is another organization's. `details.permission` names it. | Ask an Owner of the organization. |
-| `ROLE_REQUIRED` | 403 | Your role in the team doesn't allow it. The detail names who can. | Ask one of the Owners or Admins it names. See [teams](/concepts/teams#roles). |
-| `FEATURE_OFF` | 403 | An optional feature is off for the organization. | Turn it on in **Settings › Optional features** or with `rig org features set --<feature>`. See [optional features](/concepts/optional-features). |
-| `CREATOR_LEFT_TEAM` | 403 | The workspace runs on the plan of the member who made it, and they have left the team. | Make the workspace again as a current member. Its disk is kept. |
-| `TEAMS_NOT_OPEN` | 403 | Teams can't be bought yet. Nothing was made and nobody was charged. | Write to support@rigbox.dev to hear when they open. |
-| `EMAIL_UNVERIFIED` | 403 | The invitation is for an email your account hasn't verified. | Sign in at rigbox.dev with that email to verify it, then accept again. |
-| `POLICY_DENIED` | 403 | The organization's policy refuses a value. The detail names the setting and where it comes from. | Change the request to fit the policy. |
-| `ALWAYS_BLOCKED` | 403 | An address Rigbox always blocks: the metadata address, private ranges or the host's own. | Use a public address. |
-| `NOT_FOUND` | 404 | No resource with this id in the organization you act in, or no such route. | Check the id with the resource's list command. It may be in another organization. |
-| `METHOD_NOT_ALLOWED` | 405 | The route doesn't take this method. | Use a method the `Allow` header lists. |
-| `CONFLICT` | 409 | The resource's state refuses the call, or a name is taken. | Read it again and retry against its current state, or pick another name. |
-| `ALREADY_EXISTS` | 409 | The name is taken. An organization's name is unique across Rigbox. | Pick another name. |
-| `NAME_TAKEN` | 409 | The name is another resource's in the organization. | Pick another name. |
-| `WORKSPACE_BUSY` | 409 | A snapshot is copying the workspace's disk. The detail names the operation. | Wait for it with `rig operation show`, then retry. |
-| `IDEMPOTENCY_IN_FLIGHT` | 409 | A call with this `Idempotency-Key` is still running. | Wait for the first call to finish, then retry once. |
-| `SANDBOX_DISK_GONE` | 410 | The sandbox's disk is no longer there: its keep time passed, it was removed, the server that held it was lost, or it was never kept. `details.branch` is the branch it pushed to. | Start a new sandbox on that branch. See [keep a sandbox's disk](/guides/sandboxes#keep-a-sandboxs-disk-and-resume-it). |
-| `LAST_OWNER` | 409 | It would leave a team with members but no Owner. The detail names whom to make Owner. | Make another member an Owner first. |
-| `INVITATION_EXPIRED` | 409 | The invitation's 7 days have passed. | Ask an Owner or Admin to invite you again. |
-| `PRECONDITION_FAILED` | 412 | `If-Match` names a version the resource is no longer at. Nothing was written. | Read it again, then send the change with its new `ETag`. |
-| `PAYLOAD_TOO_LARGE` | 413 | The body is larger than the route reads. | Send a smaller body. |
-| `IDEMPOTENCY_MISMATCH` | 422 | This `Idempotency-Key` was used with a different request. | Use a new key for a new request. |
-| `RATE_LIMITED` | 429 | Too many calls in a minute. `details.limit` is `api_requests`. | Wait the seconds in `Retry-After`. |
-| `LIMIT_REACHED` | 429 | A limit is in use: running sandboxes, the RAM they draw from, or a team's 20 members. The detail names it. | Free what the detail names, or change plan. |
-| `INTERNAL_ERROR` | 500 | Something failed on Rigbox's side. | Try again. If it keeps failing, give support the `request_id`. |
-| `UNAVAILABLE` | 502–504 | A service didn't answer, or the database didn't answer in time. | Try again in a few seconds. |
-| `GITHUB_REPO_UNAVAILABLE` | 422 | The Rigbox GitHub app can't reach the repository for you, or you can't push to it. | Take the step the detail names, then run it again. |
-| `GITHUB_UNAVAILABLE` | 503 | GitHub didn't answer, or its rate limit is used up. Nothing was started. | Try again in a few minutes. |
-| `CAPACITY_UNAVAILABLE` | 503 | No node has room right now. Nothing was changed. | Retry after `Retry-After`. |
+| <a id="BUDGET_EXCEEDED"></a>`BUDGET_EXCEEDED` | 402 | The call would go over an AI budget: the app's, the sandbox's, the organization's or the one the call itself names. | Raise the budget the message names, or wait until it resets. |
+| <a id="CREDITS_UNAVAILABLE"></a>`CREDITS_UNAVAILABLE` | 503 | Your credits couldn't be read, so the call wasn't sent. | Send the call again in a few seconds. |
+| <a id="GENERATION_LEDGER_UNAVAILABLE"></a>`GENERATION_LEDGER_UNAVAILABLE` | 503 | Rigbox couldn't check whose generation it is. | Send the call again in a few seconds. |
+| <a id="GENERATION_NOT_FOUND"></a>`GENERATION_NOT_FOUND` | 404 | This workspace made no generation with that id. | Use the id of a call this workspace made. |
+| <a id="GENERATION_UNAVAILABLE"></a>`GENERATION_UNAVAILABLE` | 502 | OpenRouter didn't answer about the generation. | Send the call again in a few seconds. |
+| <a id="INSUFFICIENT_CREDITS"></a>`INSUFFICIENT_CREDITS` | 402 | There are no AI credits left to pay for the call. | Add credits under Billing, then send the call again. |
+| <a id="INVALID_GENERATION"></a>`INVALID_GENERATION` | 400 | The call names no generation id, or one that is too long. | Send the generation's id as id. |
+| <a id="INVALID_JSON"></a>`INVALID_JSON` | 400 | The body isn't valid JSON. | Fix the JSON where the message says. |
+| <a id="INVALID_MODEL"></a>`INVALID_MODEL` | 400 | model isn't text. | Send the model's name as a string. |
+| <a id="INVALID_MODELS"></a>`INVALID_MODELS` | 400 | models isn't a list of names, or goes to a provider account that takes one model per call. | Send a list of names, or model alone. |
+| <a id="INVALID_MODEL_ALIAS"></a>`INVALID_MODEL_ALIAS` | 400 | The Rigbox model name stands for no model. | Name the model itself, as author/slug. |
+| <a id="INVALID_OUTPUT_BOUND"></a>`INVALID_OUTPUT_BOUND` | 400 | The most tokens to answer with isn't a whole number above 0. | Send a whole number above 0, or leave the field out. |
+| <a id="INVALID_REQUEST"></a>`INVALID_REQUEST` | 400 | The body is JSON and not an object. | Send a JSON object. |
+| <a id="INVALID_REQUEST_BODY"></a>`INVALID_REQUEST_BODY` | 400 | The body couldn't be read, or is too large. | Send the call again, with a smaller body if it was large. |
+| <a id="LEGACY_AI_PROVIDER_REMOVED"></a>`LEGACY_AI_PROVIDER_REMOVED` | 410 | The call went to a provider's old address, which is gone. | Send it to /v1, with the model's name as author/slug. |
+| <a id="MISSING_INPUT"></a>`MISSING_INPUT` | 400 | A speech call has no input text. | Send the text as input. |
+| <a id="MISSING_MODEL"></a>`MISSING_MODEL` | 400 | The call names no model. | Send model. |
+| <a id="MODEL_CATALOG_UNAVAILABLE"></a>`MODEL_CATALOG_UNAVAILABLE` | 502 | OpenRouter's list of models couldn't be read. | Send the call again in a few seconds. |
+| <a id="MODEL_NOT_FOUND"></a>`MODEL_NOT_FOUND` | 404 | There is no model with that name. | Use a name GET /v1/models lists. |
+| <a id="MODEL_PRICING_UNAVAILABLE"></a>`MODEL_PRICING_UNAVAILABLE` | 502 | Model prices couldn't be read, so the call wasn't sent. | Send the call again in a few seconds. |
+| <a id="MODEL_PRICING_UNKNOWN"></a>`MODEL_PRICING_UNKNOWN` | 400 | The model has no known price, so Rigbox can't meter it. | Choose a model GET /v1/models lists. |
+| <a id="PROVIDER_ENDPOINT_UNSUPPORTED"></a>`PROVIDER_ENDPOINT_UNSUPPORTED` | 400 | Your provider account doesn't take this kind of call from Rigbox. | Use the address the message names, or switch the workspace to credits. |
+| <a id="PROVIDER_FIELD_UNSUPPORTED"></a>`PROVIDER_FIELD_UNSUPPORTED` | 400 | The call has a field Rigbox can't meter on your provider account. | Leave out the field the message names. |
+| <a id="PROVIDER_KEY_UNAVAILABLE"></a>`PROVIDER_KEY_UNAVAILABLE` | 503 | Rigbox couldn't read your provider's key, so the call wasn't sent. | Send the call again in a minute. If it keeps failing, write to support@rigbox.dev. |
+| <a id="PROVIDER_UNAVAILABLE"></a>`PROVIDER_UNAVAILABLE` | 503 | Rigbox can't send AI calls paid with credits right now. | Send the call again later. If it keeps failing, write to support@rigbox.dev. |
+| <a id="SPEECH_METERING_UNAVAILABLE"></a>`SPEECH_METERING_UNAVAILABLE` | 503 | The speech call can't be metered, so it wasn't sent. | Choose another speech model. |
+| <a id="SUBJECT_LIMIT_MALFORMED"></a>`SUBJECT_LIMIT_MALFORMED` | 400 | The X-Rigbox-Subject-Budget or X-Rigbox-Subject-Rate header isn't spelled as it should be. | Write it as amount;period=window, as the message shows. |
+| <a id="SUBJECT_LIMIT_UNAVAILABLE"></a>`SUBJECT_LIMIT_UNAVAILABLE` | 503 | The budget or rate limit the call names couldn't be checked, so the call wasn't sent. | Send the call again in a few seconds. |
+| <a id="UNKNOWN_MODEL_ALIAS"></a>`UNKNOWN_MODEL_ALIAS` | 400 | No Rigbox model name is spelled that way. | Use rigbox/default, rigbox/fast or rigbox/free, or name the model itself. |
+| <a id="UNSUPPORTED_STREAMING"></a>`UNSUPPORTED_STREAMING` | 400 | An embeddings call asks for a stream. | Leave stream out. |
+| <a id="UPSTREAM_CONNECTION_FAILED"></a>`UPSTREAM_CONNECTION_FAILED` | 502 | The provider didn't answer the call. | Send the call again. |
+| <a id="UPSTREAM_READ_FAILED"></a>`UPSTREAM_READ_FAILED` | 502 | The provider's answer broke off part way. | Send the call again. |
 
-`BYOK_REMOVED` answers a request for the removed byok AI mode; its detail names the command that switches to Rigbox credits.
+<a id="operations"></a>
 
-`ORG_REQUIRED` comes from the CLI, not the API: `rig org` commands need `--org` or `RIG_ORG` when you're in more than one organization.
+## Operations
 
-## Errors of an operation
+An operation's `error.code`: the call was accepted and its work failed after.
 
-Work that continues after its call is answered (`202`) reports a failure on its [operation](/build/api-conventions#operations) instead, in the operation's `error`:
+| Code | What it means | What to do |
+| --- | --- | --- |
+| <a id="operations-AGENT_RESTARTED"></a>`AGENT_RESTARTED` | The node's agent restarted while the work ran; the message says what is left. | Run it again. |
+| <a id="operations-BUILD_FAILED"></a>`BUILD_FAILED` | An app of the release could not be built; the message names it and how to read its log. | Read the build's log, fix the app and make the release again. |
+| <a id="operations-CANCELLED"></a>`CANCELLED` | The caller cancelled the work before it finished. | Start it again if you still need it. |
+| <a id="operations-DISK_NOT_GROWN"></a>`DISK_NOT_GROWN` | The workspace runs, but its disk could not be grown to its new size inside. | Restart it to try again; if that ends the same way, contact support. |
+| <a id="operations-DOWNLOAD_FAILED"></a>`DOWNLOAD_FAILED` | A download of a workspace's data stopped part way; the message says why. | Download it again. |
+| <a id="operations-NOTHING_LISTENING"></a>`NOTHING_LISTENING` | An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. | Have the app listen on 0.0.0.0 at its declared port, then deploy again. |
+| <a id="operations-SANDBOX_FAILED"></a>`SANDBOX_FAILED` | The sandbox's boot failed; remove it to free what it holds. | Remove the sandbox and start a new one. |
+| <a id="operations-SNAPSHOT_COPY_FAILED"></a>`SNAPSHOT_COPY_FAILED` | A snapshot's copy failed; the message says what was undone and what, if anything, is left. | Do what the message says, then run it again. |
+| <a id="operations-WORKSPACE_DELETED"></a>`WORKSPACE_DELETED` | The workspace or sandbox was deleted before the work finished. | Nothing: what the work was for is gone. |
+| <a id="operations-WORKSPACE_FAILED"></a>`WORKSPACE_FAILED` | The workspace's boot failed; the message says why and what to do next. | Do what the message says; details.failure_code is one of the codes under Failed boots. |
 
-| Code | What it means |
-| --- | --- |
-| `CANCELLED` | The work was cancelled before it finished. |
-| `WORKSPACE_FAILED` | The workspace's boot failed. The message says why and what to do. |
-| `AGENT_RESTARTED` | The node's agent restarted while the work ran. Run it again. |
-| `SANDBOX_EXITED` | The sandbox has ended, is ending or never started, so no shell, command or copy can run in it. Start another. |
-| `SANDBOX_FAILED` | The sandbox's boot failed. Remove it to free what it holds. |
-| `SNAPSHOT_COPY_FAILED` | A snapshot's copy failed. The message says what was undone. |
+<a id="failed-boots"></a>
+
+## Failed boots
+
+A workspace's or a sandbox's `failure_code`.
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| <a id="failed-boots-CREATION_TIMEOUT"></a>`CREATION_TIMEOUT` | The boot took too long and was given up. | Start it again. |
+| <a id="failed-boots-DELETE_TEARDOWN_UNVERIFIED"></a>`DELETE_TEARDOWN_UNVERIFIED` | A delete couldn't confirm that the workspace's machine is gone. | Wait: Rigbox tries again on its own. If it stays, write to support@rigbox.dev. |
+| <a id="failed-boots-EXPLICIT_DELETE"></a>`EXPLICIT_DELETE` | It is being deleted, as you asked. | Nothing: it goes away once its data is removed. |
+| <a id="failed-boots-FIRECRACKER_SPAWN_FAILED"></a>`FIRECRACKER_SPAWN_FAILED` | Its virtual machine didn't start. | Start it again. |
+| <a id="failed-boots-IMAGE_PULL_FAILED"></a>`IMAGE_PULL_FAILED` | Its system image couldn't be fetched. | Start it again in a few minutes. |
+| <a id="failed-boots-INJECTION_FAILED"></a>`INJECTION_FAILED` | Its files and settings couldn't be put on its disk. | Start it again. |
+| <a id="failed-boots-INTERNAL_ERROR"></a>`INTERNAL_ERROR` | Something failed inside Rigbox. | Start it again. If it keeps failing, write to support@rigbox.dev. |
+| <a id="failed-boots-NETWORK_FLOOD"></a>`NETWORK_FLOOD` | It ran, and Rigbox stopped it because it flooded the network. | Write to support@rigbox.dev and name it. A sandbox ended: start a new one. |
+| <a id="failed-boots-NETWORK_SCAN"></a>`NETWORK_SCAN` | It ran, and Rigbox stopped it because it scanned the network. | Write to support@rigbox.dev and name it. A sandbox ended: start a new one. |
+| <a id="failed-boots-NETWORK_SETUP_FAILED"></a>`NETWORK_SETUP_FAILED` | Its network couldn't be set up. | Start it again. |
+| <a id="failed-boots-USER_CANCELLED"></a>`USER_CANCELLED` | You cancelled its creation. | Create it again if you still need it. |
+
+<a id="fields"></a>
+
+## Fields
+
+`errors[].code` of an `INVALID_ARGUMENT`, and the code of a line `rig.yaml` gets wrong.
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| <a id="fields-CONFLICT"></a>`CONFLICT` | Two fields can't both be set. | Keep one of them. |
+| <a id="fields-DUPLICATE"></a>`DUPLICATE` | The name is used twice. | Give each its own name. |
+| <a id="fields-MISPLACED"></a>`MISPLACED` | The key belongs in another place of rig.yaml. | Move it where the message says. |
+| <a id="fields-NOT_ONE_OF"></a>`NOT_ONE_OF` | The value isn't one of those the field takes. | Use one the message names. |
+| <a id="fields-NOT_YAML"></a>`NOT_YAML` | The file isn't valid YAML. | Fix the line the message names. |
+| <a id="fields-OUT_OF_RANGE"></a>`OUT_OF_RANGE` | The number is too small or too large. | Use one inside the range the message names. |
+| <a id="fields-PATTERN"></a>`PATTERN` | The value isn't spelled as the field takes it. | Spell it as the message says. |
+| <a id="fields-REQUIRED"></a>`REQUIRED` | The field is missing. | Send it. |
+| <a id="fields-RESERVED"></a>`RESERVED` | Rigbox keeps the name for itself. | Pick another name. |
+| <a id="fields-TOO_LONG"></a>`TOO_LONG` | The value is longer than the field takes. | Shorten it. |
+| <a id="fields-TOO_SHORT"></a>`TOO_SHORT` | The value is shorter than the field takes. | Send a longer one. |
+| <a id="fields-TYPE"></a>`TYPE` | The value is of the wrong kind: text where a list goes, for example. | Send the kind the message names. |
+| <a id="fields-UNKNOWN_KEY"></a>`UNKNOWN_KEY` | rig.yaml has no such key. | Fix its spelling or take it out. |
+| <a id="fields-UNSUPPORTED"></a>`UNSUPPORTED` | Rigbox doesn't take this here. | Take it out, or do what the message says instead. |

@@ -202,7 +202,6 @@
               "build/deploy-monitor",
               "guides/build-hosting-platform",
               "build/api-conventions",
-              "reference/errors",
               "concepts/architecture",
               "concepts/security",
               "verification/paid-pricing",
@@ -476,6 +475,14 @@
                 ]
               }
             ]
+          },
+          {
+            "group": "Catalogs",
+            "pages": [
+              "reference/errors",
+              "reference/permissions",
+              "reference/events"
+            ]
           }
         ]
       }
@@ -530,10 +537,6 @@
       "destination": "/reference/errors"
     },
     {
-      "source": "/errors/:slug*",
-      "destination": "/reference/errors"
-    },
-    {
       "source": "/api-reference/access-control/:slug*",
       "destination": "/concepts/teams"
     },
@@ -552,6 +555,378 @@
     {
       "source": "/cli-reference/commands/app/verify-domain",
       "destination": "/cli-reference/commands/app/hostname"
+    },
+    {
+      "source": "/errors/ACCOUNT_LINK_REQUIRED",
+      "destination": "/reference/errors#ACCOUNT_LINK_REQUIRED"
+    },
+    {
+      "source": "/errors/ACCOUNT_RECOVERY_REQUIRED",
+      "destination": "/reference/errors#ACCOUNT_RECOVERY_REQUIRED"
+    },
+    {
+      "source": "/errors/ALREADY_EXISTS",
+      "destination": "/reference/errors#ALREADY_EXISTS"
+    },
+    {
+      "source": "/errors/ALWAYS_BLOCKED",
+      "destination": "/reference/errors#ALWAYS_BLOCKED"
+    },
+    {
+      "source": "/errors/AMBIGUOUS_REFERENCE",
+      "destination": "/reference/errors#AMBIGUOUS_REFERENCE"
+    },
+    {
+      "source": "/errors/API_KEY_EXPIRED",
+      "destination": "/reference/errors#API_KEY_EXPIRED"
+    },
+    {
+      "source": "/errors/APP_HOSTS_IN_RIG_YAML",
+      "destination": "/reference/errors#APP_HOSTS_IN_RIG_YAML"
+    },
+    {
+      "source": "/errors/BYOK_REMOVED",
+      "destination": "/reference/errors#BYOK_REMOVED"
+    },
+    {
+      "source": "/errors/CAPACITY_UNAVAILABLE",
+      "destination": "/reference/errors#CAPACITY_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/CONFIRMATION_REQUIRED",
+      "destination": "/reference/errors#CONFIRMATION_REQUIRED"
+    },
+    {
+      "source": "/errors/CONFLICT",
+      "destination": "/reference/errors#CONFLICT"
+    },
+    {
+      "source": "/errors/CREATOR_LEFT_TEAM",
+      "destination": "/reference/errors#CREATOR_LEFT_TEAM"
+    },
+    {
+      "source": "/errors/EMAIL_UNVERIFIED",
+      "destination": "/reference/errors#EMAIL_UNVERIFIED"
+    },
+    {
+      "source": "/errors/ENVIRONMENT_PROTECTED",
+      "destination": "/reference/errors#ENVIRONMENT_PROTECTED"
+    },
+    {
+      "source": "/errors/FEATURE_OFF",
+      "destination": "/reference/errors#FEATURE_OFF"
+    },
+    {
+      "source": "/errors/FORBIDDEN",
+      "destination": "/reference/errors#FORBIDDEN"
+    },
+    {
+      "source": "/errors/GITHUB_REPO_UNAVAILABLE",
+      "destination": "/reference/errors#GITHUB_REPO_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/GITHUB_UNAVAILABLE",
+      "destination": "/reference/errors#GITHUB_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/IDEMPOTENCY_IN_FLIGHT",
+      "destination": "/reference/errors#IDEMPOTENCY_IN_FLIGHT"
+    },
+    {
+      "source": "/errors/IDEMPOTENCY_MISMATCH",
+      "destination": "/reference/errors#IDEMPOTENCY_MISMATCH"
+    },
+    {
+      "source": "/errors/INTERNAL_ERROR",
+      "destination": "/reference/errors#INTERNAL_ERROR"
+    },
+    {
+      "source": "/errors/INVALID_ARGUMENT",
+      "destination": "/reference/errors#INVALID_ARGUMENT"
+    },
+    {
+      "source": "/errors/INVITATION_EXPIRED",
+      "destination": "/reference/errors#INVITATION_EXPIRED"
+    },
+    {
+      "source": "/errors/LAST_OWNER",
+      "destination": "/reference/errors#LAST_OWNER"
+    },
+    {
+      "source": "/errors/LIMIT_REACHED",
+      "destination": "/reference/errors#LIMIT_REACHED"
+    },
+    {
+      "source": "/errors/METHOD_NOT_ALLOWED",
+      "destination": "/reference/errors#METHOD_NOT_ALLOWED"
+    },
+    {
+      "source": "/errors/NODE_UNAVAILABLE",
+      "destination": "/reference/errors#NODE_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/NOT_AN_OWNER",
+      "destination": "/reference/errors#NOT_AN_OWNER"
+    },
+    {
+      "source": "/errors/NOT_FOUND",
+      "destination": "/reference/errors#NOT_FOUND"
+    },
+    {
+      "source": "/errors/NOT_UPDATABLE",
+      "destination": "/reference/errors#NOT_UPDATABLE"
+    },
+    {
+      "source": "/errors/OPERATION_NOT_CANCELLABLE",
+      "destination": "/reference/errors#OPERATION_NOT_CANCELLABLE"
+    },
+    {
+      "source": "/errors/ORGANIZATION_HAS_MEMBERS",
+      "destination": "/reference/errors#ORGANIZATION_HAS_MEMBERS"
+    },
+    {
+      "source": "/errors/PAYLOAD_TOO_LARGE",
+      "destination": "/reference/errors#PAYLOAD_TOO_LARGE"
+    },
+    {
+      "source": "/errors/PAYMENT_REQUIRED",
+      "destination": "/reference/errors#PAYMENT_REQUIRED"
+    },
+    {
+      "source": "/errors/POLICY_DENIED",
+      "destination": "/reference/errors#POLICY_DENIED"
+    },
+    {
+      "source": "/errors/PRECONDITION_FAILED",
+      "destination": "/reference/errors#PRECONDITION_FAILED"
+    },
+    {
+      "source": "/errors/PROJECT_NOT_EMPTY",
+      "destination": "/reference/errors#PROJECT_NOT_EMPTY"
+    },
+    {
+      "source": "/errors/PROJECT_RENAMED",
+      "destination": "/reference/errors#PROJECT_RENAMED"
+    },
+    {
+      "source": "/errors/PROVIDER_MODE_NOT_READY",
+      "destination": "/reference/errors#PROVIDER_MODE_NOT_READY"
+    },
+    {
+      "source": "/errors/PROVIDER_NOT_SET",
+      "destination": "/reference/errors#PROVIDER_NOT_SET"
+    },
+    {
+      "source": "/errors/PROVIDER_REJECTED",
+      "destination": "/reference/errors#PROVIDER_REJECTED"
+    },
+    {
+      "source": "/errors/RATE_LIMITED",
+      "destination": "/reference/errors#RATE_LIMITED"
+    },
+    {
+      "source": "/errors/REQUEST_TIMEOUT",
+      "destination": "/reference/errors#REQUEST_TIMEOUT"
+    },
+    {
+      "source": "/errors/ROLE_REQUIRED",
+      "destination": "/reference/errors#ROLE_REQUIRED"
+    },
+    {
+      "source": "/errors/SANDBOX_DISK_GONE",
+      "destination": "/reference/errors#SANDBOX_DISK_GONE"
+    },
+    {
+      "source": "/errors/SANDBOX_EXITED",
+      "destination": "/reference/errors#SANDBOX_EXITED"
+    },
+    {
+      "source": "/errors/SOURCE_NOT_UPLOADED",
+      "destination": "/reference/errors#SOURCE_NOT_UPLOADED"
+    },
+    {
+      "source": "/errors/TAKEN_DOWN",
+      "destination": "/reference/errors#TAKEN_DOWN"
+    },
+    {
+      "source": "/errors/TEAMS_NOT_OPEN",
+      "destination": "/reference/errors#TEAMS_NOT_OPEN"
+    },
+    {
+      "source": "/errors/TOOL_AUTH_MISSING",
+      "destination": "/reference/errors#TOOL_AUTH_MISSING"
+    },
+    {
+      "source": "/errors/TUNNEL_RECORD_ACTIVE",
+      "destination": "/reference/errors#TUNNEL_RECORD_ACTIVE"
+    },
+    {
+      "source": "/errors/UNAUTHORIZED",
+      "destination": "/reference/errors#UNAUTHORIZED"
+    },
+    {
+      "source": "/errors/UNAVAILABLE",
+      "destination": "/reference/errors#UNAVAILABLE"
+    },
+    {
+      "source": "/errors/UNSUPPORTED_IN_WORKSPACE",
+      "destination": "/reference/errors#UNSUPPORTED_IN_WORKSPACE"
+    },
+    {
+      "source": "/errors/UNSUPPORTED_MEDIA_TYPE",
+      "destination": "/reference/errors#UNSUPPORTED_MEDIA_TYPE"
+    },
+    {
+      "source": "/errors/VALIDATE_ONLY_UNSUPPORTED",
+      "destination": "/reference/errors#VALIDATE_ONLY_UNSUPPORTED"
+    },
+    {
+      "source": "/errors/VOLUME_UNAVAILABLE",
+      "destination": "/reference/errors#VOLUME_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/WORKSPACE_BUSY",
+      "destination": "/reference/errors#WORKSPACE_BUSY"
+    },
+    {
+      "source": "/errors/WORKSPACE_HELD",
+      "destination": "/reference/errors#WORKSPACE_HELD"
+    },
+    {
+      "source": "/errors/WORKSPACE_STOPPING",
+      "destination": "/reference/errors#WORKSPACE_STOPPING"
+    },
+    {
+      "source": "/errors/BUDGET_EXCEEDED",
+      "destination": "/reference/errors#BUDGET_EXCEEDED"
+    },
+    {
+      "source": "/errors/CREDITS_UNAVAILABLE",
+      "destination": "/reference/errors#CREDITS_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/GENERATION_LEDGER_UNAVAILABLE",
+      "destination": "/reference/errors#GENERATION_LEDGER_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/GENERATION_NOT_FOUND",
+      "destination": "/reference/errors#GENERATION_NOT_FOUND"
+    },
+    {
+      "source": "/errors/GENERATION_UNAVAILABLE",
+      "destination": "/reference/errors#GENERATION_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/INSUFFICIENT_CREDITS",
+      "destination": "/reference/errors#INSUFFICIENT_CREDITS"
+    },
+    {
+      "source": "/errors/INVALID_GENERATION",
+      "destination": "/reference/errors#INVALID_GENERATION"
+    },
+    {
+      "source": "/errors/INVALID_JSON",
+      "destination": "/reference/errors#INVALID_JSON"
+    },
+    {
+      "source": "/errors/INVALID_MODEL",
+      "destination": "/reference/errors#INVALID_MODEL"
+    },
+    {
+      "source": "/errors/INVALID_MODELS",
+      "destination": "/reference/errors#INVALID_MODELS"
+    },
+    {
+      "source": "/errors/INVALID_MODEL_ALIAS",
+      "destination": "/reference/errors#INVALID_MODEL_ALIAS"
+    },
+    {
+      "source": "/errors/INVALID_OUTPUT_BOUND",
+      "destination": "/reference/errors#INVALID_OUTPUT_BOUND"
+    },
+    {
+      "source": "/errors/INVALID_REQUEST",
+      "destination": "/reference/errors#INVALID_REQUEST"
+    },
+    {
+      "source": "/errors/INVALID_REQUEST_BODY",
+      "destination": "/reference/errors#INVALID_REQUEST_BODY"
+    },
+    {
+      "source": "/errors/LEGACY_AI_PROVIDER_REMOVED",
+      "destination": "/reference/errors#LEGACY_AI_PROVIDER_REMOVED"
+    },
+    {
+      "source": "/errors/MISSING_INPUT",
+      "destination": "/reference/errors#MISSING_INPUT"
+    },
+    {
+      "source": "/errors/MISSING_MODEL",
+      "destination": "/reference/errors#MISSING_MODEL"
+    },
+    {
+      "source": "/errors/MODEL_CATALOG_UNAVAILABLE",
+      "destination": "/reference/errors#MODEL_CATALOG_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/MODEL_NOT_FOUND",
+      "destination": "/reference/errors#MODEL_NOT_FOUND"
+    },
+    {
+      "source": "/errors/MODEL_PRICING_UNAVAILABLE",
+      "destination": "/reference/errors#MODEL_PRICING_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/MODEL_PRICING_UNKNOWN",
+      "destination": "/reference/errors#MODEL_PRICING_UNKNOWN"
+    },
+    {
+      "source": "/errors/PROVIDER_ENDPOINT_UNSUPPORTED",
+      "destination": "/reference/errors#PROVIDER_ENDPOINT_UNSUPPORTED"
+    },
+    {
+      "source": "/errors/PROVIDER_FIELD_UNSUPPORTED",
+      "destination": "/reference/errors#PROVIDER_FIELD_UNSUPPORTED"
+    },
+    {
+      "source": "/errors/PROVIDER_KEY_UNAVAILABLE",
+      "destination": "/reference/errors#PROVIDER_KEY_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/PROVIDER_UNAVAILABLE",
+      "destination": "/reference/errors#PROVIDER_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/SPEECH_METERING_UNAVAILABLE",
+      "destination": "/reference/errors#SPEECH_METERING_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/SUBJECT_LIMIT_MALFORMED",
+      "destination": "/reference/errors#SUBJECT_LIMIT_MALFORMED"
+    },
+    {
+      "source": "/errors/SUBJECT_LIMIT_UNAVAILABLE",
+      "destination": "/reference/errors#SUBJECT_LIMIT_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/UNKNOWN_MODEL_ALIAS",
+      "destination": "/reference/errors#UNKNOWN_MODEL_ALIAS"
+    },
+    {
+      "source": "/errors/UNSUPPORTED_STREAMING",
+      "destination": "/reference/errors#UNSUPPORTED_STREAMING"
+    },
+    {
+      "source": "/errors/UPSTREAM_CONNECTION_FAILED",
+      "destination": "/reference/errors#UPSTREAM_CONNECTION_FAILED"
+    },
+    {
+      "source": "/errors/UPSTREAM_READ_FAILED",
+      "destination": "/reference/errors#UPSTREAM_READ_FAILED"
+    },
+    {
+      "source": "/errors/:slug*",
+      "destination": "/reference/errors"
     }
   ]
 }

@@ -1,0 +1,649 @@
+---
+title: "Permissions"
+description: "Every permission Rigbox checks, and every action the audit log shows."
+---
+
+{/* Written by scripts/docs/catalogs.py in the Rigbox repository, from the code. Edit the texts there. */}
+
+Each call checks one permission. A refusal names it in `details.permission`, and the audit log shows it as the `action` of each change.
+
+In an organization, Owners and Admins can do these to every workspace, app, snapshot and sandbox, and Members to those they made. Some calls are for an Owner or Admin alone, and the refusal says so. Your tunnels, keys, setup scripts and saved services are yours alone: nobody else in the organization sees them.
+
+## accounts
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="accounts.change_password"></a>`accounts.change_password` | Change your password. | `POST /v1/auth/change-password` |
+| <a id="accounts.delete"></a>`accounts.delete` | Delete your account and everything it owns. | `DELETE /v1/auth/account` |
+| <a id="accounts.get"></a>`accounts.get` | See your account. | `GET /v1/auth/me` |
+| <a id="accounts.link_clerk"></a>`accounts.link_clerk` | Link a new way to sign in to your account. | The console |
+| <a id="accounts.preview_deletion"></a>`accounts.preview_deletion` | See what deleting your account would remove. | `GET /v1/auth/account/deletion-preview` |
+
+## ai_providers
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="ai_providers.delete"></a>`ai_providers.delete` | Remove an organization's provider key. | `DELETE /v1/ai-providers/{id}` |
+| <a id="ai_providers.get"></a>`ai_providers.get` | See one AI provider and whether its key is set. The key is never shown. | `GET /v1/ai-providers/{id}` |
+| <a id="ai_providers.list"></a>`ai_providers.list` | List an organization's AI providers. | `GET /v1/ai-providers` |
+| <a id="ai_providers.update"></a>`ai_providers.update` | Set or replace an organization's provider key. | `PATCH /v1/ai-providers/{id}` |
+
+## api_keys
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="api_keys.create"></a>`api_keys.create` | Make an API key. | `POST /v1/api-keys` |
+| <a id="api_keys.delete"></a>`api_keys.delete` | Revoke an API key. | `DELETE /v1/api-keys/{id}` |
+| <a id="api_keys.get"></a>`api_keys.get` | See one API key: what it may do and when it expires. | `GET /v1/api-keys/{id}` |
+| <a id="api_keys.list"></a>`api_keys.list` | List API keys. A key's secret is never shown again. | `GET /v1/api-keys` |
+| <a id="api_keys.update"></a>`api_keys.update` | Rename an API key. | `PATCH /v1/api-keys/{id}` |
+
+## app_recipe_versions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="app_recipe_versions.delete"></a>`app_recipe_versions.delete` | Delete one version of an app recipe you published. | `DELETE /v1/community/app-recipes/{vendor}/{slug}/{version}` |
+| <a id="app_recipe_versions.deprecate"></a>`app_recipe_versions.deprecate` | Mark a version of your app recipe as deprecated. | `POST /v1/community/app-recipes/{vendor}/{slug}/{version}/deprecate` |
+| <a id="app_recipe_versions.get"></a>`app_recipe_versions.get` | See one version of an app recipe. | `GET /v1/community/app-recipes/{vendor}/{slug}/{version}` |
+| <a id="app_recipe_versions.list"></a>`app_recipe_versions.list` | List an app recipe's versions. | `GET /v1/community/app-recipes/{vendor}/{slug}/versions` |
+| <a id="app_recipe_versions.publish"></a>`app_recipe_versions.publish` | Publish a version of an app recipe. | `POST /v1/community/app-recipes` |
+| <a id="app_recipe_versions.yank"></a>`app_recipe_versions.yank` | Withdraw a version of your app recipe. | `POST /v1/community/app-recipes/{vendor}/{slug}/{version}/yank` |
+
+## app_recipes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="app_recipes.delete"></a>`app_recipes.delete` | Delete an app recipe you published, with all its versions. | `DELETE /v1/community/app-recipes/{vendor}/{slug}` |
+| <a id="app_recipes.list"></a>`app_recipes.list` | List published app recipes. | `GET /v1/community/app-recipes` |
+| <a id="app_recipes.update"></a>`app_recipes.update` | Change who sees an app recipe you published. | `PATCH /v1/community/app-recipes/{vendor}/{slug}/visibility` |
+
+## app_releases
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="app_releases.activate"></a>`app_releases.activate` | Make a release of a workspace's app the one it runs. | `POST /v1/workspaces/{id}/app-releases/{release_id}/activate` |
+| <a id="app_releases.create"></a>`app_releases.create` | Make a release of a workspace's app. | `POST /v1/workspaces/{id}/app-releases` |
+| <a id="app_releases.delete"></a>`app_releases.delete` | Delete a release of a workspace's app. | `DELETE /v1/workspaces/{id}/app-releases/{release_id}` |
+| <a id="app_releases.get"></a>`app_releases.get` | See one release of a workspace's app. | `GET /v1/workspaces/{id}/app-releases/{release_id}` |
+| <a id="app_releases.list"></a>`app_releases.list` | List the releases of a workspace's apps. | `GET /v1/workspaces/{id}/app-releases` |
+| <a id="app_releases.logs"></a>`app_releases.logs` | Read a release's log. | `GET /v1/workspaces/{id}/app-releases/{release_id}/logs` |
+
+## app_sessions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="app_sessions.create"></a>`app_sessions.create` | Sign your browser in to your private apps. | The console |
+| <a id="app_sessions.delete"></a>`app_sessions.delete` | Sign your browser out of your private apps. | The console |
+
+## apps
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="apps.create"></a>`apps.create` | Make an app. | `POST /v1/apps` |
+| <a id="apps.delete"></a>`apps.delete` | Delete an app. | `DELETE /v1/apps/{id}` |
+| <a id="apps.env.get"></a>`apps.env.get` | Read an app's variables and their values. | `GET /v1/apps/{id}/env` |
+| <a id="apps.env.update"></a>`apps.env.update` | Change an app's variables. | `PUT /v1/apps/{id}/env` |
+| <a id="apps.get"></a>`apps.get` | See one app. | `GET /v1/apps/{id}` |
+| <a id="apps.health"></a>`apps.health` | Check whether an app answers. | `GET /v1/apps/{id}/health` |
+| <a id="apps.list"></a>`apps.list` | List apps. | `GET /v1/apps` |
+| <a id="apps.logs"></a>`apps.logs` | Read an app's logs. | `GET /v1/apps/{id}/logs` |
+| <a id="apps.metrics"></a>`apps.metrics` | See an app's metrics over time. | `GET /v1/apps/{id}/metrics` |
+| <a id="apps.metrics_summary"></a>`apps.metrics_summary` | See an app's metrics in total. | `GET /v1/apps/{id}/metrics/summary` |
+| <a id="apps.params.get"></a>`apps.params.get` | See the settings an app was made with. | `GET /v1/apps/{id}/params` |
+| <a id="apps.refresh_source"></a>`apps.refresh_source` | Fetch an app's source again and run it. | `POST /v1/apps/{id}/refresh-source` |
+| <a id="apps.refresh_source_status"></a>`apps.refresh_source_status` | See how far fetching an app's source is. | `GET /v1/apps/{id}/refresh-source/{job_id}` |
+| <a id="apps.restart"></a>`apps.restart` | Restart an app. | `POST /v1/apps/{id}/restart` |
+| <a id="apps.start"></a>`apps.start` | Start an app. | `POST /v1/apps/{id}/start` |
+| <a id="apps.stop"></a>`apps.stop` | Stop an app. | `POST /v1/apps/{id}/stop` |
+| <a id="apps.stream_logs"></a>`apps.stream_logs` | Follow an app's logs as they are written. | `GET /v1/apps/{id}/logs/stream` |
+| <a id="apps.update"></a>`apps.update` | Change an app: its name, its settings and who can open it. | `PATCH /v1/apps/{id}`<br />`PATCH /v1/apps/{id}/params`<br />`PUT /v1/apps/{id}/visibility` |
+
+## audit_events
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="audit_events.get"></a>`audit_events.get` | See one entry of the audit log. | `GET /v1/audit-events/{id}` |
+| <a id="audit_events.list"></a>`audit_events.list` | Read the audit log. | `GET /v1/audit-events` |
+
+## badge_attempts
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="badge_attempts.create"></a>`badge_attempts.create` | Start a deploy from a repository's Deploy to Rigbox badge. | `POST /v1/auth/github/app/attempts` |
+| <a id="badge_attempts.deploy"></a>`badge_attempts.deploy` | Finish a deploy from a badge. | `POST /v1/auth/github/app/attempts/{id}/deploy` |
+| <a id="badge_attempts.get"></a>`badge_attempts.get` | See how far a deploy from a badge is. | `GET /v1/auth/github/app/attempts/{id}` |
+
+## badge_sources
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="badge_sources.fork"></a>`badge_sources.fork` | Fork a badge's repository to your GitHub account. | `POST /v1/auth/github/app/badge-fork` |
+| <a id="badge_sources.resolve"></a>`badge_sources.resolve` | Look up the repository a badge points to. | `POST /v1/auth/github/app/badge-source` |
+
+## billing_operations
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="billing_operations.get"></a>`billing_operations.get` | See how far a plan change or a purchase is. | `GET /v1/auth/billing/operations/{operation_id}` |
+
+## billing_plans
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="billing_plans.list"></a>`billing_plans.list` | List plans, add-ons and credit packs with their prices. | `GET /v1/auth/billing/catalog` |
+
+## builds
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="builds.create"></a>`builds.create` | Build a workspace image from a recipe. | The CLI |
+| <a id="builds.get"></a>`builds.get` | See one image build. | The CLI |
+| <a id="builds.list"></a>`builds.list` | List image builds. | The CLI |
+| <a id="builds.logs"></a>`builds.logs` | Read an image build's log. | The CLI |
+
+## catalog_apps
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="catalog_apps.list"></a>`catalog_apps.list` | List the apps you can install in a workspace. | `GET /v1/app-catalog` |
+
+## catalog_refs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="catalog_refs.get"></a>`catalog_refs.get` | See one catalog entry you can deploy. | `GET /v1/catalog/detail` |
+| <a id="catalog_refs.list"></a>`catalog_refs.list` | List the catalog entries you can deploy. | `GET /v1/catalog` |
+
+## checkout_sessions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="checkout_sessions.create"></a>`checkout_sessions.create` | Open the checkout for a plan. | The console |
+
+## cli_metrics
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="cli_metrics.ingest"></a>`cli_metrics.ingest` | Send the CLI's own metrics to Rigbox. | `POST /v1/metrics` |
+
+## cli_sessions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="cli_sessions.approve"></a>`cli_sessions.approve` | Approve a CLI sign-in from the browser. | `POST /v1/auth/cli-session/{code}/approve` |
+
+## cli_traces
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="cli_traces.ingest"></a>`cli_traces.ingest` | Send the CLI's own traces to Rigbox. | `POST /v1/traces` |
+
+## community_installs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="community_installs.get"></a>`community_installs.get` | See which community recipe an app came from. | `GET /v1/community/installs/by-app/{app_id}` |
+
+## community_profiles
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="community_profiles.get"></a>`community_profiles.get` | See your community profile. | `GET /v1/community/profile` |
+| <a id="community_profiles.update"></a>`community_profiles.update` | Change your community username or catalog setting. | `PUT /v1/community/profile` |
+
+## credit_packs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="credit_packs.checkout"></a>`credit_packs.checkout` | Open the checkout for a credit pack. | The console |
+
+## dashboards
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="dashboards.get"></a>`dashboards.get` | See the console's overview. | `GET /v1/dashboard` |
+
+## deploys
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="deploys.preview"></a>`deploys.preview` | See what a catalog entry would deploy. | `GET /v1/deploy/preview` |
+| <a id="deploys.preview_workspace_definition"></a>`deploys.preview_workspace_definition` | See what a workspace definition would deploy. | `GET /v1/deploy/workspace-definitions/preview` |
+
+## egress_policies
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="egress_policies.allow"></a>`egress_policies.allow` | Allow one more address in an egress policy. | `POST /v1/egress-policies/{id}/allow` |
+| <a id="egress_policies.get"></a>`egress_policies.get` | See one egress policy: where an app or a sandbox may connect to. | `GET /v1/egress-policies/{id}` |
+| <a id="egress_policies.list"></a>`egress_policies.list` | List egress policies. | `GET /v1/egress-policies` |
+| <a id="egress_policies.update"></a>`egress_policies.update` | Change an egress policy. | `PATCH /v1/egress-policies/{id}` |
+
+## environments
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="environments.delete"></a>`environments.delete` | Delete an environment with its apps and their disks. | `DELETE /v1/environments/{id}` |
+| <a id="environments.get"></a>`environments.get` | See one environment. | `GET /v1/environments/{id}` |
+| <a id="environments.list"></a>`environments.list` | List environments. | `GET /v1/environments` |
+
+## feature_flags
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="feature_flags.list"></a>`feature_flags.list` | See which features are on for you. | `GET /v1/feature-flags` |
+
+## github_bindings
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_bindings.create"></a>`github_bindings.create` | Let a repository's GitHub Actions deploy to a workspace. | `POST /v1/auth/github/bindings` |
+| <a id="github_bindings.delete"></a>`github_bindings.delete` | Stop a repository's GitHub Actions from deploying. | `DELETE /v1/auth/github/bindings/{binding_id}` |
+| <a id="github_bindings.list"></a>`github_bindings.list` | List the repositories whose GitHub Actions may deploy. | `GET /v1/auth/github/bindings` |
+
+## github_branches
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_branches.list"></a>`github_branches.list` | List a repository's branches. | `GET /v1/auth/github/app/branches` |
+
+## github_connections
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_connections.complete"></a>`github_connections.complete` | Finish connecting your GitHub account. | `POST /v1/auth/github/app/callback` |
+| <a id="github_connections.create"></a>`github_connections.create` | Start connecting your GitHub account. | `POST /v1/auth/github/app/connect` |
+| <a id="github_connections.delete"></a>`github_connections.delete` | Disconnect your GitHub account. | `DELETE /v1/auth/github/app` |
+| <a id="github_connections.get"></a>`github_connections.get` | See whether your GitHub account is connected. | `GET /v1/auth/github/app` |
+
+## github_projects
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_projects.create"></a>`github_projects.create` | Deploy a repository, and again on each push. | `POST /v1/auth/github/app/projects` |
+| <a id="github_projects.delete"></a>`github_projects.delete` | Stop deploying a repository. | `DELETE /v1/auth/github/app/projects/{id}` |
+| <a id="github_projects.list"></a>`github_projects.list` | List the repositories that deploy on each push. | `GET /v1/auth/github/app/projects` |
+| <a id="github_projects.retry"></a>`github_projects.retry` | Run a repository's last deploy again. | `POST /v1/auth/github/app/projects/{id}/retry` |
+| <a id="github_projects.secrets.get"></a>`github_projects.secrets.get` | See which secrets a repository's deploys have. Values are never shown. | `GET /v1/auth/github/app/projects/{id}/secrets` |
+| <a id="github_projects.secrets.update"></a>`github_projects.secrets.update` | Change the secrets a repository's deploys have. | `PATCH /v1/auth/github/app/projects/{id}/secrets` |
+
+## github_repositories
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_repositories.generate_manifest"></a>`github_repositories.generate_manifest` | Write a first rig.yaml for a repository. | `POST /v1/auth/github/app/generate` |
+| <a id="github_repositories.inspect"></a>`github_repositories.inspect` | Read a repository's rig.yaml and what is wrong with it. | `POST /v1/auth/github/app/inspect` |
+| <a id="github_repositories.list"></a>`github_repositories.list` | List the repositories Rigbox can reach for you. | `GET /v1/auth/github/app/repositories` |
+| <a id="github_repositories.manifest_paths"></a>`github_repositories.manifest_paths` | Find the rig.yaml files in a repository. | `POST /v1/auth/github/app/manifest-paths` |
+
+## hostname_sign_ins
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="hostname_sign_ins.create"></a>`hostname_sign_ins.create` | Sign your browser in to a private app on its own hostname. | The console |
+
+## hostnames
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="hostnames.check"></a>`hostnames.check` | Check a custom hostname's DNS and certificate now. | `POST /v1/apps/{id}/hostnames/{hostname}/check` |
+| <a id="hostnames.create"></a>`hostnames.create` | Add a custom hostname to an app. | `POST /v1/apps/{id}/hostnames` |
+| <a id="hostnames.delete"></a>`hostnames.delete` | Remove a custom hostname from an app. | `DELETE /v1/apps/{id}/hostnames/{hostname}` |
+| <a id="hostnames.list"></a>`hostnames.list` | List an app's custom hostnames. | `GET /v1/apps/{id}/hostnames` |
+
+## images
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="images.lookup"></a>`images.lookup` | Find a built image by its recipe. | The CLI |
+
+## install_jobs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="install_jobs.get"></a>`install_jobs.get` | See how far installing an app is. | `GET /v1/workspaces/{id}/jobs/{job_id}` |
+
+## invitations
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="invitations.accept"></a>`invitations.accept` | Accept an invitation to an organization. | `POST /v1/invitations/{id}/accept` |
+| <a id="invitations.create"></a>`invitations.create` | Invite someone to an organization. | `POST /v1/invitations` |
+| <a id="invitations.delete"></a>`invitations.delete` | Revoke an invitation. | `DELETE /v1/invitations/{id}` |
+| <a id="invitations.get"></a>`invitations.get` | See one invitation. | `GET /v1/invitations/{id}` |
+| <a id="invitations.list"></a>`invitations.list` | List an organization's open invitations. | `GET /v1/invitations` |
+
+## invoices
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="invoices.list"></a>`invoices.list` | List an organization's invoices. | `GET /v1/organizations/{organization_id}/invoices` |
+
+## limits
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="limits.get"></a>`limits.get` | See one limit and how much of it is used. | `GET /v1/limits/{id}` |
+| <a id="limits.list"></a>`limits.list` | List an organization's limits and what is used of each. | `GET /v1/limits`<br />`GET /v1/users/me/limits` |
+| <a id="limits.update"></a>`limits.update` | Change one of an organization's limits. Only Rigbox does: write to support@rigbox.dev. | `PATCH /v1/limits/{id}` |
+
+## log_sources
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="log_sources.create"></a>`log_sources.create` | Add a file or unit an app's logs are read from. | `POST /v1/apps/{id}/log-sources` |
+| <a id="log_sources.delete"></a>`log_sources.delete` | Remove one of an app's log sources. | `DELETE /v1/apps/{id}/log-sources/{source_id}` |
+| <a id="log_sources.list"></a>`log_sources.list` | List an app's log sources. | `GET /v1/apps/{id}/log-sources` |
+| <a id="log_sources.update"></a>`log_sources.update` | Change one of an app's log sources. | `PATCH /v1/apps/{id}/log-sources/{source_id}` |
+
+## members
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="members.delete"></a>`members.delete` | Remove a member from an organization. | `DELETE /v1/members/{id}` |
+| <a id="members.get"></a>`members.get` | See one member. | `GET /v1/members/{id}` |
+| <a id="members.leave"></a>`members.leave` | Leave an organization. | `POST /v1/members/{id}/leave` |
+| <a id="members.list"></a>`members.list` | List an organization's members. | `GET /v1/members` |
+| <a id="members.transfer"></a>`members.transfer` | Give what a former member made to an Owner. | `POST /v1/members/{id}/transfer` |
+| <a id="members.update"></a>`members.update` | Change a member's role. | `PATCH /v1/members/{id}` |
+
+## operations
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="operations.cancel"></a>`operations.cancel` | Cancel a workspace's creation. Only who started it, an Owner or an Admin can. | `POST /v1/operations/{id}/cancel` |
+| <a id="operations.get"></a>`operations.get` | See how far one operation is. | `GET /v1/operations/{id}` |
+| <a id="operations.list"></a>`operations.list` | List operations: work that goes on after its call is answered. | `GET /v1/operations` |
+
+## organizations
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="organizations.ai.get"></a>`organizations.ai.get` | See an organization's AI mode and default model, at the older address. | `GET /v1/users/me/ai-defaults` |
+| <a id="organizations.ai.update"></a>`organizations.ai.update` | Change an organization's AI mode and default model, at the older address. | `PUT /v1/users/me/ai-defaults` |
+| <a id="organizations.ai_settings.get"></a>`organizations.ai_settings.get` | See an organization's AI settings. | `GET /v1/organizations/{id}/ai` |
+| <a id="organizations.ai_settings.update"></a>`organizations.ai_settings.update` | Change an organization's AI mode, models and budget. | `PATCH /v1/organizations/{id}/ai` |
+| <a id="organizations.ai_usage.get"></a>`organizations.ai_usage.get` | See an organization's AI usage by day and by workspace. | `GET /v1/organizations/{id}/ai-usage` |
+| <a id="organizations.ai_usage_metrics.get"></a>`organizations.ai_usage_metrics.get` | See an organization's AI usage over time. | `GET /v1/organizations/{id}/ai-usage/metrics` |
+| <a id="organizations.ai_usage_summary.get"></a>`organizations.ai_usage_summary.get` | See an organization's AI usage in total. | `GET /v1/organizations/{id}/ai-usage/metrics/summary` |
+| <a id="organizations.billing.get"></a>`organizations.billing.get` | See how an organization is paid for. | `GET /v1/organizations/{id}/billing` |
+| <a id="organizations.box_hours.get"></a>`organizations.box_hours.get` | See how long an organization's workspaces, sandboxes and apps ran. | `GET /v1/organizations/{id}/box-hours` |
+| <a id="organizations.create"></a>`organizations.create` | Make an organization. | `POST /v1/organizations` |
+| <a id="organizations.credits.get"></a>`organizations.credits.get` | See an organization's AI credits. | `GET /v1/organizations/{id}/credits` |
+| <a id="organizations.delete"></a>`organizations.delete` | Delete an organization. It can be restored for 30 days. | `DELETE /v1/organizations/{id}` |
+| <a id="organizations.features.get"></a>`organizations.features.get` | See which optional features an organization has on. | `GET /v1/organizations/{id}/features` |
+| <a id="organizations.features.update"></a>`organizations.features.update` | Turn an organization's optional features on or off. | `PATCH /v1/organizations/{id}/features` |
+| <a id="organizations.get"></a>`organizations.get` | See one organization. | `GET /v1/organizations/{id}` |
+| <a id="organizations.list"></a>`organizations.list` | List the organizations you are in. | `GET /v1/organizations` |
+| <a id="organizations.regions.get"></a>`organizations.regions.get` | List the regions an organization's workspaces can go to. | `GET /v1/organizations/{id}/regions` |
+| <a id="organizations.restore"></a>`organizations.restore` | Restore a deleted organization. | `POST /v1/organizations/{id}/restore` |
+| <a id="organizations.settings.get"></a>`organizations.settings.get` | See an organization's settings. | `GET /v1/organizations/{id}/settings` |
+| <a id="organizations.settings.update"></a>`organizations.settings.update` | Change an organization's settings. | `PATCH /v1/organizations/{id}/settings` |
+| <a id="organizations.update"></a>`organizations.update` | Rename an organization. | `PATCH /v1/organizations/{id}` |
+
+## portal_sessions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="portal_sessions.create"></a>`portal_sessions.create` | Open Stripe's page for cards and invoices. | The console |
+
+## projects
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="projects.create"></a>`projects.create` | Make a project. | `POST /v1/projects` |
+| <a id="projects.delete"></a>`projects.delete` | Delete a project with no environments left. | `DELETE /v1/projects/{id}` |
+| <a id="projects.get"></a>`projects.get` | See one project. | `GET /v1/projects/{id}` |
+| <a id="projects.list"></a>`projects.list` | List projects. | `GET /v1/projects` |
+| <a id="projects.update"></a>`projects.update` | Change a project. | `PATCH /v1/projects/{id}` |
+
+## registry_stats
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="registry_stats.get"></a>`registry_stats.get` | See the community registry's totals. | `GET /v1/community/registry/health` |
+
+## release_blobs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="release_blobs.list_missing"></a>`release_blobs.list_missing` | Ask which files of an app release still need uploading. | `POST /v1/workspaces/{id}/app-releases/blobs/missing` |
+| <a id="release_blobs.upload"></a>`release_blobs.upload` | Upload a file of an app release. | `PUT /v1/workspaces/{id}/app-releases/blobs/{digest}` |
+
+## release_sources
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="release_sources.list_missing"></a>`release_sources.list_missing` | Ask which source files of a release still need uploading. | The CLI |
+| <a id="release_sources.upload"></a>`release_sources.upload` | Upload source files of a release. | The CLI |
+
+## releases
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="releases.activate"></a>`releases.activate` | Boot a workspace into one of its releases. | The CLI |
+| <a id="releases.create"></a>`releases.create` | Make a release of a project's apps, or of a workspace. | `POST /v1/releases` |
+| <a id="releases.get"></a>`releases.get` | See one release. | `GET /v1/releases/{id}` |
+| <a id="releases.list"></a>`releases.list` | List the releases of a project or a workspace. | `GET /v1/releases` |
+
+## roadmap_votes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="roadmap_votes.list"></a>`roadmap_votes.list` | See the votes on the roadmap. | `GET /v1/roadmap/votes` |
+| <a id="roadmap_votes.toggle"></a>`roadmap_votes.toggle` | Vote for something on the roadmap, or take the vote back. | `POST /v1/roadmap/votes/{feature_key}` |
+
+## sandboxes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="sandboxes.copy"></a>`sandboxes.copy` | Copy files into or out of a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/copy` |
+| <a id="sandboxes.create"></a>`sandboxes.create` | Start a sandbox. | `POST /v1/sandboxes` |
+| <a id="sandboxes.delete"></a>`sandboxes.delete` | Remove a sandbox. | `DELETE /v1/sandboxes/{id}` |
+| <a id="sandboxes.exec"></a>`sandboxes.exec` | Run a command in a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/exec` |
+| <a id="sandboxes.follow"></a>`sandboxes.follow` | Follow what a sandbox's command prints. Only the member who made it can. | `POST /v1/sandboxes/{id}/follow` |
+| <a id="sandboxes.get"></a>`sandboxes.get` | See one sandbox. | `GET /v1/sandboxes/{id}` |
+| <a id="sandboxes.list"></a>`sandboxes.list` | List sandboxes. | `GET /v1/sandboxes` |
+| <a id="sandboxes.output.get"></a>`sandboxes.output.get` | Read what is kept of a sandbox's output. Only the member who made it can. | `GET /v1/sandboxes/{id}/output` |
+| <a id="sandboxes.resume"></a>`sandboxes.resume` | Start a sandbox again from its kept disk. Only the member who made it can. | `POST /v1/sandboxes/{id}/resume` |
+| <a id="sandboxes.shell"></a>`sandboxes.shell` | Open a shell in a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/shell` |
+
+## service_specs
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="service_specs.create"></a>`service_specs.create` | Save a service to run in new workspaces. | `POST /v1/service-specs` |
+| <a id="service_specs.delete"></a>`service_specs.delete` | Delete a saved service. | `DELETE /v1/service-specs/{id}` |
+| <a id="service_specs.get"></a>`service_specs.get` | See one saved service. | `GET /v1/service-specs/{id}` |
+| <a id="service_specs.list"></a>`service_specs.list` | List saved services. | `GET /v1/service-specs` |
+| <a id="service_specs.update"></a>`service_specs.update` | Change a saved service. | `PUT /v1/service-specs/{id}` |
+
+## services
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="services.get"></a>`services.get` | See one service of a workspace. | `GET /v1/workspaces/{id}/services/{name}` |
+| <a id="services.list"></a>`services.list` | List a workspace's services and whether they are healthy. | `GET /v1/workspaces/{id}/services` |
+| <a id="services.logs"></a>`services.logs` | Read a service's logs. | `GET /v1/workspaces/{id}/services/{name}/logs` |
+
+## setup_scripts
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="setup_scripts.create"></a>`setup_scripts.create` | Save a script to run in new workspaces. | `POST /v1/setup-scripts` |
+| <a id="setup_scripts.delete"></a>`setup_scripts.delete` | Delete a setup script. | `DELETE /v1/setup-scripts/{id}` |
+| <a id="setup_scripts.get"></a>`setup_scripts.get` | See one setup script. | `GET /v1/setup-scripts/{id}` |
+| <a id="setup_scripts.list"></a>`setup_scripts.list` | List setup scripts. | `GET /v1/setup-scripts` |
+| <a id="setup_scripts.update"></a>`setup_scripts.update` | Change a setup script. | `PUT /v1/setup-scripts/{id}` |
+
+## snapshots
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="snapshots.archive"></a>`snapshots.archive` | Download a snapshot's data. Only the member who made it can. | `GET /v1/snapshots/{id}/archive` |
+| <a id="snapshots.clone"></a>`snapshots.clone` | Make a new workspace from a snapshot. | `POST /v1/snapshots/{id}/clone` |
+| <a id="snapshots.create"></a>`snapshots.create` | Take a snapshot of a workspace. | `POST /v1/snapshots` |
+| <a id="snapshots.delete"></a>`snapshots.delete` | Delete a snapshot. | `DELETE /v1/snapshots/{id}` |
+| <a id="snapshots.get"></a>`snapshots.get` | See one snapshot. | `GET /v1/snapshots/{id}` |
+| <a id="snapshots.list"></a>`snapshots.list` | List snapshots. | `GET /v1/snapshots` |
+| <a id="snapshots.restore"></a>`snapshots.restore` | Put a workspace back to a snapshot. | `POST /v1/snapshots/{id}/restore` |
+| <a id="snapshots.update"></a>`snapshots.update` | Change a snapshot's name or description. | `PATCH /v1/snapshots/{id}` |
+
+## ssh_keys
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="ssh_keys.create"></a>`ssh_keys.create` | Add an SSH key to your account. | `POST /v1/ssh-keys` |
+| <a id="ssh_keys.delete"></a>`ssh_keys.delete` | Remove an SSH key from your account. | `DELETE /v1/ssh-keys/{id}` |
+| <a id="ssh_keys.get"></a>`ssh_keys.get` | See one of your account's SSH keys. | `GET /v1/ssh-keys/{id}` |
+| <a id="ssh_keys.list"></a>`ssh_keys.list` | List your account's SSH keys. | `GET /v1/ssh-keys` |
+| <a id="ssh_keys.update"></a>`ssh_keys.update` | Rename an SSH key. | `PATCH /v1/ssh-keys/{id}` |
+
+## subscriptions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="subscriptions.cancel_scheduled_change"></a>`subscriptions.cancel_scheduled_change` | Cancel a plan change that hasn't happened yet. | The console |
+| <a id="subscriptions.get"></a>`subscriptions.get` | See your plan and its state. | `GET /v1/auth/subscription-status` |
+| <a id="subscriptions.update"></a>`subscriptions.update` | Change your plan or add-ons. | The console |
+
+## templates
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="templates.list"></a>`templates.list` | List workspace templates. | `GET /v1/templates` |
+
+## tools
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="tools.install"></a>`tools.install` | Install a tool in a workspace. | `POST /v1/workspaces/{id}/tools/{tool}/install` |
+| <a id="tools.install_status"></a>`tools.install_status` | See how far installing a tool is. | `GET /v1/workspaces/{id}/tools/{tool}/install-status` |
+| <a id="tools.launch"></a>`tools.launch` | Open one of a workspace's tools in the browser. | `POST /v1/workspaces/{id}/tools/{tool}/launch` |
+| <a id="tools.list"></a>`tools.list` | List a workspace's tools. | `GET /v1/workspaces/{id}/tools` |
+| <a id="tools.status"></a>`tools.status` | See whether a tool runs. | `GET /v1/workspaces/{id}/tools/{tool}/status` |
+| <a id="tools.stop"></a>`tools.stop` | Stop a tool. | `POST /v1/workspaces/{id}/tools/{tool}/stop` |
+
+## traces
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="traces.get"></a>`traces.get` | See one of your CLI's traces. | The console |
+| <a id="traces.list"></a>`traces.list` | List your CLI's traces. | The console |
+| <a id="traces.stats"></a>`traces.stats` | See how long your CLI's calls take. | The console |
+
+## tunnels
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="tunnels.create"></a>`tunnels.create` | Open a tunnel to something on your machine. | `POST /v1/tunnels` |
+| <a id="tunnels.delete"></a>`tunnels.delete` | Stop a tunnel. | `DELETE /v1/tunnels/{id}` |
+| <a id="tunnels.delete_record"></a>`tunnels.delete_record` | Delete a stopped tunnel's record. | `DELETE /v1/tunnels/{id}/record` |
+| <a id="tunnels.get"></a>`tunnels.get` | See one tunnel. | `GET /v1/tunnels/{id}` |
+| <a id="tunnels.list"></a>`tunnels.list` | List tunnels. | `GET /v1/tunnels` |
+| <a id="tunnels.policy.update"></a>`tunnels.policy.update` | Change who can open a tunnel. | `PATCH /v1/tunnels/{id}/policy` |
+
+## volumes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="volumes.create"></a>`volumes.create` | Add a volume to a workspace. | `POST /v1/workspaces/{id}/volumes` |
+| <a id="volumes.delete"></a>`volumes.delete` | Delete a volume and its data. | `DELETE /v1/workspaces/{id}/volumes/{volume_id}` |
+| <a id="volumes.list"></a>`volumes.list` | List a workspace's volumes. | `GET /v1/workspaces/{id}/volumes` |
+| <a id="volumes.resize"></a>`volumes.resize` | Make a volume larger. | `POST /v1/workspaces/{id}/volumes/{volume_id}/resize` |
+
+## wallets
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="wallets.history"></a>`wallets.history` | See what added to or used your AI credits. | `GET /v1/auth/billing/wallet/history` |
+
+## workspace_definition_versions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="workspace_definition_versions.delete"></a>`workspace_definition_versions.delete` | Delete one version of a workspace definition you published. | `DELETE /v1/community/workspace-definitions/{vendor}/{slug}/{version}` |
+| <a id="workspace_definition_versions.get"></a>`workspace_definition_versions.get` | See one version of a workspace definition. | `GET /v1/community/workspace-definitions/{vendor}/{slug}/{version}` |
+| <a id="workspace_definition_versions.list"></a>`workspace_definition_versions.list` | List a workspace definition's versions. | `GET /v1/community/workspace-definitions/{vendor}/{slug}/versions` |
+| <a id="workspace_definition_versions.publish"></a>`workspace_definition_versions.publish` | Publish a version of a workspace definition. | `POST /v1/community/workspace-definitions` |
+
+## workspace_definitions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="workspace_definitions.delete"></a>`workspace_definitions.delete` | Delete a workspace definition you published, with all its versions. | `DELETE /v1/community/workspace-definitions/{vendor}/{slug}` |
+| <a id="workspace_definitions.list"></a>`workspace_definitions.list` | List published workspace definitions. | `GET /v1/community/workspace-definitions` |
+| <a id="workspace_definitions.update"></a>`workspace_definitions.update` | Change who sees a workspace definition you published. | `PATCH /v1/community/workspace-definitions/{vendor}/{slug}/visibility` |
+
+## workspaces
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="workspaces.ai.get"></a>`workspaces.ai.get` | See a workspace's AI settings. | `GET /v1/workspaces/{id}/ai` |
+| <a id="workspaces.ai.update"></a>`workspaces.ai.update` | Change a workspace's AI mode, model or budget. | `PATCH /v1/workspaces/{id}/ai` |
+| <a id="workspaces.ai_mode.get"></a>`workspaces.ai_mode.get` | See the AI mode a workspace runs with. | `GET /v1/workspaces/{id}/mode` |
+| <a id="workspaces.ai_mode.update"></a>`workspaces.ai_mode.update` | Set a workspace's own AI mode, or go back to the organization's. | `PUT /v1/workspaces/{id}/mode` |
+| <a id="workspaces.ai_usage_metrics"></a>`workspaces.ai_usage_metrics` | See a workspace's AI usage over time. | `GET /v1/workspaces/{id}/ai-usage/metrics` |
+| <a id="workspaces.ai_usage_summary"></a>`workspaces.ai_usage_summary` | See a workspace's AI usage in total. | `GET /v1/workspaces/{id}/ai-usage/metrics/summary` |
+| <a id="workspaces.archive"></a>`workspaces.archive` | Download a workspace's data. Only the member who made it can. | `GET /v1/workspaces/{id}/archive` |
+| <a id="workspaces.boot_from_digest"></a>`workspaces.boot_from_digest` | Boot a workspace from a built image. | The CLI |
+| <a id="workspaces.clone"></a>`workspaces.clone` | Make a preview copy of a workspace. | The CLI |
+| <a id="workspaces.create"></a>`workspaces.create` | Make a workspace. | `POST /v1/workspaces` |
+| <a id="workspaces.create_from_definition"></a>`workspaces.create_from_definition` | Make a workspace from a workspace definition. | `POST /v1/workspaces/from-definition` |
+| <a id="workspaces.delete"></a>`workspaces.delete` | Delete a workspace and its data. | `DELETE /v1/workspaces/{id}` |
+| <a id="workspaces.deploy"></a>`workspaces.deploy` | Deploy a catalog entry to a workspace. | `POST /v1/workspaces/{id}/deploy/launch` |
+| <a id="workspaces.deploy_manifest"></a>`workspaces.deploy_manifest` | Deploy a recipe you send with the call to a workspace. | `POST /v1/workspaces/{id}/deploy/launch-from-manifest` |
+| <a id="workspaces.env.get"></a>`workspaces.env.get` | Read a workspace's variables. | `GET /v1/workspaces/{id}/env` |
+| <a id="workspaces.env.update"></a>`workspaces.env.update` | Change a workspace's variables. | `PATCH /v1/workspaces/{id}/env`<br />`POST /v1/workspaces/{id}/env`<br />`PUT /v1/workspaces/{id}/env` |
+| <a id="workspaces.expose_port"></a>`workspaces.expose_port` | Give a port of a workspace a web address. | `POST /v1/workspaces/{id}/expose-port` |
+| <a id="workspaces.get"></a>`workspaces.get` | See one workspace. | `GET /v1/workspaces/{id}` |
+| <a id="workspaces.install_app"></a>`workspaces.install_app` | Install a catalog app in a workspace. | `POST /v1/workspaces/{id}/install-app` |
+| <a id="workspaces.list"></a>`workspaces.list` | List workspaces. | `GET /v1/workspaces` |
+| <a id="workspaces.listening_ports"></a>`workspaces.listening_ports` | List the ports something listens on in a workspace. | `GET /v1/workspaces/{id}/listening-ports` |
+| <a id="workspaces.logs"></a>`workspaces.logs` | Read a workspace's logs. | `GET /v1/workspaces/{id}/logs` |
+| <a id="workspaces.metrics"></a>`workspaces.metrics` | See what a workspace uses right now. | `GET /v1/workspaces/{id}/metrics` |
+| <a id="workspaces.metrics_series"></a>`workspaces.metrics_series` | See what a workspace used over time. | `GET /v1/workspaces/{id}/metrics/series` |
+| <a id="workspaces.metrics_summary"></a>`workspaces.metrics_summary` | See what a workspace used in total. | `GET /v1/workspaces/{id}/metrics/summary` |
+| <a id="workspaces.quick_deploy"></a>`workspaces.quick_deploy` | Make a workspace from a template. | `POST /v1/quick-deploy` |
+| <a id="workspaces.reconcile_apps"></a>`workspaces.reconcile_apps` | Bring a workspace's apps in line with its template. | `POST /v1/workspaces/{id}/reconcile-apps` |
+| <a id="workspaces.restart"></a>`workspaces.restart` | Restart a workspace. | `POST /v1/workspaces/{id}/restart` |
+| <a id="workspaces.retry"></a>`workspaces.retry` | Try a workspace's failed boot again. | `POST /v1/workspaces/{id}/retry` |
+| <a id="workspaces.rollback"></a>`workspaces.rollback` | Undo a preview's promotion: the apps go back to the workspace before it. | The CLI |
+| <a id="workspaces.ssh_host_keys"></a>`workspaces.ssh_host_keys` | Read a workspace's SSH host keys, to check whom you connect to. | `GET /v1/workspaces/{id}/ssh-host-keys` |
+| <a id="workspaces.ssh_keys"></a>`workspaces.ssh_keys` | List the SSH keys that open a workspace. | `GET /v1/workspaces/{id}/ssh-keys` |
+| <a id="workspaces.start"></a>`workspaces.start` | Start a workspace. | `POST /v1/workspaces/{id}/start` |
+| <a id="workspaces.stop"></a>`workspaces.stop` | Stop a workspace. | `POST /v1/workspaces/{id}/stop` |
+| <a id="workspaces.stream_logs"></a>`workspaces.stream_logs` | Follow a workspace's logs as they are written. | `GET /v1/workspaces/{id}/logs/stream` |
+| <a id="workspaces.sync_ssh_keys"></a>`workspaces.sync_ssh_keys` | Put your account's SSH keys in a workspace. | `POST /v1/workspaces/{id}/ssh-keys/sync` |
+| <a id="workspaces.update"></a>`workspaces.update` | Change a workspace: its name, size and settings. | `PATCH /v1/workspaces/{id}`<br />`PUT /v1/workspaces/{id}/resources` |
+
+<a id="audit-log-only"></a>
+
+## In the audit log only
+
+Actions no API call of yours checks: sessions over SSH or in the console, and what Rigbox does on its own.
+
+| Action | What happened |
+| --- | --- |
+| <a id="accounts.create"></a>`accounts.create` | Your account was made, at your first sign-in. |
+| <a id="accounts.force_change_password"></a>`accounts.force_change_password` | You chose a new password after Rigbox reset the old one. |
+| <a id="apps.release"></a>`apps.release` | Rigbox let an app's machine it had stopped start again. |
+| <a id="apps.report"></a>`apps.report` | Rigbox saw an app's machine flood or scan the network, and stopped nothing. |
+| <a id="apps.transfer"></a>`apps.transfer` | An app went to an Owner as its maker's account was deleted. |
+| <a id="builds.report"></a>`builds.report` | Rigbox saw an image build flood or scan the network, and stopped nothing. |
+| <a id="community_versions.verify"></a>`community_versions.verify` | Rigbox marked a recipe version you published as verified. |
+| <a id="deploy_tokens.exchange"></a>`deploy_tokens.exchange` | A repository's GitHub Actions took a token that lasts for one deploy. |
+| <a id="github_bindings.disconnect"></a>`github_bindings.disconnect` | A team's repository lost the GitHub connection it deployed through, and waits for another. |
+| <a id="github_events.receive"></a>`github_events.receive` | Rigbox applied what GitHub told it: a push, or access taken away. |
+| <a id="organizations.purge"></a>`organizations.purge` | A deleted organization's 30 days passed and its data was removed. |
+| <a id="organizations.refund"></a>`organizations.refund` | A payment for an organization that never started was returned. |
+| <a id="sandboxes.report"></a>`sandboxes.report` | Rigbox saw a sandbox flood or scan the network, and stopped nothing. |
+| <a id="snapshots.transfer"></a>`snapshots.transfer` | A former member's snapshot went to an Owner. |
+| <a id="stripe_events.receive"></a>`stripe_events.receive` | Rigbox applied a payment or a plan change Stripe told it of. |
+| <a id="throttle_bindings.update"></a>`throttle_bindings.update` | Rigbox changed how many calls a resource takes. |
+| <a id="workspaces.exec"></a>`workspaces.exec` | Someone ran a command or copied files over SSH in a workspace. Only the member who made it can. |
+| <a id="workspaces.release"></a>`workspaces.release` | Rigbox let a workspace it had stopped start again. |
+| <a id="workspaces.report"></a>`workspaces.report` | Rigbox saw a workspace flood or scan the network, and stopped nothing. |
+| <a id="workspaces.shell"></a>`workspaces.shell` | Someone opened a shell in a workspace from the console. Only the member who made it can. |
+| <a id="workspaces.ssh"></a>`workspaces.ssh` | Someone opened a shell in a workspace over SSH. Only the member who made it can. |
+| <a id="workspaces.transfer"></a>`workspaces.transfer` | A former member's workspace went to an Owner. |

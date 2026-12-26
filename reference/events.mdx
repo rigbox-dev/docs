@@ -1,0 +1,207 @@
+---
+title: "Event types"
+description: "Every change event Rigbox writes, and who sees it."
+---
+
+{/* Written by scripts/docs/catalogs.py in the Rigbox repository, from the code. Edit the texts there. */}
+
+Rigbox writes an event each time something in an organization changes. The console follows them to stay current. The API has no call that reads them yet.
+
+An event is a [CloudEvents 1.0](https://cloudevents.io) envelope. It names what changed and never its new values: read the resource for those. A `state_changed` alone has `data`: the state before and after, the machine's size, its node and when it happened.
+
+```json
+{
+  "specversion": "1.0",
+  "id": "0194c6f2-0000-7000-8000-000000000000",
+  "source": "/v1/workspaces",
+  "type": "dev.rigbox.workspace.state_changed",
+  "subject": "ws-a1b2c3d4",
+  "time": "2027-01-15T09:30:00Z",
+  "organization": "org-a1b2c3d4",
+  "data": {
+    "from": "starting",
+    "to": "running",
+    "shape": {
+      "vcpu_count": 2,
+      "ram_mb": 4096,
+      "disk_size_mb": 20480
+    },
+    "node": "node-1",
+    "at": "2027-01-15T09:30:00Z"
+  }
+}
+```
+
+## ai_provider
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.ai_provider.created"></a>`dev.rigbox.ai_provider.created` | An organization set a provider's key for the first time. | Every member |
+| <a id="dev.rigbox.ai_provider.updated"></a>`dev.rigbox.ai_provider.updated` | An organization replaced or removed a provider's key, or its check changed. | Every member |
+
+## api_key
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.api_key.created"></a>`dev.rigbox.api_key.created` | An API key was made. | You alone |
+| <a id="dev.rigbox.api_key.deleted"></a>`dev.rigbox.api_key.deleted` | An API key was revoked. | You alone |
+
+## app
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.app.created"></a>`dev.rigbox.app.created` | An app was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.app.updated"></a>`dev.rigbox.app.updated` | An app's name, settings, state or who can open it changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.app.deleted"></a>`dev.rigbox.app.deleted` | An app was deleted. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.app.state_changed"></a>`dev.rigbox.app.state_changed` | The machine an app of an environment runs on started, stopped, failed or ended. | Who made it, Owners and Admins |
+
+## app_release
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.app_release.created"></a>`dev.rigbox.app_release.created` | A release of a workspace's app was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.app_release.updated"></a>`dev.rigbox.app_release.updated` | A release of a workspace's app moved on: it was built, became the one that runs, or failed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.app_release.deleted"></a>`dev.rigbox.app_release.deleted` | A release of a workspace's app was deleted. | Who made it, Owners and Admins |
+
+## build
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.build.created"></a>`dev.rigbox.build.created` | An image build was started. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.build.updated"></a>`dev.rigbox.build.updated` | An image build moved on, finished or failed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.build.deleted"></a>`dev.rigbox.build.deleted` | An image build's record was removed. | Who made it, Owners and Admins |
+
+## egress_policy
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.egress_policy.created"></a>`dev.rigbox.egress_policy.created` | An egress policy was made. | Every member |
+| <a id="dev.rigbox.egress_policy.updated"></a>`dev.rigbox.egress_policy.updated` | An egress policy changed, or an address was allowed in it. | Every member |
+| <a id="dev.rigbox.egress_policy.deleted"></a>`dev.rigbox.egress_policy.deleted` | An egress policy was deleted. | Every member |
+
+## environment
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.environment.created"></a>`dev.rigbox.environment.created` | A project's environment was made, by its first deploy. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.environment.updated"></a>`dev.rigbox.environment.updated` | An environment ran a deploy, changed, or started to be deleted. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.environment.deleted"></a>`dev.rigbox.environment.deleted` | An environment and its apps were deleted. | Who made it, Owners and Admins |
+
+## hostname
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.hostname.created"></a>`dev.rigbox.hostname.created` | A custom hostname was added to an app. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.hostname.updated"></a>`dev.rigbox.hostname.updated` | A custom hostname's check or certificate changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.hostname.deleted"></a>`dev.rigbox.hostname.deleted` | A custom hostname was removed from an app. | Who made it, Owners and Admins |
+
+## invitation
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.invitation.created"></a>`dev.rigbox.invitation.created` | Someone was invited to the organization. | Owners and Admins |
+| <a id="dev.rigbox.invitation.updated"></a>`dev.rigbox.invitation.updated` | An invitation was accepted or revoked. | Owners and Admins |
+| <a id="dev.rigbox.invitation.deleted"></a>`dev.rigbox.invitation.deleted` | An invitation was removed with its organization. | Owners and Admins |
+
+## limit
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.limit.updated"></a>`dev.rigbox.limit.updated` | Rigbox changed one of the organization's limits. | Every member |
+
+## member
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.member.created"></a>`dev.rigbox.member.created` | Someone joined the organization. | Every member |
+| <a id="dev.rigbox.member.updated"></a>`dev.rigbox.member.updated` | A member's role changed. | Every member |
+| <a id="dev.rigbox.member.deleted"></a>`dev.rigbox.member.deleted` | A member left the organization or was removed. | Every member |
+
+## organization
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.organization.created"></a>`dev.rigbox.organization.created` | An organization was made. | Every member |
+| <a id="dev.rigbox.organization.updated"></a>`dev.rigbox.organization.updated` | An organization's name, plan or settings changed. | Owners and Admins |
+| <a id="dev.rigbox.organization.deleted"></a>`dev.rigbox.organization.deleted` | An organization was deleted. It can be restored for 30 days. | Every member |
+
+## project
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.project.created"></a>`dev.rigbox.project.created` | A project was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.project.updated"></a>`dev.rigbox.project.updated` | A project changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.project.deleted"></a>`dev.rigbox.project.deleted` | A project was deleted. | Who made it, Owners and Admins |
+
+## release
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.release.created"></a>`dev.rigbox.release.created` | A project's release was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.release.updated"></a>`dev.rigbox.release.updated` | A project's release moved on: it was built, or failed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.release.deleted"></a>`dev.rigbox.release.deleted` | A project's release was deleted. | Who made it, Owners and Admins |
+
+## sandbox
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.sandbox.created"></a>`dev.rigbox.sandbox.created` | A sandbox was started. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.sandbox.updated"></a>`dev.rigbox.sandbox.updated` | A sandbox's kept disk is gone. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.sandbox.deleted"></a>`dev.rigbox.sandbox.deleted` | A sandbox was removed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.sandbox.state_changed"></a>`dev.rigbox.sandbox.state_changed` | A sandbox started, failed or ended. | Who made it, Owners and Admins |
+
+## service_spec
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.service_spec.created"></a>`dev.rigbox.service_spec.created` | A saved service was made. | You alone |
+| <a id="dev.rigbox.service_spec.updated"></a>`dev.rigbox.service_spec.updated` | A saved service changed. | You alone |
+| <a id="dev.rigbox.service_spec.deleted"></a>`dev.rigbox.service_spec.deleted` | A saved service was deleted. | You alone |
+
+## setup_script
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.setup_script.created"></a>`dev.rigbox.setup_script.created` | A setup script was made. | You alone |
+| <a id="dev.rigbox.setup_script.updated"></a>`dev.rigbox.setup_script.updated` | A setup script changed. | You alone |
+| <a id="dev.rigbox.setup_script.deleted"></a>`dev.rigbox.setup_script.deleted` | A setup script was deleted. | You alone |
+
+## snapshot
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.snapshot.created"></a>`dev.rigbox.snapshot.created` | A snapshot was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.snapshot.updated"></a>`dev.rigbox.snapshot.updated` | A snapshot changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.snapshot.deleted"></a>`dev.rigbox.snapshot.deleted` | A snapshot was deleted. | Who made it, Owners and Admins |
+
+## ssh_key
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.ssh_key.created"></a>`dev.rigbox.ssh_key.created` | An SSH key was added. | You alone |
+| <a id="dev.rigbox.ssh_key.deleted"></a>`dev.rigbox.ssh_key.deleted` | An SSH key was removed. | You alone |
+
+## tunnel
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.tunnel.created"></a>`dev.rigbox.tunnel.created` | A tunnel was made. | You alone |
+| <a id="dev.rigbox.tunnel.updated"></a>`dev.rigbox.tunnel.updated` | A tunnel's state or who can open it changed. | You alone |
+| <a id="dev.rigbox.tunnel.deleted"></a>`dev.rigbox.tunnel.deleted` | A tunnel was deleted. | You alone |
+
+## volume
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.volume.created"></a>`dev.rigbox.volume.created` | A volume was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.volume.updated"></a>`dev.rigbox.volume.updated` | A volume's size or state changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.volume.deleted"></a>`dev.rigbox.volume.deleted` | A volume was deleted. | Who made it, Owners and Admins |
+
+## workspace
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.workspace.created"></a>`dev.rigbox.workspace.created` | A workspace was made. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.workspace.updated"></a>`dev.rigbox.workspace.updated` | A workspace's name, size, settings or state changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.workspace.deleted"></a>`dev.rigbox.workspace.deleted` | A workspace was deleted. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.workspace.state_changed"></a>`dev.rigbox.workspace.state_changed` | A workspace started, stopped, failed or ended. | Who made it, Owners and Admins |
