@@ -4,7 +4,7 @@ sidebarTitle: "create"
 description: "Create a new service spec from a YAML file"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Inside a workspace, it refuses with a one-line message because account service specs apply to your other workspaces too. `rig service-spec ls` works in both places.
 
@@ -33,6 +33,7 @@ Usage: rigbox service-spec create [OPTIONS] --file <FILE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-f, --file` | Path to the YAML spec file | Required; Value: FILE |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -58,6 +59,9 @@ Options:
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -97,6 +101,7 @@ Usage: rigbox service-spec create [OPTIONS] --file <FILE>
 | Argument | Description | Details |
 | --- | --- | --- |
 | `-f, --file` | Path to the YAML spec file | Required; Value: FILE |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -118,6 +123,9 @@ Options:
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

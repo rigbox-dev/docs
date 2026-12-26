@@ -10,6 +10,7 @@
     "group": "ai",
     "root": "cli-reference/commands/ai",
     "pages": [
+      "cli-reference/commands/ai/credits",
       "cli-reference/commands/ai/defaults",
       "cli-reference/commands/ai/usage"
     ]
@@ -19,9 +20,10 @@
     "group": "api-key",
     "root": "cli-reference/commands/api-key",
     "pages": [
-      "cli-reference/commands/api-key/create",
       "cli-reference/commands/api-key/ls",
-      "cli-reference/commands/api-key/rm"
+      "cli-reference/commands/api-key/new",
+      "cli-reference/commands/api-key/rm",
+      "cli-reference/commands/api-key/set"
     ]
   },
   {
@@ -135,7 +137,17 @@
     "root": "cli-reference/commands/egress",
     "pages": [
       "cli-reference/commands/egress/allow",
+      "cli-reference/commands/egress/enforce",
       "cli-reference/commands/egress/show"
+    ]
+  },
+  {
+    "group": "environment",
+    "root": "cli-reference/commands/environment",
+    "pages": [
+      "cli-reference/commands/environment/ls",
+      "cli-reference/commands/environment/rm",
+      "cli-reference/commands/environment/show"
     ]
   },
   "cli-reference/commands/init",
@@ -246,6 +258,7 @@
       "cli-reference/commands/ssh/add",
       "cli-reference/commands/ssh/ls",
       "cli-reference/commands/ssh/rm",
+      "cli-reference/commands/ssh/set",
       "cli-reference/commands/ssh/sync",
       "cli-reference/commands/ssh/trust"
     ]
@@ -321,6 +334,7 @@
       "cli-reference/commands/workspace/retry",
       "cli-reference/commands/workspace/rm",
       "cli-reference/commands/workspace/services",
+      "cli-reference/commands/workspace/show",
       "cli-reference/commands/workspace/spawn",
       "cli-reference/commands/workspace/ssh-info",
       "cli-reference/commands/workspace/start",

@@ -49,6 +49,26 @@
     ]
   },
   {
+    "key": "ai/credits:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ai",
+      "credits"
+    ]
+  },
+  {
+    "key": "ai/credits:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ai",
+      "credits",
+      "--org",
+      "acme"
+    ]
+  },
+  {
     "key": "ai/defaults:0",
     "mode": "local",
     "argv": [
@@ -140,27 +160,6 @@
     ]
   },
   {
-    "key": "api-key/create:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "create",
-      "--name",
-      "my-project"
-    ]
-  },
-  {
-    "key": "api-key/create:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "create",
-      "--help"
-    ]
-  },
-  {
     "key": "api-key/ls:0",
     "mode": "local",
     "argv": [
@@ -177,6 +176,48 @@
       "api-key",
       "ls",
       "--help"
+    ]
+  },
+  {
+    "key": "api-key/new:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "new",
+      "--name",
+      "ci",
+      "--project",
+      "support-desk",
+      "--expires",
+      "90d"
+    ]
+  },
+  {
+    "key": "api-key/new:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "new",
+      "--name",
+      "reviewer",
+      "--policy",
+      "default",
+      "--expires",
+      "12h"
+    ]
+  },
+  {
+    "key": "api-key/new:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "new",
+      "--name",
+      "ci",
+      "--dry-run"
     ]
   },
   {
@@ -198,6 +239,33 @@
       "api-key",
       "rm",
       "--help"
+    ]
+  },
+  {
+    "key": "api-key/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "set",
+      "--key",
+      "ci",
+      "--name",
+      "ci-old"
+    ]
+  },
+  {
+    "key": "api-key/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "set",
+      "--key",
+      "ci",
+      "--name",
+      "ci-old",
+      "--dry-run"
     ]
   },
   {
@@ -1419,6 +1487,42 @@
     ]
   },
   {
+    "key": "egress/enforce:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "enforce",
+      "--environment",
+      "production",
+      "--dry-run"
+    ]
+  },
+  {
+    "key": "egress/enforce:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "enforce",
+      "--environment",
+      "production",
+      "--yes"
+    ]
+  },
+  {
+    "key": "egress/enforce:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "egress",
+      "enforce",
+      "--environment",
+      "production",
+      "--observe"
+    ]
+  },
+  {
     "key": "egress/show:0",
     "mode": "local",
     "argv": [
@@ -1450,6 +1554,68 @@
       "egress",
       "show",
       "--help"
+    ]
+  },
+  {
+    "key": "environment:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "--help"
+    ]
+  },
+  {
+    "key": "environment/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "ls",
+      "--project",
+      "support-desk"
+    ]
+  },
+  {
+    "key": "environment/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "rm",
+      "--environment",
+      "pr-142",
+      "--project",
+      "support-desk",
+      "--dry-run"
+    ]
+  },
+  {
+    "key": "environment/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "rm",
+      "--environment",
+      "pr-142",
+      "--project",
+      "support-desk",
+      "--confirm",
+      "pr-142"
+    ]
+  },
+  {
+    "key": "environment/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "show",
+      "--environment",
+      "production",
+      "--project",
+      "support-desk"
     ]
   },
   {
@@ -2805,6 +2971,19 @@
     ]
   },
   {
+    "key": "ssh/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ssh",
+      "set",
+      "--key",
+      "laptop",
+      "--name",
+      "old-laptop"
+    ]
+  },
+  {
     "key": "ssh/sync:0",
     "mode": "local",
     "argv": [
@@ -3704,6 +3883,17 @@
       "workspace",
       "services",
       "--help"
+    ]
+  },
+  {
+    "key": "workspace/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "workspace",
+      "show",
+      "--workspace",
+      "WORKSPACE"
     ]
   },
   {

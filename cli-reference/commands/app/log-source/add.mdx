@@ -4,7 +4,7 @@ sidebarTitle: "add"
 description: "Add a log source to an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -38,6 +38,7 @@ Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --re
 | `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
 | `-n, --name` | Display name shown in log views | Value: NAME |
 | `--primary` | Mark this source as primary (default = false) | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -96,6 +97,9 @@ Options:
       --primary
           Mark this source as primary (default = false)
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --org <ORG>
           Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
 
@@ -124,6 +128,7 @@ Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --re
 | `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
 | `-n, --name` | Display name shown in log views | Value: NAME |
 | `--primary` | Mark this source as primary (default = false) | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -171,6 +176,9 @@ Options:
 
       --primary
           Mark this source as primary (default = false)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -h, --help
           Print help

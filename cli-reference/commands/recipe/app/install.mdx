@@ -4,7 +4,7 @@ sidebarTitle: "install"
 description: "Install an exact recipe ref into a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Installs a recipe into an existing workspace. `--ref` takes an exact recipe ref such as `@vendor/slug@1.2.3`, or a built-in catalog ID such as `claude` to add a catalog app or coding agent. The command starts the install and returns. Inside a workspace, pass that workspace's own name or ID to `--workspace`.
 
@@ -41,6 +41,7 @@ Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKS
 | `-r, --ref` | Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude | Required; Value: DEPLOY_REF |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `--param` | Recipe parameter in `key=value` form (repeatable) | Value: PARAMS |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -84,6 +85,9 @@ Options:
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
@@ -115,6 +119,7 @@ Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKS
 | `-r, --ref` | Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude | Required; Value: DEPLOY_REF |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `--param` | Recipe parameter in `key=value` form (repeatable) | Value: PARAMS |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -150,6 +155,9 @@ Options:
 
       --param <PARAMS>
           Recipe parameter in `key=value` form (repeatable)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

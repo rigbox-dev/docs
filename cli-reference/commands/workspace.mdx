@@ -4,7 +4,7 @@ sidebarTitle: "workspace"
 description: "Manage workspace lifecycle and configuration"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Run this command in an authenticated local terminal or inside a workspace; see the availability above.
 
@@ -57,6 +57,7 @@ Commands:
   ssh-info   Print SSH connection info for a workspace
   env        Manage workspace environment variables
   ai         Manage workspace AI configuration
+  show       Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
   metrics    Show live CPU, RAM, and disk metrics
   services   List background services tracked in the workspace
   ports      List ports the workspace is currently listening on
@@ -135,6 +136,7 @@ Commands:
   retry      Retry a workspace that failed during creation
   rm         Delete a workspace (type its name to confirm)
   services   List background services tracked in the workspace
+  show       Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
   spawn      Create and start a workspace in one step
   ssh-info   Print this workspace's SSH connection info
   start      Start a workspace
@@ -178,6 +180,7 @@ Options:
 - [retry](/cli-reference/commands/workspace/retry)
 - [rm](/cli-reference/commands/workspace/rm)
 - [services](/cli-reference/commands/workspace/services)
+- [show](/cli-reference/commands/workspace/show)
 - [spawn](/cli-reference/commands/workspace/spawn)
 - [ssh-info](/cli-reference/commands/workspace/ssh-info)
 - [start](/cli-reference/commands/workspace/start)

@@ -91,19 +91,6 @@
       }
     ]
   },
-  "api-key/create": {
-    "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.",
-    "examples": [
-      {
-        "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig api-key create --name my-project"
-      },
-      {
-        "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
-        "command": "rig api-key create --help"
-      }
-    ]
-  },
   "api-key/ls": {
     "description": "Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.",
     "examples": [
@@ -2376,6 +2363,125 @@
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",
         "command": "rig snapshot set --help"
+      }
+    ]
+  },
+  "ai/credits": {
+    "description": "Use this command from your local terminal. Says how many AI credits your organization has left.",
+    "examples": [
+      {
+        "description": "Your own organization.",
+        "command": "rig ai credits"
+      },
+      {
+        "description": "A team's, by its name.",
+        "command": "rig ai credits --org acme"
+      }
+    ]
+  },
+  "api-key/new": {
+    "description": "Use this command from your local terminal. Makes an API key and prints it once, alone on stdout, so a script can hold it. Without `--project` and `--policy` it does whatever you may, on your whole account: give a key only what its job needs. See /guides/api-keys.",
+    "examples": [
+      {
+        "description": "A key that acts only in one project and stops after 90 days.",
+        "command": "rig api-key new --name ci --project support-desk --expires 90d"
+      },
+      {
+        "description": "A key that only runs sandboxes.",
+        "command": "rig api-key new --name reviewer --policy default --expires 12h"
+      },
+      {
+        "description": "See the request and what would change, and change nothing.",
+        "command": "rig api-key new --name ci --dry-run"
+      }
+    ]
+  },
+  "api-key/set": {
+    "description": "Use this command from your local terminal. Renames a key. What it may do and when it stops never change: rotate a key by making another.",
+    "examples": [
+      {
+        "description": "Rename a key, by its name or id.",
+        "command": "rig api-key set --key ci --name ci-old"
+      },
+      {
+        "description": "See the request and what would change, and change nothing.",
+        "command": "rig api-key set --key ci --name ci-old --dry-run"
+      }
+    ]
+  },
+  "egress/enforce": {
+    "description": "Use this command from your local terminal. Blocks what the environment's apps call outside the hosts their rig.yaml lists, and logs it. It first shows what that would have blocked in the last 7 days, and asks. For invited accounts. See /guides/network-access.",
+    "examples": [
+      {
+        "description": "See what enforcing would block, and change nothing.",
+        "command": "rig egress enforce --environment production --dry-run"
+      },
+      {
+        "description": "Enforce without the question.",
+        "command": "rig egress enforce --environment production --yes"
+      },
+      {
+        "description": "Go back to observing.",
+        "command": "rig egress enforce --environment production --observe"
+      }
+    ]
+  },
+  "environment": {
+    "description": "Use this command from your local terminal. Lists, shows and deletes a project's environments. For invited accounts.",
+    "examples": [
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig environment --help"
+      }
+    ]
+  },
+  "environment/ls": {
+    "description": "Use this command from your local terminal. Lists a project's environments with the release each runs. In a folder with a rig.yaml the project is its own. For invited accounts.",
+    "examples": [
+      {
+        "description": "The environments of a project.",
+        "command": "rig environment ls --project support-desk"
+      }
+    ]
+  },
+  "environment/rm": {
+    "description": "Use this command from your local terminal. Deletes an environment with its apps and their disks, once you type its name. Its releases stay in the project. For invited accounts.",
+    "examples": [
+      {
+        "description": "See the request and what would change, and change nothing.",
+        "command": "rig environment rm --environment pr-142 --project support-desk --dry-run"
+      },
+      {
+        "description": "Delete it without the prompt.",
+        "command": "rig environment rm --environment pr-142 --project support-desk --confirm pr-142"
+      }
+    ],
+    "warning": "This command deletes a resource. Confirm the identifier and preserve any data you need before running the example."
+  },
+  "environment/show": {
+    "description": "Use this command from your local terminal. Shows one environment: its release, who deployed it and its apps' URLs. For invited accounts.",
+    "examples": [
+      {
+        "description": "Show production.",
+        "command": "rig environment show --environment production --project support-desk"
+      }
+    ]
+  },
+  "ssh/set": {
+    "description": "Use this command from your local terminal. Renames one of your SSH keys, found by its name, id or fingerprint.",
+    "examples": [
+      {
+        "description": "Rename a key.",
+        "command": "rig ssh set --key laptop --name old-laptop"
+      }
+    ]
+  },
+  "workspace/show": {
+    "description": "Use this command from your local terminal. Shows one workspace: its state and size, and why it stopped if Rigbox or a fault stopped it.",
+    "examples": [
+      {
+        "description": "Show a workspace, by its name or id.",
+        "command": "rig workspace show --workspace WORKSPACE"
       }
     ]
   }

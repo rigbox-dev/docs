@@ -1,10 +1,10 @@
 ---
 title: "rig egress show"
 sidebarTitle: "show"
-description: "Show what a sandbox or the default policy may reach, and what was blocked"
+description: "Show what a sandbox, the default policy or an app may reach, and what was blocked or would be"
 ---
 
-Available **local**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Shows the allowed hosts of the organization's default policy, or of one sandbox, and the connections that were blocked, up to 24 hours back. Read-only. See /guides/network-access.
 
@@ -33,16 +33,19 @@ Aliases: [get](/cli-reference/commands/egress/show).
 ## Local syntax
 
 ```text
-Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>>
+Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>|--app <APP>>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-s, --sandbox` | One sandbox, by id, name or unique prefix: its allowed hosts and its blocked connections | Value: SANDBOX; Conflicts: policy |
+| `-s, --sandbox` | One sandbox, by id, name or unique prefix: its allowed hosts and its blocked connections | Value: SANDBOX |
 | `--policy` | The organization&#x27;s policy, which every sandbox and build uses: default | Value: POLICY |
-| `--since` | How far back to show what was blocked, up to the 24 h that are kept [default: 24h] | Value: DURATION |
+| `-a, --app` | An app of an environment: the hosts its rig.yaml lists, and what enforcing would block | Value: APP |
+| `-e, --environment` | The app&#x27;s environment [default: the only one it runs in] | Value: ENVIRONMENT |
+| `--project` | The environment&#x27;s project [default: the rig.yaml here] | Value: PROJECT |
+| `--since` | How far back to look: what was blocked is kept for 24 h, what would be for 7 days [default: 24h] | Value: DURATION |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -56,9 +59,9 @@ Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>>
 <Accordion title="Complete command help">
 
 ```text
-Show what a sandbox or the default policy may reach, and what was blocked
+Show what a sandbox, the default policy or an app may reach, and what was blocked or would be
 
-Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>>
+Usage: rigbox egress show [OPTIONS] <--sandbox <SANDBOX>|--policy <POLICY>|--app <APP>>
 
 Options:
       --output <OUTPUT>
@@ -75,20 +78,29 @@ Options:
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
+  -a, --app <APP>
+          An app of an environment: the hosts its rig.yaml lists, and what enforcing would block
+
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
-
-      --since <DURATION>
-          How far back to show what was blocked, up to the 24 h that are kept [default: 24h]
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
+  -e, --environment <ENVIRONMENT>
+          The app's environment [default: the only one it runs in]
+
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --project <PROJECT>
+          The environment's project [default: the rig.yaml here]
+
       --no-pager
           Do not pipe help output through a pager
+
+      --since <DURATION>
+          How far back to look: what was blocked is kept for 24 h, what would be for 7 days [default: 24h]
 
       --org <ORG>
           Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]

@@ -1,0 +1,109 @@
+---
+title: "rig egress enforce"
+sidebarTitle: "enforce"
+description: "Block what an environment's apps call outside their rig.yaml, or go back to observing"
+---
+
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
+
+Use this command from your local terminal. Blocks what the environment's apps call outside the hosts their rig.yaml lists, and logs it. It first shows what that would have blocked in the last 7 days, and asks. For invited accounts. See /guides/network-access.
+
+## Examples
+
+See what enforcing would block, and change nothing.
+
+```bash
+rig egress enforce --environment production --dry-run
+```
+
+Enforce without the question.
+
+```bash
+rig egress enforce --environment production --yes
+```
+
+Go back to observing.
+
+```bash
+rig egress enforce --environment production --observe
+```
+
+## Local syntax
+
+```text
+Usage: rigbox egress enforce [OPTIONS] --environment <ENVIRONMENT>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-e, --environment` | The environment | Required; Value: ENVIRONMENT |
+| `--project` | The environment&#x27;s project [default: the rig.yaml here] | Value: PROJECT |
+| `--observe` | Go back to observing: nothing is blocked, and what enforcing would block is still logged | Default: false |
+| `-y, --yes` | Skip the confirmation | Default: false |
+| `--dry-run` | Print the hosts it would block, and change nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Block what an environment's apps call outside their rig.yaml, or go back to observing
+
+Usage: rigbox egress enforce [OPTIONS] --environment <ENVIRONMENT>
+
+Options:
+  -e, --environment <ENVIRONMENT>
+          The environment
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --project <PROJECT>
+          The environment's project [default: the rig.yaml here]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --observe
+          Go back to observing: nothing is blocked, and what enforcing would block is still logged
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+  -y, --yes
+          Skip the confirmation
+
+      --dry-run
+          Print the hosts it would block, and change nothing
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>

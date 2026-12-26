@@ -4,7 +4,7 @@ sidebarTitle: "install"
 description: "Install a tool into a workspace (async)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Installs a tool's dependencies: `architecture` or `virtual-browser`. It returns a job ID for `rig tools install-status`, and fails when the server installs nothing.
 
@@ -34,6 +34,7 @@ Usage: rigbox tools install [OPTIONS] --workspace <WORKSPACE> --tool <TOOL>
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `-t, --tool` | Tool id (e.g. architecture, virtual-browser) | Required; Value: TOOL |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -69,6 +70,9 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
@@ -102,6 +106,7 @@ Usage: rigbox tools install [OPTIONS] --workspace <WORKSPACE> --tool <TOOL>
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `-t, --tool` | Tool id (e.g. architecture, virtual-browser) | Required; Value: TOOL |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -129,6 +134,9 @@ Options:
 
   -t, --tool <TOOL>
           Tool id (e.g. architecture, virtual-browser)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --no-pager
           Do not pipe help output through a pager

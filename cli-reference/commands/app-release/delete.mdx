@@ -4,7 +4,7 @@ sidebarTitle: "delete"
 description: "Delete a retained app release record and queue artifact cleanup"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Deletes a retained app release record and queues its artifact cleanup.
 
@@ -36,6 +36,7 @@ Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RE
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
 | `--release` | Non-current app release id or unique prefix | Required; Value: RELEASE |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -71,6 +72,9 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
@@ -104,6 +108,7 @@ Usage: rigbox app-release delete [OPTIONS] --workspace <WORKSPACE> --release <RE
 | --- | --- | --- |
 | `-w, --workspace` | Workspace name or ID | Required; Value: WORKSPACE |
 | `--release` | Non-current app release id or unique prefix | Required; Value: RELEASE |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -131,6 +136,9 @@ Options:
 
       --release <RELEASE>
           Non-current app release id or unique prefix
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --no-pager
           Do not pipe help output through a pager

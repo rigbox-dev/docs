@@ -4,7 +4,7 @@ sidebarTitle: "expose-port"
 description: "Detect or expose a workspace port as an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal or inside a workspace. Inside a workspace, `--workspace` defaults to that workspace. `--name` without `--wrap` asks before creating the app route; where it cannot ask (no terminal, JSON output, or CI) it refuses and names `--wrap`. Pass `--wrap --name NAME` to create the route, or leave out both to only detect the listener.
 
@@ -36,6 +36,7 @@ Usage: rigbox app expose-port [OPTIONS] --workspace <WORKSPACE> --port <PORT>
 | `-p, --port` | Port to detect or expose | Required; Value: PORT |
 | `-n, --name` | App name to use when wrapping the port | Value: NAME |
 | `--wrap` | Create the app route instead of only detecting the process | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -80,6 +81,9 @@ Options:
       --wrap
           Create the app route instead of only detecting the process
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
@@ -112,6 +116,7 @@ Usage: rigbox app expose-port [OPTIONS] --port <PORT>
 | `-p, --port` | Port to detect or expose | Required; Value: PORT |
 | `-n, --name` | App name to use when wrapping the port | Value: NAME |
 | `--wrap` | Create the app route instead of only detecting the process | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -151,6 +156,9 @@ Options:
 
       --wrap
           Create the app route instead of only detecting the process
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -h, --help
           Print help

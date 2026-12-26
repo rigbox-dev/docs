@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Delete an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -41,6 +41,7 @@ Usage: rigbox app rm [OPTIONS] --app <APP>
 | `-e, --environment` | The environment the app is in | Value: ENVIRONMENT; Conflicts: workspace |
 | `--force` | Confirm deletion of system-managed apps | Default: false |
 | `--force-delete` | Confirm deletion of apps containing user-modifiable files | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -91,6 +92,9 @@ Options:
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --no-pager
           Do not pipe help output through a pager
 
@@ -119,6 +123,7 @@ Usage: rigbox app rm [OPTIONS] --app <APP>
 | `-a, --app` | App name, id, or subdomain | Required; Value: APP |
 | `--force` | Confirm deletion of system-managed apps | Default: false |
 | `--force-delete` | Confirm deletion of apps containing user-modifiable files | Default: false |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -152,6 +157,9 @@ Options:
 
       --no-pager
           Do not pipe help output through a pager
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)

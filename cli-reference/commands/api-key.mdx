@@ -4,7 +4,7 @@ sidebarTitle: "api-key"
 description: "Manage account API keys"
 ---
 
-Available **local**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Run this command on your local machine. Inside a workspace, `rig api-key` refuses with a one-line message; run it from your laptop.
 
@@ -44,10 +44,11 @@ Manage account API keys
 Usage: rigbox api-key [OPTIONS] <COMMAND>
 
 Commands:
-  create  Create a new API key (plaintext is shown once)
-  ls      List your API keys
-  rm      Revoke an API key
-  help    Print this message or the help of the given subcommand(s)
+  new   Make an API key; it is shown once, alone on stdout
+  ls    List your API keys: what each may do and when it expires
+  set   Rename an API key; it keeps working
+  rm    Revoke an API key
+  help  Print this message or the help of the given subcommand(s)
 
 Options:
       --output <OUTPUT>
@@ -84,6 +85,7 @@ Options:
 
 ## Subcommands
 
-- [create](/cli-reference/commands/api-key/create)
 - [ls](/cli-reference/commands/api-key/ls)
+- [new](/cli-reference/commands/api-key/new)
 - [rm](/cli-reference/commands/api-key/rm)
+- [set](/cli-reference/commands/api-key/set)

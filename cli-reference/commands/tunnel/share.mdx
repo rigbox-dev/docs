@@ -4,7 +4,7 @@ sidebarTitle: "share"
 description: "Set private, public, or invited-email access"
 ---
 
-Available **local**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Sets a tunnel's access: private, public, or invited emails. See /guides/local-tunnels.
 
@@ -37,6 +37,7 @@ Usage: rigbox tunnel share [OPTIONS] <--private|--public|--emails <EMAILS>>
 | `--public` | Allow anyone on the internet to reach the local app | Default: false; Conflicts: private, emails |
 | `--emails` | Allow only you and these Rigbox emails (comma-separated), replacing any earlier invites | Value: EMAILS; Conflicts: public, private, acknowledge_public |
 | `--acknowledge-public` | Accept public access to the current target and session | Default: false; Conflicts: private, emails |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -86,6 +87,9 @@ Options:
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --no-pager
           Do not pipe help output through a pager

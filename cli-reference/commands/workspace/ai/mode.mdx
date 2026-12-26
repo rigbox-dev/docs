@@ -4,7 +4,7 @@ sidebarTitle: "mode"
 description: "Set the workspace's AI mode or model, over the organization's"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -35,6 +35,7 @@ Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE|--model 
 | `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
 | `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
 | `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -76,6 +77,9 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
 
@@ -109,6 +113,7 @@ Usage: rigbox workspace ai mode [OPTIONS] <MODE|--model <MODEL>>
 | --- | --- | --- |
 | `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
 | `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -136,6 +141,9 @@ Options:
           Output format [default: human, or `rig config set output …`]
           
           [possible values: human, json, yaml, text, table]
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --query <JMESPATH>
           Filter output with a JMESPath expression

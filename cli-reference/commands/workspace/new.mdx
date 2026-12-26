@@ -4,7 +4,7 @@ sidebarTitle: "new"
 description: "Create a new workspace without starting it"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local and workspace**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
 
@@ -40,6 +40,7 @@ Usage: rigbox workspace new [OPTIONS] --name <NAME>
 | `-c, --catalog` | Catalog recipe id to install at first boot (repeatable) | Value: CATALOG |
 | `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
 | `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -108,6 +109,9 @@ Options:
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
   -h, --help
           Print help
 ```
@@ -132,6 +136,7 @@ Usage: rigbox workspace new [OPTIONS] --name <NAME>
 | `-c, --catalog` | Catalog recipe id to install at first boot (repeatable) | Value: CATALOG |
 | `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
 | `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
@@ -183,6 +188,9 @@ Options:
 
       --service-spec-id <SERVICE_SPEC_IDS>
           Service spec to attach at first boot, by id, name or unique prefix (repeatable)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
   -h, --help
           Print help

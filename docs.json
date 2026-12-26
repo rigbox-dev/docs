@@ -1130,6 +1130,10 @@
     {
       "source": "/errors/:slug*",
       "destination": "/reference/errors"
+    },
+    {
+      "source": "/cli-reference/commands/api-key/create",
+      "destination": "/cli-reference/commands/api-key/new"
     }
   ]
 }

@@ -1,38 +1,31 @@
 ---
-title: "rig api-key create"
-sidebarTitle: "create"
-description: "Create a new API key (plaintext is shown once)"
+title: "rig environment"
+sidebarTitle: "environment"
+description: "List, show and delete a project's environments"
 ---
 
-Available **local**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
+Use this command from your local terminal. Lists, shows and deletes a project's environments. For invited accounts.
 
 ## Examples
 
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Inspect the supported arguments. Help is offline and does not modify resources.
 
 ```bash
-rig api-key create --name my-project
-```
-
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig api-key create --help
+rig environment --help
 ```
 
 ## Local syntax
 
 ```text
-Usage: rigbox api-key create [OPTIONS] --name <NAME>
+Usage: rigbox environment [OPTIONS] <COMMAND>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-n, --name` | API key name (must be unique within your account) | Required; Value: NAME |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -46,14 +39,17 @@ Usage: rigbox api-key create [OPTIONS] --name <NAME>
 <Accordion title="Complete command help">
 
 ```text
-Create a new API key (plaintext is shown once)
+List, show and delete a project's environments
 
-Usage: rigbox api-key create [OPTIONS] --name <NAME>
+Usage: rigbox environment [OPTIONS] <COMMAND>
+
+Commands:
+  ls    List a project's environments: the release each runs, its state and when it was deployed
+  show  Show one environment: its release, who deployed it and its apps' URLs
+  rm    Delete an environment with its apps and their disks (type its name to confirm)
+  help  Print this message or the help of the given subcommand(s)
 
 Options:
-  -n, --name <NAME>
-          API key name (must be unique within your account)
-
       --output <OUTPUT>
           Output format [default: human, or `rig config set output …`]
           
@@ -85,3 +81,9 @@ Options:
 ```
 
 </Accordion>
+
+## Subcommands
+
+- [ls](/cli-reference/commands/environment/ls)
+- [rm](/cli-reference/commands/environment/rm)
+- [show](/cli-reference/commands/environment/show)

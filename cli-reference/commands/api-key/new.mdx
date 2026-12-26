@@ -1,0 +1,113 @@
+---
+title: "rig api-key new"
+sidebarTitle: "new"
+description: "Make an API key; it is shown once, alone on stdout"
+---
+
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
+
+Use this command from your local terminal. Makes an API key and prints it once, alone on stdout, so a script can hold it. Without `--project` and `--policy` it does whatever you may, on your whole account: give a key only what its job needs. See /guides/api-keys.
+
+## Examples
+
+A key that acts only in one project and stops after 90 days.
+
+```bash
+rig api-key new --name ci --project support-desk --expires 90d
+```
+
+A key that only runs sandboxes.
+
+```bash
+rig api-key new --name reviewer --policy default --expires 12h
+```
+
+See the request and what would change, and change nothing.
+
+```bash
+rig api-key new --name ci --dry-run
+```
+
+Aliases: [create](/cli-reference/commands/api-key/new).
+
+## Local syntax
+
+```text
+Usage: rigbox api-key new [OPTIONS] --name <NAME>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-n, --name` | Key name, unique among your keys; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Required; Value: NAME |
+| `--project` | The one project it acts in, by name or id (default: your whole account) | Value: PROJECT |
+| `--policy` | Only run sandboxes, under this policy: `default` is the only one | Value: POLICY |
+| `--expires` | When it stops working: a number of hours, days or weeks from now, such as 12h, 90d or 2w (default: never) | Value: DURATION |
+| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+
+<Accordion title="Complete command help">
+
+```text
+Make an API key; it is shown once, alone on stdout
+
+Without --project and --policy the key does whatever you may, on your whole account. Give one only what it needs. A key that expires is announced by email seven days before.
+
+Usage: rigbox api-key new [OPTIONS] --name <NAME>
+
+Options:
+  -n, --name <NAME>
+          Key name, unique among your keys; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --project <PROJECT>
+          The one project it acts in, by name or id (default: your whole account)
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --policy <POLICY>
+          Only run sandboxes, under this policy: `default` is the only one
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --expires <DURATION>
+          When it stops working: a number of hours, days or weeks from now, such as 12h, 90d or 2w (default: never)
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help (see a summary with '-h')
+```
+
+</Accordion>

@@ -4,7 +4,7 @@ sidebarTitle: "allow"
 description: "Add a host to the organization's default policy, live in running sandboxes at once"
 ---
 
-Available **local**. Reference source: CLI `0.15.0` (`e0004eea2a6a`).
+Available **local**. Reference source: CLI `0.16.0` (`1b92ec4b6439`).
 
 Use this command from your local terminal. Adds a host to the organization's default policy, at once in every running sandbox too. `*.example.com` allows the subdomains, `example.com:5432` one port. In a team, only an Owner or Admin can add one. See /guides/network-access.
 
@@ -31,14 +31,16 @@ rig egress allow --help
 ## Local syntax
 
 ```text
-Usage: rigbox egress allow [OPTIONS] --policy <POLICY> --host <HOST>
+Usage: rigbox egress allow [OPTIONS] --host <HOST> <--policy <POLICY>|--app <APP>>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `--policy` | The policy to add it to: default | Required; Value: POLICY |
+| `--policy` | The policy to add it to: default | Value: POLICY |
+| `-a, --app` | Refused, with where to write it: an app&#x27;s hosts live in rig.yaml | Value: APP |
+| `-e, --environment` | The app&#x27;s environment | Value: ENVIRONMENT |
 | `--host` | Host to allow (repeatable); *.example.com allows its subdomains, example.com:5432 one port | Required; Value: HOST |
 | `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
@@ -56,7 +58,7 @@ Usage: rigbox egress allow [OPTIONS] --policy <POLICY> --host <HOST>
 ```text
 Add a host to the organization's default policy, live in running sandboxes at once
 
-Usage: rigbox egress allow [OPTIONS] --policy <POLICY> --host <HOST>
+Usage: rigbox egress allow [OPTIONS] --host <HOST> <--policy <POLICY>|--app <APP>>
 
 Options:
       --output <OUTPUT>
@@ -67,8 +69,8 @@ Options:
       --policy <POLICY>
           The policy to add it to: default
 
-      --host <HOST>
-          Host to allow (repeatable); *.example.com allows its subdomains, example.com:5432 one port
+  -a, --app <APP>
+          Refused, with where to write it: an app's hosts live in rig.yaml
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -76,11 +78,17 @@ Options:
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
+  -e, --environment <ENVIRONMENT>
+          The app's environment
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+      --host <HOST>
+          Host to allow (repeatable); *.example.com allows its subdomains, example.com:5432 one port
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
