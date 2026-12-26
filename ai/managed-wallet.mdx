@@ -25,7 +25,8 @@ Use the [credits API](/api-reference/ai/get-credits) or `rig whoami` for the ava
 
 ```bash
 rig whoami
-rig api GET /v1/users/me/credits
+rig api GET /v1/organizations                    # your organization's id, org-…
+rig api GET /v1/organizations/<ORG_ID>/credits
 ```
 
 `remaining` means available funds; `total` means balance before reservations. Neither is a monthly allowance. Use the exact `remaining_micro` and `total_micro` integers for calculations: **1,000,000 microcredits = 1 credit**. Compatibility fields `free` and `free_micro` are zero; `pro` and `pro_micro` alias the available fields. They do not identify funding provenance.

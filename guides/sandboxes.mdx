@@ -232,7 +232,7 @@ A sandbox runs under the **default policy**. It reaches:
 
 - GitHub: `github.com`, `api.github.com`, `codeload.github.com`, `raw.githubusercontent.com`, `ghcr.io` and GitHub's download hosts
 - The package registries and installers: npm and Yarn, JSR, PyPI, crates.io and rustup, the Go proxy, Debian's mirrors, RubyGems, Maven and Gradle, NuGet, pub.dev, Hex, Node.js and Playwright's downloads
-- The [managed AI proxy](/guides/managed-proxy), paid from your credits and capped at $5 for the sandbox's life
+- The [managed AI proxy](/guides/managed-proxy), paid from your credits and capped at $5 for the sandbox's life. A sandbox makes at most 4 model calls at a time; the next answers `429 RATE_LIMITED` with `Retry-After`
 
 Everything else is refused, including the rest of the internet and Rigbox's own API. A name outside the policy doesn't resolve; a connection to an address outside it is refused. It never reaches the cloud metadata address, private networks, the host's services, other workspaces or sandboxes, or SMTP on port 25, and it can't use a DNS resolver other than its own.
 

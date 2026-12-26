@@ -135,9 +135,9 @@ curl -X POST https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa/restore \
 
 A workspace you make in a team belongs to the team, and its Owners and Admins see it. It still runs on your own plan: with no plan of your own, the create is refused with `402` and a link to Billing. A Member sees only their own workspaces in the team.
 
-When the member who made a workspace leaves, it can no longer start and its AI calls stop, with `403 CREATOR_LEFT_TEAM`. Its disk is kept; a current member makes the workspace again.
+When the member who made a workspace leaves, it can no longer start and its AI calls stop, with `403 CREATOR_LEFT_TEAM`. An Owner takes it over on the team's Members page, within 30 days of the member leaving.
 
-A team has no credits, usage or AI settings of its own yet: the API answers `404` for them.
+A team has no credits or AI usage of its own yet: the API answers `404` for them. It can have its own [AI settings](/api-reference/organizations/ai-get): until an Owner or Admin sets any, each workspace takes its maker's.
 
 ## Sandboxes in a team
 

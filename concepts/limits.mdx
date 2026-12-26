@@ -86,6 +86,17 @@ These keep one account from filling a machine that others share. They are the sa
 
 A refused AI call wasn't sent and wasn't charged. A request without a `Content-Length` counts as 50 MiB until it has arrived. A UDP exchange, such as a DNS lookup, counts as open for 30 seconds after its last packet.
 
+A sandbox makes at most 4 model calls at a time. The next answers `429 RATE_LIMITED` with `Retry-After`.
+
+### Floods and scans
+
+Rigbox watches for workspaces and sandboxes that attack others. Two things count:
+
+- **A flood**: it asks for 200 or more new connections a second, or sends 50,000 packets a second that almost nothing answers, for 3 minutes out of 4.
+- **A scan**: within a minute it tries more than 200 different addresses and ports that refuse it or never answer.
+
+Builds, package installs, crawlers and load tests against your own app stay well under both. Rigbox notes a flood or a scan once in your organization's [audit log](/operate/audit), such as `workspaces.report` for a workspace. If you didn't mean it, something in the workspace may be running without you.
+
 ## When a limit refuses
 
 A refusal names the limit, what it holds and what to do. The [error reference](/reference/errors) lists every code.
@@ -136,7 +147,8 @@ AI credits fund requests through the [managed AI proxy](/guides/managed-proxy). 
 ### Check your balance
 
 ```bash
-rig api GET /v1/users/me/credits
+rig api GET /v1/organizations                    # your organization's id, org-…
+rig api GET /v1/organizations/<ORG_ID>/credits
 ```
 
 ```json

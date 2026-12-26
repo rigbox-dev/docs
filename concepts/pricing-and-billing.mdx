@@ -67,9 +67,9 @@ Open Billing to inspect your confirmed plan, add-ons, paid-through date, transit
 
 A checkout redirect, browser success message, or pending invoice does not grant access, extra quota, or credits. Upgrades remain pending until payment is verified. Reductions must fit retained allocations; release resources yourself or choose a sufficient allowance. Do not assume a successful checkout also started or resized a workspace.
 
-An already running workspace can retain an earlier CPU ceiling until an explicit restart. A plan change does not silently restart it, move it to another node, or change its configured RAM and disk.
+A running workspace gets a larger plan's CPU at once, up to the number of vCPUs it started with. More vCPUs need a [resize](/guides/workspaces#resizing-a-workspace). A plan change does not restart a workspace, move it, or change its configured RAM and disk.
 
-Use the billing portal to manage payment methods, invoices, or cancellation. Capacity-sensitive plan and add-on changes use Rigbox's Billing flow. Cancellation is scheduled for period end, with the confirmed paid-through date shown in Billing. Renewal failure can prevent an extension of paid access; resolve payment and check the confirmed projection rather than relying on the next calendar month.
+Use the billing portal to manage payment methods, invoices, or cancellation. Capacity-sensitive plan and add-on changes use Rigbox's Billing flow. Cancellation is scheduled for period end, with the confirmed paid-through date shown in Billing. Renewal failure can prevent an extension of paid access; resolve payment and check the confirmed projection rather than relying on the next calendar month. If a payment fails, update the card under **Settings › Billing**. A failed payment deletes nothing.
 
 ## From the CLI
 

@@ -105,6 +105,10 @@ The workspace must be in a `stopped` state before resizing. Start it again after
 
 See [Update Workspace Resources](/api-reference/workspaces/update-resources) for the full schema.
 
+When you change to a larger plan, a running workspace gets its CPU at once, up to the number of vCPUs it started with. To use more, stop the workspace, raise its vCPUs and start it.
+
+If the disk couldn't be grown inside the workspace, the start's [operation](/build/api-conventions#operations) ends with `DISK_NOT_GROWN`. The workspace runs. Restart it to try again. If that ends the same way, write to support@rigbox.dev. The error's details have `filesystem_mb` and `disk_size_mb`.
+
 ## Environment Variables
 
 Set workspace environment variables. The API saves them and updates guest configuration files for a running workspace; existing processes must reload their configuration or restart to use new values.
@@ -181,6 +185,10 @@ ssh demo-workspace
 Inspect `rig workspace ls` and `rig workspace services --workspace WORKSPACE_ID`. For installed apps, check their status and health before opening the returned URL. A created resource or running VM does not by itself prove the application is ready.
 
 For failures, start with [runtime logs](/operate/app-logs), [health checks](/operate/health), or [resource exhaustion](/operate/resources).
+
+### A workspace Rigbox stopped
+
+If Rigbox stopped a workspace after a report about it, its state is `stopped` and its `failure.code` is `TAKEN_DOWN`. Its disk is kept. Until the report is settled, a start, a delete or any change to the workspace, its apps, hostnames, snapshots or volumes answers `403 TAKEN_DOWN`. Answer our email about it, or write to support@rigbox.dev.
 
 ## Next Steps
 
