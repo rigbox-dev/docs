@@ -3,15 +3,15 @@ title: "Deploy from your machine"
 description: "Prepare, activate, and verify an incremental application release."
 ---
 
-Run the v0.13 CLI locally from a directory containing `rig.yaml`. Ordinary source deployments create managed app releases. For a runnable first project, follow [Deploy your first app](/quickstart).
+Run CLI 0.17.0 or later from a directory containing `rig.yaml`. Ordinary source deployments create managed app releases. For a runnable first project, follow [Deploy your first app](/quickstart).
 
 ## Prerequisites
 
-Install the v0.13 CLI, run `rig login`, and confirm your app has install/start commands, a listening port, and an HTTP health endpoint. Use relative paths and put mutable data outside the managed release directory.
+Install the CLI, run `rig login`, and confirm your app has install/start commands, a listening port, and an HTTP health endpoint. Use relative paths and put mutable data outside the managed release directory.
 
 ## 1. Create the manifest
 
-Run `rig init` in your project, then review the generated values. The app name comes from `--name`, which has 1 to 30 lowercase letters, digits and `-` and starts with a letter. Without it, the directory name is made to fit. The port comes from `--port`, else from the first `EXPOSE` of the last stage of your `Dockerfile`, else it is 3000. CLIs before 0.16.0 convert the name you give and don't read the `Dockerfile`. Declare `workspace.deployment.strategy: incremental` for app releases. Check the [canonical manifest reference](/reference/rig-yaml) before deployment.
+Run `rig init` in your project, then review the generated values. The app name comes from `--name`, which has 1 to 30 lowercase letters, digits and `-` and starts with a letter. Without it, the directory name is made to fit. The port comes from `--port`, else from the first `EXPOSE` of the last stage of your `Dockerfile`, else it is 3000. CLIs before 0.16.0 convert the name you give and don't read the `Dockerfile`. `rig validate` checks the file, and the [reference](/reference/rig-yaml) has every key.
 
 ## 2. Deploy
 
@@ -42,7 +42,7 @@ A `!pattern` in a `.rigignore` undoes a pattern from a `.rigignore` further up. 
 
 Run `rig deploy -v` to list what each app left out and why.
 
-Workspace image deployments (`reproducible: true`) follow the same `.gitignore` and `.rigignore` rules when they sync local code to the workspace, except that the credential files in the first item above sync unless `.gitignore` or `.rigignore` lists them. A path left out locally is also left alone on the workspace, so a git-ignored data directory there is neither overwritten nor deleted. An image built from a Git source drops the committed files its committed `.rigignore` files list.
+Workspace image deployments (`--strategy image`) follow the same `.gitignore` and `.rigignore` rules when they sync local code to the workspace, except that the credential files in the first item above sync unless `.gitignore` or `.rigignore` lists them. A path left out locally is also left alone on the workspace, so a git-ignored data directory there is neither overwritten nor deleted. An image built from a Git source drops the committed files its committed `.rigignore` files list.
 
 If the API answers an upload or a status check with a temporary error (502, 503 or 504), or a connection drops, the CLI retries it a few times. If an upload still fails, nothing has been released or activated and the files already uploaded are kept, so running `rig deploy` again is safe and uploads only what is still missing.
 
@@ -52,7 +52,7 @@ If the API answers an upload or a status check with a temporary error (502, 503 
 
 Before it does anything else, `rig deploy` checks `rig.yaml` with the same rules as [`rig validate`](/reference/rig-yaml/validate). It lists every problem at once on stderr, each with its line and column, and stops before it uploads anything.
 
-A key Rigbox doesn't know is an error. It used to be left out without a word. With `--app`, the rules are asked of that app alone. The deploy still reads the whole file, so another app it can't read, such as one with `port: x` or without a `path:` or `ref:`, stops it too and is named with its line. `--strategy` counts in place of the strategy the file names. Keys at the top that begin with `x-` are yours, for YAML anchors.
+A key Rigbox doesn't know is an error. With `--app`, the rules are asked of that app alone. The deploy still reads the whole file, so another app it can't read, such as one with `port: x`, stops it too and is named with its line. A key that [isn't available yet](/reference/rig-yaml#not-available-yet) in the place you deploy to is refused here, not by `rig validate`. Keys at the top that begin with `x-` are yours, for YAML anchors.
 
 Run `rig validate` to see the same list without deploying.
 
@@ -72,7 +72,7 @@ Run `rig deploy` from the same directory. Incremental activation briefly restart
 
 ## Configure a GitHub repository in the console
 
-Follow [Deploy from GitHub](/guides/github). The console retains a reviewed deployment strategy; a manifest strategy must match that selection.
+Follow [Deploy from GitHub](/guides/github). The console keeps the deployment strategy you reviewed.
 
 ## How rig deploy resolves a workspace
 
@@ -84,11 +84,11 @@ Inside a workspace, `rig deploy` deploys into that workspace. It ignores `.rig.l
 
 ## The rig.yaml contract
 
-The field reference now lives at [rig.yaml](/reference/rig-yaml). Keep a single canonical manifest per project.
+The [reference](/reference/rig-yaml) has every key. A project has one `rig.yaml`.
 
 ### Single-app shape
 
-Put `name`, `port`, `start`, and other app fields at the root. See [application fields](/reference/rig-yaml/application).
+Put `name`, `port`, `start` and the app's other keys at the top. See [application fields](/reference/rig-yaml/application).
 
 ### Multi-app shape
 
@@ -104,15 +104,15 @@ Choose explicitly between app releases and workspace images. See [deployment str
 
 ### Standard deploy
 
-The v0.13 default source flow is an incremental app release, not a filesystem overlay. See [the development loop](/deploy/development-loop).
+`rig deploy` makes an app release. It doesn't copy files over the running app. See [the development loop](/deploy/development-loop).
 
 ### Reproducible deploy
 
-`reproducible: true` selects image deployment when no strategy is explicit. Use [reproducible builds](/deploy/reproducible-builds).
+`rig deploy --strategy image` freezes the installation into a workspace image. See [reproducible builds](/deploy/reproducible-builds).
 
 #### `build:` is always a command
 
-`build: npm run build` is valid; Dockerfile/image mapping forms are not. See [commands](/configure/commands).
+`build: npm run build` is valid, and so is a map with `command` and `env`. A Dockerfile isn't. See [commands](/configure/commands).
 
 ### Local source: freeze dependencies and sync code
 
@@ -120,7 +120,7 @@ This image workflow is described in [reproducible builds](/deploy/reproducible-b
 
 ### Git source: deploy the resolved commit
 
-Git source uses the resolved revision; uncommitted local files are not a Git deployment input. See [source fields](/reference/rig-yaml/source) and [GitHub Actions](/guides/github-actions).
+A deploy from GitHub takes the pushed commit, never uncommitted files. See [which files are deployed](/reference/rig-yaml/source#which-files-are-deployed) and [GitHub Actions](/guides/github-actions).
 
 #### Pre-warm the image with `--build-only`
 
@@ -132,11 +132,11 @@ Use [app releases](/deploy/overview) for ordinary code updates and [workspace im
 
 ## Env, secrets, credentials, params, and visibility
 
-Follow [configuration](/configure/overview). Generated credentials use a named map; environment metadata remains readable by authorized callers.
+Follow [configuration](/configure/overview): [variables](/configure/environment), [variables someone picks](/configure/parameters), [secrets](/configure/secrets) and [visibility](/guides/visibility).
 
 ## Blue-green deploys and promotion
 
-See [blue-green deployment](/guides/bluegreen). Explicit incremental strategy rejects preview/promotion flags.
+See [blue-green deployment](/guides/bluegreen). An app release refuses the preview and promotion flags.
 
 ## Deploy via the API
 

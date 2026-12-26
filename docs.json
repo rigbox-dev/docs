@@ -88,9 +88,10 @@
                 "pages": [
                   "reference/rig-yaml",
                   "reference/rig-yaml/application",
-                  "reference/rig-yaml/workspace",
-                  "reference/rig-yaml/source",
                   "reference/rig-yaml/configuration",
+                  "reference/rig-yaml/workspace",
+                  "reference/rig-yaml/environments",
+                  "reference/rig-yaml/source",
                   "reference/rig-yaml/deployment",
                   "reference/rig-yaml/validate"
                 ],
@@ -760,6 +761,10 @@
       "destination": "/api-reference/apps/get"
     },
     {
+      "source": "/cli-reference/commands/api-key/create",
+      "destination": "/cli-reference/commands/api-key/new"
+    },
+    {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",
       "destination": "/reference/errors#ACCOUNT_LINK_REQUIRED"
     },
@@ -1130,10 +1135,6 @@
     {
       "source": "/errors/:slug*",
       "destination": "/reference/errors"
-    },
-    {
-      "source": "/cli-reference/commands/api-key/create",
-      "destination": "/cli-reference/commands/api-key/new"
     }
   ]
 }

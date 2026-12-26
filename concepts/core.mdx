@@ -16,7 +16,7 @@ flowchart LR
     App --> Data[Persistent volume]
 ```
 
-`rig.yaml` describes your app. In v0.13, a normal deployment prepares an **app release** in managed directories, then activates it. The workspace stays in place. An **image deployment** instead prepares a frozen workspace environment; use that path when you need to provision system packages or reproduce the entire runtime.
+`rig.yaml` describes your app. A normal deployment prepares an **app release** in managed directories, then activates it. The workspace stays in place. An **image deployment** instead prepares a frozen workspace environment; use that path when you need to provision system packages or reproduce the entire runtime.
 
 ## Choose the right resource
 

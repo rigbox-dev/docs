@@ -5,21 +5,21 @@ description: "Run a Next.js frontend and a separate API in one workspace, with S
 
 ## Before you begin
 
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. These examples require the v0.13 CLI. The manifests have been checked with the v0.13 parser; verify application health after deployment.
+Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. The examples need CLI 0.17.0 or later. Check the app's health after you deploy.
 
-[Open the todo-app source](https://github.com/rigbox-dev/rigbox-examples/tree/2612ffc9138d3b2f8169b10e3a54abd5495db8b8/todo-app). These manifests explicitly select **incremental** deployment.
+[Open the todo-app source](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app). It deploys as app releases.
 
 ## Deploy from your machine
 
 From a terminal on your machine, clone the repository and enter the example directory:
 
 ```bash
-git clone --branch codex/examples-docs-v013 https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples.git
 cd rigbox-examples/todo-app
 rig --version
 ```
 
-`dependsOn: [todo-api]` controls startup ordering. The incremental payload does not inject a discovery URL, so the corrected manifest explicitly sets `RIGBOX_TODO_API_URL=http://127.0.0.1:5100` in the frontend environment. Both apps remain in the root manifest; use `rig deploy --app todo-web` from this directory to select just the frontend.
+`dependsOn: [todo-api]` starts the API first, and gives the frontend its address as `RIGBOX_TODO_API_URL`. Both apps are in the root `rig.yaml`; use `rig deploy --app todo-web` from this directory to select just the frontend.
 
 ```bash
 rig deploy --strategy incremental

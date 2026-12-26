@@ -18,7 +18,7 @@ dependencyOutputs:
 
 Outputs allow prepared dependency directories to be reused when the relevant inputs and install configuration match. `dependencyInputs` alone does not declare any installed files to restore. Keep generated dependencies out of uploaded source.
 
-The parser requires nonempty inputs and an install command when outputs are present. It rejects outputs combined with `build`, `lifecycle.configure`, or `lifecycle.reconfigure`. Outputs must be relative, nonoverlapping directories, at most 32, and must not overlap input or source files. Do not declare database or user-upload directories as dependency outputs.
+Outputs need `dependencyInputs` and `install`, and can't go with `build`. Outputs must be relative, nonoverlapping directories, at most 32, and must not overlap input or source files. Do not declare database or user-upload directories as dependency outputs.
 
 ## Image cache
 

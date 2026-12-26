@@ -5,16 +5,16 @@ description: "A Django link shortener demonstrates string, URL, number, boolean,
 
 ## Before you begin
 
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. These examples require the v0.13 CLI. The manifests have been checked with the v0.13 parser; verify application health after deployment.
+Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. The examples need CLI 0.17.0 or later. Check the app's health after you deploy.
 
-[Open the url-shortener source](https://github.com/rigbox-dev/rigbox-examples/tree/2612ffc9138d3b2f8169b10e3a54abd5495db8b8/url-shortener). These manifests explicitly select **incremental** deployment.
+[Open the url-shortener source](https://github.com/rigbox-dev/rigbox-examples/tree/main/url-shortener). It deploys as app releases.
 
 ## Deploy from your machine
 
 From a terminal on your machine, clone the repository and enter the example directory:
 
 ```bash
-git clone --branch codex/examples-docs-v013 https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples.git
 cd rigbox-examples/url-shortener
 rig --version
 ```
@@ -34,12 +34,25 @@ rig app health --app APP_ID
 rig app logs --app APP_ID
 ```
 
-Create a short link and follow it. List parameters, set a valid `site_name`, then try a value outside the declared validation pattern and confirm an error.
+Create a short link and follow it. The header shows `SITE_NAME`, which the file describes:
 
-```bash
-rig app param ls --app APP_ID
-rig app param set --app APP_ID site_name=Example
+```yaml
+env:
+  SITE_NAME:
+    title: Site name
+    description: Shown in the header and page title.
+    pattern: "^[A-Za-z0-9 ]{2,32}$"
+    default: Tiny Links
 ```
+
+To change it from the default, write the value under `workspace.env` in `rig.yaml`, and deploy again:
+
+```yaml
+workspace:
+  env: { SITE_NAME: Example }
+```
+
+Then write `SITE_NAME: "No/slashes"` and run `rig validate`: the value doesn't match the pattern, and is refused with its line. See [variables someone picks](/configure/parameters).
 
 ## Access and recovery
 

@@ -7,11 +7,13 @@ A persistent volume is an ext4 drive attached to a workspace as a **second disk*
 
 ## Why you need one
 
-In v0.13, incremental deployment prepares application code in managed release directories. Those directories are not durable writable storage. Put databases, uploads, and other mutable files on a data volume instead of beside source code.
+A deploy prepares your code in folders that Rigbox manages and replaces. They are no place for files that must last. Put databases, uploads and other files that change on a volume.
 
-Durable state belongs on a persistent volume. The usual convention is a volume named `data` mounted at `/home/developer/data`, exposed to the app as `DATA_DIR`:
+The usual convention is a volume named `data` at `/home/developer/data`, which the app reads as `DATA_DIR`:
 
 ```yaml
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
 env:
   DATA_DIR: /home/developer/data
 ```
@@ -24,46 +26,33 @@ A persistent volume survives **app redeploys**, **app restarts**, and **stop→s
 
 ## Declare a volume in rig.yaml
 
-The canonical path is to declare durable disks once under `workspace.volumes`, then opt each app into the mount with `volumes: [data]`. Only apps that reference a volume receive the mount.
-
-A deploy doesn't create volumes. A workspace that has no volumes gets a 1024 MiB `data` volume at `/home/developer/data` when it first boots. Any other volume has to exist before you deploy an app that uses it, because volumes attach when the workspace boots: stop the workspace, create the volume with [`rig volume create`](#manage-volumes-with-the-cli), then start it and deploy. A deploy that references a volume the workspace doesn't have is refused with the volume's name.
+A volume goes on the app that uses it, under its name:
 
 ```yaml
 name: markdown-notes
 port: 8080
-workspace:
-  volumes:
-    - name: data
-      mountPath: /home/developer/data
-      sizeMb: 1024
 install: pip install --break-system-packages flask gunicorn
 start: gunicorn --bind 0.0.0.0:8080 app:app
-health: { path: /healthz, timeoutSeconds: 30 }
-volumes: [data]
+health: { path: /healthz, timeout: 30s }
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
 env:
   DATA_DIR: /home/developer/data
 ```
 
-Point `DATA_DIR` at the same path and your app reads and writes durable state there.
+`path` is where the app sees the volume. `size` can grow later, never shrink.
 
-For multi-app projects, keep the declaration at the workspace level and attach it only to the apps that need it:
+In a project with several apps, put it on the app that needs it:
 
 ```yaml
-workspace:
-  image: base
-  volumes:
-    - name: data
-      mountPath: /home/developer/data
-      sizeMb: 1024
-
 apps:
   api:
     path: ./api
     port: 5100
     start: npm start
-    volumes: [data]
-    env:
-      DATA_DIR: /home/developer/data
+    volumes:
+      data: { path: /home/developer/data, size: 1GB }
+    env: { DATA_DIR: /home/developer/data }
 
   web:
     path: ./web
@@ -73,81 +62,35 @@ apps:
     visibility: public
 ```
 
-App references can be written as `volumes: [data]` or `volumes: [{ name: data }]`. App-local full specs are still supported for single-app or one-off cases:
+`rig deploy` creates the volumes the file declares. Volumes attach when the workspace boots, so a new volume on a running workspace needs a restart: the deploy asks you to pass `--add-volumes`, which stops the workspace, adds the volume and starts it again.
 
-```yaml
-volumes:
-  - name: data
-    mountPath: /home/developer/data
-    sizeMb: 1024
-```
+A volume can also be on the machine itself, under [`workspace.volumes`](/reference/rig-yaml/workspace#volumes). In an environment, volumes [aren't available yet](/reference/rig-yaml#not-available-yet).
 
-## Each app gets its own folder
+## Where an app's files are
 
-A volume is private to each app by default. Each app that mounts it sees its own folder at the mount path, owned by that app's user, and other apps can't see it. On the volume that folder is `<mountPath>/.rigbox-apps/<app id>`, which is where you'll find it over SSH. Two apps that both list `volumes: [data]` don't see each other's files.
+A volume belongs to one app. The app sees its own folder at the volume's `path`, owned by that app's user, and other apps can't see it. On the disk that folder is `<path>/.rigbox-apps/<app id>`, which is where you find it over SSH.
 
 ## Share a volume between apps
 
-To let apps work on the same files, list them under `shared:` on the volume's `workspace.volumes` entry. Each listed app must also mount the volume in its own `volumes:`.
-
-<Note>`shared:` needs the next CLI release.</Note>
-
-Here `console`, `render` and `clips` share `uploads`, and `mail` can't mount it:
+Two apps can't have the same volume. The app that has the files serves them to the others, which name it in `dependsOn` and call it at its `RIGBOX_<NAME>_URL`:
 
 ```yaml
-workspace:
-  volumes:
-    - name: uploads
-      mountPath: /home/developer/uploads
-      sizeMb: 2048
-      shared: [console, render, clips]
-
 apps:
-  console:
-    path: ./console
+  uploads:
+    path: ./uploads
     port: 5100
     start: npm start
-    volumes: [uploads]
-    visibility: public
+    volumes:
+      uploads: { path: /home/developer/uploads, size: 2GB }
 
   render:
     path: ./render
     port: 5101
     start: python3 render.py
-    volumes: [uploads]
-
-  clips:
-    path: ./clips
-    port: 5102
-    start: npm start
-    volumes: [uploads]
-
-  mail:
-    path: ./mail
-    port: 5103
-    start: npm start
+    dependsOn: [uploads]
 ```
 
-`uploads` isn't the default `data` volume, so [create it](#declare-a-volume-in-rigyaml) on the stopped workspace before the first deploy.
-
-### How access works
-
-The listed apps see one shared folder at the mount path: `<mountPath>/.rigbox-shared` on the volume. Their app users join a group for that volume. The folder is group-writable (mode `2770`), and new files and folders in it are group-readable and group-writable whatever the app's umask. The folder isn't world-writable, new files in it aren't either, and apps that aren't listed can't reach it.
-
-To take an app off the volume, remove it from `shared:` and remove the volume from its `volumes:`. The app loses access at the next deploy.
-
-### Turning sharing on doesn't move data
-
-Files an app wrote to its private folder stay there, at `<mountPath>/.rigbox-apps/<app id>` on the workspace, and the app no longer sees them at the mount path. Files already in the shared folder, `<mountPath>/.rigbox-shared`, get the volume's group the first time the volume is shared.
-
-### Validation errors
-
-The CLI refuses a `rig.yaml` that breaks these rules, and the error names the volume and the app:
-
-- `shared:` lists at least one app, every app in it exists in this `rig.yaml`, and none is listed twice.
-- Every listed app mounts the volume in its own `volumes:`.
-- An app that isn't listed can't mount the volume.
-- Only `workspace.volumes` entries can be shared. An app's own inline volume can't set `shared:`.
+An older `rig.yaml` could list several apps under `shared:` on a volume. That key is gone. The files they shared stay on the disk, in `<path>/.rigbox-shared`. Copy them into the folder of the app that keeps them before you rely on the new file.
 
 ## Manage volumes with the CLI
 
@@ -206,7 +149,7 @@ To verify persistence, deploy the app, create some data, run `rig deploy` again,
 
 ## Next steps
 
-- [Deploying with rig deploy](/guides/deploying) — the v0.13 deployment workflow.
+- [Deploying with rig deploy](/guides/deploying): how a deploy works.
 - [Releases & Rollback](/guides/releases-and-rollback) — roll the environment back without touching volume data.
 - [Snapshots](/guides/snapshots) — checkpoint the root disk only; attached volumes need separate backups.
 

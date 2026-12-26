@@ -48,14 +48,14 @@ web  healthy  https://web-k3m9q2xa.rigbox.dev, https://desk.example.com
 
 Rigbox routes to the port your `rig.yaml` declares and sets `PORT` to it for the app. A `PORT` of your own under `env:` is overridden.
 
-Listen on `0.0.0.0`. Nothing outside the app's virtual machine reaches a port on `127.0.0.1`. If nothing answers in `health.timeoutSeconds` (60 seconds unless you set it), the deploy fails with `NOTHING_LISTENING` and the environment keeps running what it did. The message says what was found:
+Listen on `0.0.0.0`. Nothing outside the app's virtual machine reaches a port on `127.0.0.1`. If nothing answers in `health.timeout` (60 seconds unless you set it), the deploy fails with `NOTHING_LISTENING` and the environment keeps running what it did. The message says what was found:
 
 | The message says | What to do |
 | --- | --- |
 | `3000 listens on 127.0.0.1 only` | Listen on `0.0.0.0`. The error's `details.reason` is `LOOPBACK_ONLY`. |
 | `It listens on 8000 instead` | Listen on `$PORT`, or write the port the app uses in `rig.yaml`. |
 | `It listens on no port` | Listen on `0.0.0.0` and `$PORT`. The app's last output is in the message. |
-| `GET /healthz on port 3000 gave no healthy answer` | Answer the health path with a status below 500, or allow longer with `health.timeoutSeconds`. |
+| `GET /healthz on port 3000 gave no healthy answer` | Answer the health path with a status below 500, or allow longer with `health.timeout`. |
 
 A deploy that went live can still warn about another port of an app:
 
@@ -64,6 +64,23 @@ warning[LOOPBACK_ONLY]: api listens on 127.0.0.1:9229 only, which nothing outsid
 ```
 
 That is right for a debugger or an internal helper. The warnings are in the `warnings` of the deploy's [operation](/build/api-conventions#operations) too.
+
+## Say what runs where
+
+`environments` in `rig.yaml` lists the environments a project has, the apps each one runs, and what differs there:
+
+```yaml
+environments:
+  production:
+    env: { LOG_LEVEL: warn }
+  preview:
+```
+
+Once the file lists any, `rig deploy -e` takes only those names. `preview` stands for every other name, such as `pr-142`. See [environments in rig.yaml](/reference/rig-yaml/environments), and [not available yet](/reference/rig-yaml#not-available-yet) for what an environment can't run so far.
+
+## Variables and secrets
+
+The first deploy to an environment asks for each variable and secret that has no value there, and Rigbox keeps the answers. Change one later with [`rig variable set`](/configure/parameters#answer-it-for-an-environment) or [`rig secret set`](/configure/secrets#set-a-secret-for-an-environment).
 
 ## Which hosts its apps reach
 

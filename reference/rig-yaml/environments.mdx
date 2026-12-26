@@ -1,0 +1,65 @@
+---
+title: "Environments in rig.yaml"
+sidebarTitle: "Environments"
+description: "Say which apps run in staging, production and previews, and what differs there."
+---
+
+<Note>
+[Environments](/deploy/environments) aren't open to every account yet. While yours isn't, `rig deploy -e` answers `403 FEATURE_OFF` and nothing changes. The rest of the file works without them.
+</Note>
+
+```yaml
+name: support-desk
+apps:
+  web: { path: ./web, port: 3000, start: npm start, dependsOn: [api] }
+  api: { path: ./api, port: 4000, start: node server.js, secrets: [STRIPE_KEY] }
+  docs: { path: ./docs, port: 5000, start: npm start }
+environments:
+  production:
+    env: { LOG_LEVEL: warn }
+    apps:
+      api: { memory: 2GB }
+      web: { visibility: public }
+      docs:
+  staging:
+  preview:
+    apps: [web, api]
+```
+
+`environments` isn't required. Without it, `rig deploy -e NAME` takes any name and runs every app. With it, only the names it lists can be deployed to, and `preview` stands for every name that isn't listed, such as `pr-142`.
+
+A name has up to 20 lowercase letters, digits and `-`, starting with a letter. `workspace` can't be one.
+
+## What a place may change
+
+The workspace and each environment are places. A place takes `env` and `apps`, and no other key goes under an environment. In the table, the place is `workspace` or `environments.<name>`:
+
+| Key under `<place>` | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `env` | map of name to value | none | Variables of every app here. |
+| `apps` | list of apps, or map | every app | Exactly the apps that run here. A map says what differs beside each. |
+| `apps.<name>.env` | map of name to value | the app's | Added by name. A described variable gets its value here. |
+| `apps.<name>.memory` | size | the app's | Replaces it. |
+| `apps.<name>.visibility` | `private`, `public`, or map | the app's | Replaces it. |
+| `apps.<name>.visibility.emails` | list of addresses | none | Only these people. |
+| `apps.<name>.hostnames` | list of hostnames | a generated address | Its own names here. Never under `preview`. |
+| `apps.<name>.ai` | map | the app's | Only `budgetUsd`. |
+| `apps.<name>.ai.budgetUsd` | dollars, 0.01 or more | the app's | Replaces it. |
+| `apps.<name>.sandboxes` | map of kind | the app's | Only `max`. |
+| `apps.<name>.sandboxes.<name>.max` | 1 or more | the kind's | Replaces it. |
+
+`apps` lists exactly the apps that run there, so an app you leave out doesn't run. A list says only which. A map also says what differs, and an app with nothing after its name runs as it is.
+
+Everything else about an app, such as `start` or `port`, is the same in every place, so that one release can move between them. Some keys can be written before they can be deployed: see [not available yet](/reference/rig-yaml#not-available-yet).
+
+## Check it for one environment
+
+```bash
+rig validate -e production
+```
+
+That checks the file as a deploy into `production` would. See [check a rig.yaml](/reference/rig-yaml/validate).
+
+## Protection
+
+Whether an environment is protected is never read from the file. An Owner or Admin sets it.

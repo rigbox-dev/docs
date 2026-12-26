@@ -30,7 +30,7 @@ npx mintlify@4.2.375 broken-links
 
 Edit `scripts/build-navigation.py` for curated navigation, then run it without `--check`. CLI syntax comes from an offline Clap exporter in the CLI repository. Curated explanations/examples live separately in `cli-reference/command-notes.json`; see `scripts/generate-cli-reference.md` for export, regeneration, and offline command parsing. Never edit generated command pages directly.
 
-Example tutorials use the examples repository as their runnable source. Its v0.13 corrections are published on `codex/examples-docs-v013`; tutorials link to the recorded source commit and clone that branch. The CLI's `documentation_example_manifests_normalize` test validates that checkout against the real manifest parser. This does not establish deployment success. Runtime, GitHub console, and GitHub Actions checks are separate release gates. Run `scripts/check-related-repositories.sh` with `RIGBOX_DOCS_CLI_DIR` and `RIGBOX_DOCS_EXAMPLES_DIR` exported to verify the related checkouts offline; use the CLI’s required Rust toolchain (tested with `RUSTUP_TOOLCHAIN=1.95.0`).
+Example tutorials use the examples repository as their runnable source. Tutorials link to its `main` branch and clone it. `rig validate` checks each `rig.yaml` there, and the CLI's `documentation_example_manifests_normalize` test runs the checkout through the CLI's own loader. This does not establish deployment success. Runtime, GitHub console, and GitHub Actions checks are separate release gates. Run `scripts/check-related-repositories.sh` with `RIGBOX_DOCS_CLI_DIR` and `RIGBOX_DOCS_EXAMPLES_DIR` exported to verify the related checkouts offline; use the CLI’s required Rust toolchain (tested with `RUSTUP_TOOLCHAIN=1.95.0`).
 
 ## API definitions
 

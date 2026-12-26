@@ -52,6 +52,9 @@ An app of an [environment](/deploy/environments) can call any host on the intern
 ```yaml
 apps:
   api:
+    path: ./api
+    port: 4000
+    start: npm start
     egress: [api.stripe.com, "*.sentry.io"]
 ```
 

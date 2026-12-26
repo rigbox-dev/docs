@@ -1,27 +1,30 @@
 ---
-title: "Deployment fields"
-description: "Select app releases or frozen workspace images without ambiguous defaults."
+title: "Deployment strategy"
+description: "Choose app releases or a workspace image when you deploy. The file doesn't say."
 ---
 
-```yaml
-workspace:
-  deployment:
-    strategy: incremental
+How a workspace is deployed to isn't in `rig.yaml`. You choose when you deploy:
+
+```bash
+rig deploy
+rig deploy --strategy image
 ```
 
-| Setting | Behavior |
+| Command | What it does |
 | --- | --- |
-| `workspace.deployment.strategy` | `incremental` or `image` |
-| `rig deploy --strategy` | Overrides the manifest for the CLI invocation |
-| `reproducible: true` | Selects image by default when neither CLI nor manifest supplies a strategy |
-| `--sync-only` with incremental | Prepares a ready app release without activation |
-| `--build-only` with image | Builds frozen project images without deploying |
-| `--reimage` with image | Explicitly permits replacement when required |
+| `rig deploy` | Makes an app release for each app and activates it. The workspace stays |
+| `rig deploy --sync-only` | Prepares the app releases without activating them |
+| `rig deploy --strategy image` | Freezes the installation into a workspace image and starts the workspace from it |
+| `rig deploy --strategy image --build-only` | Builds the image without deploying |
+| `rig deploy --strategy image --reimage` | Permits replacing the filesystem of a workspace that exists |
+| `rig deploy -e NAME` | Deploys into an [environment](/deploy/environments), which always runs a built release |
 
-The CLI selects its flag first, then manifest strategy, then image if any app is reproducible, otherwise incremental. An explicit image strategy makes apps use the frozen path. Declare `reproducible: true` on each Git app as well for console image compatibility.
+An app release refuses `--reimage`, `--build-only`, `--bluegreen` and `--promote`. A workspace image refuses `dependencyOutputs`. `--watch` needs one app with a `path`.
 
-Console repository settings retain the reviewed strategy; new settings default to incremental. A declared manifest strategy must match the reviewed choice. A strategy change requires review/confirmation in that flow.
+An older file that says `workspace.deployment.strategy` or `reproducible: true` is refused. Remove the key, and pass `--strategy image` if the file chose an image.
 
-Incremental releases reject `--reimage`, `--build-only`, `--bluegreen`, and `--promote`; `workingDirectory`; non-HTTP service protocols; and recipe refs. Watch mode requires one local-source app. Dependency outputs require incremental deployment.
+## In the console
 
-Catalog-only and legacy preview commands have compatibility paths when no strategy is explicit. Follow [catalog](/guides/catalog) or [blue-green](/guides/bluegreen) guidance rather than relying on a default for those flows.
+A repository connected in the console keeps the strategy you chose when you reviewed it. New connections use app releases. Changing it needs a new review: see [Deploy from GitHub](/guides/github).
+
+See [deploy applications](/deploy/overview) for which to choose, and [blue-green deployments](/guides/bluegreen).

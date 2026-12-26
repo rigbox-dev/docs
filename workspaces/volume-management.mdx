@@ -25,7 +25,7 @@ The size is in MiB. Verify the mounted filesystem size from inside the workspace
 
 <Warning>Removing a volume destroys its data. A workspace root-disk snapshot is not a backup of that volume.</Warning>
 
-Stop the workspace, remove the volume from the app's manifest, and then remove the volume by ID:
+Stop the workspace, remove the volume from the app in `rig.yaml`, and then remove the volume by ID:
 
 ```bash
 rig volume rm --workspace WORKSPACE --volume VOLUME_ID

@@ -18,7 +18,7 @@ The badge source must be a public GitHub repository. Your fork is checked using 
 
 ## Deployment branches
 
-Each new target gets a branch named `rigbox/deploy/<workspace-id>`, based on the source commit you reviewed. Rigbox saves configuration and resource changes there and rewrites app Git sources to the selected fork and deployment branch. Unrelated YAML and comments are preserved.
+Each new target gets a branch named `rigbox/deploy/<workspace-id>`, based on the source commit you reviewed. Rigbox saves configuration and resource changes there. Unrelated YAML and comments are preserved.
 
 Pushes to that deployment branch redeploy only its workspace. Multiple workspaces can use one fork with independent branches. Updating the fork's default branch does not update deployed workspaces: explicitly merge those changes into the relevant deployment branch when ready.
 
@@ -28,11 +28,11 @@ Redeploying the same target reuses its branch. Existing connections keep their c
 
 Rigbox imports the workspace's actual vCPU, RAM, disk, and base image into the configuration preview. Review the deployment strategy. Incremental deployment prepares managed app releases; image deployment requires explicit consent to replace the root filesystem. Persistent volumes are separate, but back up data and review mounts before an image deployment.
 
-If the workspace already has a different automatic deployment connection, review and explicitly confirm replacing it. Rigbox keeps one active automatic deployment connection per workspace. A change of strategy requires explicit confirmation. A declared manifest strategy must match the reviewed configuration; image strategy requires `reproducible: true` for every Git app.
+If the workspace already has a different automatic deployment connection, review and explicitly confirm replacing it. Rigbox keeps one active automatic deployment connection per workspace. A change of strategy requires explicit confirmation. The strategy isn't in `rig.yaml`: an example whose README says `rig deploy --strategy image` needs the image strategy chosen here.
 
 ## Secrets and retries
 
-Runtime-secret inputs and sensitive app parameters are encrypted in the GitHub deployment connection. Once delivered to the workspace, they use Rigbox’s existing runtime environment configuration; account owners can inspect that configuration through the authenticated API. Their entered values are not committed to Git, included in deployment links, or persisted in browser onboarding storage. Re-enter them after reloading an unfinished attempt. Do not put credentials in the YAML editor or badge URL.
+The values you enter for secrets are encrypted in the GitHub deployment connection. Once delivered to the workspace, they use Rigbox’s existing runtime environment configuration; account owners can inspect that configuration through the authenticated API. Their entered values are not committed to Git, included in deployment links, or persisted in browser onboarding storage. Re-enter them after reloading an unfinished attempt. Do not put credentials in the YAML editor or badge URL.
 
 Deployment attempts are saved on the server for 24 hours. Reloading or retrying a failed GitHub save resumes the same attempt and workspace. Duplicate submissions do not provision another workspace. If a branch changes during review, review it again before deploying.
 

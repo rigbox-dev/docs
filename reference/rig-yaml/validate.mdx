@@ -27,9 +27,16 @@ rig.yaml is fine.
 Every problem is one line: the file, the line and the column, what is wrong, and what to write instead. All of them come at once, so you fix the file in one pass.
 
 ```text
-rig.yaml:3:3: apps.web has no path. Write path: ./web, its directory, or ref: with a recipe.
-rig.yaml:3:3: apps.web has no start. Write start: with the command that runs it.
+rig.yaml:3:3: web has no files. Write path: ./web, its folder in this repository, or image: postgres@16, an official image.
+rig.yaml:3:3: Nothing says how web starts. Write start:, or processes: for several in one box.
 2 problems. Nothing was built or changed.
+```
+
+A file that is fine can still have a note, such as an app that a place leaves out:
+
+```text
+rig.yaml is fine.
+production leaves out mock.
 ```
 
 | Exit status | Meaning |
@@ -40,15 +47,15 @@ rig.yaml:3:3: apps.web has no start. Write start: with the command that runs it.
 
 `rig validate --output json` lists the problems instead, as `problems`. Each has `line`, `column`, `key` (the key it is about, such as `apps.web.port`), `code`, `wrong` and `fix`. `more` says whether there are others that weren't named.
 
-`-w` also checks what a deploy into a workspace asks of the file.
+`-w` checks the file as a deploy into a workspace would, and `-e NAME` as a deploy into that environment would.
+
+A file that is fine can still use a key that [isn't available yet](/reference/rig-yaml#not-available-yet). The deploy says so, before it builds or changes anything.
 
 `rig deploy` runs the same check before it does anything else, and refuses a file with problems. See [what a deploy checks](/guides/deploying#what-a-deploy-checks).
 
 ## A key Rigbox doesn't know is refused
 
-A key that Rigbox doesn't know used to be ignored in silence. It is an error now.
-
-Rigbox read the file, found a key it had no use for, and left it out. A misspelled `visibility` was never read, so the app got the visibility you didn't write, and nothing said so. A misspelled `port` or `health` did the same. Now the key is named with its line and, where it can tell, the key you meant.
+A key that Rigbox doesn't know is an error, so that a misspelled `visibility` can't leave an app with a visibility you didn't write. The key is named with its line and, where Rigbox can tell, the key you meant.
 
 Keys at the top of the file that begin with `x-` are yours, and Rigbox never reads them. Use them for YAML anchors:
 
@@ -60,7 +67,29 @@ apps:
   api: { path: ./api, port: 4000, start: python api.py, env: *shared }
 ```
 
-## Three refusals and their fixes
+## Refusals and their fixes
+
+### A key from an older rig.yaml
+
+```yaml
+name: support-desk
+port: 3000
+start: npm start
+params:
+  - { key: mode }
+health: { path: /healthz, timeoutSeconds: 60 }
+workspace:
+  deployment: { strategy: image }
+```
+
+```text
+rig.yaml:4:1: A setting whoever runs the app gives is an env: entry that describes its value. Write MODE: { title: Mode, enum: [fast, safe], default: fast } under env:.
+rig.yaml:6:27: A time has its unit. Write timeout: 60s.
+rig.yaml:8:3: How a workspace is deployed to is said when you deploy. Remove it, and pass rig deploy --strategy.
+3 problems. Nothing was built or changed.
+```
+
+Write what each line says. [Moving an older rig.yaml](/reference/rig-yaml#moving-an-older-rigyaml) has every older key.
 
 ### A key that is spelled wrong
 
@@ -76,14 +105,14 @@ apps:
 ```
 
 ```text
-rig.yaml:7:15: apps.web.health.pth is no key of health. Write path.
-rig.yaml:8:5: apps.web.depends-on is no key of an app. Write dependsOn.
+rig.yaml:7:15: pth is no key here. Did you mean path?
+rig.yaml:8:5: depends-on is no key here. Did you mean dependsOn?
 2 problems. Nothing was built or changed.
 ```
 
-Write the key the line says. A key with no near match is named and you are sent to the [list of keys](/reference/rig-yaml/application): remove it, or look up the one you meant.
+Write the key the line says. A key with no near match gets a link to the keys that go there: remove it, or look up the one you meant.
 
-### An app that has no start or no port
+### An app with an empty value
 
 ```yaml
 name: support-desk
@@ -97,14 +126,12 @@ apps:
 ```
 
 ```text
-rig.yaml:3:3: apps.web has no path. Write path: ./web, its directory, or ref: with a recipe.
-rig.yaml:3:3: apps.web has no start. Write start: with the command that runs it.
-rig.yaml:7:5: apps.api has no port. Write port: 3000, the one it listens on.
+rig.yaml:7:5: apps.api.port has no value. Write a whole number from 1 to 65535, or remove it.
 rig.yaml:8:12: apps.api.start is blank. Write text.
-4 problems. Nothing was built or changed.
+2 problems. Nothing was built or changed.
 ```
 
-Add what each line asks for: a `path`, a `start` command and the `port` the app listens on.
+Fill in each value. When both are there, the next run says that `web` has no `path` and no `start` either.
 
 ### An app that waits for one that isn't there
 
@@ -117,9 +144,9 @@ apps:
 ```
 
 ```text
-rig.yaml:3:75: apps.web depends on mailer, which this rig.yaml doesn't have. Write one of its apps: api, db.
-rig.yaml:3:83: apps.web depends on itself. Remove it.
-rig.yaml:4:69: These apps wait for each other: api → db → web → api. Remove one of the dependencies.
+rig.yaml:3:75: apps: has no app named mailer. Its apps are web, api and db.
+rig.yaml:3:83: web depends on itself. Remove it.
+rig.yaml:4:69: api → db → web → api: nothing could start first. Remove one of them.
 3 problems. Nothing was built or changed.
 ```
 

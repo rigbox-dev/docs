@@ -51,7 +51,7 @@ Open your workspace detail page. The **infrastructure bar** appears at the top o
 
 ## App Dependencies
 
-Catalog and template metadata can declare backing-service relationships that the dashboard visualizes. In a multi-app `rig.yaml`, `depends_on` controls deployment ordering; it does not by itself inject database credentials or connection URLs. Configure those connections explicitly.
+Catalog and template metadata can declare backing-service relationships that the dashboard visualizes. In a `rig.yaml`, `dependsOn` starts the named apps first and gives the app `RIGBOX_<NAME>_URL` for each. It doesn't give a database's credentials: set those yourself.
 
 For example, a Firecrawl app might depend on PostgreSQL, Redis, and RabbitMQ. If one of those services goes unhealthy, you know immediately which apps are affected.
 

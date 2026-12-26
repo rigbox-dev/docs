@@ -3,7 +3,7 @@ title: "Deploy your first app"
 description: "Deploy the quickstart example as an incremental app release."
 ---
 
-<Note>Use the signed stable CLI 0.13.1 or later and a server with app-release support. See [installation requirements](/guides/install-cli) and verify `rig --version` before starting.</Note>
+<Note>Use CLI 0.17.0 or later. See [installation requirements](/guides/install-cli) and verify `rig --version` before starting.</Note>
 
 ## Prerequisites
 
@@ -19,25 +19,30 @@ rig whoami
 rig --version
 ```
 
-Use CLI 0.13.1 or later. Browser sign-in stores credentials for subsequent commands.
+Browser sign-in stores credentials for subsequent commands.
 
 ## 2. Get the example
 
 ```bash
-git clone --branch codex/examples-docs-v013 https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples.git
 cd rigbox-examples/quickstart
 ```
 
-The example is a TypeScript HTTP service. Its `rig.yaml` declares port 8080, `npm ci`, `npm start`, and `/healthz`. Open that file and make the deployment choice and route explicit:
+The example is a TypeScript HTTP service. Its `rig.yaml` declares port 8080, `npm ci`, `npm start`, and `/healthz`. This is the part that matters:
 
 ```yaml
+name: quickstart
+port: 8080
+install: npm ci
+start: npm start
+health: { path: /healthz, timeout: 30s }
 workspace:
-  deployment:
-    strategy: incremental
-  resources: { ramMb: 1024, vcpuCount: 1, diskSizeMb: 3072 }
+  cpu: 1
+  memory: 1GB
+  disk: 3GB
 ```
 
-Keep the other application fields. Add `visibility: public` at the top level if you want anyone to open the example URL; otherwise the route stays private.
+Add `visibility: public` at the top level if you want anyone to open the example URL; otherwise the route stays private.
 
 ## 3. Deploy
 

@@ -30,7 +30,7 @@ The same connection lets a sandbox work on a repository and open pull requests. 
 7. Save the configuration directly or through a pull request. Protected branches require a pull request.
 8. Follow build and deployment progress in the workspace. Open the resulting app URL after the deployment succeeds.
 
-A manifest `workspace.deployment.strategy` must match the reviewed repository setting. For image strategy, every Git app must declare `reproducible: true`. Changing strategy requires a fresh review and confirmation; editing YAML alone does not approve replacing the workspace filesystem.
+The repository, the branch and the strategy belong to the connection, not to `rig.yaml`. Changing the strategy needs a new review and your confirmation, because an image replaces the workspace's filesystem.
 
 The repository's manifest remains the source of truth. Changes made in Rigbox are saved back to Git; review configuration changes before saving them. See [deployment configuration](/guides/deploying#the-rig-yaml-contract) for the manifest fields.
 
@@ -46,18 +46,18 @@ The rig.yaml at the pushed commit decides what each entry looks up:
 secrets:
   - name: TMDB_API_KEY      # the variable the app sees
     from: TMDB_READ_API     # the runtime secret that holds its value
-  - name: SENTRY_DSN
-    optional: true
+    required: true
+  - SENTRY_DSN
 ```
 
-A value is stored under the entry's `from` name, or under its `name` when there is no `from`. A required secret without a value fails the push, and the deployment's status names it. An optional secret without a value is left out: the app deploys without that variable, and the deployment's status names the optional secrets it went without.
+A value is stored under the entry's `from` name, or under its `name` when there is no `from`. A secret with `required: true` and no value fails the push, and the deployment's status names it. Any other secret without a value is left out: the app deploys without that variable, and the deployment's status names it.
 
 Set runtime secrets in either place:
 
 - **Console**: open the connection's configuration and enter `NAME=value` lines under **Runtime secrets**, using each secret's `from` name. Values you enter replace saved ones; leave the field blank to keep them. Saving redeploys the branch head, unless the save opens a pull request.
 - **CLI**: run `rig deploy` in the project directory. For apps the connection deploys, it deploys nothing. It stores the values it resolves from your environment and `.env` files, for the names that rig.yaml on the connected branch declares, lists the names it stored and any still missing, and exits with an error saying that pushes deploy the apps. The next push deploys with the stored values.
 
-`rig deploy` stores only secrets that rig.yaml on the connected branch declares. To add a secret, push the rig.yaml that declares it, then store its value. If it is required, that push fails until the value is stored; push again or retry the deployment afterwards. To avoid the failed push, declare it `optional: true` until its value is stored, or add both in the console, where saving commits the manifest and stores the value together.
+`rig deploy` stores only secrets that rig.yaml on the connected branch declares. To add a secret, push the rig.yaml that declares it, then store its value. If it is required, that push fails until the value is stored; push again or retry the deployment afterwards. To avoid the failed push, leave out `required: true` until its value is stored, or add both in the console, where saving commits the manifest and stores the value together.
 
 Check which declared secrets have a value, without showing any values:
 
@@ -69,7 +69,7 @@ Each connection lists every secret declared in rig.yaml on its branch as `set`, 
 
 ## Deploy through your own CI workflow
 
-Follow [GitHub Actions](/guides/github-actions) to prepare Git sources, bind an existing workspace with `rig ci link`, and add the deploy Action. This flow uses short-lived OIDC credentials rather than a saved account API key.
+Follow [GitHub Actions](/guides/github-actions) to bind an existing workspace with `rig ci link`, and add the deploy Action. This flow uses short-lived OIDC credentials rather than a saved account API key.
 
 ## Deploy an example
 
@@ -96,10 +96,9 @@ A workspace handed to a new owner needs its [runtime secrets](#runtime-secrets) 
 | Configuration cannot be saved | Review YAML validation errors and use a pull request for a protected branch. |
 | A push does not deploy | Confirm the connected branch and selected deployment method. |
 | A push is recorded as skipped | The repository says **Not connected to GitHub**: [connect it again](#in-a-team). |
-| Strategy mismatch | Match the manifest and reviewed connection strategy, then review the change again. |
 | Deployment fails | Inspect build and app logs in the workspace; verify the start command, port, and health path. |
 | Required secret has no value in this connection's runtime secrets | Store it as described in [Runtime secrets](#runtime-secrets), then retry the deployment. |
-| Optional secret was left out | The connection has no value for it. Store one, then push again. |
+| A secret was left out | The connection has no value for it. Store one, then push again. |
 | `rig deploy` says pushes deploy the apps | The connection owns them. Push to deploy; to deploy them with `rig deploy` again, see [release ownership](/deploy/release-ownership). |
 
 Automatic pull-request preview environments are not yet supported.

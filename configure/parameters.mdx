@@ -1,29 +1,76 @@
 ---
-title: "Validated parameters"
-description: "Expose bounded application settings with defaults and validation."
+title: "Variables someone picks"
+sidebarTitle: "Described variables"
+description: "Describe a variable in rig.yaml, and let whoever runs the app give its value."
 ---
 
-## Declare a parameter
+## Describe the variable
+
+Some values are for whoever runs the app to pick. Write what the variable takes instead of its value:
 
 ```yaml
-params:
-  - key: mode
-    type: select
-    label: Runtime mode
-    default: production
-    required: true
-    envVar: APP_MODE
-    options:
-      - { value: production, label: Production }
-      - { value: staging, label: Staging }
+env:
+  APP_MODE:
+    title: Mode
+    description: Safe checks each answer. Fast doesn't.
+    enum: [fast, safe]
+    default: safe
+  SUPPORT_EMAIL:
+    title: Support address
+    format: email
 ```
 
-Parameters describe user choices, not secrets. The app receives `PARAM_MODE` and the explicit `APP_MODE` mapping. For incremental release preparation, missing required values, values outside declared options, invalid validation patterns, and invalid environment names fail validation.
+The app reads `APP_MODE` and `SUPPORT_EMAIL` as ordinary variables. A value that doesn't fit the description is refused. [The reference](/reference/rig-yaml/configuration#describe-a-variable) has every word: `type`, `pattern`, `minimum` and the rest.
 
-## Use the setting
+A described variable isn't a secret. Write a password or a token under [`secrets`](/configure/secrets).
 
-Read the mapped variable from your application and deploy from the local manifest directory. Explicit app environment values can override parameter-derived variables, so avoid declaring a conflicting `env.APP_MODE` unless intentional.
+## Answer it for an environment
 
-After deployment, inspect the app's parameter settings with `rig app param ls --app <APP_NAME>` and verify the application uses the selected behavior. Recipe-backed apps can expose parameter controls and reconfiguration hooks; consult [catalog apps](/guides/catalog) for that flow.
+<Note>
+[Environments](/deploy/environments) aren't open to every account yet.
+</Note>
 
-Do not rely on a parameter label or type alone to enforce a security boundary. Validate inputs in the application too. The [configuration reference](/reference/rig-yaml/configuration) describes the field relationships.
+The first deploy to an environment asks for every variable and secret that has no value there. A variable with a `default` isn't asked for.
+
+```text
+$ rig deploy -e staging
+  staging has no value for 2 names in rig.yaml. Each is asked once.
+  STRIPE_KEY (secret, api) · Stripe's secret key
+  > ********
+  SUPPORT_EMAIL (web) · Where replies come from, an email address
+  > help@example.com
+```
+
+Rigbox keeps the answers for that environment, so the next deploy doesn't ask again. Without a terminal, as in CI, the deploy stops with `VALUES_MISSING` before it builds, and prints the command that sets each one.
+
+To answer before a deploy, or to change an answer:
+
+```bash
+rig variable set SUPPORT_EMAIL=help@example.com -e staging
+rig variable set APP_MODE=fast -a web -e staging
+rig variable ls -e staging
+```
+
+`rig variable set` restarts the apps that read the variable and builds nothing. Without `-a` it answers for every app that describes the variable.
+
+| To | Run |
+| --- | --- |
+| Say the environment doesn't use a variable | `rig variable set --not-used SUPPORT_EMAIL -e staging` |
+| Say that of everything still missing | `rig variable set --not-used --missing -e staging` |
+| Take an answer away | `rig variable rm APP_MODE -e staging` |
+| Answer once for every preview | Pass `-e preview` |
+
+A variable with a default, or with `required: true`, can't be marked as not used. After `rm`, the variable has its default again, or the next deploy asks.
+
+A value written in `rig.yaml` wins over an answer. `rig variable set` refuses such a variable with `VARIABLE_IN_RIG_YAML` and its line: change it there, then deploy.
+
+## Give it a value in a workspace
+
+A deploy into a workspace doesn't ask. Give the variable a `default`, or write its value under `workspace` and deploy:
+
+```yaml
+workspace:
+  env: { APP_MODE: fast }
+```
+
+`rig app param` is for apps from the [catalog](/guides/catalog), not for the variables of a `rig.yaml`.

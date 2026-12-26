@@ -101,19 +101,27 @@ To list hostnames in scripts, use `--output json`, or call [`GET /apps/{id}/host
 
 ## Declare hostnames in rig.yaml
 
-List an app's hostnames in its `rig.yaml`, and every `rig deploy` adds the ones the app doesn't have yet and prints their DNS records:
+A hostname answers in one place, so it goes on the app under that place. For a workspace, that is `workspace.apps`. Every `rig deploy` adds the hostnames the app doesn't have yet and prints their DNS records:
 
 ```yaml
-name: web
-port: 3000
-start: npm start
-visibility: public
-hostnames:
-  - shop.example.com
-  - example.com
+name: shop
+apps:
+  web:
+    path: ./web
+    port: 3000
+    start: npm start
+    visibility: public
+workspace:
+  apps:
+    web:
+      hostnames:
+        - shop.example.com
+        - example.com
 ```
 
-A deploy never removes a hostname, so hostnames you add with `rig app hostname add` or the API stay when you redeploy. To remove one, use `rig app hostname rm`. The single `customDomain` key is replaced by `hostnames`.
+`workspace.apps` lists exactly the apps that run in the workspace, so name the others there too. In an environment, hostnames [aren't available yet](/reference/rig-yaml#not-available-yet).
+
+A deploy never removes a hostname, so hostnames you add with `rig app hostname add` or the API stay when you redeploy. To remove one, use `rig app hostname rm`.
 
 ## Remove a hostname
 

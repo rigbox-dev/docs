@@ -8,18 +8,15 @@ description: "Freeze an application environment into an image for workspace depl
 Use image deployment when you need a frozen install/build environment. It can replace a workspace filesystem, so use a dedicated deployment target or review [re-image consent](/deploy/reimage).
 
 ```yaml
-workspace:
-  deployment: { strategy: image }
 name: web
 port: 3000
-reproducible: true
 install: npm ci
 build: npm run build
 start: npm start
-health: { path: /healthz }
+health: /healthz
 ```
 
-`build` is a command string, not a Dockerfile or image mapping. In a multi-app manifest, set `reproducible: true` on each Git app. This is also required by reviewed console image configurations.
+Nothing in `rig.yaml` asks for an image. You choose it when you deploy, or when you review a repository's connection in the console. `build` is a command, not a Dockerfile.
 
 ## Build and deploy
 
@@ -29,7 +26,7 @@ Run locally from the manifest directory:
 rig deploy --strategy image --name production
 ```
 
-The build uses a content-addressed image. Unchanged build inputs can reuse that image. Git sources are tied to their resolved commit; local source can use the frozen dependency environment with subsequent source synchronization. Do not assume these two source modes produce identical image contents.
+The build uses a content-addressed image. Unchanged build inputs can reuse that image. A deploy from GitHub builds its commit into the image. A deploy from your machine can freeze the dependencies and then copy your code in, so the two images can differ.
 
 ## Verify and inspect history
 

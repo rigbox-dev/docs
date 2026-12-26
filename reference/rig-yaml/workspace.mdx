@@ -1,60 +1,68 @@
 ---
-title: "Workspace fields"
-description: "Declare the environment shared by an application project."
+title: "Workspace"
+description: "The dev machine each member makes, and what runs on it."
 ---
+
+`workspace` describes the machine that `rig deploy` makes and deploys to. A member's own keys and sign-ins are never in the file.
+
+```yaml
+name: support-desk
+apps:
+  web: { path: ./web, port: 3000, start: npm start, dependsOn: [api] }
+  api: { path: ./api, port: 4000, start: node server.js }
+  site: { path: ./site, port: 5000, start: npm start }
+workspace:
+  image: dev
+  cpu: 2
+  memory: 4GB
+  disk: 20GB
+  env: { LOG_LEVEL: debug }
+  apps: [web, api]
+```
+
+## The machine
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `image` | `base`, `dev` | `base` | What it is made from. `dev` adds compilers, Node and `gh`. |
+| `cpu` | whole number | `1` | vCPUs, inside the plan's. |
+| `memory` | size | `1GB` | Its memory. |
+| `disk` | size | `3GB` | Its disk. |
+| `install` | command | none | Runs once when the machine is made: the tools you want on it. |
+| `volumes` | map of name to volume | none | Disks of the machine itself. An app's own disk goes on the app. |
+
+`image`, `cpu`, `memory` and `disk` are read when a deploy creates the workspace. A deploy doesn't resize or replace one that exists: see [workspaces](/guides/workspaces). Some keys can be written before they can be deployed: see [not available yet](/reference/rig-yaml#not-available-yet).
+
+## What runs on it
+
+The workspace takes the same two keys as an [environment](/reference/rig-yaml/environments):
+
+| Key | What it does |
+| --- | --- |
+| `env` | Variables of every app on this machine. No environment gets them |
+| `apps` | Exactly the apps that run here, as a list or a map. Without it, every app does |
+
+A map says what differs here beside each app. An app with nothing after its name runs as it is:
 
 ```yaml
 workspace:
-  deployment:
-    strategy: incremental
-  image: dev
-  resources:
-    ramMb: 2048
-    vcpuCount: 2
-    diskSizeMb: 10240
-  env:
-    NODE_ENV: production
-  volumes:
-    - name: data
-      mountPath: /home/developer/data
-      sizeMb: 1024
+  apps:
+    api:
+    web:
+      memory: 1GB
+      hostnames: [desk.example.com]
 ```
 
-`image` and `resources` provide workspace creation defaults. They do not imply that an incremental deploy will replace or resize an existing workspace. Update resources separately and review image replacement explicitly.
-
-`workspace.env` merges below each local app's environment. `workspace.secrets` merges by secret name, with an app's declaration taking precedence. Published `ref` apps use their recipe configuration rather than this local rendering merge.
-
-For strategy selection and console differences, see [deployment fields](/reference/rig-yaml/deployment).
+See [what a place may change](/reference/rig-yaml/environments#what-a-place-may-change) and [custom hostnames](/guides/custom-domains#declare-hostnames-in-rigyaml).
 
 ## Volumes
 
-Each `workspace.volumes` entry declares a volume that local apps mount by name, for example `volumes: [data]`.
-
-| Field | Shape and behavior |
-| --- | --- |
-| `name` | Name apps use in their `volumes` |
-| `mountPath` | Absolute path where each app sees the volume |
-| `sizeMb` | Size in MiB |
-| `shared` | Optional list of app names that share one folder on the volume. Needs the next CLI release |
-
-Without `shared`, each app that mounts the volume gets its own private folder at `mountPath`, which is `<mountPath>/.rigbox-apps/<app id>` on the volume. Other apps can't see it.
-
-With `shared`, the listed apps see one folder at `mountPath`, which is `<mountPath>/.rigbox-shared` on the volume. Their app users join a group for the volume. The folder is group-writable (mode `2770`), new files in it are group-readable and group-writable, neither the folder nor new files are world-writable, and unlisted apps can't reach it. Removing an app from `shared` removes its access at the next deploy. Turning sharing on doesn't move files out of the apps' private folders; files already in `<mountPath>/.rigbox-shared` get the volume's group the first time it's shared.
+An app's data goes on a volume of that app, under [its own `volumes`](/reference/rig-yaml/application#volumes). `workspace.volumes` has disks of the machine itself:
 
 ```yaml
 workspace:
   volumes:
-    - name: uploads
-      mountPath: /home/developer/uploads
-      sizeMb: 2048
-      shared: [console, render, clips]
+    scratch: { path: /home/developer/scratch, size: 2GB }
 ```
 
-A `rig.yaml` that breaks a `shared` rule is refused with an error that names the volume and the app:
-
-- `shared` is a non-empty list of app names in this `rig.yaml`, without duplicates.
-- Every listed app mounts the volume in its own `volumes`.
-- An app that mounts the volume must be listed.
-- Only `workspace.volumes` entries can set `shared`. An app's inline volume declaration can't.
-
-A deploy doesn't create volumes: apart from the default `data` volume, create them on the stopped workspace before deploying. Choose mount paths deliberately and keep mutable data out of managed release directories. See [persistent volumes](/guides/persistent-volumes) and [share a volume between apps](/guides/persistent-volumes#share-a-volume-between-apps).
+See [persistent volumes](/guides/persistent-volumes).

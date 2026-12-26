@@ -19,7 +19,7 @@ Check whether the failure happened before submission, during preparation, or dur
 
 | Error category | Recovery |
 | --- | --- |
-| Unknown field or removed build shape | Compare with the [v0.13 manifest reference](/reference/rig-yaml) |
+| Unknown field or removed build shape | Run `rig validate`, and compare with the [reference](/reference/rig-yaml). An older file has [keys to move](/reference/rig-yaml#moving-an-older-rigyaml) |
 | Existing app or port owned by another deployment | See [release ownership](/deploy/release-ownership): push when a GitHub connection deploys the app; otherwise choose a new target or explicitly plan migration, and do not overwrite unrelated apps |
 | App requires system packages | Provision the workspace image; incremental installers are unprivileged |
 | Invalid working directory | Use release-relative paths and move mutable data to a persistent volume |

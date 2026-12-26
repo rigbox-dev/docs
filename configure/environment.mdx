@@ -1,28 +1,48 @@
 ---
 title: "Environment variables"
-description: "Pass nonsecret settings consistently to application processes."
+description: "Give your apps the settings that aren't secret."
 ---
 
-## Declare application values
+## Write the values
 
 ```yaml
 env:
-  NODE_ENV: production
-  PORT: "3000"
+  LOG_LEVEL: info
+  MAX_ITEMS: "50"
 ```
 
-Quote numeric values: environment values are strings. `workspace.env` supplies shared defaults in a multi-app project; each local app's `env` overrides the same key. Published recipe references use their own recipe configuration.
+Values are text, so a number, `true` or `yes` needs quotes. `env` at the top of `rig.yaml` reaches every app. `env` on an app reaches that app.
+
+Rigbox sets `PORT` for every app with a `port`, and names that start with `RIGBOX_`. [What an app is given](/reference/rig-yaml/configuration#what-an-app-is-given) lists them.
+
+## Change a value in one place
+
+The workspace and each [environment](/reference/rig-yaml/environments) can have values of their own, for every app there or for one:
+
+```yaml
+workspace:
+  env: { LOG_LEVEL: debug }
+environments:
+  production:
+    env: { LOG_LEVEL: warn }
+```
+
+The value for one app in one place wins, then the place's, then the app's, then the one at the top. See [which value wins](/reference/rig-yaml/configuration#which-value-wins).
+
+When whoever runs the app should pick the value, [describe the variable](/configure/parameters) instead.
 
 ## Load local values for deployment
 
-The CLI loads `.env` files for secret resolution. From the project directory:
+The CLI reads `.env` files to fill the [secrets](/configure/secrets) that `rig.yaml` lists. From the project directory:
 
 ```bash
 rig deploy --workspace my-project --stage production
 ```
 
-Precedence is the real process environment, `.env.production.local`, `.env.local`, `.env.production`, then `.env`. `RIG_ENV` supplies the stage when the flag is absent. Use `--no-env-file` to disable file loading. A loaded shell value reaches an app through a declared [secret](/configure/secrets); loading a file does not automatically forward every variable.
+Your shell's environment comes first, then `.env.production.local`, `.env.local`, `.env.production` and `.env`. `RIG_ENV` names the stage when the flag is absent. With `rig deploy -e staging` the stage is the environment's name. Use `--no-env-file` to read no file.
+
+A `.env` file fills secrets only. A name that isn't under `secrets` isn't sent to the app: write it under `env`.
 
 ## Verify
 
-After deployment, check application behavior and inspect environment keys using `rig app env ls --app <APP_NAME>`. Avoid revealing values in shared logs. Runtime environment metadata can be read by authorized callers; do not treat it as an encrypted secrets vault. Keep sensitive values out of committed `env` blocks.
+After deployment, check how the app behaves and list its variables with `rig app env ls --app <APP_NAME>`, or an environment's with `rig variable ls -e <ENVIRONMENT>`. A workspace's variables can be read by whoever may read its apps, so don't keep a secret in `env`.

@@ -6,11 +6,11 @@ description: Push a GitHub repository to its bound Rigbox workspace using short-
 
 Use [rigbox-dev/deploy-action](https://github.com/rigbox-dev/deploy-action) to deploy on a push. The Action exchanges GitHub's OpenID Connect identity for a short-lived Rigbox credential scoped to one existing workspace. You do not store a Rigbox API key or register an SSH key on the runner.
 
-This v0.13 preview requires a compatible deploy Action revision and Rigbox CLI **v0.13.0 or newer**. Verify the Action release supports your target CLI before enabling the workflow. GitHub OIDC deployments must be enabled for your Rigbox account. For automatic deployments without a workflow, connect a repository through the workspace creation page or the workspace’s GitHub deployment settings. Automatic pull-request preview environments are not yet supported.
+This preview needs a compatible deploy Action revision and Rigbox CLI **v0.17.0 or newer**. Verify the Action release supports your target CLI before enabling the workflow. GitHub OIDC deployments must be enabled for your Rigbox account. For automatic deployments without a workflow, connect a repository through the workspace creation page or the workspace’s GitHub deployment settings. Automatic pull-request preview environments are not yet supported.
 
 ## Prerequisites
 
-- [Install the CLI](/guides/install-cli) on your machine and run `rig --version`. Use v0.13.0 or newer.
+- [Install the CLI](/guides/install-cli) on your machine and run `rig --version`. Use v0.17.0 or newer.
 - Have an existing target workspace and a GitHub repository where you can add workflows.
 - Enable GitHub OIDC deployments for your Rigbox account.
 - Prepare a working app with known install/start commands, port, and health path.
@@ -21,28 +21,18 @@ For automatic deployments managed in the console, use [Deploy from GitHub](/guid
 
 ## 1. Prepare the manifest
 
-Every app deployed from CI must declare `source.kind: git` and the HTTPS URL of the workflow's repository. Local source deployments are rejected before deployment starts. For incremental deployment, declare `workspace.deployment.strategy: incremental`. Private Git source is supported by the v0.13 incremental path using the job token. For image deployment, set `reproducible: true` on every app.
-
-Add the source settings to your existing `rig.yaml`:
+A deploy from CI takes the commit of the workflow's repository, so `rig.yaml` names no repository, branch or strategy:
 
 ```yaml
 name: web
 port: 3000
-source:
-  kind: git
-  repo: https://github.com/YOUR_ORG/YOUR_REPO
-  branch: main
-workspace:
-  deployment: { strategy: incremental }
 install: npm ci
 start: npm start
-health:
-  path: /healthz
-  timeoutSeconds: 60
+health: { path: /healthz, timeout: 60s }
 visibility: public
 ```
 
-Replace the repository URL, commands, port, and health path with your app's values. In a multi-app manifest, put `source` in each app definition and strategy in the root workspace block. See [Deploying with rig deploy](/guides/deploying) for manifest shapes.
+Replace the commands, port, and health path with your app's values. See [multi-app projects](/deploy/multi-app) for a file with several apps.
 
 The deployed source is the exact `GITHUB_SHA` from the workflow. The CLI records that SHA in source provenance. Incremental deployment prepares managed app releases; image deployment uses a frozen build whose inputs include the revision. Neither path should silently deploy an uncommitted runner checkout instead of the verified commit.
 
@@ -58,7 +48,7 @@ rig ci link --repo YOUR_ORG/YOUR_REPO --workspace production
 rig ci status --repo YOUR_ORG/YOUR_REPO
 ```
 
-The current `rig ci link --private` preflight still requires `reproducible: true` for each app. For a private incremental project, keep that field to pass linking and also declare `workspace.deployment.strategy: incremental` explicitly so it overrides the reproducible default. Then link with `--private`:
+For a private repository, link with `--private`:
 
 ```bash
 rig ci link --repo YOUR_ORG/YOUR_REPO --workspace production --private
@@ -106,7 +96,7 @@ jobs:
       - uses: rigbox-dev/deploy-action@v1
         id: deploy
         with:
-          cli-version: v0.13.0
+          cli-version: v0.17.0
 ```
 
 Use your deployment branch instead of `main` if needed. Keep changes to the deployment workflow under the repository's normal review controls. You can pin the Action to a reviewed commit rather than a moving major-version tag.
@@ -115,14 +105,14 @@ The Action requests the audience `https://api.rigbox.dev`, validates the exchang
 
 ### First image deployment to an existing workspace
 
-This section applies only when the manifest selects image strategy. Do not enable re-image for an incremental deployment.
+This section applies only to an image deployment. Do not enable re-image for an incremental deployment.
 
 A workspace that is not already image-pinned may require explicit consent before its first reproducible deployment. Re-imaging replaces the workspace filesystem and discards files stored there. Back up data you need to keep, then set this input for that setup deployment:
 
 ```yaml
       - uses: rigbox-dev/deploy-action@v1
         with:
-          cli-version: v0.13.0
+          cli-version: v0.17.0
           reimage: "true"
 ```
 
@@ -138,7 +128,7 @@ Use `rig ci status --repo YOUR_ORG/YOUR_REPO` to confirm the binding is active a
 
 | Input | Default | Purpose |
 | --- | --- | --- |
-| `cli-version` | `latest` | Stable CLI version, at least v0.13.0. Pin a release for repeatability. |
+| `cli-version` | `latest` | Stable CLI version, at least v0.17.0. Pin a release for repeatability. |
 | `working-directory` | `.` | Directory containing `rig.yaml`. |
 | `api-url` | `https://api.rigbox.dev` | HTTPS API base URL. |
 | `audience` | `https://api.rigbox.dev` | OIDC audience accepted by that server. |
@@ -155,12 +145,11 @@ Workflow `env:` supplies values for the manifest's existing `secrets` declaratio
         env:
           APP_TOKEN: ${{ secrets.APP_TOKEN }}
         with:
-          cli-version: v0.13.0
+          cli-version: v0.17.0
 ```
 
 ```yaml
-secrets:
-  - name: APP_TOKEN
+secrets: [APP_TOKEN]
 ```
 
 Application values are separate from the Action's short-lived deployment credential. Rigbox currently stores app environment values as plaintext metadata. Authorized callers can read them through `GET /apps` or JSON environment output; `rig app env ls` shows secrets by name only. The manifest's `secrets` field reads values without committing them to `rig.yaml`; it is **not an encrypted Rigbox secrets store**. Encryption at rest and restricted readback remain separate work.
@@ -178,7 +167,7 @@ A failed app fails the job even when other apps succeeded. The CLI's nonzero exi
 | GitHub OIDC deployments disabled | Enable the capability for your Rigbox account before retrying. |
 | The link is refused because another workspace deployed the repository | Connect GitHub with an account that can push to it, then link again. |
 | Repository transferred or recreated | Review the new ownership, then unlink and link again. |
-| Private source refused | Use a compatible v0.13 CLI/Action, keep `source.kind: git`, and grant `contents: read`. Image strategy also requires reproducible app settings. |
+| Private source refused | Use CLI v0.17.0 or newer and a compatible Action, and grant `contents: read`. |
 | Re-image consent required | Review the filesystem replacement above before explicitly setting `reimage: "true"`. |
 | CLI too old or ARM asset missing | Use a supported release and runner architecture. |
 

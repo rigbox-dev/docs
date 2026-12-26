@@ -1,39 +1,120 @@
 ---
-title: "Configuration fields"
-description: "Environment, secrets, credentials, and validated app parameters."
+title: "Variables and secrets"
+description: "Write a value, describe one that someone picks, name a secret, and know which value wins."
 ---
 
 ```yaml
+name: support-desk
+port: 3000
+start: npm start
 env:
-  NODE_ENV: production
+  LOG_LEVEL: info
+  MODE:
+    title: Mode
+    description: Fast answers sooner. Safe checks each answer.
+    enum: [fast, safe]
+    default: fast
 secrets:
-  - name: APP_TOKEN
-    from: LOCAL_APP_TOKEN
-credentials:
-  admin_token:
-    generate: true
-    envVar: ADMIN_TOKEN
-params:
-  - key: mode
-    type: select
-    default: production
-    required: true
-    envVar: APP_MODE
-    options:
-      - { value: production, label: Production }
-      - { value: staging, label: Staging }
+  - STRIPE_KEY
+  - { name: SMTP_PASSWORD, from: MAIL_PASSWORD, required: true }
 ```
 
-| Field | Rules |
+A variable's value can be read by anyone who can read the repository. What nobody may read is a secret, and its value never goes in the file.
+
+## Variables
+
+`env` is a map. Its values are text, so a number, `true` or `yes` needs quotes. It can be in four places:
+
+| Where | Which apps get it |
 | --- | --- |
-| `env` | String map; local app values override workspace defaults |
-| `secrets` | Names to resolve from the operator environment; `from` renames input; `optional` permits absence |
-| `credentials` | Named map; incremental generated entries require `generate: true` |
-| `params` | List of parameter definitions with `key`, defaults, validation, options, and optional environment mapping |
-| `ai.managed` | Requests managed AI provider environment configuration for the application |
+| `env` at the top | Every app, in every place |
+| `env` on an app | That app, in every place |
+| `env` under `workspace` or an environment | Every app there |
+| `env` on an app under a place's `apps` | That app, there |
 
-Resolved secrets win over matching `env` keys. Parameter values map to `PARAM_<UPPER_KEY>` and optional `envVar`; explicit runtime environment values can override those mappings. Unknown supplied parameters and invalid required/option/pattern values fail incremental validation.
+### Which value wins
 
-Generated credential defaults use `CRED_<UPPER_KEY>` unless `envVar` is declared. App environment metadata is readable by authorized callers; these declarations are not an encrypted secrets vault.
+The first of these that has the variable:
 
-See [environment](/configure/environment), [secrets](/configure/secrets), [parameters](/configure/parameters), and [managed AI](/guides/managed-proxy) for workflows.
+1. The place's `env` for that app.
+2. The place's `env`.
+3. The app's `env`.
+4. `env` at the top.
+5. The [answer](/configure/parameters#answer-it-for-an-environment) given for the environment.
+6. The variable's `default`.
+
+One pair is refused instead: an app and a place that both write a plain value for a variable, with different values. Write it on that app under the place.
+
+### Describe a variable
+
+When whoever runs the app picks the value, describe it instead of writing it. The words are JSON Schema's:
+
+```yaml
+env:
+  WORKERS:
+    title: Workers
+    type: integer
+    minimum: 1
+    maximum: 16
+    default: 4
+  SUPPORT_EMAIL:
+    title: Support address
+    format: email
+    default: help@example.com
+```
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `title` | text | the variable's name | What the form calls it. |
+| `description` | text | none | One line under the field. |
+| `type` | `string`, `number`, `integer`, `boolean` | `string` | What it takes. The app always gets text: `true`, `40`. |
+| `enum` | list of values | any value | The only values it takes. The form shows a list to pick from. |
+| `default` | a value that fits | none, so it is asked for | Used until someone gives another. |
+| `pattern` | regular expression | none | Text must match it. |
+| `format` | `email`, `uri` | none | An email address, or an http or https address. |
+| `minimum` | number | none | The least, for a number or integer. |
+| `maximum` | number | none | The most, for a number or integer. |
+| `required` | `true`, `false` | `false` | Takes away the answer "not used here". Not beside a default. |
+
+`enum` can't go with `pattern`, `format`, `minimum` or `maximum`. A default is used without asking.
+
+See [variables someone picks](/configure/parameters) for how a value is given.
+
+## Secrets
+
+`secrets` lists the names an app reads. Write a name, or a map to say more:
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `name` | variable name | required in the map | The variable the app reads. |
+| `from` | secret name | its own name | The stored secret to read, when that has another name. |
+| `generate` | `true`, `false` | `false` | Rigbox makes the value once per environment and keeps it. Not with `from`, `pattern` or `required`. |
+| `show` | once | never shown | Shows a generated value one time, to whoever deployed. For a first admin password. |
+| `title` | text | the secret's name | What the form calls it. |
+| `description` | text | none | One line under the field. |
+| `pattern` | regular expression | none | Checked when the value is set. The answer never repeats the value. |
+| `required` | `true`, `false` | `false` | Takes away the answer "not used here". |
+
+A name can't be both a variable and a secret of one app. See [secrets](/configure/secrets) for how a value is given.
+
+## What an app is given
+
+| Variable | Which app gets it |
+| --- | --- |
+| `PORT` | Every app with a `port` |
+| `RIGBOX_<NAME>_URL` | An app with `dependsOn`, one for each app it names. `todo-api` gives `RIGBOX_TODO_API_URL` |
+| `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and the same for each provider | An app with `ai.managed`. The key is a placeholder |
+
+## Names an app can't set
+
+An app may not set a name that starts with `RIGBOX_`, `LD_` or `DYLD_`, nor `ENV`, `BASH_ENV`, `IFS`, `CDPATH`, `GLOBIGNORE`, `SHELLOPTS`, `BASHOPTS`, `PROMPT_COMMAND`, `PS1`, `PS2` or `PS4`. Up to 256 variables and 128 KB of them per app.
+
+## Managed AI
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `ai` | map | no AI | Rigbox's AI gateway. |
+| `ai.managed` | `true`, `false` | `false` | Gives it the gateway's address. It never holds a real key. |
+| `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most it spends in a month, per environment. **A place may change it.** |
+
+See [managed AI](/guides/managed-proxy).

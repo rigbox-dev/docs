@@ -16,9 +16,9 @@ An incremental release prepares code separately, then activates and verifies the
 
 ## Select a strategy
 
-For predictable local and CI behavior, declare `workspace.deployment.strategy: incremental` or `image` in `rig.yaml`. CLI flags override that declaration. Without either, the CLI chooses image deployment when any app has `reproducible: true`, and incremental otherwise. Catalog-only and legacy preview flows have separate compatibility paths; use their dedicated guides.
+`rig deploy` makes app releases. `rig deploy --strategy image` makes a workspace image. The strategy isn't in `rig.yaml`.
 
-The console retains its reviewed repository strategy. A manifest declaration must match it; editing the file alone does not approve a console strategy change.
+A repository connected in the console keeps the strategy you chose when you reviewed it. Changing it needs a new review. See [deployment strategy](/reference/rig-yaml/deployment).
 
 ## Organize a project
 

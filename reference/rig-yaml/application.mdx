@@ -1,28 +1,46 @@
 ---
-title: "Application fields"
-description: "Define a service or a command-line application."
+title: "Application"
+description: "The keys of an app: its commands, port, health, memory, volumes and sandboxes."
 ---
 
-| Field | Shape and behavior |
-| --- | --- |
-| `name` | Single-app identity; in a project the `apps` map key supplies it. In an [environment](/deploy/environments) it has 1 to 30 characters: lowercase letters, digits and `-`, starting with a letter. A name deployed to a workspace may be longer |
-| `kind` | `service` by default, or `cli` |
-| `port`, `start` | Required for services; omitted for CLI applications |
-| `install` | Optional dependency installation command |
-| `build` | Optional command string after install |
-| `health` | `path`, `timeoutSeconds`; `command` for command verification |
-| `restartPolicy` | `always`, `on-failure`, or `no` |
-| `stopTimeoutSeconds` | Seconds the app gets to exit after SIGTERM when a deploy stops or replaces it, 1–3600 (default 15). Incremental deployment only |
-| `visibility` | `private` by default, `public`, or `{ emails: [...] }` to share the app with those people (`shared`) |
-| `hostnames` | Custom hostnames, such as `[shop.example.com]`. Any visibility; on a private or shared app, visitors sign in with Rigbox. See [Custom hostnames](/guides/custom-domains) |
-| `egress` | The hosts the app may call in an environment: hosts, `*.wildcards` and addresses, each with an optional `:port`, at most 100. It blocks nothing until you [enforce it](/guides/network-access#what-your-apps-reach) |
-| `volumes` | Volume declarations or references to workspace-declared volumes. Only the apps a [shared](/reference/rig-yaml/workspace#volumes) volume lists can reference it |
-| `executables` | Map of command names to application-relative executable paths |
-| `workingDirectory` | Legacy/image setting; rejected by incremental deployment |
-| `requirements` | Minimum resources and incompatible images/templates |
-| `limits` | Optional app process resource caps |
+An app is an entry of `apps:`. In a file with one app and no `apps:`, its keys are at the top of the file.
 
-A CLI app has no long-running service:
+```yaml
+name: shop
+apps:
+  web:
+    path: ./web
+    port: 3000
+    install: npm ci
+    build: npm run build
+    start: npm start
+    health: { path: /healthz, timeout: 90s }
+    memory: 1GB
+    visibility: public
+```
+
+The tables leave out `apps.<name>.` before each key. A key is the same in every place unless its row says [a place may change it](/reference/rig-yaml/environments#what-a-place-may-change). Some keys can be written before they can be deployed: see [not available yet](/reference/rig-yaml#not-available-yet).
+
+## What it is and how it runs
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `kind` | `service`, `worker`, `job`, `cli` | `service` | `service` answers on a port. `worker` runs with no port. `job` runs once per deploy, then ends. `cli` installs commands on the dev machine, and has no box. |
+| `path` | folder in the repository | required, or image | Your code. Commands run in it. |
+| `image` | `postgres@VERSION` | none | An official image instead of `path`. It is always a service, and needs no `port` or `start`. |
+| `port` | 1 to 65535 | required for a service | Where it listens. Given to it as `PORT`. |
+| `install` | command | none | Installs what it needs. Runs again when its files change. |
+| `build` | command, or map | none | Builds it, after `install`. Reads no secret. |
+| `build.command` | command | required in the map | The command, when the build needs variables. |
+| `build.env` | map of name to text | none | Variables of the build alone. |
+| `buildMemory` | size, 512MB or more | `2GB` | The build's memory, inside the plan's. In a workspace it covers `install` and `build`. |
+| `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
+| `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
+| `memory` | size, 512MB or more | `512MB` | In an environment, its box's memory. In a workspace, the most it may use. **A place may change it.** |
+
+An app's name is its key under `apps:`: up to 30 lowercase letters, digits and `-`, starting with a letter. Two apps in one workspace can't have the same port.
+
+A CLI app has no `port` and no `start`:
 
 ```yaml
 name: my-tool
@@ -32,6 +50,100 @@ executables:
   my-tool: bin/my-tool
 ```
 
-Incremental CLI deployment requires executables or `health.command` rather than guessing which binary to execute. Services require HTTP health checks in the incremental path.
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `executables` | map of command to file | required for a cli, or health.command | The commands a `cli` app installs. |
 
-Resource requirements are checked against the target; incremental deployment does not replace its image or automatically enlarge it. Use [commands](/configure/commands), [health checks](/configure/health), and [workspaces](/guides/workspaces) for operational steps.
+A build that needs variables says so in a map. A build never sees a secret:
+
+```yaml
+build:
+  command: npm run build
+  env: { NEXT_PUBLIC_NAME: Support desk }
+```
+
+See [commands](/configure/commands).
+
+## Health
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `health` | `/path`, or map | the port answers | How a deploy knows it works. If it fails, the old version keeps running. |
+| `health.path` | `/path` | none | Must answer below 500. |
+| `health.command` | command | none | Must succeed. For an app with no port. |
+| `health.timeout` | time, up to 10m | `60s` | How long it has after it starts. |
+
+Write only a path when that is all: `health: /healthz`. See [health checks](/configure/health).
+
+## Who may open it and what it calls
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `visibility` | `private`, `public`, or map | `private` | Who may open it. **A place may change it.** |
+| `visibility.emails` | list of addresses | none | Only these people. |
+| `dependsOn` | list of apps | none | The apps it calls, started first. Gives it `RIGBOX_<NAME>_URL` for each. |
+| `dependsOn.name` | app | required in the map | The app, when it is optional. |
+| `dependsOn.optional` | `true`, `false` | `false` | Lets a place leave that app out. |
+| `egress` | list of host, `*.host` or `host:port` | every host | The hosts outside Rigbox it calls. Others are blocked once the environment enforces it. |
+
+A place that runs an app must also run the apps it depends on, unless one is optional:
+
+```yaml
+dependsOn:
+  - api
+  - { name: search, optional: true }
+```
+
+`egress` takes up to 100 hosts. It blocks nothing until you [enforce it](/guides/network-access#what-your-apps-reach).
+
+## Variables, secrets and AI
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `env` | map of variables | none | Its variables. **A place may change them.** |
+| `secrets` | list of names, or maps | none | The secrets it reads. Never a value. |
+| `ai` | map | no AI | Rigbox's AI gateway. |
+| `ai.managed` | `true`, `false` | `false` | Gives it the gateway's address. It never holds a real key. |
+| `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most it spends in a month, per environment. **A place may change it.** |
+
+See [variables and secrets](/reference/rig-yaml/configuration).
+
+## Dependency cache
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `dependencyInputs` | list of files | all of its files | Only a change to these runs `install` again. Workspace only. |
+| `dependencyOutputs` | list of folders, up to 32 | none | What `install` leaves, kept between deploys. Needs the two above, and can't go with `build`. Workspace only. |
+
+See [build and dependency caching](/deploy/build-cache).
+
+## Volumes
+
+An entry of an app's `volumes`, by its name. It belongs to that app alone.
+
+```yaml
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
+```
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `path` | absolute path | required | Where it is mounted. |
+| `size` | size | required | Its size. It can grow, never shrink. |
+
+Two apps can't name the same volume, and in one workspace they can't mount at the same path. See [persistent volumes](/guides/persistent-volumes).
+
+## Sandbox kinds
+
+An entry of an app's `sandboxes`, by its name. It takes no secrets and no variables: the app passes what one run needs.
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `install` | command | none | Run once when you deploy. Every sandbox of the kind starts with the result. |
+| `size` | `small`, `medium` | `small` | `small`: 1 CPU, 1 GB of memory (512 MB on Starter), 2 GB of disk. `medium`: 2 CPUs, 4 GB, 20 GB. |
+| `timeout` | time | `10m` | Stopped after this long. The organization's limit is the most: 4h unless changed. |
+| `max` | 1 or more | the plan's count | How many at once. **A place may change it.** |
+| `egress` | list of host or `*.host` | no host | What it may reach, among the hosts the organization allows. |
+| `ai` | map | no AI | Rigbox's AI gateway, for each sandbox. |
+| `ai.managed` | `true`, `false` | `false` | As for an app. |
+| `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most one sandbox spends in its life. |

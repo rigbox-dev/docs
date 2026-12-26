@@ -7,13 +7,13 @@ Use `rig.yaml` for repeatable configuration. A redeploy reapplies declared appli
 
 | Configure | Use |
 | --- | --- |
-| Nonsecret runtime values | [Environment variables](/configure/environment) |
-| Supplied or generated credentials | [Secrets and credentials](/configure/secrets) |
-| Validated user choices | [Parameters](/configure/parameters) |
+| Values that aren't secret | [Environment variables](/configure/environment) |
+| Passwords, keys and tokens | [Secrets](/configure/secrets) |
+| Values someone picks | [Described variables](/configure/parameters) |
 | Installation and process startup | [Commands](/configure/commands) |
 | Readiness verification | [Health checks](/configure/health) |
 | Public/private routes | [App visibility](/guides/visibility) |
 | Listening ports and routing | [Expose ports](/guides/expose-and-route) |
 | Hostnames | [Custom hostnames](/guides/custom-domains) |
 
-Run deployment commands locally from the manifest directory. After changing settings, deploy and check both release status and application behavior. Use the [manifest reference](/reference/rig-yaml) for field shapes and strategy-specific limits.
+Run deployment commands locally from the manifest directory. After changing settings, deploy and check both release status and application behavior. Use the [rig.yaml reference](/reference/rig-yaml) for every key and its default.

@@ -1,32 +1,201 @@
 ---
 title: "rig.yaml reference"
-description: "The canonical manifest for source deployments and application configuration."
+description: "Every key of rig.yaml, what it takes and its default."
 ---
 
-`rig.yaml` lives at the project root. The CLI accepts a single application or an `apps` map. Camel-case field names are canonical; documented snake-case aliases remain accepted by the parser.
+`rig.yaml` says what a project's apps are and where they run. There is one, at the top of the repository.
 
 ```yaml
-workspace:
-  deployment: { strategy: incremental }
 name: web
 port: 3000
 install: npm ci
 start: npm start
-health: { path: /healthz }
+health: /healthz
 visibility: public
 ```
 
-| Reference | Fields |
+That is a whole file for one app. A project with several apps names each one under `apps:`, and says where they run under `workspace:` and `environments:`:
+
+```yaml
+name: support-desk
+
+env:
+  LOG_LEVEL: info
+
+apps:
+  api:
+    path: ./api
+    port: 4000
+    install: npm ci
+    start: node server.js
+    health: /healthz
+    secrets: [STRIPE_KEY]
+
+  web:
+    path: ./web
+    port: 3000
+    install: npm ci
+    build: npm run build
+    start: npm start
+    dependsOn: [api]
+    visibility: public
+
+workspace:
+  cpu: 2
+  memory: 4GB
+  disk: 20GB
+
+environments:
+  production:
+    apps:
+      api: { memory: 1GB }
+      web:
+  preview:
+    env: { LOG_LEVEL: debug }
+```
+
+<Note>
+This is the structure of CLI 0.17.0. It refuses the older keys and says what to write instead: see [moving an older rig.yaml](#moving-an-older-rigyaml).
+</Note>
+
+| Page | What it has |
 | --- | --- |
-| [Application](/reference/rig-yaml/application) | Identity, process, health, routes, volumes, CLI executables |
-| [Workspace](/reference/rig-yaml/workspace) | Image, resource defaults, shared environment, volumes and volume sharing |
-| [Source and dependencies](/reference/rig-yaml/source) | Local paths, Git source, app dependencies, cache declarations |
-| [Configuration](/reference/rig-yaml/configuration) | Environment, secrets, generated credentials, parameters |
-| [Deployment strategy](/reference/rig-yaml/deployment) | Incremental versus image selection and restrictions |
+| [Application](/reference/rig-yaml/application) | An app: its commands, port, health, memory, volumes and sandboxes |
+| [Variables and secrets](/reference/rig-yaml/configuration) | Values, described variables, secrets, what an app is given, and which value wins |
+| [Workspace](/reference/rig-yaml/workspace) | The dev machine and what runs on it |
+| [Environments](/reference/rig-yaml/environments) | What differs in staging, production and previews |
+| [Code and dependencies](/reference/rig-yaml/source) | What a deploy takes from your repository, and the order apps start in |
+| [Deployment strategy](/reference/rig-yaml/deployment) | App releases or a workspace image, chosen when you deploy |
 | [Check a rig.yaml](/reference/rig-yaml/validate) | `rig validate`, and what it refuses |
 
-For a multi-app project, put local app fields under each name-keyed entry with `path`. A published `ref` entry selects a recipe instead of local source; `path` and `ref` are mutually exclusive. Do not mix root `start`/`port` with `apps`.
+## Top of the file
 
-A key Rigbox doesn't know is an error, not ignored: [check the file](/reference/rig-yaml/validate) with `rig validate` before you deploy. Top-level keys that begin with `x-` are yours, for YAML anchors.
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `name` | name, up to 63 | required | The project. Its first deploy makes it. In a file with no `apps:` it is the app's name too, so up to 30. |
+| `env` | map of variables | none | Variables of every app in every place. |
+| `apps` | map of name to app | none | What the project has: up to 32 in one environment. |
+| `workspace` | map | none | The dev machine each member makes, and what runs on it. |
+| `environments` | map of name to place | any name works | Where `rig deploy -e NAME` may go. `preview` stands for every name not listed. |
+| `publish` | map | none | How `rig publish` lists it. A deploy doesn't read it. |
 
-See [local deployment](/guides/deploying) for a workflow rather than field lookup. This reference targets v0.13; [deployment strategies](/deploy/overview) explains changed deployment behavior.
+A file with no `apps:` has one app, and that app's keys are at the top. A file with `apps:` can't have an app's keys beside it.
+
+A key Rigbox doesn't know is an error, not ignored. Keys at the top that start with `x-` are yours, for YAML anchors.
+
+## How values are written
+
+| Word | How it is written |
+| --- | --- |
+| Size | A whole number and `MB` or `GB`: `512MB`, `2GB` |
+| Time | A whole number and `s`, `m` or `h`: `60s`, `5m`, `4h` |
+| Name | Lowercase letters, digits and `-`, starting with a letter. A project's has up to 63 characters, an app's up to 30, an environment's up to 20. No environment can be named `workspace` |
+| Variable name | Letters, digits and `_`, not starting with a digit |
+| Variable value | Text. A number, `true` or `yes` needs quotes: `PORT: "3000"` |
+| Command | One line for the shell. `$NAME` reads a variable when the command runs. The file itself has no `${...}` |
+
+## Publish
+
+Only `rig publish` reads `publish:`. It is at the top of the file.
+
+| Key | Takes | Default | What it does |
+| --- | --- | --- | --- |
+| `vendor` | text | none | Who publishes it. |
+| `slug` | text | none | Its name in the registry. |
+| `version` | text | none | The version, in quotes if it looks like a number. |
+| `summary` | text | none | One line about it. |
+| `description` | text | none | What it is. |
+| `category` | text | none | Where it is listed. |
+| `icon` | text | none | Its icon. |
+| `tags` | list of text | none | What it is found by. |
+
+## Not available yet
+
+`rig validate` accepts everything in this table, because the file can say it already. A deploy to a place that runs such an app is refused before anything is built or changed, with a line such as `kind: worker in an environment is not available yet.`
+
+| In the file | Not available in | Until then |
+| --- | --- | --- |
+| `kind: worker` | A workspace or an environment | Leave the app out of that place's `apps:` |
+| `kind: job` | A workspace or an environment | Leave the app out of that place's `apps:`, and run the step yourself |
+| `processes` | A workspace or an environment | Write one command as `start` |
+| `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
+| `image: postgres@VERSION` | An environment | Leave the app out of the environment's `apps:` |
+| `hostnames` | An environment | Remove it. The app has a generated URL |
+| `volumes` on an app | An environment | Leave the app out of the environment's `apps:` |
+| `buildMemory` | An environment | Remove it. A build has the plan's memory |
+| `health.command` | An environment | Write `health` with a path |
+| `generate: true` on a secret | A workspace | Set the value yourself, and remove `generate` |
+| A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |
+| `workspace.install` | A workspace | Run it yourself on the machine |
+| An app's volume with the name of one of `workspace.volumes` | A workspace | Give it another name |
+
+An app with `kind: cli` has no box, so no environment runs it.
+
+`replicas`, `region`, `schedule`, `cron`, `jobs`, `static`, `promoteFrom`, and `cpu` on an app aren't keys. `rig validate` refuses each by name.
+
+## Moving an older rig.yaml
+
+Nothing reads both spellings. `rig validate` names each older key with its line and what to write.
+
+| Older key | Now |
+| --- | --- |
+| `params` | Entries of `env` that [describe their value](/reference/rig-yaml/configuration#describe-a-variable). The app reads the entry's own name, not `PARAM_<KEY>` |
+| `key`, `envVar` in a param | Remove them. The entry's name is the variable's |
+| `label` | `title` |
+| `options` | `enum`, a list of values: `enum: [low, high]` |
+| `type: select` | Remove it, and write `enum` |
+| `type: email`, `type: url` | `format: email`, `format: uri` |
+| `validationPattern` | `pattern` |
+| `sensitive`, `secret` in a param | A name under `secrets` |
+| `helpUrl` | Say it in `description` |
+| `group`, `order` | Remove them. A form lists variables as the file does |
+| `credentials` | A secret with `generate: true`. In a workspace that [isn't available yet](#not-available-yet), so set the value yourself. The app reads the name you write: keep `CRED_<KEY>` if your code reads that |
+| `optional: true` on a secret | Remove it. A secret that must have a value says `required: true` |
+| `workspace.secrets` | `secrets` on each app that reads them |
+| `limits.memoryMaxMb: 1024` | `memory: 1GB` on the app |
+| `limits.buildMemoryMaxMb: 4096` | `buildMemory: 4GB` on the app |
+| `limits.cpuPercent`, `limits.tasksMax`, `requirements` | Remove them. They have no replacement |
+| `workspace.resources` | `cpu`, `memory` and `disk` under `workspace` |
+| `ramMb: 2048`, `vcpuCount: 2`, `diskSizeMb: 10240` | `memory: 2GB`, `cpu: 2`, `disk: 10GB` |
+| `ref` to an official image | `image: postgres@16` |
+| `ref` to another recipe | Remove the app, and install it from the [catalog](/guides/catalog) |
+| `timeoutSeconds: 60` | `timeout: 60s` |
+| `volumes` as a list, `mountPath`, `sizeMb` | A map on the app: `data: { path: /home/developer/data, size: 1GB }`. [Keep its data](#an-apps-data-on-a-workspace-volume) |
+| `shared` on a volume | Remove it. A volume belongs to one app, which [serves its files to the others](/guides/persistent-volumes#share-a-volume-between-apps) |
+| `hostnames` on an app, `customDomain` | `hostnames` on that app under `workspace.apps` |
+| `only`, `run`, `profiles` | `apps` under `workspace` or the environment, which lists what runs there |
+| `workspace.deployment.strategy: image` | Remove it, and pass [`rig deploy --strategy image`](/reference/rig-yaml/deployment) |
+| `reproducible: true` | Remove it. For a workspace image, pass `rig deploy --strategy image` |
+| `source` | Remove it. A push takes its connection's repository and branch, and `rig deploy` the folder it runs in |
+| `workingDirectory` | Remove it. Commands run in the app's `path` |
+| `lifecycle.configure`, `lifecycle.reconfigure` | Do it in `start`, which runs again when a setting changes |
+| `releaseCommand`, `preDeploy` | An app with `kind: job`, which [isn't available yet](#not-available-yet) |
+| `restartPolicy`, `stopTimeoutSeconds`, `protocol`, `logs`, `providers`, `examples` | Remove them |
+| `schemaVersion`, `version` at the top | Remove it. The file has no version |
+| `depends_on` and other names with `_` | `dependsOn`, and the names on these pages |
+
+An app can't set a variable that starts with `RIGBOX_` any more: Rigbox sets those. An app gets `RIGBOX_<NAME>_URL` for each app in its `dependsOn`, without a line of your own.
+
+### An app's data on a workspace volume
+
+An app that listed `volumes: [data]` had a private folder on that disk, which it saw at the disk's path. To keep its data, write the volume on the app, with the same name, path and size, and take it out of `workspace.volumes`:
+
+```yaml
+name: notes
+port: 8080
+start: npm start
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
+```
+
+Don't only delete the app's `volumes` line. The app would then see the disk's top folder, and its files would seem to be gone.
+
+Two apps that listed the same volume can't be written that way, because a volume belongs to one app. Give each app a volume of its own, with its own name and path, and copy its files there. [Where each app's files are](/guides/persistent-volumes#where-an-apps-files-are) says where to find them.
+
+### Where a push gets its settings
+
+`source` and `workspace.deployment` have no key in the file. A push to GitHub takes the repository, the branch and the strategy from the [connection](/guides/github). `rig deploy` sends the folder it runs in.
+
+### Limits
+
+`limits.memoryMaxMb` is `memory`, and `limits.buildMemoryMaxMb` is `buildMemory`. `limits.cpuPercent` and `limits.tasksMax` have no replacement.
