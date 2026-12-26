@@ -46,6 +46,7 @@ visit('cli-reference/cli')
 for route in pages.keys()-set(nav):
  if not (route.startswith('cli-reference/commands/') and route in reachable):
   errors.append(f'Page absent from navigation or command directory: {route}')
+documented=set()
 for route,text in pages.items():
  prose=clean(text)
  links=re.findall(r'\]\((/[^\s)]+)\)',prose)+re.findall(r'\bhref=["\'](/[^"\']+)',prose)
@@ -58,10 +59,17 @@ for route,text in pages.items():
  m=re.search(r'^openapi:\s*["\']?(/[^\s]+)\s+(GET|POST|PUT|PATCH|DELETE)\s+([^\s"\']+)',text,re.M)
  if m:
   file,method,path=m.groups()
+  if file=='/openapi/rigbox-api.json':documented.add(f'{method} {path}')
   try:
    spec=json.loads((ROOT/file.lstrip('/')).read_text())
    if method.lower() not in spec['paths'].get(path,{}):errors.append(f'{route}: operation absent from {file}')
   except Exception as exc:errors.append(f'{route}: {exc}')
+# Each operation of the API has a page, or a reason not to in api-without-page.json.
+without={op for ops in json.loads((ROOT/'scripts/api-without-page.json').read_text()).values() if isinstance(ops,list) for op in ops}
+operations={f'{method.upper()} {path}' for path,methods in json.loads((ROOT/'openapi/rigbox-api.json').read_text())['paths'].items() for method in methods if method in ('get','post','put','patch','delete')}
+for op in operations-documented-without:errors.append(f'API operation has no page: {op}')
+for op in without-operations:errors.append(f'api-without-page.json names no operation: {op}')
+for op in without&documented:errors.append(f'api-without-page.json names an operation with a page: {op}')
 legacy=json.loads((ROOT/'scripts/legacy-routes.json').read_text())
 for route,ids in legacy.items():
  if route not in pages:errors.append(f'Removed legacy route: {route}');continue

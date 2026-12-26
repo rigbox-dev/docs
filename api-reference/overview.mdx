@@ -7,18 +7,24 @@ Start with the [API quickstart](/build/quickstart) to make an authenticated requ
 
 ## Choose a resource
 
+- [API keys](/api-reference/api-keys/list): make, rename and revoke them.
+- [Organizations](/api-reference/organizations/list), [members](/api-reference/members/list) and [invitations](/api-reference/invitations/list): your teams, their settings, AI and billing.
 - [Workspaces](/api-reference/workspaces/list): lifecycle and resources.
+- [Sandboxes](/api-reference/sandboxes/list) and the [hosts they reach](/api-reference/egress-policies/list).
 - [Apps](/api-reference/apps/list): installed applications and runtime controls.
 - [App releases](/api-reference/app-releases/list): prepare and activate v0.13 deployments.
 - [Local tunnels](/api-reference/tunnels/list): HTTPS access to a local service, with private, invited, or public sharing.
-- [Snapshots](/api-reference/snapshots/list): stopped-workspace root-disk checkpoints.
-- [API keys](/api-reference/api-keys/list): account credentials.
+- [Snapshots](/api-reference/snapshots/list-all): copies of a workspace's disk, to restore or clone.
+- [Operations](/api-reference/operations/list): follow work that goes on after its call was answered.
+- [Audit log](/api-reference/audit-events/list): who changed what.
 
 ## Separate interfaces
 
 The account API uses the public HTTPS endpoint and an authorized credential. The [managed AI proxy](/guides/managed-proxy) is a VM-local interface with different authentication and protocol semantics. First-party console and policy endpoints are grouped separately from the application deployment lifecycle.
 
-This is a v0.13 documentation preview. App-release functionality requires the matching server capability. Reading a generated schema does not establish that a feature is enabled for your account. See [API conventions](/build/api-conventions) for polling, pagination, and failure handling.
+A call can be listed here and not be open to your account: it then answers `403 FEATURE_OFF`. See [optional features](/concepts/optional-features). [API conventions](/build/api-conventions) covers organizations, paging, operations, dry runs and errors.
+
+The catalogs list every [error code](/reference/errors), [permission](/reference/permissions) and [event type](/reference/events). The [changelog](/api/changelog) says what changed in `/v1`.
 
 The tunnel API pages are reference-only and do not offer a live request
 playground. Use the signed CLI 0.13.1 or later to run a connector, and read the

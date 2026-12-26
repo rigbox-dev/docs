@@ -24,7 +24,6 @@ Existing routes and heading anchors are inventoried in `scripts/legacy-routes.js
 python3 scripts/generate-cli-reference.py --check
 python3 scripts/build-navigation.py --check
 python3 scripts/check-docs.py
-python3 scripts/sync-paid-schemas.py --check
 npx mintlify@4.2.375 validate
 npx mintlify@4.2.375 broken-links
 ```
@@ -44,9 +43,20 @@ openapi: /openapi/rigbox-api.json GET /api/v1/workspaces
 ---
 ```
 
-Do not add top-level `openapi` to `docs.json`: Mintlify 4.2.375's file categorizer misidentifies that configuration as an API specification. Explicit page references resolve the strict validation warning. Native endpoints and playground contracts remain unchanged. App-release and volume definitions are copied from the recorded server specification. Builds/image-release routes absent from that specification remain covered by CLI guides; do not invent generated API definitions.
+Do not add top-level `openapi` to `docs.json`: Mintlify 4.2.375's file categorizer misidentifies that configuration as an API specification. Explicit page references resolve the strict validation warning.
 
-The existing `sync-openapi.yml` workflow updates production specs. Review its output against the targeted release before incorporating it into the docs; newly split specifications also need deliberate refresh and coverage review. Contract changes belong in the server source, not hand edits to documentation schemas.
+`openapi/rigbox-api.json` is the API's published specification; `openapi/managed-proxy-api.json` is the proxy inside a workspace, which the published one doesn't have. Bring the first up to date with:
+
+```bash
+python3 scripts/sync-openapi.py              # from https://api.rigbox.dev/api-docs/openapi.json, or a file
+python3 scripts/check-docs.py
+```
+
+The script keeps the summaries and descriptions written here where the specification has none, takes references to Rigbox's own plans out of the texts, and drops what production doesn't do yet (`NOT_YET`). `check-docs.py` fails on an operation without a page: write one and add it to `scripts/api-navigation-base.json`, or put the operation and the reason in `scripts/api-without-page.json`. The `sync-openapi.yml` workflow runs the same script. Contract changes belong in the server source, not hand edits to the specification here.
+
+## Catalogs
+
+`reference/errors.mdx`, `permissions.mdx` and `events.mdx` are written by the server's repository. Copy them again with each release and never edit them here. `scripts/build-navigation.py` writes one redirect for each error code, because Mintlify fills no parameter into a destination's anchor.
 
 ## Paid pricing pages
 
@@ -59,24 +69,7 @@ page text needs to change. Keep the banner on one line, and don't wrap it in a
 condition: Mintlify 4.2.375 doesn't render an expression that contains a component
 inside an imported snippet, so `{live && <Warning>…}` silently shows nothing.
 
-`verification/paid-v1-schemas.json` holds the wallet and limits components copied
-from a gateway export, and `scripts/sync-paid-schemas.py` copies only those into
-`openapi/rigbox-api.json`, preserving unrelated gateway paths and schemas.
-`openapi/auth-api.json` is the complete auth-service export, checked against the
-SHA-256 recorded in `verification/paid-pricing.json`. Verify with `--check`.
+The billing calls the console alone makes (checkout, the portal, plan changes and credit packs) aren't in the published specification, so their pages have no schema.
 
-To refresh both from a rig-mvp revision, using its pinned toolchain (`rust-toolchain`):
-
-```bash
-# in rig-mvp/server; the example is a two-line harness around rig_auth::openapi(),
-# not committed there
-cargo run -p rig-gateway -- --print-openapi > /tmp/gateway.json
-cargo run -p rig-auth --example print_openapi > /tmp/auth-api.json
-```
-
-Then copy the four components into `verification/paid-v1-schemas.json`, replace
-`openapi/auth-api.json`, update the revision and hashes in
-`verification/paid-pricing.json`, and run `python3 scripts/sync-paid-schemas.py`.
 Several billing responses are generic JSON objects in the server source; don't
-invent typed shapes for them. A production sync from older binaries can bring back
-obsolete monthly-wallet wording: run the paid-schema check and review the diff.
+invent typed shapes for them.

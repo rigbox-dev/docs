@@ -49,7 +49,7 @@ area('Build on Rigbox',[
  group('Integrate',['build/overview','build/quickstart','build/workspace-lifecycle','build/deploy-monitor','guides/build-hosting-platform','build/api-conventions']),
  group('Platform',['concepts/architecture','concepts/security','verification/paid-pricing']),
  group('First-party integrations',['sandbox-api-surface','clawd-api-surface','clawd-runtime-services'])])]
-api_groups=[group('Start',['api-reference/overview']),group('Access',[api['API Keys']]),group('Workspaces',[api['Workspaces'],api['Workspace Services'],api['SSH Keys']]),group('Applications and releases',[api['Apps'],api['App Logs'],group('App releases',[f'api-reference/app-releases/{x}' for x in ['list','create','get','activate','logs']]),api['Local tunnels']]),group('Storage',[api['Snapshots']]),group('AI and tools',[api['AI'],api['Managed Proxy'],api['Tools']]),group('Registry',[api['App Catalog'],api['Templates'],api['Setup Scripts'],api['Service Specs']]),group('Account and platform',[api['User Settings'],api['Roadmap'],api['System']])]
+api_groups=[group('Start',['api-reference/overview','api/changelog']),group('Access',[api[x] for x in ['API Keys','Account','Organizations','Members','Invitations']]),group('Workspaces',[api[x] for x in ['Workspaces','Workspace Services','SSH Keys']]),group('Sandboxes',[api['Sandboxes'],api['Network access']]),group('Applications and releases',[api['Apps'],api['App Logs'],group('App releases',[f'api-reference/app-releases/{x}' for x in ['list','create','get','activate','logs','missing-blobs','upload-blob','delete']]),api['GitHub'],api['Local tunnels']]),group('Storage',[api['Snapshots']]),group('AI and tools',[api['AI'],api['Managed Proxy'],api['Tools']]),group('Registry',[api[x] for x in ['App Catalog','App Recipes','Workspace Definitions','Templates','Setup Scripts','Service Specs']]),group('Account and platform',[api[x] for x in ['Operations','Audit log','Limits','User Settings','Roadmap','System']])]
 api_groups[-1]['pages'].insert(0,group('Billing',[f'api-reference/billing/{name}' for name in ['catalog','subscription-status','create-checkout','change','cancel-scheduled','credit-pack-checkout','wallet-history','operation-status','create-portal']]))
 api_groups.append(group('Catalogs',['reference/errors','reference/permissions','reference/events']))
 extra=Path('scripts/deployment-api-navigation.json')
@@ -57,8 +57,9 @@ if extra.exists():
  for name,pages in json.loads(extra.read_text())['groups'].items():
   if not pages:continue
   entry=group(name.title(),pages)
-  if name=='volumes':api_groups[4]['pages'].append(entry)
-  else:api_groups.insert(4,entry)
+  storage=next(g for g in api_groups if g['group']=='Storage')
+  if name=='volumes':storage['pages'].append(entry)
+  else:api_groups.insert(api_groups.index(storage),entry)
 j['navigation']['tabs']=[{'tab':'Docs','groups':[group(a['dropdown'],[page for section in a['groups'] for page in section['pages']]) for a in areas]},{'tab':'API Reference','groups':api_groups}]
 j['styling']={'eyebrows':'breadcrumbs'};j['interaction']={'drilldown':False}
 # Mintlify group roots navigate when expanded. Put the overview inside each

@@ -18,8 +18,6 @@ The [pricing and billing](/concepts/pricing-and-billing), [resource limits](/con
 
 ## API source
 
-Both references are exported from that server revision with its pinned Rust toolchain. Neither export starts a service, connects to a database, or calls the live API.
+The reference is the API's published specification. The billing calls that only the console makes aren't in it, so their pages have no schema.
 
-The gateway export (`rig-gateway --print-openapi`) supplies the wallet and limits components, which are copied into the gateway spec without touching unrelated paths or schemas. `auth-api.json` is the complete auth-service export, so it lists all nine billing operations, including the console-only writes that the gateway leaves out of its public spec.
-
-Several billing responses are generic JSON objects, because the handlers return untyped JSON. Rely on the fields a response actually carries rather than assuming more. The [provenance record](/verification/paid-pricing.json) lists the revision, toolchain, export hashes and the checked claims.
+Several billing responses are generic JSON objects, because the handlers return untyped JSON. Rely on the fields a response actually carries rather than assuming more. The [provenance record](/verification/paid-pricing.json) lists the revision and the checked claims.

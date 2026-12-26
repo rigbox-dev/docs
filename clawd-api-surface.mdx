@@ -46,8 +46,8 @@ These are the APIs that manage AI provider configuration:
 | `GET /workspaces/{id}/mode` | Read the workspace's effective AI mode |
 | `PUT /workspaces/{id}/mode` | Set the workspace AI mode (`managed` only; `byok` is refused with 400) |
 | `GET /users/me/ai-defaults`, `PUT /users/me/ai-defaults` | Read/set the account default provider and model |
-| `GET /users/me/credits` | Managed AI credit balance |
-| `GET /users/me/ai-usage` | AI usage history |
+| `GET /organizations/{id}/credits` | Managed AI credit balance |
+| `GET /organizations/{id}/ai-usage` | AI usage history |
 
 <Note>
   AI config is split: `PUT /workspaces/{id}/mode` sets a workspace's AI mode (always `managed`), and `PUT /users/me/ai-defaults` sets the account-wide default provider and model. There is no combined per-workspace `ai-config` endpoint.
@@ -64,6 +64,6 @@ Clawd handles billing through its own integration layer. If you build your own d
 3. Call `POST /workspaces/{id}/reconcile-apps`.
 4. Use `GET /apps/{id}/health` before surfacing app URLs as live.
 5. Set the workspace AI mode through `PUT /workspaces/{id}/mode` (and account-wide provider/model defaults via `PUT /users/me/ai-defaults`).
-6. Show plan/credit context with `GET /users/me/limits` and `GET /users/me/credits`.
+6. Show plan/credit context with `GET /users/me/limits` and `GET /organizations/{id}/credits`.
 
 For runtime internals (AI proxy and credit enforcement pipeline), continue to [/clawd-runtime-services](/clawd-runtime-services).

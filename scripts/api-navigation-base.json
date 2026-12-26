@@ -12,14 +12,29 @@
       "api-reference/workspaces/update-resources",
       "api-reference/workspaces/get-metrics",
       "api-reference/workspaces/get-logs",
-      "api-reference/workspaces/stream-logs"
+      "api-reference/workspaces/stream-logs",
+      "api-reference/workspaces/update",
+      "api-reference/workspaces/restart",
+      "api-reference/workspaces/retry",
+      "api-reference/workspaces/from-definition",
+      "api-reference/workspaces/get-env",
+      "api-reference/workspaces/patch-env",
+      "api-reference/workspaces/replace-env",
+      "api-reference/workspaces/get-ai",
+      "api-reference/workspaces/update-ai",
+      "api-reference/workspaces/metrics-series",
+      "api-reference/workspaces/metrics-summary",
+      "api-reference/workspaces/ai-usage-series",
+      "api-reference/workspaces/ai-usage-summary",
+      "api-reference/workspaces/archive"
     ]
   },
   {
     "group": "Workspace Services",
     "pages": [
       "api-reference/workspace-services/list",
-      "api-reference/workspace-services/get"
+      "api-reference/workspace-services/get",
+      "api-reference/workspace-services/logs"
     ]
   },
   {
@@ -36,7 +51,6 @@
       "api-reference/apps/get-params",
       "api-reference/apps/update-params",
       "api-reference/apps/update-visibility",
-      "api-reference/apps/update-status",
       "api-reference/apps/health-check",
       "api-reference/apps/expose-port",
       "api-reference/apps/reconcile",
@@ -44,7 +58,13 @@
       "api-reference/apps/list-hostnames",
       "api-reference/apps/add-hostname",
       "api-reference/apps/remove-hostname",
-      "api-reference/apps/check-hostname"
+      "api-reference/apps/check-hostname",
+      "api-reference/apps/get-env",
+      "api-reference/apps/update-env",
+      "api-reference/apps/metrics-series",
+      "api-reference/apps/metrics-summary",
+      "api-reference/apps/refresh-source",
+      "api-reference/apps/refresh-source-status"
     ]
   },
   {
@@ -74,19 +94,25 @@
     "pages": [
       "api-reference/app-catalog/list",
       "api-reference/app-catalog/install",
-      "api-reference/app-catalog/job-status"
+      "api-reference/app-catalog/job-status",
+      "api-reference/app-catalog/refs",
+      "api-reference/app-catalog/ref",
+      "api-reference/deploy/preview",
+      "api-reference/deploy/launch",
+      "api-reference/deploy/launch-manifest"
     ]
   },
   {
     "group": "Snapshots",
     "pages": [
-      "api-reference/snapshots/list",
       "api-reference/snapshots/create",
-      "api-reference/snapshots/delete",
-      "api-reference/snapshots/restore",
       "api-reference/snapshots/list-all",
       "api-reference/snapshots/delete-by-id",
-      "api-reference/snapshots/restore-by-id"
+      "api-reference/snapshots/restore-by-id",
+      "api-reference/snapshots/get",
+      "api-reference/snapshots/update",
+      "api-reference/snapshots/clone",
+      "api-reference/snapshots/archive"
     ]
   },
   {
@@ -96,7 +122,10 @@
       "api-reference/ssh-keys/add",
       "api-reference/ssh-keys/delete",
       "api-reference/ssh-keys/list-workspace",
-      "api-reference/ssh-keys/sync-workspace"
+      "api-reference/ssh-keys/sync-workspace",
+      "api-reference/ssh-keys/get",
+      "api-reference/ssh-keys/update",
+      "api-reference/ssh-keys/host-keys"
     ]
   },
   {
@@ -115,7 +144,11 @@
       "api-reference/ai/get-defaults",
       "api-reference/ai/update-defaults",
       "api-reference/ai/get-workspace-ai-config",
-      "api-reference/ai/update-workspace-ai-config"
+      "api-reference/ai/update-workspace-ai-config",
+      "api-reference/ai/providers-list",
+      "api-reference/ai/providers-get",
+      "api-reference/ai/providers-update",
+      "api-reference/ai/providers-delete"
     ]
   },
   {
@@ -169,7 +202,9 @@
     "pages": [
       "api-reference/api-keys/list",
       "api-reference/api-keys/create",
-      "api-reference/api-keys/delete"
+      "api-reference/api-keys/delete",
+      "api-reference/api-keys/get",
+      "api-reference/api-keys/update"
     ]
   },
   {
@@ -184,6 +219,140 @@
     "pages": [
       "api-reference/system/feature-flags",
       "api-reference/other/capacity"
+    ]
+  },
+  {
+    "group": "Sandboxes",
+    "pages": [
+      "api-reference/sandboxes/list",
+      "api-reference/sandboxes/create",
+      "api-reference/sandboxes/get",
+      "api-reference/sandboxes/delete",
+      "api-reference/sandboxes/resume",
+      "api-reference/sandboxes/output",
+      "api-reference/sandboxes/follow",
+      "api-reference/sandboxes/exec",
+      "api-reference/sandboxes/shell",
+      "api-reference/sandboxes/copy"
+    ]
+  },
+  {
+    "group": "Network access",
+    "pages": [
+      "api-reference/egress-policies/list",
+      "api-reference/egress-policies/get",
+      "api-reference/egress-policies/update",
+      "api-reference/egress-policies/allow"
+    ]
+  },
+  {
+    "group": "App Recipes",
+    "pages": [
+      "api-reference/community/recipes-list",
+      "api-reference/community/recipes-publish",
+      "api-reference/community/recipes-versions",
+      "api-reference/community/recipes-get",
+      "api-reference/community/recipes-visibility",
+      "api-reference/community/recipes-deprecate",
+      "api-reference/community/recipes-yank",
+      "api-reference/community/recipes-delete-version",
+      "api-reference/community/recipes-delete",
+      "api-reference/community/install-by-app",
+      "api-reference/community/profile-get",
+      "api-reference/community/profile-update",
+      "api-reference/community/registry-health"
+    ]
+  },
+  {
+    "group": "Workspace Definitions",
+    "pages": [
+      "api-reference/community/definitions-list",
+      "api-reference/community/definitions-publish",
+      "api-reference/community/definitions-versions",
+      "api-reference/community/definitions-get",
+      "api-reference/community/definitions-preview",
+      "api-reference/community/definitions-visibility",
+      "api-reference/community/definitions-delete-version",
+      "api-reference/community/definitions-delete"
+    ]
+  },
+  {
+    "group": "Organizations",
+    "pages": [
+      "api-reference/organizations/list",
+      "api-reference/organizations/create",
+      "api-reference/organizations/get",
+      "api-reference/organizations/update",
+      "api-reference/organizations/delete",
+      "api-reference/organizations/restore",
+      "api-reference/organizations/features-get",
+      "api-reference/organizations/features-update",
+      "api-reference/organizations/ai-get",
+      "api-reference/organizations/ai-update",
+      "api-reference/organizations/ai-usage-series",
+      "api-reference/organizations/ai-usage-summary",
+      "api-reference/organizations/box-hours",
+      "api-reference/organizations/billing",
+      "api-reference/organizations/invoices"
+    ]
+  },
+  {
+    "group": "Members",
+    "pages": [
+      "api-reference/members/list",
+      "api-reference/members/get",
+      "api-reference/members/update",
+      "api-reference/members/delete",
+      "api-reference/members/leave",
+      "api-reference/members/transfer"
+    ]
+  },
+  {
+    "group": "Invitations",
+    "pages": [
+      "api-reference/invitations/list",
+      "api-reference/invitations/create",
+      "api-reference/invitations/get",
+      "api-reference/invitations/delete",
+      "api-reference/invitations/accept"
+    ]
+  },
+  {
+    "group": "Operations",
+    "pages": [
+      "api-reference/operations/list",
+      "api-reference/operations/get",
+      "api-reference/operations/cancel"
+    ]
+  },
+  {
+    "group": "Audit log",
+    "pages": [
+      "api-reference/audit-events/list",
+      "api-reference/audit-events/get"
+    ]
+  },
+  {
+    "group": "Limits",
+    "pages": [
+      "api-reference/limits/list",
+      "api-reference/limits/get"
+    ]
+  },
+  {
+    "group": "Account",
+    "pages": [
+      "api-reference/account/get",
+      "api-reference/account/deletion-preview",
+      "api-reference/account/delete"
+    ]
+  },
+  {
+    "group": "GitHub",
+    "pages": [
+      "api-reference/github/bindings-list",
+      "api-reference/github/bindings-create",
+      "api-reference/github/bindings-delete"
     ]
   }
 ]

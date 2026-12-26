@@ -1,35 +1,26 @@
 ---
-title: Create API Key
-api: POST /api-keys
-description: Generate a new API key. The full key is only returned once.
+title: "Create API Key"
+openapi: "/openapi/rigbox-api.json POST /api/v1/api-keys"
+description: "Make an API key, for your whole account or for sandboxes alone."
 ---
 
-# Create API Key
+<span id="create-api-key" />
 
-Creates a new API key. The full key is only returned once - store it securely.
+The key is in this answer and nowhere else: store it now. Rigbox keeps only its hash.
 
-## Request Body
+<span id="request-body" />
 
-<ParamField body="name" type="string">Optional name for the key (e.g., "Production")</ParamField>
+- `name` is 1 to 63 lowercase letters, digits and `-`, starting with a letter. Another name is made to fit: `CI deploy` becomes `ci-deploy`. The answer has the name the key got.
+- `policy` set to `default` makes a key that runs sandboxes under the default policy and does nothing else.
+- `expires_at` is when it stops working. Without it the key never expires.
 
-<RequestExample>
-```bash cURL
+A field the API doesn't know is ignored, so read the answer: a key you meant to limit has its `policy` or `expires_at` set.
+
+```bash
 curl -X POST https://api.rigbox.dev/api/v1/api-keys \
-  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Authorization: Bearer $RIGBOX_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"name": "Production Bot"}'
+  -d '{"name": "coordinator", "policy": "default"}'
 ```
-</RequestExample>
 
-<ResponseExample>
-```json 201
-{
-  "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-  "key": "rb_live_abc123def456..."
-}
-```
-</ResponseExample>
-
-<Warning>
-  The full API key (`key` field) is shown only once. Store it in a secure location immediately.
-</Warning>
+See [API keys](/cli-reference/authentication#api-keys).

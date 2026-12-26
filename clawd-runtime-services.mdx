@@ -11,8 +11,8 @@ This page documents how [Clawd](https://clawd.rigbox.dev) uses Rigbox's general-
 | --- | --- | --- |
 | [Workspace AI Mode](/api-reference/ai/update-workspace-ai-config) (`PUT /workspaces/{id}/mode`) | Sets the AI mode (managed) for each bot workspace (provider/model are account defaults) | [Managed Proxy](/guides/managed-proxy) |
 | [Managed AI Proxy](/guides/managed-proxy) | Routes AI SDK calls through Rigbox's proxy so bot workspaces don't need API keys | [Managed Proxy](/guides/managed-proxy) |
-| [Credits](/api-reference/ai/get-credits) (`GET /users/me/credits`) | Displays credit balance in the Clawd dashboard | [Resource Limits](/concepts/limits) |
-| [AI Usage](/api-reference/ai/get-usage) (`GET /users/me/ai-usage`) | Shows per-day, per-workspace usage breakdown | [Managed Proxy](/guides/managed-proxy) |
+| [Credits](/api-reference/ai/get-credits) (`GET /organizations/{id}/credits`) | Displays credit balance in the Clawd dashboard | [Resource Limits](/concepts/limits) |
+| [AI Usage](/api-reference/ai/get-usage) (`GET /organizations/{id}/ai-usage`) | Shows per-day, per-workspace usage breakdown | [Managed Proxy](/guides/managed-proxy) |
 | [AI Defaults](/api-reference/ai/update-defaults) (`PUT /users/me/ai-defaults`) | Lets users set default provider/model for new bot workspaces | [Managed Proxy](/guides/managed-proxy) |
 
 ## How the managed proxy powers Clawd bots
