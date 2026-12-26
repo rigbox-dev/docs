@@ -1,0 +1,97 @@
+---
+title: "Environments"
+description: "Run a project's apps in staging, production or any environment you name, each app in a virtual machine of its own."
+---
+
+A deploy into a new name makes an environment:
+
+```bash
+rig deploy -e staging
+```
+
+Each environment has its own apps, and each app runs in a virtual machine of its own. Each app has its own URL there, `https://<app>-<id>.rigbox.dev`, which stays the same from one deploy to the next. `rig deploy` without `-e` [deploys into a workspace](/guides/deploying).
+
+<Note>
+Environments need CLI 0.16.0 and aren't open to every account yet. While yours isn't, the answer is `403 FEATURE_OFF` and nothing changes.
+</Note>
+
+The project is `name:` in the root `rig.yaml`. Use `--project` to name another. An environment's name has 1 to 20 characters and an app's 1 to 30: lowercase letters, digits and `-`, starting with a letter.
+
+## See what runs
+
+```text
+$ rig environment ls
+support-desk · 3 environments
+ENVIRONMENT  ID        RELEASE       STATE    PROTECTED  DEPLOYED
+production   k3m9q2xa  rel-3f9a2c1d  healthy  yes        12 min ago
+staging      p7d2r8hn  rel-3f9a2c1d  healthy  —          2 h ago
+pr-142       r4k8w1zc  —             deploying  —        —
+
+$ rig environment show -e production
+production · support-desk · protected
+release rel-3f9a2c1d from 4c1e9a0 · deployed 12 min ago by ana@example.com
+APP  STATE    URL
+api  healthy  https://api-k3m9q2xa.rigbox.dev
+web  healthy  https://web-k3m9q2xa.rigbox.dev, https://desk.example.com
+```
+
+| State | Meaning |
+| --- | --- |
+| `healthy` | Every app is up. |
+| `degraded` | Some apps are down. |
+| `down` | Its apps are down. |
+| `deploying` | A deploy is running. |
+| `deleting` | It is being deleted. |
+| `empty` | No app runs in it. |
+
+## Ports
+
+Rigbox routes to the port your `rig.yaml` declares and sets `PORT` to it for the app. A `PORT` of your own under `env:` is overridden.
+
+Listen on `0.0.0.0`. Nothing outside the app's virtual machine reaches a port on `127.0.0.1`. If nothing answers in `health.timeoutSeconds` (60 seconds unless you set it), the deploy fails with `NOTHING_LISTENING` and the environment keeps running what it did. The message says what was found:
+
+| The message says | What to do |
+| --- | --- |
+| `3000 listens on 127.0.0.1 only` | Listen on `0.0.0.0`. The error's `details.reason` is `LOOPBACK_ONLY`. |
+| `It listens on 8000 instead` | Listen on `$PORT`, or write the port the app uses in `rig.yaml`. |
+| `It listens on no port` | Listen on `0.0.0.0` and `$PORT`. The app's last output is in the message. |
+| `GET /healthz on port 3000 gave no healthy answer` | Answer the health path with a status below 500, or allow longer with `health.timeoutSeconds`. |
+
+A deploy that went live can still warn about another port of an app:
+
+```text
+warning[LOOPBACK_ONLY]: api listens on 127.0.0.1:9229 only, which nothing outside its box reaches. Bind 0.0.0.0 if something should.
+```
+
+That is right for a debugger or an internal helper. The warnings are in the `warnings` of the deploy's [operation](/build/api-conventions#operations) too.
+
+## Which hosts its apps reach
+
+List them in `rig.yaml` and enforce the list when it is complete: see [what your apps reach](/guides/network-access#what-your-apps-reach).
+
+## Deploy an earlier release
+
+Deploying a release whose images are still there starts them as they are. If an image is gone, Rigbox builds the release again from its source, under a new release ID. If its source is gone too, check out its commit and run `rig deploy`.
+
+## Delete an environment
+
+```text
+$ rig environment rm -e pr-142
+Deletes pr-142: apps api and web, with their disks.
+URLs ending -r4k8w1zc stop working. Its releases stay in the project; one that only it ran loses its images, so deploying it builds them again.
+Type pr-142 to confirm: pr-142
+✓ pr-142 deleted
+```
+
+Its hostnames and its name are free once it is gone, usually within a minute. In a script, name it with `--confirm pr-142`. Add `--dry-run` to see what would go.
+
+If you press Ctrl-C while it waits, the delete goes on.
+
+| Refusal | What to do |
+| --- | --- |
+| `ENVIRONMENT_PROTECTED` | The environment is protected. An Owner or Admin unprotects it first. |
+| `CONFLICT` | A deploy is running or an app is being changed. Delete it when that is done. |
+| `CONFIRMATION_REQUIRED` | There is no terminal to type the name in. Add `--confirm` with it. |
+| `PROJECT_REQUIRED` | There is no `rig.yaml` here. Add `--project`. |
+
+The API is [`GET /v1/environments`](/api-reference/environments/list).

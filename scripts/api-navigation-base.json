@@ -354,5 +354,13 @@
       "api-reference/github/bindings-create",
       "api-reference/github/bindings-delete"
     ]
+  },
+  {
+    "group": "Environments",
+    "pages": [
+      "api-reference/environments/list",
+      "api-reference/environments/get",
+      "api-reference/environments/delete"
+    ]
   }
 ]

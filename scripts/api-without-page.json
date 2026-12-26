@@ -48,11 +48,8 @@
   "Rigbox alone makes it": [
     "PATCH /api/v1/limits/{id}"
   ],
-  "projects, environments and releases: not open to every account": [
-    "DELETE /api/v1/environments/{id}",
+  "projects and releases: not open to every account": [
     "DELETE /api/v1/projects/{id}",
-    "GET /api/v1/environments",
-    "GET /api/v1/environments/{id}",
     "GET /api/v1/projects",
     "GET /api/v1/projects/{id}",
     "GET /api/v1/releases",

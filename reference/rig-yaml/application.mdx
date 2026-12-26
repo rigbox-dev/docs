@@ -5,7 +5,7 @@ description: "Define a service or a command-line application."
 
 | Field | Shape and behavior |
 | --- | --- |
-| `name` | Single-app identity; in a project the `apps` map key supplies it |
+| `name` | Single-app identity; in a project the `apps` map key supplies it. In an [environment](/deploy/environments) it has 1 to 30 characters: lowercase letters, digits and `-`, starting with a letter. A name deployed to a workspace may be longer |
 | `kind` | `service` by default, or `cli` |
 | `port`, `start` | Required for services; omitted for CLI applications |
 | `install` | Optional dependency installation command |
@@ -15,6 +15,7 @@ description: "Define a service or a command-line application."
 | `stopTimeoutSeconds` | Seconds the app gets to exit after SIGTERM when a deploy stops or replaces it, 1–3600 (default 15). Incremental deployment only |
 | `visibility` | `private` by default, `public`, or `{ emails: [...] }` to share the app with those people (`shared`) |
 | `hostnames` | Custom hostnames, such as `[shop.example.com]`. Any visibility; on a private or shared app, visitors sign in with Rigbox. See [Custom hostnames](/guides/custom-domains) |
+| `egress` | The hosts the app may call in an environment: hosts, `*.wildcards` and addresses, each with an optional `:port`, at most 100. It blocks nothing until you [enforce it](/guides/network-access#what-your-apps-reach) |
 | `volumes` | Volume declarations or references to workspace-declared volumes. Only the apps a [shared](/reference/rig-yaml/workspace#volumes) volume lists can reference it |
 | `executables` | Map of command names to application-relative executable paths |
 | `workingDirectory` | Legacy/image setting; rejected by incremental deployment |
