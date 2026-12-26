@@ -34,7 +34,7 @@ rig workspace ls
 
 ## API keys
 
-For GitHub deployments, use [GitHub Actions OIDC credentials](/guides/github-actions). For other backend services or agents that need account API access, create an API key. API keys (`rb_…`) are full-account credentials, shown once at creation and stored hash-only. Create one from the [dashboard](https://rigbox.dev) under **Settings → API Keys**, or with the CLI:
+For GitHub deployments, use [GitHub Actions OIDC credentials](/guides/github-actions). For other backend services or agents that need account API access, create an API key. An API key (`rb_…`) is shown once, when it is made: Rigbox keeps only its hash. Unless you limit it, it does whatever you may, in your whole account. Create one from the [dashboard](https://rigbox.dev) under **Settings → API Keys**, or with the CLI:
 
 ```bash
 rig api-key create --name ci-runner   # plaintext printed once — copy it now
@@ -43,8 +43,42 @@ rig api-key rm --id <KEY_ID>
 ```
 
 <Warning>
-  API keys grant full access to your account. Store them in environment variables or a secrets manager - never commit them to source control.
+  A key you haven't limited has full access to your account. Store keys in environment variables or a secrets manager - never commit them to source control.
 </Warning>
+
+A key's name is 1 to 63 lowercase letters, digits and `-`, starting with a letter. A name outside that is made to fit: `CI deploy` becomes `ci-deploy`.
+
+### Give a key only what it needs
+
+Choose both when you make the key. They can't be changed later: make another key instead.
+
+- **What it may do.** With the sandbox policy `default`, the key [runs sandboxes](/guides/sandboxes) and nothing else. It can't see your workspaces, your apps or your other keys.
+- **When it ends.** From that day calls with it answer `401 API_KEY_EXPIRED`. Without a day it never ends.
+
+Set them in the console under **Settings → API Keys**, or with the API. This makes a key that only runs sandboxes and ends on 1 March 2027:
+
+```bash
+curl -X POST https://api.rigbox.dev/api/v1/api-keys \
+  -H "Authorization: Bearer ${RIGBOX_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d '{"name": "coordinator", "policy": "default", "expires_at": "2027-03-01T00:00:00Z"}'
+```
+
+Check that the answer has the `policy` and `expires_at` you asked for before you use the key: a field the API doesn't know is ignored.
+
+| Answer | Why | What to do |
+| --- | --- | --- |
+| `401 API_KEY_EXPIRED` | The key's day has passed. | Make a new key. |
+| `403 FORBIDDEN`, `details.reason` is `key_scope` | The key isn't for this. | Use another key. |
+| `403 FORBIDDEN`, `details.reason` is `key_expires` | A key that expires can't give access that outlives it, such as another key, a sign-in, an invitation or a GitHub connection. | Do it signed in, or with a key that doesn't expire. |
+
+### Rotate a key
+
+1. Make a new key.
+2. Switch what uses the old one to it.
+3. Delete the old one with `rig api-key rm --id <KEY_ID>`. Calls with it answer `401` from then on. Sandboxes it started keep running until they end.
+
+To rename a key, open it in the console or use [Rename API Key](/api-reference/api-keys/update). It keeps working.
 
 To authenticate raw HTTP calls from a non-Rigbox client, all API keys use the `rb_` prefix in a `Bearer` header:
 

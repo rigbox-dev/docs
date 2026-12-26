@@ -216,6 +216,19 @@ rig ssh ls --workspace my-project
 
 This returns the keys currently in the workspace's `authorized_keys` file.
 
+### Rename a key
+
+Rename a key in the console under **Settings → SSH Keys**, or with the API. Workspaces keep accepting it.
+
+```bash
+curl -X PATCH https://api.rigbox.dev/api/v1/ssh-keys/laptop \
+  -H "Authorization: Bearer $RIGBOX_API_KEY" \
+  -H "Content-Type: application/merge-patch+json" \
+  -d '{"name": "ana-laptop"}'
+```
+
+The path takes the key's id (`sshk-…`), its name or a unique start of its id. The public key itself never changes: add another and remove this one.
+
 ### Remove a key
 
 ```bash
@@ -280,6 +293,7 @@ If connections feel slow:
 
 - [Add SSH Key](/api-reference/ssh-keys/add) - Register a new SSH key
 - [List SSH Keys](/api-reference/ssh-keys/list) - List registered SSH keys
+- [Rename SSH Key](/api-reference/ssh-keys/update) - Change a key's name
 - [Delete SSH Key](/api-reference/ssh-keys/delete) - Remove an SSH key
 - [Sync Workspace SSH Keys](/api-reference/ssh-keys/sync-workspace) - Sync keys to a workspace
 - [List Workspace SSH Keys](/api-reference/ssh-keys/list-workspace) - List keys on a workspace
