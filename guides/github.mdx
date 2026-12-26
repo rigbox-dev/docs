@@ -75,6 +75,19 @@ Follow [GitHub Actions](/guides/github-actions) to prepare Git sources, bind an 
 
 A [Deploy to Rigbox button](/guides/deploy-button) opens a guided flow for choosing a fork, reviewing configuration, and selecting a workspace. That flow creates a deployment branch for its target; push changes to that branch to redeploy it.
 
+## In a team
+
+In a [team](/concepts/teams), a repository stays connected to its workspace when the person who connected GitHub disconnects it or leaves. It then says **Not connected to GitHub**, and a push is recorded as **skipped** and deploys nothing.
+
+To connect it again:
+
+1. The person named there, or any Owner or Admin who can push to the repository, opens the workspace's **Settings** and clicks **Connect GitHub**.
+2. Push, or have the workspace's maker retry the deployment.
+
+A repository deploys a branch to one place. If whoever left connected it to a workspace of their own, it has to be removed there first.
+
+A workspace handed to a new owner needs its [runtime secrets](#runtime-secrets) set again.
+
 ## Troubleshooting
 
 | Problem | What to check |
@@ -82,6 +95,7 @@ A [Deploy to Rigbox button](/guides/deploy-button) opens a guided flow for choos
 | Repository is missing | Select the correct GitHub account, grant the GitHub App access, and refresh the repository list. |
 | Configuration cannot be saved | Review YAML validation errors and use a pull request for a protected branch. |
 | A push does not deploy | Confirm the connected branch and selected deployment method. |
+| A push is recorded as skipped | The repository says **Not connected to GitHub**: [connect it again](#in-a-team). |
 | Strategy mismatch | Match the manifest and reviewed connection strategy, then review the change again. |
 | Deployment fails | Inspect build and app logs in the workspace; verify the start command, port, and health path. |
 | Required secret has no value in this connection's runtime secrets | Store it as described in [Runtime secrets](#runtime-secrets), then retry the deployment. |
