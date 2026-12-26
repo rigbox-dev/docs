@@ -16,7 +16,11 @@ TARGET = ROOT / "openapi/rigbox-api.json"
 PUBLISHED = "https://api.rigbox.dev/api-docs/openapi.json"
 METHODS = ("get", "post", "put", "patch", "delete")
 # What the specification says and production doesn't do yet.
-NOT_YET = {" Its owner is mailed seven\ndays before.": ""}
+NOT_YET = {
+    " Its owner is mailed seven\ndays before.": "",
+    ", `warned` once the second mail went out, days\nbefore running boxes stop, then `stopped`: they start again within a minute of the payment.": ".",
+    "When running boxes stop unless it is paid; absent while nothing stops\nthem by itself, as when nobody could be mailed about it: it is a person's\nat Rigbox then.": "Absent while nothing stops by itself.",
+}
 REFERENCE = r"(?:(?:contract|plan) )?[A-Z]\d{1,2}(?:-\d{2})?"
 
 

@@ -41464,7 +41464,7 @@
           },
           "state": {
             "type": "string",
-            "description": "`failed` at first, `warned` once the second mail went out, days\nbefore running boxes stop, then `stopped`: they start again within a minute of the payment.",
+            "description": "`failed` at first.",
             "example": "failed"
           },
           "stops_at": {
@@ -41473,7 +41473,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "When running boxes stop unless it is paid; absent while nothing stops\nthem by itself, as when nobody could be mailed about it: it is a person's\nat Rigbox then."
+            "description": "Absent while nothing stops by itself."
           }
         }
       },
