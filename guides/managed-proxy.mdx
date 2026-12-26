@@ -38,7 +38,7 @@ Every workspace can reach the proxy at `http://172.16.0.1:9090` from inside the 
 5. Reserves estimated funds before forwarding and settles confirmed usage in the account wallet
 6. Returns the response to your code
 
-OpenRouter acts as a single gateway in front of every supported model family, so you only point your SDK at one endpoint regardless of which provider's model you ask for. Pick the upstream provider by choosing the model slug (e.g.&nbsp;`anthropic/claude-sonnet-4`, `openai/gpt-4o`, `google/gemini-2.5-pro`).
+OpenRouter acts as a single gateway in front of every supported model family, so you only point your SDK at one endpoint regardless of which provider's model you ask for. Pick the upstream provider by choosing the model slug (e.g.&nbsp;`anthropic/claude-sonnet-4`, `openai/gpt-4o`, `google/gemini-4-hydrogen`).
 
 <Tip>
 Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`, not `OPENROUTER_*` variables. For tools that read the OpenAI variables instead, `rig proxy on` prints the matching `export` statements for your shell, scripts, or CI.
@@ -93,7 +93,7 @@ rig workspace ai mode --workspace <workspace_id> credits
 ```
 
 ```text
-✓ my-project → credits · model google/gemini-2.5-pro
+✓ my-project → credits · model google/gemini-4-hydrogen
   Model calls go through the Rigbox AI proxy and are paid in Rigbox credits.
   A mode change reaches my-project at its next start.
 ```
@@ -113,7 +113,7 @@ Provider and model are account-level defaults. `rig ai defaults` with no flags s
 
 ```bash
 rig ai defaults
-rig ai defaults --provider google --model google/gemini-2.5-pro
+rig ai defaults --provider google --model google/gemini-4-hydrogen
 ```
 
 Inside a workspace, `rig ai defaults` shows the defaults but can't change them; change them from your machine.
@@ -175,7 +175,7 @@ rig ai usage
       "workspace_id": "ws_abc123",
       "workspace_name": "my-ml-project",
       "provider": "google",
-      "model": "google/gemini-2.5-pro",
+      "model": "google/gemini-4-hydrogen",
       "credits_used": 42,
       "requests": 15
     },

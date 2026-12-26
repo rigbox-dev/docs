@@ -40311,7 +40311,7 @@
           },
           "model": {
             "type": "string",
-            "description": "The default model for new workspaces, such as `google/gemini-2.5-pro`."
+            "description": "The default model for new workspaces, such as `google/gemini-4-hydrogen`."
           },
           "monthly_budget_usd": {
             "type": [
@@ -45272,7 +45272,7 @@
               "string",
               "null"
             ],
-            "description": "The default model: a google, openai or anthropic model id, such as\n`claude-sonnet-4-20250514` or `google/gemini-2.5-pro`. It must be the\nprovider's when both are sent; alone, it sets the provider to its own."
+            "description": "The default model: a google, openai or anthropic model id, such as\n`claude-sonnet-4-20250514` or `google/gemini-4-hydrogen`. It must be the\nprovider's when both are sent; alone, it sets the provider to its own."
           },
           "monthly_budget_usd": {
             "type": [
