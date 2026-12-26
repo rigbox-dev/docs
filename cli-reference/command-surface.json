@@ -52310,7 +52310,7 @@
       "usage": "Usage: rigbox recipe app deprecate [OPTIONS] --ref <DEPLOY_REF>"
     }
   ],
-  "revision": "1b92ec4b64397a20328b0d6e8697b47611f39359",
+  "revision": "f7ba86fa5a2088cb48d765345e23ac2eb1929fbd",
   "schema_version": 1,
   "version": "0.16.0",
   "workspace": [
