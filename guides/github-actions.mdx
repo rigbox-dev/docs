@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.17.1 bash
+      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.17.2 bash
       - run: ~/.local/bin/rig deploy -e production
         env:
           RIG_API_KEY: ${{ secrets.RIG_API_KEY }}
@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - uses: rigbox-dev/deploy-action@v1
         with:
-          cli-version: v0.17.1
+          cli-version: v0.17.2
         env:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
 ```

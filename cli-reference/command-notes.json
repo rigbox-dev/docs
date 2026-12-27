@@ -1351,7 +1351,7 @@
         "command": "rig update"
       },
       {
-        "command": "rig update --version v0.17.1"
+        "command": "rig update --version v0.17.2"
       }
     ]
   },
