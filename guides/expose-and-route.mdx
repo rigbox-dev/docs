@@ -1,172 +1,37 @@
 ---
-title: Expose Ports & Route Apps
-description: Map ports from inside your workspace to public URLs on rigbox.dev.
+title: Expose a port
+description: Give a server you started in a workspace a URL.
 ---
 
-When a service runs inside your workspace, it's only accessible within the VM by default. To make it reachable from the internet, you create an **app** - a route that maps an internal port to a public URL at `{name}.rigbox.dev`.
-
-## How Routing Works
-
-The flow from a running service to a public URL:
-
-```mermaid
-flowchart LR
-    A[Your service\nport 8080 inside VM] --> B[App created\nname: your-app]
-    B --> C[Reverse proxy\nconfigured]
-    C --> D[your-app.rigbox.dev]
+```bash
+rig workspace ports -w my-project
+rig app new -w my-project --name preview --port 3000
 ```
 
-Each app gets a unique subdomain on `rigbox.dev` of the form `<APP_NAME>.rigbox.dev`, where `<APP_NAME>` is the name you choose when creating the app. HTTPS is handled automatically - your service only needs to listen on HTTP inside the VM.
+The first command lists what listens. The second gives the port an HTTPS URL and prints it. It is [private](/guides/visibility) until you share it: `rig app share -a preview --public`. The server listens on `0.0.0.0`.
 
-<Note>
-App subdomains are globally unique across all Rigbox users. If a name is taken, you'll need to choose a different one.
-</Note>
+`rig app expose-port -w my-project --port 3000 --wrap` does both and suggests the name.
 
-## Discover Listening Ports
-
-Before exposing a port, you can check which ports have active listeners inside the workspace.
+This is for a server you run yourself while you develop. An app in `rig.yaml` gets its URL from the deploy.
 
 ```bash
-rig workspace ports --workspace $WORKSPACE_NAME
+rig app ls -w my-project
+rig app health -a preview
+rig app rm -a preview       # the URL goes; your server keeps running
 ```
 
-This scans the workspace for active TCP listeners and returns the port number along with the process name when available.
-
-See [List Listening Ports](/api-reference/apps/listening-ports) for the full response schema.
-
-## Create an App Manually
-
-If you know the port and want full control over the app name, create it directly. Replace `<APP_NAME>` with a name of your choice — it will become the public subdomain.
+To rename an app, which changes its URL at once, use the API:
 
 ```bash
-rig app new --name <APP_NAME> --port 8080
+rig api PATCH /v1/apps/<APP_ID> --body '{"name": "demo"}'
 ```
 
-Inside a workspace, `rig app new` creates the app in that workspace. On your laptop, it uses the workspace the current directory's `rig.yaml` deploys to (its `.rig.lock` binding); add `--workspace <WORKSPACE_NAME>` to target another workspace, or when the directory has no deployed `rig.yaml`. Pass `--kind cli` for interactive tools you'll invoke over SSH rather than expose as a public service.
-
-See [Create App](/api-reference/apps/create) for the API form.
-
-## Expose Port Shortcut
-
-`rig app expose-port` detects the process listening on the specified port and, with `--wrap` and an app name, creates the app route in the same call. This is the easiest way to make a service public. Omit `--wrap` to only detect the process; the detection reports the process and a suggested app name.
+## Start and stop an app
 
 ```bash
-rig app expose-port --workspace $WORKSPACE_NAME --port 3000
-rig app expose-port --workspace $WORKSPACE_NAME --port 3000 --name <APP_NAME> --wrap
+rig app stop -a web
+rig app start -a web
+rig app restart -a web
 ```
 
-With `--name` but without `--wrap`, the command asks before creating the route. Where it can't ask (without a terminal, with `--output json`, or in CI), it stops and tells you to pass `--wrap`. Inside a workspace, `--workspace` defaults to that workspace.
-
-See [Expose Port](/api-reference/apps/expose-port) for details.
-
-## Reconcile Template Apps
-
-If your workspace was created from a template that defines default apps (like a web server or API), you can ensure those apps exist with a reconcile call.
-
-```bash
-rig workspace reconcile --workspace $WORKSPACE_NAME
-```
-
-This checks the template definition and creates any missing apps. It's idempotent - running it multiple times has no side effects.
-
-See [Reconcile Apps](/api-reference/apps/reconcile) for details.
-
-## Check App Health
-
-Before sharing a URL, verify the app is reachable.
-
-```bash
-rig app health --app $APP_NAME
-```
-
-<Tip>
-If health returns unhealthy, check that your service is actually listening on the correct port inside the VM. Use `rig workspace ports` to verify.
-</Tip>
-
-See [App Health](/api-reference/apps/health-check) for the response schema.
-
-## App Lifecycle: Start, Stop, Restart
-
-Control the routing for an app without affecting the underlying service:
-
-```bash
-rig app stop <APP_NAME>
-rig app start <APP_NAME>
-rig app restart <APP_NAME>
-```
-
-| Action | Effect |
-|--------|--------|
-| `stop` | Removes the public route. The service inside the VM keeps running. |
-| `start` | Re-enables the public route. |
-| `restart` | Removes and re-adds the route. Useful if the proxy is in a bad state. |
-
-See [Start App](/api-reference/apps/start), [Stop App](/api-reference/apps/stop), and [Restart App](/api-reference/apps/restart) for the API form.
-
-## Update an App
-
-You can rename an app or change its port. Renaming an app changes its public subdomain URL. There is no dedicated CLI subcommand for this, so use `rig api` to send the raw request:
-
-```bash
-rig api PATCH /v1/apps/$APP_ID --body '{"name": "new-name"}'
-```
-
-`--body` also accepts a JSON file path, or `-` to read the body from standard input.
-
-<Warning>
-Renaming an app changes its public URL. Any existing links to the old subdomain will stop working immediately.
-</Warning>
-
-See [Update App](/api-reference/apps/update) for the full schema.
-
-## Delete an App
-
-Deleting an app removes the public route. The service inside the VM is unaffected.
-
-```bash
-rig app rm <APP_NAME>
-```
-
-See [Delete App](/api-reference/apps/delete) for the API form.
-
-## Complete Example: Deploy a Python Server
-
-This walkthrough starts a Python HTTP server inside a workspace and exposes it to the internet.
-
-### Start a service inside the VM
-
-SSH into your workspace and start a simple Python server:
-
-```bash
-# Inside the VM
-python3 -m http.server 8080 &
-```
-
-### Expose the port
-
-From inside the same workspace (or from your laptop with `--workspace <NAME>`):
-
-```bash
-rig app new --name my-server --port 8080
-```
-
-`rig app new` prints the resulting subdomain — `https://my-server.rigbox.dev`. If you'd rather have Rigbox detect the listening process and pick a name automatically, the [Expose Port](/api-reference/apps/expose-port) API endpoint does both in one shot.
-
-### Verify health
-
-```bash
-curl -sf https://my-server.rigbox.dev/ -o /dev/null && echo "live" || echo "not ready yet"
-```
-
-For programmatic health checks via Rigbox's own probe, see [App Health](/api-reference/apps/health-check).
-
-### Share the URL
-
-Once healthy, anyone with the URL can access your service (if visibility is set to public). See [App Visibility](/guides/visibility) to control access.
-
-
-## Next Steps
-
-- [App Visibility](/guides/visibility) - control who can access your apps
-- [Catalog Apps](/guides/catalog) - install VS Code, Jupyter, and more (routing is handled automatically)
-- [Workspaces](/guides/workspaces) - workspace lifecycle management
+These act on the process of an app that Rigbox runs, such as one you deployed. Rigbox can't stop a server you started yourself.
