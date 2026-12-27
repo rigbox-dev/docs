@@ -1,238 +1,73 @@
 ---
 title: "Local tunnels"
-description: "Local website tunnels, access controls, and exposure risks."
+description: "Give a server on your computer an HTTPS URL, for you, for people you invite or for anyone."
 ---
 
 <Note>
-`rig tunnel` is part of the `tunnels` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --tunnels` or under **Settings › Optional features**.
+Off until you turn it on: `rig org features set --tunnels`. See [optional features](/concepts/optional-features).
 </Note>
-
-<Info>
-Tunnels give a local service an HTTPS URL under `rigbox.link` without deploying
-the app. Start privately and review what the app
-exposes before sharing it.
-</Info>
-
-The tunnel keeps your service running on your laptop. Its foreground CLI
-connects outbound to Rigbox and gives one fixed loopback port a fresh HTTPS URL.
-The public URL uses HTTPS and the connector uses verified outbound WSS.
-Keep the foreground command running while you use it.
-
-<Warning>
-Anyone admitted to the tunnel can invoke everything the local app exposes.
-That can include files, debug consoles, commands, and access to other services
-through an app vulnerability. Rigbox does not sandbox the app or your laptop.
-Review the service before sharing it, even when the tunnel is private.
-</Warning>
 
 ## Start privately
 
-Start your HTTP service on `127.0.0.1:3000`, then run:
-
 ```bash
-rig login
 rig tunnel --port 3000
 ```
 
-Review the first-use target and capability warning. The command prints its URL
-after the local service and an authenticated connector channel are ready. Open
-that URL using the owner's Rigbox browser account. An existing active browser
-session can be reused; sign in if your session has ended. Rigbox verifies the
-current browser token and provider session before granting access, and you
-choose Continue to app. Opening a tunnel does not itself require a new password
-or MFA check. A CLI API key does not mint a browser viewer session.
-Private and invited tunnel traffic uses browser access only.
-Keep Rigbox account API keys on the control API; never send them to a tunnel URL.
-Public native HTTP callers can use credentials issued by the local application.
-
-A link opened from another website first shows a Rigbox Continue page. That page
-does not contact the local app. Review its exposure and shared-cookie warning,
-then click Continue; sign in if needed. Public visitors also see this warning.
-Every browser completes a capability check before the local app or its assets
-load.
-
-Browser access requires support for Rigbox's protected cookies and Fetch Metadata headers.
-If those checks fail, the local app receives no request. Use a supported current
-browser and reopen the URL. Concurrent entry tabs can invalidate an earlier
-tab's binding and require it to restart the entry flow.
-
-Creation always starts private. Each new local session receives a new hostname
-under `rigbox.link`, separate from Rigbox's login and console domain. The destination
-remains literal `127.0.0.1` and the selected port; the connector has no remote destination,
-arbitrary TCP, shell, file-serving, or background daemon mode.
-
-## Shared browser site
+It prints an `https://….rigbox.link` URL for what listens on `127.0.0.1:3000`, which only you can open, in a browser signed in to Rigbox. The URL is new each time, lasts 8 hours at most and ends with Ctrl-C.
 
 <Warning>
-All `*.rigbox.link` tunnels share a browser site. Another tunnel can set
-parent-domain cookies that interfere with your app's cookies. Rigbox's browser
-checks protect its own access cookies; they do not isolate application cookies
-or give each tunnel a separate browser site. Use a tunnel only if you accept this
-limitation for the app you are sharing.
+Whoever can open it can use everything your app does: its files, its debug console, whatever a hole in it reaches on your computer. Rigbox doesn't sandbox the app. Never tunnel a file server such as `python3 -m http.server` in your home folder or a repository.
 </Warning>
 
-Keep your app's authentication, authorization, CSRF protection, and exact-origin
-checks enabled. Use host-only session cookies, preferably with the `__Host-`
-prefix. These protections belong to your app and do not remove the shared-site
-limitation. Private or invited Rigbox access controls who reaches the app;
-it does not replace the app's own security checks.
-
-## Choose who can reach it
+## Let others in
 
 ```bash
 rig tunnel ls
-rig tunnel status --tunnel TUNNEL_ID
-rig tunnel share --tunnel TUNNEL_ID --emails colleague@example.com
-rig tunnel share --tunnel TUNNEL_ID --private
+rig tunnel share --emails colleague@example.com
+rig tunnel share --private
+rig tunnel share --public
+rig tunnel stop
 ```
 
-Private access admits only the owner. Invited access admits the owner and
-invites verified Rigbox email addresses. A viewer accepts the
-invitation with a verified email, and the permission is then bound to that
-immutable Rigbox user ID. Invitation acceptance does not prove that the person
-will continue owning the mailbox. Viewers can use the whole application; this is
-not a read-only permission or permission to manage the tunnel.
+With one tunnel running, that is the one meant; otherwise add `-t TUNNEL_ID`. Invited people need a Rigbox account with that verified email, and can use the whole app. Public means anyone on the internet, and asks you to confirm. `--visibility` and `--allow-email` choose at the start.
 
-<Note>
-The tunnel API's value for this level is `privileged`. Apps call it shared.
-</Note>
+A script confirms ahead with `--acknowledge-exposure`, and for a public tunnel `--acknowledge-public` too. `--output json` prints one event a line.
 
-Public access admits anyone on the internet, including anonymous native HTTP
-callers, and requires a separate confirmation
-for the current target and session:
+Stop the tunnel before you start another server on that port: the tunnel would show that one.
 
-```bash
-rig tunnel share --tunnel TUNNEL_ID --public
-```
+## Shared browser site
 
-The CLI binds public acknowledgment to the current target fingerprint,
-connection generation, and policy version. If those change before the update,
-the request fails and you must review the new status. It does not retry public
-sharing automatically. You can also select the initial policy before connecting:
+All `*.rigbox.link` tunnels are one site to a browser, so another tunnel can set cookies that reach your app. Keep your app's own sign-in and CSRF checks on, and name its session cookie with the `__Host-` prefix. If that isn't enough for your app, don't tunnel it.
 
-```bash
-rig tunnel --port 3000 --visibility invited --allow-email colleague@example.com
-rig tunnel --port 3000 --visibility public
-```
+Rigbox ends the TLS connection, so it handles your traffic in the clear.
 
-## Stop and restart
-
-Press Ctrl-C in the foreground command, or stop from another terminal:
-
-```bash
-rig tunnel stop --tunnel TUNNEL_ID
-```
-
-Stop revokes the session and connector and keeps the record in your history.
-Changing access closes the flows the
-previous policy admitted. The connector renews short authority leases and closes its
-local connections if renewal fails or expires. The 15-second bound runs from a
-gateway-observed change and valid lease issuance; it does not promise instant
-detection of an external identity-provider change.
-
-A session has an eight-hour maximum lifetime. A service disappearing terminates
-the connector and requires an explicit new session. A fixed port does not identify
-a process: an undetected replacement on the same port can still be reached.
-Close the tunnel before restarting or replacing the local service. Expired
-leases and sessions that never started within 60 seconds cannot be revived.
-Starting another tunnel marks a stale record expired; it stays
-in your history until you delete it.
-
-### Delete history
-
-In the Console's Tunnels page, choose Delete history for a stopped or expired
-session and confirm its removal. This removes the record from your history and
-cannot be undone. Stop an active tunnel first; deletion does not stop it for you.
-
-The API provides the same cleanup through
-[`DELETE /api/v1/tunnels/{id}/record`](/api-reference/tunnels/delete-record).
-`DELETE /api/v1/tunnels/{id}` stops a tunnel. A live tunnel or valid
-pending start returns `409 TUNNEL_RECORD_ACTIVE` when you try to delete its
-history.
-
-## Identity deletion
-
-The Clerk identity-deletion handler revokes tunnel browser
-access created through the deleted identity after Rigbox verifies and commits
-the signed deletion event.
-
-Your Rigbox account, native credentials and other linked identities remain
-intact. Another undeleted, verified Clerk identity can keep that account eligible
-for tunnels. If the owner loses its only eligible identity, new tunnel access
-and lease renewals are refused, including anonymous Public access. Existing
-short-lived authority keeps its expiry and polling bounds.
-
-Provider delivery can be delayed or missed, so provider deletion alone does not
-promise immediate revocation.
-
-## HTTPS and local certificates
-
-Public HTTPS and verified outbound WSS are required. The final hop may use HTTP
-on literal loopback. For a local HTTPS service, keep certificate validation on:
+## A local HTTPS server
 
 ```bash
 rig tunnel --port 3443 --https --tls-server-name localhost --ca-cert local-ca.pem
 ```
 
-The CA file stays on your laptop. The connector verifies the certificate name
-while dialing the fixed loopback IP; it does not resolve that name to a different
-destination. There is no certificate-verification bypass flag. If a development
-server rejects the tunnel's Host header, allow the exact printed hostname in its
-configuration rather than disabling host checks globally.
+The certificate is always checked. If your dev server refuses the host, allow the printed hostname in its settings.
 
-## Compatibility and limits
+<a id="compatibility-and-limits"></a>
 
-Requests carrying `Origin` must name the exact HTTPS tunnel origin. Cross-origin
-browser API calls and embedding are rejected even in Public mode; setting CORS
-headers on the local app does not bypass the tunnel boundary.
+<a id="compatibility-and-limits-for-api-and-webhook-callers"></a>
 
-Public tunnels accept webhooks and API clients directly. A request with no
-`Origin` and no Fetch Metadata (`Sec-Fetch-*`) headers goes straight to the
-local app, without the browser check:
+## Compatibility and limits for API and webhook callers
 
 ```bash
-curl "$TUNNEL_URL/healthz"
 curl -X POST -H 'Content-Type: application/json' -d '{"event":"test"}' "$TUNNEL_URL/webhook"
 ```
 
-Public mode permits anonymous access, so verify webhook signatures in your app.
-Private and invited tunnels accept only signed-in browsers. A request may send
-`X-Rigbox-Tunnel-Client: native` once; Rigbox removes it before
-forwarding. Application WebSockets require the exact tunnel origin and a
-completed browser boundary check; native WebSockets are unsupported.
-Service workers, PWAs, and Web Workers are unsupported.
+A public tunnel takes webhooks and API clients. Check the webhook's signature in your app. A private or invited one takes signed-in browsers only: don't send your Rigbox API key to a tunnel.
 
-The connector permits 16 concurrent flows with shared bandwidth of approximately
-10 Mbps per direction. Uploads are limited to 32 MiB and responses to 128 MiB.
-Ordinary HTTP has a 120-second total deadline and a 10-second idle deadline.
-An explicit `text/event-stream` response uses a 60-second idle deadline. WebSocket
-messages are limited to 256 KiB and compression is disabled. Exceeding a limit
-closes the stream; split large transfers and ensure event streams send heartbeats.
+| | |
+| --- | --- |
+| At once | 16 requests, about 10 Mbps each way |
+| Sizes | 32 MiB up, 128 MiB down, 256 KiB for a WebSocket message |
+| Time | 120 seconds for a request, 10 without data; 60 without data for `text/event-stream` |
+| Doesn't work | Calls and embedding from another origin, WebSockets outside a browser, service workers, web workers |
 
-## Automation and output
+## Delete its record
 
-Without an interactive terminal, accept exposure explicitly. Public mode needs
-both acknowledgments:
-
-```bash
-rig tunnel --port 3000 --acknowledge-exposure --output json
-rig tunnel --port 3000 --visibility public --acknowledge-exposure --acknowledge-public
-```
-
-Plain JSON streams readiness and terminal events as NDJSON. YAML, text, table,
-and queried output follow the CLI's document buffering rules and finish when the
-foreground command exits. Connector grants, traffic bodies, request URLs, query
-strings, cookies, and CA file contents are excluded from tunnel telemetry, even
-when HTTP body tracing is enabled. Rigbox terminates public TLS, so its gateway
-can process the plaintext HTTP traffic; this is not end-to-end encryption.
-
-## A small example
-
-The [local-tunnel example](https://github.com/rigbox-dev/rigbox-examples/tree/366aff37bda4029bc15d84d9b3d4a7a3106368aa/local-tunnel)
-serves fixed in-memory routes with Python and never provides directory browsing
-or arbitrary file serving. It can run locally without exposing a folder.
-
-Python's general-purpose `http.server` serves files and follows symlinks. Its
-directory option is not a filesystem sandbox. Pointing it at a home directory or
-repository may expose credentials and private files to admitted visitors. See
-the [Python documentation](https://docs.python.org/3/library/http.server.html).
+A stopped tunnel stays in the list until you choose **Delete history** on the console's **Tunnels** page, or call [`DELETE /tunnels/{id}/record`](/api-reference/tunnels/delete-record).
