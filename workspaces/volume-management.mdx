@@ -25,10 +25,10 @@ The size is in MiB. Verify the mounted filesystem size from inside the workspace
 
 <Warning>Removing a volume destroys its data. A workspace root-disk snapshot is not a backup of that volume.</Warning>
 
-Stop the workspace, remove the volume from the app in `rig.yaml`, and then remove the volume by ID:
+Stop the workspace, remove the volume from the app in `rig.yaml`, and then remove the volume. `--confirm` takes its name:
 
 ```bash
-rig volume rm --workspace WORKSPACE --volume VOLUME_ID
+rig volume rm --workspace WORKSPACE --volume VOLUME_NAME --confirm VOLUME_NAME
 ```
 
 Update applications that used the mount before starting them. If the volume remains declared in `rig.yaml`, a later deployment can attempt to create or attach storage again. See [storage recovery](/operate/storage) for backup boundaries.

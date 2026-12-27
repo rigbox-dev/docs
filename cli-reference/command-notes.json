@@ -985,7 +985,7 @@
     "examples": [
       {
         "description": "Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.",
-        "command": "rig volume rm --workspace WORKSPACE_ID --volume VOLUME"
+        "command": "rig volume rm --workspace WORKSPACE_ID --volume VOLUME --confirm VOLUME"
       },
       {
         "description": "Inspect the supported arguments before running this command. Help is offline and does not modify resources.",

@@ -102,11 +102,11 @@ rig workspace stop --workspace <WORKSPACE_NAME>
 rig volume create --workspace <WORKSPACE_NAME> --name data --size-mb 1024 --mount-path /home/developer/data
 rig volume ls --workspace <WORKSPACE_NAME>                       # list volumes for a workspace
 rig volume resize --workspace <WORKSPACE_NAME> --volume <VOLUME_ID> --size-mb 5120   # grow a volume
-rig volume rm --workspace <WORKSPACE_NAME> --volume <VOLUME_ID>  # delete a volume (destroys its data)
+rig volume rm --workspace <WORKSPACE_NAME> --volume <VOLUME_NAME> --confirm <VOLUME_NAME>  # delete a volume (destroys its data)
 ```
 
 <Note>
-`rig volume resize` and `rig volume rm` take the volume id (from `rig volume ls`), not its name.
+`rig volume resize` and `rig volume rm` take the volume's name or its id (from `rig volume ls`). `--confirm` takes the name.
 </Note>
 
 Each command targets a specific workspace with `--workspace`:
@@ -123,7 +123,7 @@ rig volume create --workspace <WORKSPACE_NAME> \
 ```
 
 <Warning>
-Deleting a volume (`rig volume rm`) permanently destroys the data on it. This is separate from deleting the workspace — but deleting the workspace destroys its volumes too.
+Deleting a volume (`rig volume rm`) permanently destroys the data on it. In a terminal it asks you to type the volume's name first; in a script, pass `--confirm <VOLUME_NAME>`, or nothing is deleted. This is separate from deleting the workspace — but deleting the workspace destroys its volumes too.
 </Warning>
 
 ## The SQLite-under-$DATA_DIR pattern
