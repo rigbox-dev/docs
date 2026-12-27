@@ -1,10 +1,10 @@
 ---
 title: "rig volume rm"
 sidebarTitle: "rm"
-description: "Delete a volume"
+description: "Delete a volume with its data"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -31,15 +31,19 @@ Aliases: [remove](/cli-reference/commands/volume/rm).
 ## Local syntax
 
 ```text
-Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>
+Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id | Value: WORKSPACE; Conflicts: environment, app, project |
+| `-e, --environment` | Environment name or id; an id such as vol-8d2k1m5q needs none | Value: ENVIRONMENT |
+| `--app` | The app whose volume it is, where two apps have one of that name | Value: APP |
+| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
 | `--volume` | Volume id, name or unique prefix (from `rig volume ls`) | Required; Value: VOLUME |
+| `--confirm` | Its name, instead of typing it at the prompt | Value: VOLUME |
 | `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -49,14 +53,16 @@ Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Delete a volume
+Delete a volume with its data
 
-Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>
+It is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.
+
+Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>
 
 Options:
       --output <OUTPUT>
@@ -67,26 +73,38 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
+  -e, --environment <ENVIRONMENT>
+          Environment name or id; an id such as vol-8d2k1m5q needs none
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --volume <VOLUME>
-          Volume id, name or unique prefix (from `rig volume ls`)
+      --app <APP>
+          The app whose volume it is, where two apps have one of that name
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
 
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
+
+      --project <PROJECT>
+          Project name or id (default: the rig.yaml here)
 
       --generate-cli-skeleton
           Print a fillable input template, then exit
 
+      --volume <VOLUME>
+          Volume id, name or unique prefix (from `rig volume ls`)
+
+      --confirm <VOLUME>
+          Its name, instead of typing it at the prompt
+
       --no-pager
           Do not pipe help output through a pager
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
 
       --org <ORG>
           Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
@@ -95,7 +113,7 @@ Options:
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>
@@ -103,28 +121,34 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>
+Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id | Value: WORKSPACE; Conflicts: environment, app, project |
+| `-e, --environment` | Environment name or id; an id such as vol-8d2k1m5q needs none | Value: ENVIRONMENT |
+| `--app` | The app whose volume it is, where two apps have one of that name | Value: APP |
+| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
 | `--volume` | Volume id, name or unique prefix (from `rig volume ls`) | Required; Value: VOLUME |
+| `--confirm` | Its name, instead of typing it at the prompt | Value: VOLUME |
 | `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-Delete a volume
+Delete a volume with its data
 
-Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>
+It is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.
+
+Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>
 
 Options:
       --output <OUTPUT>
@@ -135,23 +159,35 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
+  -e, --environment <ENVIRONMENT>
+          Environment name or id; an id such as vol-8d2k1m5q needs none
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
-      --volume <VOLUME>
-          Volume id, name or unique prefix (from `rig volume ls`)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
+      --app <APP>
+          The app whose volume it is, where two apps have one of that name
 
       --no-pager
           Do not pipe help output through a pager
 
+      --project <PROJECT>
+          Project name or id (default: the rig.yaml here)
+
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
 
+      --volume <VOLUME>
+          Volume id, name or unique prefix (from `rig volume ls`)
+
+      --confirm <VOLUME>
+          Its name, instead of typing it at the prompt
+
+      --dry-run
+          Print the request and Rigbox's answer, and change nothing
+
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>

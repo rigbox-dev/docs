@@ -1,0 +1,89 @@
+---
+title: "rig variable"
+sidebarTitle: "variable"
+description: "An environment's variables: what each app reads, and where its value is from"
+---
+
+Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
+
+Answers the variables that `rig.yaml` describes without giving a value, and lists them. For invited accounts.
+
+## Examples
+
+Inspect the supported arguments. Help is offline and does not modify resources.
+
+```bash
+rig variable --help
+```
+
+## Local syntax
+
+```text
+Usage: rigbox variable [OPTIONS] <COMMAND>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
+| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
+| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
+| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+An environment's variables: what each app reads, and where its value is from
+
+Usage: rigbox variable [OPTIONS] <COMMAND>
+
+Commands:
+  ls    List an environment's variables, with their values and where each is from
+  set   Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal -e production
+  rm    Take an answer back: the variable has its default again, or the next deploy asks
+  help  Print this message or the help of the given subcommand(s)
+
+Options:
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --cli-input-json <FILE>
+          Read inputs from a JSON file or '-' (stdin)
+
+      --cli-input-yaml <FILE>
+          Read inputs from a YAML file or '-' (stdin)
+
+      --generate-cli-skeleton
+          Print a fillable input template, then exit
+
+      --no-pager
+          Do not pipe help output through a pager
+
+      --org <ORG>
+          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
+
+  -v, --verbose
+          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Subcommands
+
+- [ls](/cli-reference/commands/variable/ls)
+- [rm](/cli-reference/commands/variable/rm)
+- [set](/cli-reference/commands/variable/set)

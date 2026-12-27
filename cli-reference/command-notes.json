@@ -2484,5 +2484,110 @@
         "command": "rig workspace show --workspace WORKSPACE"
       }
     ]
+  },
+  "secret": {
+    "description": "Sets, lists and deletes an environment's secrets. A secret's value is never read back. For invited accounts.",
+    "examples": [
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig secret --help"
+      }
+    ]
+  },
+  "secret/ls": {
+    "description": "Lists an environment's secrets by name: which apps read each and who set it. For invited accounts.",
+    "examples": [
+      {
+        "description": "List the secrets of one environment.",
+        "command": "rig secret ls -e production"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig secret ls --help"
+      }
+    ]
+  },
+  "secret/rm": {
+    "description": "Deletes a secret from an environment. The next deploy asks for it again. For invited accounts.",
+    "examples": [
+      {
+        "description": "Delete one secret.",
+        "command": "rig secret rm --name STRIPE_KEY -e staging"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig secret rm --help"
+      }
+    ],
+    "warning": "A deleted value can't be read back. Keep a copy if you need it."
+  },
+  "secret/set": {
+    "description": "Sets one secret from standard input, so its value is in no command line. An app that reads it has the new value when it restarts. For invited accounts.",
+    "examples": [
+      {
+        "description": "Set the secret from a file.",
+        "command": "rig secret set --name STRIPE_KEY -e production < stripe-live.txt"
+      },
+      {
+        "description": "Say an environment does without it, so no deploy asks for it.",
+        "command": "rig secret set --name STRIPE_KEY -e staging --not-used"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig secret set --help"
+      }
+    ]
+  },
+  "variable": {
+    "description": "Answers the variables that `rig.yaml` describes without giving a value, and lists them. For invited accounts.",
+    "examples": [
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig variable --help"
+      }
+    ]
+  },
+  "variable/ls": {
+    "description": "Lists an environment's variables with their values and where each comes from: a line of `rig.yaml`, an answer, or the default. For invited accounts.",
+    "examples": [
+      {
+        "description": "List the variables of one environment.",
+        "command": "rig variable ls -e production"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig variable ls --help"
+      }
+    ]
+  },
+  "variable/rm": {
+    "description": "Takes an answer back: the variable has its default again, or the next deploy asks for it. For invited accounts.",
+    "examples": [
+      {
+        "description": "Take one answer back.",
+        "command": "rig variable rm REPLY_TONE -e staging"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig variable rm --help"
+      }
+    ]
+  },
+  "variable/set": {
+    "description": "Answers variables that `rig.yaml` describes. The apps that read them start again with the new value, and nothing is built. For invited accounts.",
+    "examples": [
+      {
+        "description": "Set one variable.",
+        "command": "rig variable set REPLY_TONE=formal -e production"
+      },
+      {
+        "description": "Set one app's own variable, when several apps describe the name.",
+        "command": "rig variable set REPLY_TONE=formal -e production -a api"
+      },
+      {
+        "description": "Inspect the supported arguments. Help is offline and does not modify resources.",
+        "command": "rig variable set --help"
+      }
+    ]
   }
 }

@@ -4,7 +4,7 @@ sidebarTitle: "link"
 description: "Bind a GitHub repository to a workspace for GitHub Actions deploys"
 ---
 
-Available **local**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -35,7 +35,6 @@ Usage: rigbox ci link [OPTIONS] --repo <REPO> --workspace <WORKSPACE>
 | `--repo` | GitHub owner/repository | Required; Value: REPO |
 | `--workspace` | Workspace name or id | Required; Value: WORKSPACE |
 | `--from` | Project directory containing rig.yaml | Value: FROM_DIR; Default: . |
-| `--private` | Validate private-repository build requirements | Default: false |
 | `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
@@ -79,9 +78,6 @@ Options:
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
-
-      --private
-          Validate private-repository build requirements
 
       --dry-run
           Print the request and Rigbox's answer, and change nothing

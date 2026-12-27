@@ -218,6 +218,15 @@
     ]
   },
   {
+    "group": "secret",
+    "root": "cli-reference/commands/secret",
+    "pages": [
+      "cli-reference/commands/secret/ls",
+      "cli-reference/commands/secret/rm",
+      "cli-reference/commands/secret/set"
+    ]
+  },
+  {
     "group": "service-spec",
     "root": "cli-reference/commands/service-spec",
     "pages": [
@@ -289,6 +298,15 @@
   "cli-reference/commands/uninstall",
   "cli-reference/commands/update",
   "cli-reference/commands/validate",
+  {
+    "group": "variable",
+    "root": "cli-reference/commands/variable",
+    "pages": [
+      "cli-reference/commands/variable/ls",
+      "cli-reference/commands/variable/rm",
+      "cli-reference/commands/variable/set"
+    ]
+  },
   {
     "group": "volume",
     "root": "cli-reference/commands/volume",

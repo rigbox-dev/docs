@@ -242,7 +242,7 @@
           "required": false
         }
       ],
-      "help": "Manage Rigbox workspaces, apps, and tools\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  account       Manage your Rigbox account\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw authenticated request to the Rigbox API\n  api-key       Manage account API keys\n  audit         Read the audit log: who changed what, when and from where\n  ci            Deploy from GitHub: connections and Actions bindings\n  capacity      Show fleet workspace-slot capacity\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  limits        Show your organization's limits: use, value and ceiling\n  login         Authenticate with Rigbox\n  logout        Remove saved credentials\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  ssh           Manage SSH public keys for your account\n  status        Show dashboard summary for the current account\n  uninstall     Remove the local Rigbox CLI install\n  update        Update the Rigbox CLI to the latest published release\n  whoami        Show the current user and workspace\n  app           Manage apps inside a workspace\n  tunnel        Share one local service through a secure tunnel\n  init          Scaffold a rig.yaml for the current directory\n  snapshot      Manage workspace snapshots\n  sandbox       Run a task in a short-lived sandbox, then it goes\n  egress        Show and allow what sandboxes and builds may reach\n  volume        Manage persistent volumes\n  build         Build reproducible images and view build logs\n  release       Your projects' releases, and a workspace's image releases\n  environment   List, show and delete a project's environments\n  app-release   List and roll back apps without replacing the workspace\n  rollback      Reverse a preview promotion, or activate a specific release\n  tools         Launch and manage workspace tools\n  validate      Check a rig.yaml here, without deploying it\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage workspace lifecycle and configuration\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
+      "help": "Manage Rigbox workspaces, apps, and tools\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  account       Manage your Rigbox account\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw authenticated request to the Rigbox API\n  api-key       Manage account API keys\n  audit         Read the audit log: who changed what, when and from where\n  ci            Deploy from GitHub: connections and Actions bindings\n  capacity      Show fleet workspace-slot capacity\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  limits        Show your organization's limits: use, value and ceiling\n  login         Authenticate with Rigbox\n  logout        Remove saved credentials\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  ssh           Manage SSH public keys for your account\n  status        Show dashboard summary for the current account\n  uninstall     Remove the local Rigbox CLI install\n  update        Update the Rigbox CLI to the latest published release\n  whoami        Show the current user and workspace\n  app           Manage apps inside a workspace\n  tunnel        Share one local service through a secure tunnel\n  init          Scaffold a rig.yaml for the current directory\n  snapshot      Manage workspace snapshots\n  sandbox       Run a task in a short-lived sandbox, then it goes\n  egress        Show and allow what sandboxes and builds may reach\n  volume        Manage persistent volumes\n  build         Build images and view build logs\n  release       Your projects' releases, and a workspace's image releases\n  environment   List, show and delete a project's environments\n  variable      An environment's variables: what each app reads, and where its value is from\n  secret        An environment's secrets: set, listed by name and never read back\n  app-release   List and roll back apps without replacing the workspace\n  rollback      Reverse a preview promotion, or activate a specific release\n  tools         Launch and manage workspace tools\n  validate      Check a rig.yaml here, without deploying it\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage workspace lifecycle and configuration\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
       "path": [],
       "usage": "Usage: rigbox [OPTIONS] <COMMAND>"
     },
@@ -5172,29 +5172,6 @@
             "false"
           ],
           "global": false,
-          "help": "Validate private-repository build requirements",
-          "id": "private",
-          "long": "private",
-          "num_args": {
-            "max": 0,
-            "min": 0
-          },
-          "required": false,
-          "short": null,
-          "short_aliases": [],
-          "value_names": [
-            "PRIVATE"
-          ],
-          "values": []
-        },
-        {
-          "action": "SetTrue",
-          "aliases": [],
-          "conflicts": [],
-          "defaults": [
-            "false"
-          ],
-          "global": false,
           "help": "Print the request and Rigbox's answer, and change nothing",
           "id": "dry_call",
           "long": "dry-run",
@@ -5415,14 +5392,13 @@
           "arguments": [
             "repo",
             "workspace",
-            "from_dir",
-            "private"
+            "from_dir"
           ],
           "id": "Link",
           "required": false
         }
       ],
-      "help": "Bind a GitHub repository to a workspace for GitHub Actions deploys\n\nUsage: rigbox ci link [OPTIONS] --repo <REPO> --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --repo <REPO>\n          GitHub owner/repository\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --workspace <WORKSPACE>\n          Workspace name or id\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --from <FROM_DIR>\n          Project directory containing rig.yaml\n          \n          [default: .]\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --private\n          Validate private-repository build requirements\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Bind a GitHub repository to a workspace for GitHub Actions deploys\n\nUsage: rigbox ci link [OPTIONS] --repo <REPO> --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --repo <REPO>\n          GitHub owner/repository\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --workspace <WORKSPACE>\n          Workspace name or id\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --from <FROM_DIR>\n          Project directory containing rig.yaml\n          \n          [default: .]\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "ci",
         "link"
@@ -16232,16 +16208,16 @@
       "usage": "Usage: rigbox app stop [OPTIONS] --app <APP>"
     },
     {
-      "about": "Restart an app",
+      "about": "Restart an app\n\nWith -e it starts again from the image it runs, with the variables and secrets its environment has now.",
       "aliases": [],
       "arguments": [
         {
-          "action": "Set",
+          "action": "Append",
           "aliases": [],
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "App name, id, or subdomain",
+          "help": "App name, id, or subdomain (repeatable with -e)",
           "id": "app",
           "long": "app",
           "num_args": {
@@ -16253,6 +16229,50 @@
           "short_aliases": [],
           "value_names": [
             "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "workspace"
+          ],
+          "defaults": [],
+          "global": false,
+          "help": "The environment it runs in",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id, with -e (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
           ],
           "values": []
         },
@@ -16486,7 +16506,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -16504,13 +16524,15 @@
         {
           "arguments": [
             "app",
+            "environment",
+            "project",
             "workspace"
           ],
           "id": "Restart",
           "required": false
         }
       ],
-      "help": "Restart an app\n\nUsage: rigbox app restart [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Workspace to narrow app name matches\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Restart an app\n\nWith -e it starts again from the image it runs, with the variables and secrets its environment has now.\n\nUsage: rigbox app restart [OPTIONS] --app <APP>\n\nOptions:\n  -a, --app <APP>\n          App name, id, or subdomain (repeatable with -e)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -e, --environment <ENVIRONMENT>\n          The environment it runs in\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --project <PROJECT>\n          Project name or id, with -e (default: the rig.yaml here)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n  -w, --workspace <WORKSPACE>\n          Workspace to narrow app name matches\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "app",
         "restart"
@@ -31479,7 +31501,7 @@
         }
       ],
       "groups": [],
-      "help": "Manage persistent volumes\n\nUsage: rigbox volume [OPTIONS] <COMMAND>\n\nCommands:\n  create  Create a persistent volume\n  ls      List volumes in a workspace\n  resize  Resize a volume\n  rm      Delete a volume\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Manage persistent volumes\n\nUsage: rigbox volume [OPTIONS] <COMMAND>\n\nCommands:\n  create  Create a persistent volume\n  ls      List volumes: an environment's, or a workspace's\n  resize  Resize a volume\n  rm      Delete a volume with its data\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "volume"
       ],
@@ -31816,7 +31838,7 @@
       "usage": "Usage: rigbox volume create [OPTIONS] --workspace <WORKSPACE> --name <NAME> --size-mb <SIZE_MB> --mount-path <MOUNT_PATH>"
     },
     {
-      "about": "List volumes in a workspace",
+      "about": "List volumes: an environment's, or a workspace's\n\nWithout -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.",
       "aliases": [
         "list"
       ],
@@ -31824,7 +31846,10 @@
         {
           "action": "Set",
           "aliases": [],
-          "conflicts": [],
+          "conflicts": [
+            "environment",
+            "project"
+          ],
           "defaults": [],
           "global": false,
           "help": "Workspace name or id",
@@ -31834,11 +31859,53 @@
             "max": 1,
             "min": 1
           },
-          "required": true,
+          "required": false,
           "short": "w",
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name or id: the volumes its apps keep data on",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
           ],
           "values": []
         },
@@ -32030,7 +32097,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -32047,18 +32114,20 @@
       "groups": [
         {
           "arguments": [
-            "workspace"
+            "workspace",
+            "environment",
+            "project"
           ],
           "id": "Ls",
           "required": false
         }
       ],
-      "help": "List volumes in a workspace\n\nUsage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "List volumes: an environment's, or a workspace's\n\nWithout -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.\n\nUsage: rigbox volume ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n  -e, --environment <ENVIRONMENT>\n          Environment name or id: the volumes its apps keep data on\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "volume",
         "ls"
       ],
-      "usage": "Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>"
+      "usage": "Usage: rigbox volume ls [OPTIONS]"
     },
     {
       "about": "Resize a volume",
@@ -32369,7 +32438,7 @@
       "usage": "Usage: rigbox volume resize [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME> --size-mb <SIZE_MB>"
     },
     {
-      "about": "Delete a volume",
+      "about": "Delete a volume with its data\n\nIt is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.",
       "aliases": [
         "remove"
       ],
@@ -32377,7 +32446,11 @@
         {
           "action": "Set",
           "aliases": [],
-          "conflicts": [],
+          "conflicts": [
+            "environment",
+            "app",
+            "project"
+          ],
           "defaults": [],
           "global": false,
           "help": "Workspace name or id",
@@ -32387,11 +32460,74 @@
             "max": 1,
             "min": 1
           },
-          "required": true,
+          "required": false,
           "short": "w",
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name or id; an id such as vol-8d2k1m5q needs none",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "The app whose volume it is, where two apps have one of that name",
+          "id": "app",
+          "long": "app",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
           ],
           "values": []
         },
@@ -32409,6 +32545,27 @@
             "min": 1
           },
           "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "VOLUME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Its name, instead of typing it at the prompt",
+          "id": "confirm",
+          "long": "confirm",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
           "short": null,
           "short_aliases": [],
           "value_names": [
@@ -32625,7 +32782,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -32643,21 +32800,25 @@
         {
           "arguments": [
             "workspace",
-            "volume"
+            "environment",
+            "app",
+            "project",
+            "volume",
+            "confirm"
           ],
           "id": "Rm",
           "required": false
         }
       ],
-      "help": "Delete a volume\n\nUsage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --volume <VOLUME>\n          Volume id, name or unique prefix (from `rig volume ls`)\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Delete a volume with its data\n\nIt is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.\n\nUsage: rigbox volume rm [OPTIONS] --volume <VOLUME>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n  -e, --environment <ENVIRONMENT>\n          Environment name or id; an id such as vol-8d2k1m5q needs none\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --app <APP>\n          The app whose volume it is, where two apps have one of that name\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --volume <VOLUME>\n          Volume id, name or unique prefix (from `rig volume ls`)\n\n      --confirm <VOLUME>\n          Its name, instead of typing it at the prompt\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "volume",
         "rm"
       ],
-      "usage": "Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>"
+      "usage": "Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>"
     },
     {
-      "about": "Build reproducible images and view build logs",
+      "about": "Build images and view build logs",
       "aliases": [],
       "arguments": [
         {
@@ -32863,14 +33024,14 @@
         }
       ],
       "groups": [],
-      "help": "Build reproducible images and view build logs\n\nUsage: rigbox build [OPTIONS] <COMMAND>\n\nCommands:\n  image  Build a reproducible image for a workspace\n  logs   View host build logs for a build (the builder's install output)\n  ls     List your recent image builds (including failed ones)\n  help   Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Build images and view build logs\n\nUsage: rigbox build [OPTIONS] <COMMAND>\n\nCommands:\n  image  Build an image for a workspace\n  logs   View host build logs for a build (the builder's install output)\n  ls     List your recent image builds (including failed ones)\n  help   Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "build"
       ],
       "usage": "Usage: rigbox build [OPTIONS] <COMMAND>"
     },
     {
-      "about": "Build a reproducible image for a workspace",
+      "about": "Build an image for a workspace",
       "aliases": [],
       "arguments": [
         {
@@ -33214,7 +33375,7 @@
           "required": false
         }
       ],
-      "help": "Build a reproducible image for a workspace\n\nUsage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --base-image <BASE_IMAGE>\n          Base image reference to build on top of\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --install <INSTALL>\n          Install script to bake into the image\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --source-repo <SOURCE_REPO>\n          Source repository URL to record in the build recipe\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --source-commit <SOURCE_COMMIT>\n          Source commit SHA to record in the build recipe\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Build an image for a workspace\n\nUsage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --base-image <BASE_IMAGE>\n          Base image reference to build on top of\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --install <INSTALL>\n          Install script to bake into the image\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --source-repo <SOURCE_REPO>\n          Source repository URL to record in the build recipe\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --source-commit <SOURCE_COMMIT>\n          Source commit SHA to record in the build recipe\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "build",
         "image"
@@ -35094,7 +35255,7 @@
         }
       ],
       "groups": [],
-      "help": "List, show and delete a project's environments\n\nUsage: rigbox environment [OPTIONS] <COMMAND>\n\nCommands:\n  ls    List a project's environments: the release each runs, its state and when it was deployed\n  show  Show one environment: its release, who deployed it and its apps' URLs\n  rm    Delete an environment with its apps and their disks (type its name to confirm)\n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "List, show and delete a project's environments\n\nUsage: rigbox environment [OPTIONS] <COMMAND>\n\nCommands:\n  ls    List a project's environments: the release each runs, its state and when it was deployed\n  show  Show one environment: its release, who deployed it, its apps' URLs and volumes\n  rm    Delete an environment with its apps, their disks and volumes (type its name to confirm)\n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "environment"
       ],
@@ -35346,7 +35507,7 @@
       "usage": "Usage: rigbox environment ls [OPTIONS]"
     },
     {
-      "about": "Show one environment: its release, who deployed it and its apps' URLs",
+      "about": "Show one environment: its release, who deployed it, its apps' URLs and volumes",
       "aliases": [
         "get"
       ],
@@ -35605,7 +35766,7 @@
           "required": false
         }
       ],
-      "help": "Show one environment: its release, who deployed it and its apps' URLs\n\nUsage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name or id (from `rig environment ls`)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Show one environment: its release, who deployed it, its apps' URLs and volumes\n\nUsage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name or id (from `rig environment ls`)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
       "path": [
         "environment",
         "show"
@@ -35613,7 +35774,7 @@
       "usage": "Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>"
     },
     {
-      "about": "Delete an environment with its apps and their disks (type its name to confirm)\n\nIts releases stay in the project. A protected environment is refused until an Owner or Admin unprotects it.",
+      "about": "Delete an environment with its apps, their disks and volumes (type its name to confirm)\n\nIts releases stay in the project. A protected environment is refused until an Owner or Admin unprotects it.",
       "aliases": [
         "delete"
       ],
@@ -35915,12 +36076,2422 @@
           "required": false
         }
       ],
-      "help": "Delete an environment with its apps and their disks (type its name to confirm)\n\nIts releases stay in the project. A protected environment is refused until an Owner or Admin unprotects it.\n\nUsage: rigbox environment rm [OPTIONS] --environment <ENVIRONMENT>\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name or id (from `rig environment ls`)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --confirm <ENVIRONMENT>\n          Its name, instead of typing it at the prompt\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "help": "Delete an environment with its apps, their disks and volumes (type its name to confirm)\n\nIts releases stay in the project. A protected environment is refused until an Owner or Admin unprotects it.\n\nUsage: rigbox environment rm [OPTIONS] --environment <ENVIRONMENT>\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name or id (from `rig environment ls`)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --confirm <ENVIRONMENT>\n          Its name, instead of typing it at the prompt\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "environment",
         "rm"
       ],
       "usage": "Usage: rigbox environment rm [OPTIONS] --environment <ENVIRONMENT>"
+    },
+    {
+      "about": "An environment's variables: what each app reads, and where its value is from",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [],
+      "help": "An environment's variables: what each app reads, and where its value is from\n\nUsage: rigbox variable [OPTIONS] <COMMAND>\n\nCommands:\n  ls    List an environment's variables, with their values and where each is from\n  set   Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal -e production\n  rm    Take an answer back: the variable has its default again, or the next deploy asks\n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "variable"
+      ],
+      "usage": "Usage: rigbox variable [OPTIONS] <COMMAND>"
+    },
+    {
+      "about": "List an environment's variables, with their values and where each is from\n\nFROM is the line of rig.yaml, who answered, or the description's default. A value rig.yaml gives can't be set outside it.",
+      "aliases": [
+        "list"
+      ],
+      "arguments": [
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Only this app's",
+          "id": "app",
+          "long": "app",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "a",
+          "short_aliases": [],
+          "value_names": [
+            "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help (see a summary with '-h')",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Ls",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        }
+      ],
+      "help": "List an environment's variables, with their values and where each is from\n\nFROM is the line of rig.yaml, who answered, or the description's default. A value rig.yaml gives can't be set outside it.\n\nUsage: rigbox variable ls [OPTIONS]\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -a, --app <APP>\n          Only this app's\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "path": [
+        "variable",
+        "ls"
+      ],
+      "usage": "Usage: rigbox variable ls [OPTIONS]"
+    },
+    {
+      "about": "Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal -e production\n\nThe apps that read it start again with the new value; nothing is built.",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [
+            "missing"
+          ],
+          "defaults": [],
+          "global": false,
+          "help": "NAME=VALUE pairs; with --not-used, names alone",
+          "id": "variables",
+          "long": null,
+          "num_args": {
+            "max": 18446744073709551615,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NAME=VALUE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Only this app's own, when several describe the same name",
+          "id": "app",
+          "long": "app",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "a",
+          "short_aliases": [],
+          "value_names": [
+            "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Say the environment does without them, so no deploy asks",
+          "id": "not_used",
+          "long": "not-used",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NOT_USED"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --not-used: every variable that has no value there",
+          "id": "missing",
+          "long": "missing",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "MISSING"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Print the request and Rigbox's answer, and change nothing",
+          "id": "dry_call",
+          "long": "dry-run",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help (see a summary with '-h')",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Set",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        }
+      ],
+      "help": "Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal -e production\n\nThe apps that read it start again with the new value; nothing is built.\n\nUsage: rigbox variable set [OPTIONS] [NAME=VALUE]...\n\nArguments:\n  [NAME=VALUE]...\n          NAME=VALUE pairs; with --not-used, names alone\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -a, --app <APP>\n          Only this app's own, when several describe the same name\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --not-used\n          Say the environment does without them, so no deploy asks\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --missing\n          With --not-used: every variable that has no value there\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "path": [
+        "variable",
+        "set"
+      ],
+      "usage": "Usage: rigbox variable set [OPTIONS] [NAME=VALUE]..."
+    },
+    {
+      "about": "Take an answer back: the variable has its default again, or the next deploy asks",
+      "aliases": [
+        "delete"
+      ],
+      "arguments": [
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Names of variables",
+          "id": "variables",
+          "long": null,
+          "num_args": {
+            "max": 18446744073709551615,
+            "min": 1
+          },
+          "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NAME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Only this app's own, when several describe the same name",
+          "id": "app",
+          "long": "app",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "a",
+          "short_aliases": [],
+          "value_names": [
+            "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Print the request and Rigbox's answer, and change nothing",
+          "id": "dry_call",
+          "long": "dry-run",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Rm",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        }
+      ],
+      "help": "Take an answer back: the variable has its default again, or the next deploy asks\n\nUsage: rigbox variable rm [OPTIONS] <NAME>...\n\nArguments:\n  <NAME>...\n          Names of variables\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -a, --app <APP>\n          Only this app's own, when several describe the same name\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "variable",
+        "rm"
+      ],
+      "usage": "Usage: rigbox variable rm [OPTIONS] <NAME>..."
+    },
+    {
+      "about": "An environment's secrets: set, listed by name and never read back",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [],
+      "help": "An environment's secrets: set, listed by name and never read back\n\nUsage: rigbox secret [OPTIONS] <COMMAND>\n\nCommands:\n  set   Set a secret from stdin: rig secret set --name STRIPE_KEY -e production < stripe-live.txt\n  ls    List an environment's secrets: who reads and who set each, never a value\n  rm    Delete a secret from an environment: the next deploy asks for it again\n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "secret"
+      ],
+      "usage": "Usage: rigbox secret [OPTIONS] <COMMAND>"
+    },
+    {
+      "about": "Set a secret from stdin: rig secret set --name STRIPE_KEY -e production < stripe-live.txt\n\nAn app that reads it has the new value when it restarts.",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Its name, as rig.yaml has it under secrets:",
+          "id": "name",
+          "long": "name",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NAME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Say the environment does without it, so no deploy asks",
+          "id": "not_used",
+          "long": "not-used",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NOT_USED"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "With --not-used: every secret that has no value there",
+          "id": "missing",
+          "long": "missing",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "MISSING"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Print the request and Rigbox's answer, and change nothing",
+          "id": "dry_call",
+          "long": "dry-run",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help (see a summary with '-h')",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Set",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        },
+        {
+          "arguments": [
+            "name",
+            "missing"
+          ],
+          "id": "which",
+          "required": true
+        }
+      ],
+      "help": "Set a secret from stdin: rig secret set --name STRIPE_KEY -e production < stripe-live.txt\n\nAn app that reads it has the new value when it restarts.\n\nUsage: rigbox secret set [OPTIONS] <--name <NAME>|--missing>\n\nOptions:\n      --name <NAME>\n          Its name, as rig.yaml has it under secrets:\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --not-used\n          Say the environment does without it, so no deploy asks\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --missing\n          With --not-used: every secret that has no value there\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "path": [
+        "secret",
+        "set"
+      ],
+      "usage": "Usage: rigbox secret set [OPTIONS] <--name <NAME>|--missing>"
+    },
+    {
+      "about": "List an environment's secrets: who reads and who set each, never a value",
+      "aliases": [
+        "list"
+      ],
+      "arguments": [
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Ls",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        }
+      ],
+      "help": "List an environment's secrets: who reads and who set each, never a value\n\nUsage: rigbox secret ls [OPTIONS]\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "secret",
+        "ls"
+      ],
+      "usage": "Usage: rigbox secret ls [OPTIONS]"
+    },
+    {
+      "about": "Delete a secret from an environment: the next deploy asks for it again",
+      "aliases": [
+        "delete"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Its name",
+          "id": "name",
+          "long": "name",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NAME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Append",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads",
+          "id": "environments",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Don't ask first",
+          "id": "force",
+          "long": "force",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "f",
+          "short_aliases": [],
+          "value_names": [
+            "FORCE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": false,
+          "help": "Print the request and Rigbox's answer, and change nothing",
+          "id": "dry_call",
+          "long": "dry-run",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a JSON file or '-' (stdin)",
+          "id": "cli_input_json",
+          "long": "cli-input-json",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [
+            "cli_input_json"
+          ],
+          "defaults": [],
+          "global": true,
+          "help": "Read inputs from a YAML file or '-' (stdin)",
+          "id": "cli_input_yaml",
+          "long": "cli-input-yaml",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "FILE"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Print a fillable input template, then exit",
+          "id": "generate_cli_skeleton",
+          "long": "generate-cli-skeleton",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "GENERATE_CLI_SKELETON"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]",
+          "id": "org",
+          "long": "org",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "ORG"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [],
+          "id": "Rm",
+          "required": false
+        },
+        {
+          "arguments": [
+            "environments",
+            "project"
+          ],
+          "id": "ValuesOf",
+          "required": false
+        }
+      ],
+      "help": "Delete a secret from an environment: the next deploy asks for it again\n\nUsage: rigbox secret rm [OPTIONS] --name <NAME>\n\nOptions:\n      --name <NAME>\n          Its name\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -e, --environment <ENVIRONMENT>\n          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n  -f, --force\n          Don't ask first\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "secret",
+        "rm"
+      ],
+      "usage": "Usage: rigbox secret rm [OPTIONS] --name <NAME>"
     },
     {
       "about": "List and roll back apps without replacing the workspace",
@@ -37506,7 +40077,7 @@
       "usage": "Usage: rigbox app-release rollback [OPTIONS] --workspace <WORKSPACE> --release <RELEASE>"
     },
     {
-      "about": "Reverse a preview promotion, or activate a specific release",
+      "about": "Reverse a preview promotion, or activate a specific release\n\nWithout -w it rolls back the workspace `rig deploy` here goes to.",
       "aliases": [],
       "arguments": [
         {
@@ -37515,14 +40086,14 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Workspace name or id",
+          "help": "Workspace name or id; without it, the one this folder's .rig.lock names",
           "id": "workspace",
           "long": "workspace",
           "num_args": {
             "max": 1,
             "min": 1
           },
-          "required": true,
+          "required": false,
           "short": "w",
           "short_aliases": [],
           "value_names": [
@@ -37760,7 +40331,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -37784,11 +40355,11 @@
           "required": false
         }
       ],
-      "help": "Reverse a preview promotion, or activate a specific release\n\nUsage: rigbox rollback [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --release <RELEASE>\n          Activate this release instead of reversing the last preview promotion\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help\n",
+      "help": "Reverse a preview promotion, or activate a specific release\n\nWithout -w it rolls back the workspace `rig deploy` here goes to.\n\nUsage: rigbox rollback [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id; without it, the one this folder's .rig.lock names\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --release <RELEASE>\n          Activate this release instead of reversing the last preview promotion\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "rollback"
       ],
-      "usage": "Usage: rigbox rollback [OPTIONS] --workspace <WORKSPACE>"
+      "usage": "Usage: rigbox rollback [OPTIONS]"
     },
     {
       "about": "Launch and manage workspace tools",
@@ -39897,7 +42468,7 @@
             "false"
           ],
           "global": false,
-          "help": "Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned",
+          "help": "Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image",
           "id": "reimage",
           "long": "reimage",
           "num_args": {
@@ -39993,7 +42564,7 @@
             "false"
           ],
           "global": false,
-          "help": "Build/publish the frozen image(s) for `reproducible: true` apps and stop \u2014 no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop",
+          "help": "Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop",
           "id": "build_only",
           "long": "build-only",
           "num_args": {
@@ -40366,7 +42937,7 @@
           "required": false
         }
       ],
-      "help": "Deploy the project from its rig.yaml\n\nInto a workspace, each app's source is deployed as it is on disk, leaving out:\n\n- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata\n\n- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly\n\n- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime\n\nImage deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.\n\nRun with -v to see what an incremental release left out and why.\n\nWith -e each app runs in a box of its own, from the commit you are on and nothing that isn't committed. Its files are uploaded and built into a release once: the same files, steps and base image are the same release, in every environment. Every committed file goes into the image except what a committed .rigignore lists, so a committed .env, .npmrc or other credential file does too, and the deploy names it.\n\nUsage: rigbox deploy [OPTIONS]\n\nOptions:\n      --from-dir <FROM_DIR>\n          Project directory containing rig.yaml. Defaults to cwd\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Target workspace (name or id). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n  -n, --name <NAME>\n          Workspace name when spawning a new workspace\n\n      --app <APP>\n          Deploy only the named app (multi-app projects). With -e, repeat it for more than one; the environment's other apps stay as they are\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --watch\n          Re-deploy on source changes (single-app projects only)\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --prune-stale\n          Drop .rig.lock bindings to workspaces that no longer exist, then exit without deploying\n\n  -e, --environment <ENVIRONMENT>\n          Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n      --stage <STAGE>\n          Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env > .env.<stage>.local > .env.local > .env.<stage> > .env). Falls back to $RIG_ENV\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n      --no-env-file\n          Skip auto-loading `.env` / `.env.<stage>` files\n\n      --reimage\n          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned\n\n      --rebuild\n          With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback\n\n      --confirm <APP>\n          With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks\n\n      --add-volumes\n          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps\n\n      --build-only\n          Build/publish the frozen image(s) for `reproducible: true` apps and stop \u2014 no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop\n\n      --sync-only\n          Sync every app's files but skip the restart pass \u2014 stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused\n\n      --dry-run\n          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted)\n\n      --strategy <STRATEGY>\n          Deploy managed app releases or explicitly build a workspace image\n          \n          [possible values: incremental, image]\n\n      --deployment-id <DEPLOYMENT_ID>\n          Stable deployment attempt ID for retries (incremental releases only)\n\n      --bluegreen <BLUEGREEN>\n          Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `<suffix>` stages an sibling app at `<base>-<suffix>` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `<app>-pv-<id>.rigbox.dev` \u2014 `--promote` then re-homes prod onto it.\n          \n          Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired \u2014 open SSH sessions in it don't follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `<suffix>` (same workspace, ~1s app restart) so sessions and workspace state survive.\n\n      --promote\n          After staging via `--bluegreen <suffix>`, swap the production subdomain to the staged sibling in one atomic DB transaction (zero-downtime). The previous production app is retained as a rollback target until you delete it.\n          \n          Requires `--bluegreen`.\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "help": "Deploy the project from its rig.yaml\n\nInto a workspace, each app's source is deployed as it is on disk, leaving out:\n\n- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata\n\n- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly\n\n- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime\n\nImage deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.\n\nRun with -v to see what an incremental release left out and why.\n\nWith -e each app runs in a box of its own, from the commit you are on and nothing that isn't committed. Its files are uploaded and built into a release once: the same files, steps and base image are the same release, in every environment. Every committed file goes into the image except what a committed .rigignore lists, so a committed .env, .npmrc or other credential file does too, and the deploy names it.\n\nUsage: rigbox deploy [OPTIONS]\n\nOptions:\n      --from-dir <FROM_DIR>\n          Project directory containing rig.yaml. Defaults to cwd\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Target workspace (name or id). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one\n\n      --cli-input-json <FILE>\n          Read inputs from a JSON file or '-' (stdin)\n\n  -n, --name <NAME>\n          Workspace name when spawning a new workspace\n\n      --app <APP>\n          Deploy only the named app (multi-app projects). With -e, repeat it for more than one; the environment's other apps stay as they are\n\n      --cli-input-yaml <FILE>\n          Read inputs from a YAML file or '-' (stdin)\n\n      --generate-cli-skeleton\n          Print a fillable input template, then exit\n\n      --watch\n          Re-deploy on source changes (single-app projects only)\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --prune-stale\n          Drop .rig.lock bindings to workspaces that no longer exist, then exit without deploying\n\n  -e, --environment <ENVIRONMENT>\n          Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT\n\n      --org <ORG>\n          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]\n\n      --stage <STAGE>\n          Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env > .env.<stage>.local > .env.local > .env.<stage> > .env). Falls back to $RIG_ENV\n\n  -v, --verbose\n          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`\n\n      --no-env-file\n          Skip auto-loading `.env` / `.env.<stage>` files\n\n      --reimage\n          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image\n\n      --rebuild\n          With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback\n\n      --confirm <APP>\n          With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks\n\n      --add-volumes\n          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps\n\n      --build-only\n          Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop\n\n      --sync-only\n          Sync every app's files but skip the restart pass \u2014 stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused\n\n      --dry-run\n          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted)\n\n      --strategy <STRATEGY>\n          Deploy managed app releases or explicitly build a workspace image\n          \n          [possible values: incremental, image]\n\n      --deployment-id <DEPLOYMENT_ID>\n          Stable deployment attempt ID for retries (incremental releases only)\n\n      --bluegreen <BLUEGREEN>\n          Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `<suffix>` stages an sibling app at `<base>-<suffix>` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `<app>-pv-<id>.rigbox.dev` \u2014 `--promote` then re-homes prod onto it.\n          \n          Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired \u2014 open SSH sessions in it don't follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `<suffix>` (same workspace, ~1s app restart) so sessions and workspace state survive.\n\n      --promote\n          After staging via `--bluegreen <suffix>`, swap the production subdomain to the staged sibling in one atomic DB transaction (zero-downtime). The previous production app is retained as a rollback target until you delete it.\n          \n          Requires `--bluegreen`.\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "deploy"
       ],
@@ -52310,9 +54881,9 @@
       "usage": "Usage: rigbox recipe app deprecate [OPTIONS] --ref <DEPLOY_REF>"
     }
   ],
-  "revision": "f7ba86fa5a2088cb48d765345e23ac2eb1929fbd",
+  "revision": "7daffb4ae9c104a0b0a482dc9b000f8a70c84ab9",
   "schema_version": 1,
-  "version": "0.16.0",
+  "version": "0.17.0",
   "workspace": [
     {
       "about": "Manage the current Rigbox workspace from inside it",
@@ -52463,7 +55034,7 @@
           "required": false
         }
       ],
-      "help": "Manage the current Rigbox workspace from inside it\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  app-release   List and roll back apps without replacing the workspace\n  capacity      Show fleet workspace-slot capacity\n  limits        Show your organization's limits: use, value and ceiling\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  status        Show dashboard summary for the current workspace\n  whoami        Show the current user and workspace\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw request to the Rigbox API (through the workspace bridge)\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  update        Show the rig version this workspace's image pins\n  app           Manage apps in this workspace\n  build         Build and inspect workspace images\n  volume        Manage persistent volumes\n  sandbox       Run a task in a short-lived sandbox of your own, started from this workspace\n  init          Scaffold a rig.yaml for the current directory\n  proxy         Managed AI proxy helpers\n  snapshot      Manage workspace snapshots\n  tools         Launch and manage workspace tools\n  validate      Check a rig.yaml here, without deploying it\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage this workspace's config and logs\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
+      "help": "Manage the current Rigbox workspace from inside it\n\nUsage: rigbox [OPTIONS] <COMMAND>\n\nCommands:\n  app-release   List and roll back apps without replacing the workspace\n  capacity      Show fleet workspace-slot capacity\n  limits        Show your organization's limits: use, value and ceiling\n  service-spec  Manage account-level service specs\n  setup-script  Manage reusable workspace setup scripts\n  status        Show dashboard summary for the current workspace\n  whoami        Show the current user and workspace\n  ai            Configure account-level AI defaults and view usage\n  api           Send a raw request to the Rigbox API (through the workspace bridge)\n  config        View or set persisted CLI defaults (output, pager)\n  completions   Generate or install a shell completion script\n  update        Show the rig version this workspace's image pins\n  app           Manage apps in this workspace\n  build         Build and inspect workspace images\n  environment   List and show the environments of your projects\n  volume        Manage persistent volumes\n  sandbox       Run a task in a short-lived sandbox of your own, started from this workspace\n  init          Scaffold a rig.yaml for the current directory\n  proxy         Managed AI proxy helpers\n  snapshot      Manage workspace snapshots\n  tools         Launch and manage workspace tools\n  validate      Check a rig.yaml here, without deploying it\n  deploy        Deploy the project from its rig.yaml\n  publish       Publish the project to the community registry\n  workspace     Manage this workspace's config and logs\n  recipe        Publish and install community recipes\n  help          Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n\n  -V, --version\n          Print version\n",
       "path": [],
       "usage": "Usage: rigbox [OPTIONS] <COMMAND>"
     },
@@ -63752,14 +66323,14 @@
         }
       ],
       "groups": [],
-      "help": "Build and inspect workspace images\n\nUsage: rigbox build [OPTIONS] <COMMAND>\n\nCommands:\n  image  Build a reproducible image for a workspace\n  logs   View host build logs for a build (the builder's install output)\n  ls     List your recent image builds (including failed ones)\n  help   Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Build and inspect workspace images\n\nUsage: rigbox build [OPTIONS] <COMMAND>\n\nCommands:\n  image  Build an image for a workspace\n  logs   View host build logs for a build (the builder's install output)\n  ls     List your recent image builds (including failed ones)\n  help   Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "build"
       ],
       "usage": "Usage: rigbox build [OPTIONS] <COMMAND>"
     },
     {
-      "about": "Build a reproducible image for a workspace",
+      "about": "Build an image for a workspace",
       "aliases": [],
       "arguments": [
         {
@@ -64015,7 +66586,7 @@
           "required": false
         }
       ],
-      "help": "Build a reproducible image for a workspace\n\nUsage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --base-image <BASE_IMAGE>\n          Base image reference to build on top of\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --install <INSTALL>\n          Install script to bake into the image\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --source-repo <SOURCE_REPO>\n          Source repository URL to record in the build recipe\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n      --source-commit <SOURCE_COMMIT>\n          Source commit SHA to record in the build recipe\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n  -h, --help\n          Print help\n",
+      "help": "Build an image for a workspace\n\nUsage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --base-image <BASE_IMAGE>\n          Base image reference to build on top of\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --install <INSTALL>\n          Install script to bake into the image\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --source-repo <SOURCE_REPO>\n          Source repository URL to record in the build recipe\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n      --source-commit <SOURCE_COMMIT>\n          Source commit SHA to record in the build recipe\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n  -h, --help\n          Print help\n",
       "path": [
         "build",
         "image"
@@ -64337,6 +66908,584 @@
       "usage": "Usage: rigbox build ls [OPTIONS]"
     },
     {
+      "about": "List and show the environments of your projects",
+      "aliases": [],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [],
+      "help": "List and show the environments of your projects\n\nUsage: rigbox environment [OPTIONS] <COMMAND>\n\nCommands:\n  ls    List a project's environments: the release each runs, its state and when it was deployed\n  show  Show one environment: its release, who deployed it and its apps' URLs\n  rm    Delete an environment (on your computer or in the console)\n  help  Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "environment"
+      ],
+      "usage": "Usage: rigbox environment [OPTIONS] <COMMAND>"
+    },
+    {
+      "about": "List a project's environments: the release each runs, its state and when it was deployed",
+      "aliases": [
+        "list"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "project"
+          ],
+          "id": "Ls",
+          "required": false
+        }
+      ],
+      "help": "List a project's environments: the release each runs, its state and when it was deployed\n\nUsage: rigbox environment ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "environment",
+        "ls"
+      ],
+      "usage": "Usage: rigbox environment ls [OPTIONS]"
+    },
+    {
+      "about": "Show one environment: its release, who deployed it and its apps' URLs",
+      "aliases": [
+        "get"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name or id (from `rig environment ls`)",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": true,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Help",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Print help",
+          "id": "help",
+          "long": "help",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "h",
+          "short_aliases": [],
+          "value_names": [],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "environment",
+            "project"
+          ],
+          "id": "Show",
+          "required": false
+        }
+      ],
+      "help": "Show one environment: its release, who deployed it and its apps' URLs\n\nUsage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>\n\nOptions:\n  -e, --environment <ENVIRONMENT>\n          Environment name or id (from `rig environment ls`)\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "path": [
+        "environment",
+        "show"
+      ],
+      "usage": "Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>"
+    },
+    {
+      "about": "Delete an environment (on your computer or in the console)",
+      "aliases": [
+        "delete"
+      ],
+      "arguments": [
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Output format [default: human, or `rig config set output \u2026`]",
+          "id": "output",
+          "long": "output",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "OUTPUT"
+          ],
+          "values": [
+            "human",
+            "json",
+            "yaml",
+            "text",
+            "table"
+          ]
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": true,
+          "help": "Filter output with a JMESPath expression",
+          "id": "query",
+          "long": "query",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "JMESPATH"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Do not pipe help output through a pager",
+          "id": "no_pager",
+          "long": "no-pager",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "NO_PAGER"
+          ],
+          "values": []
+        },
+        {
+          "action": "SetTrue",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [
+            "false"
+          ],
+          "global": true,
+          "help": "Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)",
+          "id": "verbose",
+          "long": "verbose",
+          "num_args": {
+            "max": 0,
+            "min": 0
+          },
+          "required": false,
+          "short": "v",
+          "short_aliases": [],
+          "value_names": [
+            "VERBOSE"
+          ],
+          "values": []
+        }
+      ],
+      "groups": [
+        {
+          "arguments": [
+            "args"
+          ],
+          "id": "LaptopOnlyArgs",
+          "required": false
+        }
+      ],
+      "help": "Delete an environment (on your computer or in the console)\n\nUsage: rigbox environment rm [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n",
+      "path": [
+        "environment",
+        "rm"
+      ],
+      "usage": "Usage: rigbox environment rm [OPTIONS]"
+    },
+    {
       "about": "Manage persistent volumes",
       "aliases": [],
       "arguments": [
@@ -64455,7 +67604,7 @@
         }
       ],
       "groups": [],
-      "help": "Manage persistent volumes\n\nUsage: rigbox volume [OPTIONS] <COMMAND>\n\nCommands:\n  create  Create a persistent volume\n  ls      List volumes in a workspace\n  resize  Resize a volume\n  rm      Delete a volume\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Manage persistent volumes\n\nUsage: rigbox volume [OPTIONS] <COMMAND>\n\nCommands:\n  create  Create a persistent volume\n  ls      List volumes: an environment's, or a workspace's\n  resize  Resize a volume\n  rm      Delete a volume with its data\n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
       "path": [
         "volume"
       ],
@@ -64704,7 +67853,7 @@
       "usage": "Usage: rigbox volume create [OPTIONS] --workspace <WORKSPACE> --name <NAME> --size-mb <SIZE_MB> --mount-path <MOUNT_PATH>"
     },
     {
-      "about": "List volumes in a workspace",
+      "about": "List volumes: an environment's, or a workspace's\n\nWithout -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.",
       "aliases": [
         "list"
       ],
@@ -64712,7 +67861,10 @@
         {
           "action": "Set",
           "aliases": [],
-          "conflicts": [],
+          "conflicts": [
+            "environment",
+            "project"
+          ],
           "defaults": [],
           "global": false,
           "help": "Workspace name or id",
@@ -64722,11 +67874,53 @@
             "max": 1,
             "min": 1
           },
-          "required": true,
+          "required": false,
           "short": "w",
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name or id: the volumes its apps keep data on",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
           ],
           "values": []
         },
@@ -64830,7 +68024,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -64847,18 +68041,20 @@
       "groups": [
         {
           "arguments": [
-            "workspace"
+            "workspace",
+            "environment",
+            "project"
           ],
           "id": "Ls",
           "required": false
         }
       ],
-      "help": "List volumes in a workspace\n\nUsage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "List volumes: an environment's, or a workspace's\n\nWithout -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.\n\nUsage: rigbox volume ls [OPTIONS]\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n  -e, --environment <ENVIRONMENT>\n          Environment name or id: the volumes its apps keep data on\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "volume",
         "ls"
       ],
-      "usage": "Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>"
+      "usage": "Usage: rigbox volume ls [OPTIONS]"
     },
     {
       "about": "Resize a volume",
@@ -65081,7 +68277,7 @@
       "usage": "Usage: rigbox volume resize [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME> --size-mb <SIZE_MB>"
     },
     {
-      "about": "Delete a volume",
+      "about": "Delete a volume with its data\n\nIt is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.",
       "aliases": [
         "remove"
       ],
@@ -65089,7 +68285,11 @@
         {
           "action": "Set",
           "aliases": [],
-          "conflicts": [],
+          "conflicts": [
+            "environment",
+            "app",
+            "project"
+          ],
           "defaults": [],
           "global": false,
           "help": "Workspace name or id",
@@ -65099,11 +68299,74 @@
             "max": 1,
             "min": 1
           },
-          "required": true,
+          "required": false,
           "short": "w",
           "short_aliases": [],
           "value_names": [
             "WORKSPACE"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Environment name or id; an id such as vol-8d2k1m5q needs none",
+          "id": "environment",
+          "long": "environment",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": "e",
+          "short_aliases": [],
+          "value_names": [
+            "ENVIRONMENT"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "The app whose volume it is, where two apps have one of that name",
+          "id": "app",
+          "long": "app",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "APP"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Project name or id (default: the rig.yaml here)",
+          "id": "project",
+          "long": "project",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "PROJECT"
           ],
           "values": []
         },
@@ -65121,6 +68384,27 @@
             "min": 1
           },
           "required": true,
+          "short": null,
+          "short_aliases": [],
+          "value_names": [
+            "VOLUME"
+          ],
+          "values": []
+        },
+        {
+          "action": "Set",
+          "aliases": [],
+          "conflicts": [],
+          "defaults": [],
+          "global": false,
+          "help": "Its name, instead of typing it at the prompt",
+          "id": "confirm",
+          "long": "confirm",
+          "num_args": {
+            "max": 1,
+            "min": 1
+          },
+          "required": false,
           "short": null,
           "short_aliases": [],
           "value_names": [
@@ -65249,7 +68533,7 @@
           "conflicts": [],
           "defaults": [],
           "global": false,
-          "help": "Print help",
+          "help": "Print help (see a summary with '-h')",
           "id": "help",
           "long": "help",
           "num_args": {
@@ -65267,18 +68551,22 @@
         {
           "arguments": [
             "workspace",
-            "volume"
+            "environment",
+            "app",
+            "project",
+            "volume",
+            "confirm"
           ],
           "id": "Rm",
           "required": false
         }
       ],
-      "help": "Delete a volume\n\nUsage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --volume <VOLUME>\n          Volume id, name or unique prefix (from `rig volume ls`)\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n      --no-pager\n          Do not pipe help output through a pager\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n  -h, --help\n          Print help\n",
+      "help": "Delete a volume with its data\n\nIt is deleted once you type its name or pass --confirm. An environment's volume is deleted only when no app declares it any more: take it out of volumes: in rig.yaml and deploy first.\n\nUsage: rigbox volume rm [OPTIONS] --volume <VOLUME>\n\nOptions:\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n  -w, --workspace <WORKSPACE>\n          Workspace name or id\n\n  -e, --environment <ENVIRONMENT>\n          Environment name or id; an id such as vol-8d2k1m5q needs none\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n      --app <APP>\n          The app whose volume it is, where two apps have one of that name\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --project <PROJECT>\n          Project name or id (default: the rig.yaml here)\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n      --volume <VOLUME>\n          Volume id, name or unique prefix (from `rig volume ls`)\n\n      --confirm <VOLUME>\n          Its name, instead of typing it at the prompt\n\n      --dry-run\n          Print the request and Rigbox's answer, and change nothing\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "volume",
         "rm"
       ],
-      "usage": "Usage: rigbox volume rm [OPTIONS] --workspace <WORKSPACE> --volume <VOLUME>"
+      "usage": "Usage: rigbox volume rm [OPTIONS] --volume <VOLUME>"
     },
     {
       "about": "Run a task in a short-lived sandbox of your own, started from this workspace",
@@ -71508,7 +74796,7 @@
             "false"
           ],
           "global": false,
-          "help": "Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned",
+          "help": "Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image",
           "id": "reimage",
           "long": "reimage",
           "num_args": {
@@ -71604,7 +74892,7 @@
             "false"
           ],
           "global": false,
-          "help": "Build/publish the frozen image(s) for `reproducible: true` apps and stop \u2014 no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop",
+          "help": "Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop",
           "id": "build_only",
           "long": "build-only",
           "num_args": {
@@ -71889,7 +75177,7 @@
           "required": false
         }
       ],
-      "help": "Deploy the project from its rig.yaml\n\nInto a workspace, each app's source is deployed as it is on disk, leaving out:\n\n- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata\n\n- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly\n\n- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime\n\nImage deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.\n\nRun with -v to see what an incremental release left out and why.\n\nWith -e each app runs in a box of its own, from the commit you are on and nothing that isn't committed. Its files are uploaded and built into a release once: the same files, steps and base image are the same release, in every environment. Every committed file goes into the image except what a committed .rigignore lists, so a committed .env, .npmrc or other credential file does too, and the deploy names it.\n\nUsage: rigbox deploy [OPTIONS]\n\nOptions:\n      --from-dir <FROM_DIR>\n          Project directory containing rig.yaml. Defaults to cwd\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Target workspace (name or id). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one\n\n  -n, --name <NAME>\n          Workspace name when spawning a new workspace\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --app <APP>\n          Deploy only the named app (multi-app projects). With -e, repeat it for more than one; the environment's other apps stay as they are\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n      --watch\n          Re-deploy on source changes (single-app projects only)\n\n      --prune-stale\n          Drop .rig.lock bindings to workspaces that no longer exist, then exit without deploying\n\n  -e, --environment <ENVIRONMENT>\n          Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT\n\n      --stage <STAGE>\n          Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env > .env.<stage>.local > .env.local > .env.<stage> > .env). Falls back to $RIG_ENV\n\n      --no-env-file\n          Skip auto-loading `.env` / `.env.<stage>` files\n\n      --reimage\n          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned\n\n      --rebuild\n          With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback\n\n      --confirm <APP>\n          With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks\n\n      --add-volumes\n          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps\n\n      --build-only\n          Build/publish the frozen image(s) for `reproducible: true` apps and stop \u2014 no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop\n\n      --sync-only\n          Sync every app's files but skip the restart pass \u2014 stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused\n\n      --dry-run\n          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted)\n\n      --strategy <STRATEGY>\n          Deploy managed app releases or explicitly build a workspace image\n          \n          [possible values: incremental, image]\n\n      --deployment-id <DEPLOYMENT_ID>\n          Stable deployment attempt ID for retries (incremental releases only)\n\n      --bluegreen <BLUEGREEN>\n          Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `<suffix>` stages an sibling app at `<base>-<suffix>` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `<app>-pv-<id>.rigbox.dev` \u2014 `--promote` then re-homes prod onto it.\n          \n          Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired \u2014 open SSH sessions in it don't follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `<suffix>` (same workspace, ~1s app restart) so sessions and workspace state survive.\n\n      --promote\n          After staging via `--bluegreen <suffix>`, swap the production subdomain to the staged sibling in one atomic DB transaction (zero-downtime). The previous production app is retained as a rollback target until you delete it.\n          \n          Requires `--bluegreen`.\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
+      "help": "Deploy the project from its rig.yaml\n\nInto a workspace, each app's source is deployed as it is on disk, leaving out:\n\n- credentials (.env, .env.*, .npmrc, .netrc, ...), dependency and build output (node_modules, .venv, target, dist, ...) and VCS metadata\n\n- whatever .gitignore ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, .gitignore files are read directly\n\n- whatever a .rigignore lists. It uses .gitignore syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike .gitignore it also leaves out committed files, such as docs, tests or fixtures the app doesn't need at runtime\n\nImage deploys follow the same rules when they sync code, except that credential files sync unless .gitignore or .rigignore lists them. An image built from a Git source drops what its committed .rigignore files list.\n\nRun with -v to see what an incremental release left out and why.\n\nWith -e each app runs in a box of its own, from the commit you are on and nothing that isn't committed. Its files are uploaded and built into a release once: the same files, steps and base image are the same release, in every environment. Every committed file goes into the image except what a committed .rigignore lists, so a committed .env, .npmrc or other credential file does too, and the deploy names it.\n\nUsage: rigbox deploy [OPTIONS]\n\nOptions:\n      --from-dir <FROM_DIR>\n          Project directory containing rig.yaml. Defaults to cwd\n\n      --output <OUTPUT>\n          Output format [default: human, or `rig config set output \u2026`]\n          \n          [possible values: human, json, yaml, text, table]\n\n      --query <JMESPATH>\n          Filter output with a JMESPath expression\n\n  -w, --workspace <WORKSPACE>\n          Target workspace (name or id). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one\n\n  -n, --name <NAME>\n          Workspace name when spawning a new workspace\n\n      --no-pager\n          Do not pipe help output through a pager\n\n      --app <APP>\n          Deploy only the named app (multi-app projects). With -e, repeat it for more than one; the environment's other apps stay as they are\n\n  -v, --verbose\n          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)\n\n      --watch\n          Re-deploy on source changes (single-app projects only)\n\n      --prune-stale\n          Drop .rig.lock bindings to workspaces that no longer exist, then exit without deploying\n\n  -e, --environment <ENVIRONMENT>\n          Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT\n\n      --stage <STAGE>\n          Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env > .env.<stage>.local > .env.local > .env.<stage> > .env). Falls back to $RIG_ENV\n\n      --no-env-file\n          Skip auto-loading `.env` / `.env.<stage>` files\n\n      --reimage\n          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image\n\n      --rebuild\n          With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback\n\n      --confirm <APP>\n          With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks\n\n      --add-volumes\n          Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps\n\n      --build-only\n          Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop\n\n      --sync-only\n          Sync every app's files but skip the restart pass \u2014 stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused\n\n      --dry-run\n          Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted)\n\n      --strategy <STRATEGY>\n          Deploy managed app releases or explicitly build a workspace image\n          \n          [possible values: incremental, image]\n\n      --deployment-id <DEPLOYMENT_ID>\n          Stable deployment attempt ID for retries (incremental releases only)\n\n      --bluegreen <BLUEGREEN>\n          Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `<suffix>` stages an sibling app at `<base>-<suffix>` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `<app>-pv-<id>.rigbox.dev` \u2014 `--promote` then re-homes prod onto it.\n          \n          Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired \u2014 open SSH sessions in it don't follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `<suffix>` (same workspace, ~1s app restart) so sessions and workspace state survive.\n\n      --promote\n          After staging via `--bluegreen <suffix>`, swap the production subdomain to the staged sibling in one atomic DB transaction (zero-downtime). The previous production app is retained as a rollback target until you delete it.\n          \n          Requires `--bluegreen`.\n\n  -h, --help\n          Print help (see a summary with '-h')\n",
       "path": [
         "deploy"
       ],

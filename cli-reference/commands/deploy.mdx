@@ -4,7 +4,7 @@ sidebarTitle: "deploy"
 description: "Deploy the project from its rig.yaml"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Deploys the project from the directory containing `rig.yaml`. On your laptop it targets `--workspace`, else the workspace bound in `.rig.lock`, else a new one. Inside a workspace it deploys into that workspace only: naming another workspace, `--bluegreen`, `--promote`, `--reimage`, and image deploys refuse before any work starts. `-e` is on for some accounts only; anyone else gets `403 FEATURE_OFF`.
 
@@ -41,11 +41,11 @@ Usage: rigbox deploy [OPTIONS]
 | `-e, --environment` | Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit&#x27;s files are uploaded, so it needs no push. Also loads `.env.&lt;environment&gt;`. Falls back to $RIG_ENVIRONMENT | Value: ENVIRONMENT; Conflicts: workspace, stage |
 | `--stage` | Deployment stage. Also loads `.env.&lt;stage&gt;` and `.env.&lt;stage&gt;.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV | Value: STAGE |
 | `--no-env-file` | Skip auto-loading `.env` / `.env.&lt;stage&gt;` files | Default: false |
-| `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn&#x27;t created by this deploy and isn&#x27;t already image-pinned | Default: false |
+| `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn&#x27;t make and that runs no image yet. Alone it means --strategy image | Default: false |
 | `--rebuild` | With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback | Default: false; Conflicts: workspace, prune_stale |
 | `--confirm` | With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks | Value: APP; Conflicts: workspace, prune_stale |
 | `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn&#x27;t have yet, then starting it again. Volumes attach at boot, so this restarts the workspace&#x27;s apps | Default: false |
-| `--build-only` | Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop | Default: false |
+| `--build-only` | Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop | Default: false |
 | `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused | Default: false |
 | `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted) | Default: false; Conflicts: build_only, prune_stale, watch, reimage, add_volumes |
 | `--strategy` | Deploy managed app releases or explicitly build a workspace image | Value: STRATEGY; Choices: incremental, image |
@@ -138,7 +138,7 @@ Options:
           Skip auto-loading `.env` / `.env.<stage>` files
 
       --reimage
-          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned
+          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image
 
       --rebuild
           With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback
@@ -150,7 +150,7 @@ Options:
           Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps
 
       --build-only
-          Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop
+          Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop
 
       --sync-only
           Sync every app's files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused
@@ -201,11 +201,11 @@ Usage: rigbox deploy [OPTIONS]
 | `-e, --environment` | Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit&#x27;s files are uploaded, so it needs no push. Also loads `.env.&lt;environment&gt;`. Falls back to $RIG_ENVIRONMENT | Value: ENVIRONMENT; Conflicts: workspace, stage |
 | `--stage` | Deployment stage. Also loads `.env.&lt;stage&gt;` and `.env.&lt;stage&gt;.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV | Value: STAGE |
 | `--no-env-file` | Skip auto-loading `.env` / `.env.&lt;stage&gt;` files | Default: false |
-| `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn&#x27;t created by this deploy and isn&#x27;t already image-pinned | Default: false |
+| `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn&#x27;t make and that runs no image yet. Alone it means --strategy image | Default: false |
 | `--rebuild` | With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback | Default: false; Conflicts: workspace, prune_stale |
 | `--confirm` | With -e: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks | Value: APP; Conflicts: workspace, prune_stale |
 | `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn&#x27;t have yet, then starting it again. Volumes attach at boot, so this restarts the workspace&#x27;s apps | Default: false |
-| `--build-only` | Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop | Default: false |
+| `--build-only` | Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop | Default: false |
 | `--sync-only` | Sync every app&#x27;s files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused | Default: false |
 | `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with -e, which say app by app what would be created, updated, replaced and deleted) | Default: false; Conflicts: build_only, prune_stale, watch, reimage, add_volumes |
 | `--strategy` | Deploy managed app releases or explicitly build a workspace image | Value: STRATEGY; Choices: incremental, image |
@@ -282,7 +282,7 @@ Options:
           Skip auto-loading `.env` / `.env.<stage>` files
 
       --reimage
-          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. Required to deploy a `reproducible: true` app into a workspace that wasn't created by this deploy and isn't already image-pinned
+          Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means --strategy image
 
       --rebuild
           With -e: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback
@@ -294,7 +294,7 @@ Options:
           Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps
 
       --build-only
-          Build/publish the frozen image(s) for `reproducible: true` apps and stop — no workspace, re-image, or rsync. A later `rig deploy` reuses the image. With -e: build the release and stop
+          Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With -e: build the release and stop
 
       --sync-only
           Sync every app's files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused

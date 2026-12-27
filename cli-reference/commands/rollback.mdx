@@ -4,7 +4,7 @@ sidebarTitle: "rollback"
 description: "Reverse a preview promotion, or activate a specific release"
 ---
 
-Available **local**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Use this command from your local terminal. Inside a workspace, this command refuses with a one-line message; run it from your laptop. Rolling back replaces the workspace.
 
@@ -29,14 +29,14 @@ rig rollback --help
 ## Local syntax
 
 ```text
-Usage: rigbox rollback [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox rollback [OPTIONS]
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id; without it, the one this folder&#x27;s .rig.lock names | Value: WORKSPACE |
 | `--release` | Activate this release instead of reversing the last preview promotion | Value: RELEASE |
 | `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
@@ -47,14 +47,16 @@ Usage: rigbox rollback [OPTIONS] --workspace <WORKSPACE>
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
 Reverse a preview promotion, or activate a specific release
 
-Usage: rigbox rollback [OPTIONS] --workspace <WORKSPACE>
+Without -w it rolls back the workspace `rig deploy` here goes to.
+
+Usage: rigbox rollback [OPTIONS]
 
 Options:
       --output <OUTPUT>
@@ -63,7 +65,7 @@ Options:
           [possible values: human, json, yaml, text, table]
 
   -w, --workspace <WORKSPACE>
-          Workspace name or id
+          Workspace name or id; without it, the one this folder's .rig.lock names
 
       --query <JMESPATH>
           Filter output with a JMESPath expression
@@ -93,7 +95,7 @@ Options:
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>

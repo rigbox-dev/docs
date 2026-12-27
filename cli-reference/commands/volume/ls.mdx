@@ -1,10 +1,10 @@
 ---
 title: "rig volume ls"
 sidebarTitle: "ls"
-description: "List volumes in a workspace"
+description: "List volumes: an environment's, or a workspace's"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
 
@@ -27,14 +27,16 @@ Aliases: [list](/cli-reference/commands/volume/ls).
 ## Local syntax
 
 ```text
-Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox volume ls [OPTIONS]
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id | Value: WORKSPACE; Conflicts: environment, project |
+| `-e, --environment` | Environment name or id: the volumes its apps keep data on | Value: ENVIRONMENT |
+| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
@@ -43,14 +45,16 @@ Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
 | `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-List volumes in a workspace
+List volumes: an environment's, or a workspace's
 
-Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>
+Without -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.
+
+Usage: rigbox volume ls [OPTIONS]
 
 Options:
       --output <OUTPUT>
@@ -61,11 +65,17 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
+  -e, --environment <ENVIRONMENT>
+          Environment name or id: the volumes its apps keep data on
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
       --cli-input-json <FILE>
           Read inputs from a JSON file or '-' (stdin)
+
+      --project <PROJECT>
+          Project name or id (default: the rig.yaml here)
 
       --cli-input-yaml <FILE>
           Read inputs from a YAML file or '-' (stdin)
@@ -83,7 +93,7 @@ Options:
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>
@@ -91,26 +101,30 @@ Options:
 ## Workspace syntax
 
 ```text
-Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>
+Usage: rigbox volume ls [OPTIONS]
 ```
 
 ### Arguments and flags
 
 | Argument | Description | Details |
 | --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
+| `-w, --workspace` | Workspace name or id | Value: WORKSPACE; Conflicts: environment, project |
+| `-e, --environment` | Environment name or id: the volumes its apps keep data on | Value: ENVIRONMENT |
+| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
 | `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
 | `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
 | `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
 | `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
+| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
 
 <Accordion title="Complete command help">
 
 ```text
-List volumes in a workspace
+List volumes: an environment's, or a workspace's
 
-Usage: rigbox volume ls [OPTIONS] --workspace <WORKSPACE>
+Without -e or -w, lists the volumes of every environment of the project: the rig.yaml here, or --project.
+
+Usage: rigbox volume ls [OPTIONS]
 
 Options:
       --output <OUTPUT>
@@ -121,17 +135,23 @@ Options:
   -w, --workspace <WORKSPACE>
           Workspace name or id
 
+  -e, --environment <ENVIRONMENT>
+          Environment name or id: the volumes its apps keep data on
+
       --query <JMESPATH>
           Filter output with a JMESPath expression
 
       --no-pager
           Do not pipe help output through a pager
 
+      --project <PROJECT>
+          Project name or id (default: the rig.yaml here)
+
   -v, --verbose
           Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
 
   -h, --help
-          Print help
+          Print help (see a summary with '-h')
 ```
 
 </Accordion>

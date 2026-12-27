@@ -1,10 +1,10 @@
 ---
 title: "rig environment show"
 sidebarTitle: "show"
-description: "Show one environment: its release, who deployed it and its apps' URLs"
+description: "Show one environment: its release, who deployed it, its apps' URLs and volumes"
 ---
 
-Available **local**. Reference source: CLI `0.16.0` (`f7ba86fa5a20`).
+Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
 
 Use this command from your local terminal. Shows one environment: its release, who deployed it and its apps' URLs. For invited accounts.
 
@@ -43,7 +43,7 @@ Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>
 <Accordion title="Complete command help">
 
 ```text
-Show one environment: its release, who deployed it and its apps' URLs
+Show one environment: its release, who deployed it, its apps' URLs and volumes
 
 Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>
 
@@ -79,6 +79,58 @@ Options:
 
   -v, --verbose
           Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
+
+  -h, --help
+          Print help
+```
+
+</Accordion>
+
+## Workspace syntax
+
+```text
+Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>
+```
+
+### Arguments and flags
+
+| Argument | Description | Details |
+| --- | --- | --- |
+| `-e, --environment` | Environment name or id (from `rig environment ls`) | Required; Value: ENVIRONMENT |
+| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
+| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
+| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
+| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
+| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
+| `-h, --help` | Print help |  |
+
+<Accordion title="Complete command help">
+
+```text
+Show one environment: its release, who deployed it and its apps' URLs
+
+Usage: rigbox environment show [OPTIONS] --environment <ENVIRONMENT>
+
+Options:
+  -e, --environment <ENVIRONMENT>
+          Environment name or id (from `rig environment ls`)
+
+      --output <OUTPUT>
+          Output format [default: human, or `rig config set output …`]
+          
+          [possible values: human, json, yaml, text, table]
+
+      --project <PROJECT>
+          Project name or id (default: the rig.yaml here)
+
+      --query <JMESPATH>
+          Filter output with a JMESPath expression
+
+      --no-pager
+          Do not pipe help output through a pager
+
+  -v, --verbose
+          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
 
   -h, --help
           Print help

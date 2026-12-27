@@ -2519,6 +2519,98 @@
     ]
   },
   {
+    "key": "secret:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "--help"
+    ]
+  },
+  {
+    "key": "secret/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "ls",
+      "-e",
+      "production"
+    ]
+  },
+  {
+    "key": "secret/ls:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "secret/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "rm",
+      "--name",
+      "STRIPE_KEY",
+      "-e",
+      "staging"
+    ]
+  },
+  {
+    "key": "secret/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "rm",
+      "--help"
+    ]
+  },
+  {
+    "key": "secret/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "set",
+      "--name",
+      "STRIPE_KEY",
+      "-e",
+      "production",
+      "<",
+      "stripe-live.txt"
+    ]
+  },
+  {
+    "key": "secret/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "set",
+      "--name",
+      "STRIPE_KEY",
+      "-e",
+      "staging",
+      "--not-used"
+    ]
+  },
+  {
+    "key": "secret/set:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "secret",
+      "set",
+      "--help"
+    ]
+  },
+  {
     "key": "service-spec:0",
     "mode": "local",
     "argv": [
@@ -3340,6 +3432,94 @@
     "argv": [
       "rig",
       "validate",
+      "--help"
+    ]
+  },
+  {
+    "key": "variable:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "--help"
+    ]
+  },
+  {
+    "key": "variable/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "ls",
+      "-e",
+      "production"
+    ]
+  },
+  {
+    "key": "variable/ls:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "ls",
+      "--help"
+    ]
+  },
+  {
+    "key": "variable/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "rm",
+      "REPLY_TONE",
+      "-e",
+      "staging"
+    ]
+  },
+  {
+    "key": "variable/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "rm",
+      "--help"
+    ]
+  },
+  {
+    "key": "variable/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "set",
+      "REPLY_TONE=formal",
+      "-e",
+      "production"
+    ]
+  },
+  {
+    "key": "variable/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "set",
+      "REPLY_TONE=formal",
+      "-e",
+      "production",
+      "-a",
+      "api"
+    ]
+  },
+  {
+    "key": "variable/set:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "variable",
+      "set",
       "--help"
     ]
   },
