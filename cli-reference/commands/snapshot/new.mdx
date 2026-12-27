@@ -4,166 +4,28 @@ sidebarTitle: "new"
 description: "Copy a stopped workspace's disk into a snapshot"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Copies a stopped workspace's disk into a snapshot and waits for the copy. `create` is an alias. See /guides/snapshots.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+<Warning>
+A workspace keeps one snapshot: a new one replaces the one it has. Volumes aren't in it.
+</Warning>
 
 ```bash
-rig snapshot new --workspace WORKSPACE_ID --name before-migration
+rig snapshot new -w ana-dev -n before-node-22
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig snapshot new --help
-```
-
-Aliases: [create](/cli-reference/commands/snapshot/new).
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
+rig snapshot new --workspace <WORKSPACE>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `-n, --name NAME` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time). |
+| `--description DESCRIPTION` | What it was taken for (at most 256 characters). |
+| `--no-wait` | Return once the copy has started instead of waiting for it. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-n, --name` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time) | Value: NAME |
-| `--description` | What it was taken for (at most 256 characters) | Value: DESCRIPTION |
-| `--no-wait` | Return once the copy has started instead of waiting for it | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
-<Accordion title="Complete command help">
-
-```text
-Copy a stopped workspace's disk into a snapshot
-
-Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-  -n, --name <NAME>
-          Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --description <DESCRIPTION>
-          What it was taken for (at most 256 characters)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --no-wait
-          Return once the copy has started instead of waiting for it
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-n, --name` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time) | Value: NAME |
-| `--description` | What it was taken for (at most 256 characters) | Value: DESCRIPTION |
-| `--no-wait` | Return once the copy has started instead of waiting for it | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Copy a stopped workspace's disk into a snapshot
-
-Usage: rigbox snapshot new [OPTIONS] --workspace <WORKSPACE>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-  -n, --name <NAME>
-          Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --description <DESCRIPTION>
-          What it was taken for (at most 256 characters)
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --no-wait
-          Return once the copy has started instead of waiting for it
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+Also `rig snapshot create`.

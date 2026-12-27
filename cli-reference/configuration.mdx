@@ -1,66 +1,60 @@
 ---
-title: Configuration and output
-sidebarTitle: Configuration and output
-description: Choose output formats, persisted defaults, and structured input for scripts.
+title: Scripts and output
+description: JSON output, dry runs, exit codes and the CLI's settings.
 ---
-
-Run these commands from your local terminal after [installing the CLI](/guides/install-cli), or inside a workspace, where they work the same way. Verify your identity with `rig whoami` before operating on resources.
-
-## Choose an output format
-
-```bash
-rig workspace ls --output json
-rig config set output json
-rig config list
-```
-
-The first command changes one invocation. The second persists the default. Use `rig config unset output` to return to the default format. Supported values and flags are listed in [config set](/cli-reference/commands/config/set).
-
-## Filter JSON output
-
-Use `--query` with a JMESPath expression. Inspect the unfiltered response first so your expression matches the returned shape.
 
 ```bash
 rig workspace ls --output json
 rig workspace ls --output json --query 'items[].id'
 ```
 
-## Supply structured input
+`--output` takes `json`, `yaml`, `text` or `table`, and `--query` a [JMESPath](https://jmespath.org) expression. `rig config set output json` makes a format the default.
 
-For commands with several arguments, generate an input template and review it before execution:
-
-```bash
-rig workspace spawn --generate-cli-skeleton
-```
-
-Save the completed template, then pass `--cli-input-json spawn.json` or `--cli-input-yaml spawn.yaml`. These input options conflict; use one. File input still runs the command and is not a dry run. Do not commit credentials in input files.
+In a script, set `RIG_API_KEY` to an [API key](/cli-reference/authentication#api-keys).
 
 ## See a change before you make it
 
-Commands that change an organization, its members or its invitations take `--dry-run`: `rig org new`, `set`, `rm`, `restore` and `leave`, `rig org member set` and `rm`, and `rig org invite new`, `rm` and `accept`. So does `rig app share`. A dry run prints the request and what Rigbox says it would change. It exits 1 with the problem when the change wouldn't pass, and changes nothing.
+```text
+$ rig snapshot rm -w ana-dev -s before-upgrade --dry-run
+  DELETE /v1/snapshots/snap-4t8w1n6c
+  would delete before-upgrade (snap-4t8w1n6c)
+```
+
+`--dry-run` works on the commands that change something. Rigbox checks permissions, values and limits as for the real change, and writes nothing. When the change wouldn't pass, it prints the error and exits 1. A few, such as `rig ci` and `rig rollback`, can't be checked yet: their dry run says so. Inside a workspace only `rig deploy` and `rig publish` take it.
+
+A command that deletes data asks for the name of what goes. A script passes `--confirm NAME`.
+
+## Input from a file
 
 ```bash
-rig --org acme org leave --dry-run
+rig workspace spawn --generate-cli-skeleton > spawn.json
+rig workspace spawn --cli-input-json spawn.json
 ```
 
-`rig account delete --dry-run` lists what the deletion would remove, and says which Owner takes over what you made in a team.
+`--cli-input-yaml` reads YAML.
 
-## Warnings about an API that ends
-
-A command that uses an API with an end date says so once, on stderr, and goes on:
+## When a command fails
 
 ```text
-warning: this command uses an API that stops on 2027-04-30; update rig: rig update
+error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
+  next: Check the id or name with the resource's list command; it may belong to another organization.
+  request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
 ```
 
-Run `rig update` to get a CLI that uses the newer API. The warning is on stderr, so it doesn't change what a script reads from stdout.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other [error](/reference/errors). `rig sandbox run`, `exec`, `shell` and `wait` exit with their command's own.
+- Errors go to stdout. `rig sandbox run`, `exec` and `logs` print theirs on stderr.
+- With `--output json` an error is one line with `event`, `code`, `message`, `next_step` and `request_id`.
+- `UNAVAILABLE` means that Rigbox can't be reached.
 
-## Inspect persisted defaults
+`rig` retries by itself where that helps, and never does the work twice.
 
-The local configuration is stored in `$XDG_CONFIG_HOME/rigbox/config.json`, or `~/.config/rigbox/config.json` when XDG_CONFIG_HOME is unset. Use [config get](/cli-reference/commands/config/get), [config set](/cli-reference/commands/config/set), and [config unset](/cli-reference/commands/config/unset) to manage supported settings. `rig config list` shows each setting (`output`, `pager`, `verbose`, `telemetry`, `trace-bodies`, and `ssh-setup`) with its current value and what it controls.
+`warning: this command uses an API that stops on …`, on stderr, means that it's time for `rig update`.
 
-Set `ssh-setup` to `false` to stop the CLI from registering your key and writing SSH config for your workspaces; see [SSH access](/guides/ssh-access#turn-off-automatic-setup).
+## Settings
 
-## Troubleshoot
+```bash
+rig config list
+rig config set pager off
+```
 
-If a query returns no values, rerun without `--query` and inspect the response. If scripted input is rejected, regenerate the skeleton with the installed CLI version and consult the command's arguments. Check [execution modes](/cli-reference/execution-modes) when a flag or command is unavailable inside a workspace.
+They are kept in `~/.config/rigbox/config.json`.

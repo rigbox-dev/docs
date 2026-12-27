@@ -1,0 +1,44 @@
+---
+title: "From a workspace to production"
+description: "Develop in a workspace, then deploy the same apps to staging and production."
+---
+
+[Install the CLI](/guides/install-cli) and sign in, then:
+
+```bash
+git clone https://github.com/rigbox-dev/rigbox-examples
+cd rigbox-examples/workspace-to-production
+rig deploy                 # into a workspace: change the code and run it again
+git commit -am "My change"
+rig deploy -e staging      # an environment runs what you committed
+rig deploy -e production
+```
+
+```yaml rig.yaml
+name: workspace-to-production
+env: { PLACE: a workspace }
+apps:
+  web:
+    path: ./web
+    port: 8080
+    start: python3 server.py
+    dependsOn: [api]
+  api:
+    path: ./api
+    port: 8081
+    start: python3 server.py
+
+workspace:
+  image: dev
+environments:
+  staging:
+    env: { PLACE: staging }
+  production:
+    env: { PLACE: production }
+```
+
+Open the URL of `web` in each: the page says where it runs. Apps in a workspace are for development only: they share one machine with your editor and your shell. In an environment each app has a machine of its own.
+
+See [app releases](/deploy/app-releases).
+
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/workspace-to-production).

@@ -1,135 +1,27 @@
 ---
 title: Firecrawl
-description: Deploy a self-hosted Firecrawl web scraping API with one click.
+description: Run your own Firecrawl API in a workspace to scrape and crawl websites.
 ---
 
-The **Firecrawl app recipe** gives you a fully self-hosted [Firecrawl](https://firecrawl.dev) v2 API running inside a Rigbox workspace. It comes pre-configured with everything you need to scrape and crawl websites at scale.
-
-## What's Included
-
-The recipe provisions a complete Firecrawl stack:
-
-| Component | Purpose |
-|-----------|---------|
-| **Firecrawl v2 API** | The main scraping and crawling engine |
-| **PostgreSQL** | Stores crawl jobs, results, and metadata |
-| **Redis** | Caching and rate limiting |
-| **RabbitMQ** | Job queue for distributed crawl tasks |
-| **Playwright + Chromium** | Renders JavaScript-heavy pages for accurate scraping |
-
-Firecrawl runs comfortably on **2 vCPU, 4 GB RAM, and 8 GB disk**.
-
-## Deploying Firecrawl
-
-Firecrawl is an official app recipe (`@rigbox/firecrawl@builtin`). Spawn a workspace sized for the stack, then install the recipe into it — the install provisions the Firecrawl API plus its PostgreSQL, Redis, and RabbitMQ backing services and starts everything in one call (`rig` is already authenticated via `rig login`):
+<Note>
+It is a [catalog app](/guides/catalog), off until you turn it on: `rig org features set --registry`.
+</Note>
 
 ```bash
 rig workspace spawn --name scraper --template dev --ram 4096 --vcpu 2 --disk 8192
-rig recipe app install -r @rigbox/firecrawl@builtin -w scraper
+rig recipe app install -r firecrawl -w scraper
 ```
 
-The install blocks until Firecrawl is live, then prints the app's name and URL. The Firecrawl API is served at `https://<APP_NAME>.rigbox.dev`.
+It brings PostgreSQL, Redis, RabbitMQ and Chromium. The app's **Usage** tab in the console has its URL and its API key.
 
-Once the install completes, your Firecrawl API is live and ready to accept requests.
-
-<Note>
-The Firecrawl API key is generated automatically during installation. You can find it in the **Usage** tab of your app in the dashboard.
-</Note>
-
-## Scraping a Page
-
-Use the v2 `/scrape` endpoint to extract content from a single URL. The `waitFor` and `timeout` parameters help with pages that load content dynamically using JavaScript.
-
-<CodeGroup>
-```bash cURL
-curl -X POST https://$SUBDOMAIN.rigbox.dev/v1/scrape \
-  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "url": "https://example.com",
-    "waitFor": 3000,
-    "timeout": 30000
-  }'
+```bash
+curl -X POST "$FIRECRAWL_URL/v2/scrape" \
+  -H "Authorization: Bearer $FIRECRAWL_API_KEY" -H "Content-Type: application/json" \
+  -d '{"url":"https://example.com","waitFor":3000}'
 ```
 
-```python Python
-import requests
+`/v2/crawl` follows links and answers with a job to poll: see [Firecrawl's API](https://docs.firecrawl.dev). `waitFor` gives a page's JavaScript that many milliseconds. For sites that block it, set **Proxy Server** in the app's settings.
 
-response = requests.post(
-    f"https://{subdomain}.rigbox.dev/v1/scrape",
-    headers={"Authorization": f"Bearer {firecrawl_api_key}"},
-    json={
-        "url": "https://example.com",
-        "waitFor": 3000,
-        "timeout": 30000,
-    },
-)
-result = response.json()
-print(result["data"]["markdown"])
-```
-</CodeGroup>
+Its AI extraction runs on your Rigbox [credits](/ai/managed-wallet).
 
-<Tip>
-Set `waitFor` to a higher value (in milliseconds) for pages that rely heavily on JavaScript to render content. This tells Playwright to wait before capturing the page.
-</Tip>
-
-## Crawling a Website
-
-To scrape multiple pages from the same site, use the `/crawl` endpoint. You provide a starting URL and Firecrawl follows links automatically.
-
-<CodeGroup>
-```bash cURL
-curl -X POST https://$SUBDOMAIN.rigbox.dev/v1/crawl \
-  -H "Authorization: Bearer $FIRECRAWL_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "url": "https://example.com",
-    "limit": 50,
-    "scrapeOptions": {
-      "waitFor": 2000,
-      "timeout": 30000
-    }
-  }'
-```
-
-```python Python
-response = requests.post(
-    f"https://{subdomain}.rigbox.dev/v1/crawl",
-    headers={"Authorization": f"Bearer {firecrawl_api_key}"},
-    json={
-        "url": "https://example.com",
-        "limit": 50,
-        "scrapeOptions": {
-            "waitFor": 2000,
-            "timeout": 30000,
-        },
-    },
-)
-crawl = response.json()
-print(f"Crawl job started: {crawl['id']}")
-```
-</CodeGroup>
-
-Crawling is asynchronous. The response includes a job ID that you can poll to check progress and retrieve results.
-
-## Configuring a Proxy
-
-Some websites use aggressive anti-bot protection that blocks requests from cloud IP addresses. If you run into this, you can route Firecrawl's requests through a proxy server.
-
-Set the **Proxy Server** parameter in your app settings. This tells Playwright and the scraping engine to send all outgoing requests through the proxy.
-
-<Warning>
-Using a proxy adds latency to every request. Only enable it for sites that actively block direct connections.
-</Warning>
-
-## AI Features
-
-Firecrawl supports LLM-powered extraction, which lets you pull structured data from pages using natural language prompts. These features use Rigbox-managed AI credits through the AI proxy; no provider API key is needed.
-
-Once configured, you can use Firecrawl's `/scrape` endpoint with the `extract` parameter to pull structured data from pages using a natural language prompt.
-
-## Next Steps
-
-- [Workspace Services](/guides/workspace-services) - monitor the PostgreSQL, Redis, and RabbitMQ services backing your Firecrawl instance
-- [App Visibility](/guides/visibility) - control who can access your Firecrawl API
-- [Custom Domains](/guides/custom-domains) - put your Firecrawl instance behind your own domain
+A script calls it through the app's [private URL](/guides/visibility#call-a-private-app-from-code) with a Rigbox key in `X-Rigbox-Key`.

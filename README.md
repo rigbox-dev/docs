@@ -12,11 +12,13 @@ Open http://localhost:3000/introduction. Publishing to `main` triggers the conne
 
 ## Structure
 
-`docs.json` uses Mintlify's `mint` theme, Docs/API Reference tabs, a single visible sidebar, search, mobile navigation, breadcrumbs, and API playground. Nine always-visible sidebar sections separate app deployment, configuration, workspaces, AI, operations, examples, CLI lookup, and API integrations. Group overviews are explicit first links: Mintlify's `root` setting navigates on expansion, so it is deliberately normalized into a page by the navigation builder.
+`docs.json` uses Mintlify's `mint` theme, Docs/API Reference tabs, a single visible sidebar, search, mobile navigation, breadcrumbs, and API playground. The Docs tab follows one path: start, deploy to an environment, sandboxes, workspaces, operate, your organization, then `rig.yaml`, the CLI, the API and the examples. Group overviews are explicit first links: Mintlify's `root` setting navigates on expansion, so it is deliberately normalized into a page by the navigation builder.
 
 `style.css` keeps the sidebar at the edge and centers content in the remaining space. Homepage styles are scoped under `.rigbox-home`. Articles use a 720px column and a 208px outline on wide screens; API prose and samples share a wider centered container. Geist Sans/Mono, neutral surfaces, and restrained green work in light and dark appearance.
 
 The pages describe only how Rigbox works today: no earlier versions, no before and after. When you delete a page, add a redirect to `docs.json`. The CLI and the API link to some headings, such as `guides/local-tunnels#compatibility-and-limits`, so search their code before you rename one.
+
+One subject has one page. A page starts with the command or the file that does the job, and has at most one callout. A feature that is off for new accounts isn't in the navigation: `concepts/optional-features` links its page, and `OPTIONAL` in `scripts/check-docs.py` lists it.
 
 Guide pages have one canonical navigation location. Individual CLI command pages are reached through the CLI reference article directory and subcommand links, rather than appearing in the sidebar. The integrity check verifies those pages remain reachable.
 

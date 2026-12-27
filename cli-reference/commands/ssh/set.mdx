@@ -4,86 +4,22 @@ sidebarTitle: "set"
 description: "Rename a registered SSH public key; workspaces keep accepting it"
 ---
 
-Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Renames one of your SSH keys, found by its name, id or fingerprint.
-
-## Examples
-
-Rename a key.
+Run it on your machine: a workspace refuses it.
 
 ```bash
 rig ssh set --key laptop --name old-laptop
 ```
 
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox ssh set [OPTIONS] --key <KEY> --name <NAME>
+rig ssh set --key <KEY> --name <NAME>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `--key KEY` | Key name, id, unique prefix or SHA256 fingerprint (from `rig ssh ls`). Required. |
+| `-n, --name NAME` | A new name; 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--key` | Key name, id, unique prefix or SHA256 fingerprint (from `rig ssh ls`) | Required; Value: KEY |
-| `-n, --name` | A new name; 1 to 63 characters: lowercase letters, digits and -, starting with a letter | Required; Value: NAME |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Rename a registered SSH public key; workspaces keep accepting it
-
-Usage: rigbox ssh set [OPTIONS] --key <KEY> --name <NAME>
-
-Options:
-      --key <KEY>
-          Key name, id, unique prefix or SHA256 fingerprint (from `rig ssh ls`)
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -n, --name <NAME>
-          A new name; 1 to 63 characters: lowercase letters, digits and -, starting with a letter
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

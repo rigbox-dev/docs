@@ -1,53 +1,38 @@
 ---
 title: "Deploy a frontend and API"
-description: "Run a Next.js frontend and a separate API in one workspace, with SQLite on a named volume."
+description: "A public web app that calls a private API, whose data is on a volume."
 ---
 
-## Before you begin
-
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. Check the app's health after you deploy.
-
-[Open the todo-app source](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app). It deploys as app releases.
-
-## Deploy from your machine
-
-From a terminal on your machine, clone the repository and enter the example directory:
+[Install the CLI](/guides/install-cli) and sign in, then:
 
 ```bash
-git clone https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples
 cd rigbox-examples/todo-app
-rig --version
+rig deploy -e staging
 ```
 
-`dependsOn: [todo-api]` starts the API first, and gives the frontend its address as `RIGBOX_TODO_API_URL`. Both apps are in the root `rig.yaml`; use `rig deploy --app todo-web` from this directory to select just the frontend.
-
-```bash
-rig deploy --strategy incremental
+```yaml rig.yaml
+name: todo-app
+apps:
+  todo-web:
+    path: ./todo-web
+    port: 5101
+    install: npm ci
+    build: npm run build
+    start: npm start
+    dependsOn: [todo-api]
+    visibility: public
+  todo-api:
+    path: ./todo-api
+    port: 5100
+    install: npm ci
+    start: npm start
+    volumes:
+      data: { path: /home/developer/data, size: 1GB }
 ```
 
-Record the workspace and app IDs printed by deployment. Use those exact IDs wherever this guide shows `WORKSPACE_ID` or `APP_ID`; do not guess a public URL from an app name.
+Open the URL of `todo-web` and add a to-do. Deploy again: it is still there. `dependsOn` starts the API first and gives `todo-web` its address as `RIGBOX_TODO_API_URL`. `todo-web` is public, so anyone with the URL can change the list. See [dependencies](/deploy/multi-app).
 
-## Verify the result
+Remove it with `rig environment rm -e staging`.
 
-```bash
-rig app health --app APP_ID
-rig app logs --app APP_ID
-```
-
-Open the frontend URL, add a todo, and reload. Deploy again and confirm the todo remains. Inspect both app health states; the API uses port 5100 and frontend port 5101.
-
-## Access and recovery
-
-The frontend is public. The API is private at the Rigbox route; sibling applications connect over workspace loopback. This is route access control, not network isolation between workspace processes.
-
-If deployment fails, read the terminal error and installation output before retrying. `rig app logs --app APP_ID --install` shows install logs when an app exists. Check required credentials, resource limits, the start command, and the configured health path. An image deployment may require explicit root-filesystem replacement consent; do not add `--reimage` to a workspace containing data you need.
-
-## Clean up
-
-After saving any data you need, delete only the isolated example workspace. This deletes its applications and workspace data; inspect persistent volumes and snapshots separately before removing them.
-
-```bash
-rig workspace rm --workspace WORKSPACE_ID
-```
-
-Continue with [deployment guides](/guides/deploying) or [the manifest reference](/reference/rig-yaml).
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app).

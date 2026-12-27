@@ -4,166 +4,25 @@ sidebarTitle: "install"
 description: "Install an exact recipe ref into a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Installs a recipe into an existing workspace. `--ref` takes an exact recipe ref such as `@vendor/slug@1.2.3`, or a built-in catalog ID such as `claude` to add a catalog app or coding agent. The command starts the install and returns. Inside a workspace, pass that workspace's own name or ID to `--workspace`.
-
-## Examples
-
-Add Claude Code to an existing workspace.
-
-```bash
-rig recipe app install --ref claude --workspace WORKSPACE_ID
-```
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
-
-```bash
-rig recipe app install --ref DEPLOY_REF --workspace WORKSPACE_ID
-```
-
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig recipe app install --help
-```
-
-## Local syntax
-
-```text
-Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKSPACE>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-r, --ref` | Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude | Required; Value: DEPLOY_REF |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--param` | Recipe parameter in `key=value` form (repeatable) | Value: PARAMS |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
-
-<Accordion title="Complete command help">
-
-```text
-Install an exact recipe ref into a workspace
-
 Also adds a built-in catalog app, such as a coding agent (claude, codex, opencode, …), to an existing workspace: pass its catalog id as the ref, e.g. `rig recipe app install --ref claude --workspace my-ws`. `rig workspace spawn --catalog` installs catalog apps only while creating a workspace.
 
-Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKSPACE>
+It starts the install and returns.
 
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -r, --ref <DEPLOY_REF>
-          Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --param <PARAMS>
-          Recipe parameter in `key=value` form (repeatable)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help (see a summary with '-h')
+```bash
+rig recipe app install --ref claude -w ana-dev
 ```
 
-</Accordion>
-
-## Workspace syntax
+## Arguments
 
 ```text
-Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKSPACE>
+rig recipe app install --ref <DEPLOY_REF> --workspace <WORKSPACE>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-r, --ref DEPLOY_REF` | Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude. Required. |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `--param PARAMS` | Recipe parameter in `key=value` form (repeatable). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-r, --ref` | Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude | Required; Value: DEPLOY_REF |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--param` | Recipe parameter in `key=value` form (repeatable) | Value: PARAMS |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
-
-<Accordion title="Complete command help">
-
-```text
-Install an exact recipe ref into a workspace
-
-Also adds a built-in catalog app, such as a coding agent (claude, codex, opencode, …), to an existing workspace: pass its catalog id as the ref, e.g. `rig recipe app install --ref claude --workspace my-ws`. `rig workspace spawn --catalog` installs catalog apps only while creating a workspace.
-
-Usage: rigbox recipe app install [OPTIONS] --ref <DEPLOY_REF> --workspace <WORKSPACE>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -r, --ref <DEPLOY_REF>
-          Recipe ref to install: an exact @vendor/slug@1.2.3, or a built-in catalog id such as claude
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --param <PARAMS>
-          Recipe parameter in `key=value` form (repeatable)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help (see a summary with '-h')
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

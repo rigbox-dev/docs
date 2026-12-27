@@ -1,0 +1,58 @@
+---
+title: "App releases in a workspace"
+sidebarTitle: "App releases"
+description: "Deploy into a workspace, stage a release, roll back, and see who owns an app."
+---
+
+```bash
+rig deploy -w my-project           # deploy the files on disk
+rig deploy -w my-project --watch   # again at each change; one app only
+rig app-release ls -w my-project
+```
+
+A deploy prepares the release in folders of its own, starts it in place of the one that runs, and checks it. The apps restart; the workspace, its files and its other apps stay as they are. If a release fails, read why:
+
+```bash
+rig app-release logs -w my-project --release <RELEASE_ID>
+```
+
+The workspace must be running. A deploy, an activation and a rollback stop with a warning when it isn't: `rig workspace start -w my-project`.
+
+## Prepare now, start later
+
+```bash
+rig deploy -w my-project --sync-only
+rig app-release activate -w my-project --release <RELEASE_ID>
+```
+
+A prepared release waits 24 hours.
+
+## Roll back
+
+```bash
+rig app-release rollback -w my-project --release <RELEASE_ID>
+```
+
+This brings back the code and settings of that release and restarts its apps.
+
+<Warning>
+A rollback doesn't bring back data. Volumes and database migrations stay as they are: check that the older code can read them.
+</Warning>
+
+<span id="retention" />
+
+Rigbox keeps the last three different versions that worked, and a failed release for 24 hours. A release that is gone answers `404`: deploy its commit again.
+
+## Who owns an app
+
+An app in a workspace belongs to what deployed it, and only that can deploy it again:
+
+| It was deployed by | Who can deploy it |
+| --- | --- |
+| `rig deploy` | The same project: the one `.rig.lock` names, or the same path of the same repository. A GitHub connection or an Actions binding takes it over with its first deploy |
+| A [GitHub connection](/guides/github) or an [Actions binding](/guides/github-actions) | Only that one, until it is disconnected or unlinked. Then the next to deploy it |
+| Nobody: it was made in the console | Nobody. Use another name or another workspace |
+
+Anything else is refused before it changes anything, and the error names the owner. An app that changes owner keeps its URL, volumes and data, but not its earlier releases.
+
+To go from a connection back to `rig deploy`, disconnect the repository in the workspace's settings, or run `rig ci unlink --repo OWNER/REPO -w my-project` for a workflow, then deploy.

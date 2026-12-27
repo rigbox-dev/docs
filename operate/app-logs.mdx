@@ -1,28 +1,23 @@
 ---
-title: "Read application logs"
-description: "Inspect running services and follow their output."
+title: "Logs"
+description: "What an app prints, and what its install and build printed."
 ---
 
-## Prerequisites
-
-Run locally after authenticating. Find your application first:
-
 ```bash
-rig app ls --workspace WORKSPACE
-rig app health --app APP
+rig app logs -a web -e production --follow   # in an environment
+rig app logs -a web -w my-project --follow   # in a workspace
 ```
 
-## Read and follow logs
+Output can hold secrets: read it before you share it. More files of an app can be read as [log sources](/api-reference/app-logs/list-sources), and the [API](/api-reference/app-logs/get-logs) streams them.
 
-```bash
-rig app logs --app APP
-rig app logs --app APP --follow
-```
+<span id="install-and-build" />
 
-Use Ctrl+C to stop following; this does not stop the app. The same commands work inside the workspace, where `--follow` polls every few seconds if the log stream isn't available there. Check for exceptions, missing configuration, and whether the process binds the configured port. Runtime output can include application secrets, so review it before sharing.
+## Install and build
 
-## Distinguish the failing stage
-
-If the executable never started, read [install/build/release logs](/operate/build-logs). If the process runs but deployment fails readiness, compare the manifest with [health requirements](/configure/health). If health succeeds but a browser cannot open the URL, check [visibility](/guides/visibility) and [routing](/guides/expose-and-route).
-
-For custom log sources and API streaming, follow the [App Logs API](/api-reference/app-logs/get-logs).
+| What failed | Command |
+| --- | --- |
+| A deploy to an environment | The deploy prints the failed step. `rig release ls --status failed` lists them |
+| An app release in a workspace | `rig app-release logs -w my-project --release <RELEASE_ID>` |
+| An app from the catalog | `rig app logs -a jupyter --install` |
+| A workspace image | `rig build ls`, then `rig build logs <BUILD_ID>` |
+| The workspace itself | `rig workspace logs -w my-project` |

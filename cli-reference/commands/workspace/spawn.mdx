@@ -4,228 +4,32 @@ sidebarTitle: "spawn"
 description: "Create and start a workspace in one step"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Once the workspace is running, it also sets up SSH access from this machine and prints the short `ssh` alias next to the full command. Inside a workspace, this command refuses with a one-line message: workspace lifecycle runs from your laptop.
-
-## Examples
-
-Create a development workspace from your local machine.
+It also sets up [SSH access](/guides/ssh-access) and prints the `ssh` command. Run it on your machine: a workspace refuses it.
 
 ```bash
-rig workspace spawn --name my-project --template dev
+rig workspace spawn -n ana-dev -t dev
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig workspace spawn --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
+rig workspace spawn --name <NAME>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-n, --name NAME` | Workspace name. Required. |
+| `-t, --template TEMPLATE` | base, dev or custom-repo. base has no Node, compilers or GitHub CLI (gh); dev does. [default: base]. |
+| `-r, --ram RAM` | RAM in MB (raised to template+catalog floor if lower). |
+| `--vcpu VCPU` | vCPU count (minimum: 1). |
+| `-d, --disk DISK` | Disk size in MB (raised to template+catalog floor if lower). |
+| `-c, --catalog CATALOG` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref <id>`. |
+| `--env ENV` | Workspace-level environment variable in `KEY=VALUE` form (repeatable). |
+| `--setup-script-id SETUP_SCRIPT_IDS` | Setup script to attach at first boot, by id, name or unique prefix (repeatable). |
+| `--service-spec-id SERVICE_SPEC_IDS` | Service spec to attach at first boot, by id, name or unique prefix (repeatable). |
+| `--app-param APP_PARAMS` | Catalog-app parameter in `catalog_id:key=value` form (repeatable). |
+| `--wait-for-apps` | Wait until every catalog app is active (default: on when `--catalog` is set). |
+| `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when `--ram`/`--disk` unset). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-n, --name` | Workspace name | Required; Value: NAME |
-| `-t, --template` | base, dev or custom-repo. base has no Node, compilers or GitHub CLI (gh); dev does. [default: base] | Value: TEMPLATE |
-| `-r, --ram` | RAM in MB (raised to template+catalog floor if lower) | Value: RAM |
-| `--vcpu` | vCPU count (minimum: 1) | Value: VCPU |
-| `-d, --disk` | Disk size in MB (raised to template+catalog floor if lower) | Value: DISK |
-| `-c, --catalog` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref &lt;id&gt;` | Value: CATALOG |
-| `--env` | Workspace-level environment variable in `KEY=VALUE` form (repeatable) | Value: ENV |
-| `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
-| `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
-| `--app-param` | Catalog-app parameter in `catalog_id:key=value` form (repeatable) | Value: APP_PARAMS |
-| `--wait-for-apps` | Wait until every catalog app is active (default: on when --catalog is set) | Default: false |
-| `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Create and start a workspace in one step
-
-Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
-
-Options:
-  -n, --name <NAME>
-          Workspace name
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -t, --template <TEMPLATE>
-          base, dev or custom-repo. base has no Node, compilers or GitHub CLI (gh); dev does. [default: base]
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-  -r, --ram <RAM>
-          RAM in MB (raised to template+catalog floor if lower)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --vcpu <VCPU>
-          vCPU count (minimum: 1)
-
-  -d, --disk <DISK>
-          Disk size in MB (raised to template+catalog floor if lower)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-  -c, --catalog <CATALOG>
-          Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref <id>`
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --env <ENV>
-          Workspace-level environment variable in `KEY=VALUE` form (repeatable)
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-      --setup-script-id <SETUP_SCRIPT_IDS>
-          Setup script to attach at first boot, by id, name or unique prefix (repeatable)
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-      --service-spec-id <SERVICE_SPEC_IDS>
-          Service spec to attach at first boot, by id, name or unique prefix (repeatable)
-
-      --app-param <APP_PARAMS>
-          Catalog-app parameter in `catalog_id:key=value` form (repeatable)
-
-      --wait-for-apps
-          Wait until every catalog app is active (default: on when --catalog is set)
-
-  -a, --auto-size
-          Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-n, --name` | Workspace name | Required; Value: NAME |
-| `-t, --template` | Template id (e.g. base, dev, custom-repo) | Value: TEMPLATE |
-| `-r, --ram` | RAM in MB (raised to template+catalog floor if lower) | Value: RAM |
-| `--vcpu` | vCPU count (minimum: 1) | Value: VCPU |
-| `-d, --disk` | Disk size in MB (raised to template+catalog floor if lower) | Value: DISK |
-| `-c, --catalog` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref &lt;id&gt;` | Value: CATALOG |
-| `--env` | Workspace-level environment variable in `KEY=VALUE` form (repeatable) | Value: ENV |
-| `--setup-script-id` | Setup script to attach at first boot, by id, name or unique prefix (repeatable) | Value: SETUP_SCRIPT_IDS |
-| `--service-spec-id` | Service spec to attach at first boot, by id, name or unique prefix (repeatable) | Value: SERVICE_SPEC_IDS |
-| `--app-param` | Catalog-app parameter in `catalog_id:key=value` form (repeatable) | Value: APP_PARAMS |
-| `--wait-for-apps` | Wait until every catalog app is active (default: on when --catalog is set) | Default: false |
-| `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Create and start a workspace in one step
-
-Usage: rigbox workspace spawn [OPTIONS] --name <NAME>
-
-Options:
-  -n, --name <NAME>
-          Workspace name
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -t, --template <TEMPLATE>
-          Template id (e.g. base, dev, custom-repo)
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -r, --ram <RAM>
-          RAM in MB (raised to template+catalog floor if lower)
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --vcpu <VCPU>
-          vCPU count (minimum: 1)
-
-  -d, --disk <DISK>
-          Disk size in MB (raised to template+catalog floor if lower)
-
-  -c, --catalog <CATALOG>
-          Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref <id>`
-
-      --env <ENV>
-          Workspace-level environment variable in `KEY=VALUE` form (repeatable)
-
-      --setup-script-id <SETUP_SCRIPT_IDS>
-          Setup script to attach at first boot, by id, name or unique prefix (repeatable)
-
-      --service-spec-id <SERVICE_SPEC_IDS>
-          Service spec to attach at first boot, by id, name or unique prefix (repeatable)
-
-      --app-param <APP_PARAMS>
-          Catalog-app parameter in `catalog_id:key=value` form (repeatable)
-
-      --wait-for-apps
-          Wait until every catalog app is active (default: on when --catalog is set)
-
-  -a, --auto-size
-          Auto-size RAM and disk from catalog minimums (default: on when --ram/--disk unset)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

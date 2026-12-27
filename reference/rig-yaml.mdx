@@ -3,8 +3,6 @@ title: "rig.yaml reference"
 description: "Every key of rig.yaml, what it takes and its default."
 ---
 
-`rig.yaml` says what a project's apps are and where they run. There is one, at the top of the repository.
-
 ```yaml
 name: web
 port: 3000
@@ -14,7 +12,7 @@ health: /healthz
 visibility: public
 ```
 
-That is a whole file for one app. A project with several apps names each one under `apps:`, and says where they run under `workspace:` and `environments:`:
+That is a whole file, at the top of the repository. With several apps, name each one under `apps:`:
 
 ```yaml
 name: support-desk
@@ -60,8 +58,6 @@ environments:
 | [Variables and secrets](/reference/rig-yaml/configuration) | Values, described variables, secrets, what an app is given, and which value wins |
 | [Workspace](/reference/rig-yaml/workspace) | The dev machine and what runs on it |
 | [Environments](/reference/rig-yaml/environments) | What differs in staging, production and previews |
-| [Code and dependencies](/reference/rig-yaml/source) | What a deploy takes from your repository, and the order apps start in |
-| [Deployment strategy](/reference/rig-yaml/deployment) | App releases or a workspace image, chosen when you deploy |
 | [Check a rig.yaml](/reference/rig-yaml/validate) | `rig validate`, and what it refuses |
 
 ## Top of the file
@@ -77,7 +73,7 @@ environments:
 
 A file with no `apps:` has one app, and that app's keys are at the top. A file with `apps:` can't have an app's keys beside it.
 
-A key Rigbox doesn't know is an error, not ignored. Keys at the top that start with `x-` are yours, for YAML anchors.
+A key Rigbox doesn't know is an error. Keys at the top that start with `x-` are yours, for [YAML anchors](/reference/rig-yaml/validate#your-own-keys).
 
 ## How values are written
 
@@ -92,7 +88,7 @@ A key Rigbox doesn't know is an error, not ignored. Keys at the top that start w
 
 ## Publish
 
-Only `rig publish` reads `publish:`. It is at the top of the file.
+Only `rig publish` reads `publish:`.
 
 | Key | Takes | Default | What it does |
 | --- | --- | --- | --- |
@@ -107,7 +103,7 @@ Only `rig publish` reads `publish:`. It is at the top of the file.
 
 ## Not available yet
 
-`rig validate` accepts everything in this table, so you can write it ahead. A deploy to a place that runs such an app is refused before anything is built or changed, with a line such as `kind: worker in an environment is not available yet.`
+`rig validate` accepts all of this. A deploy to a place that runs it is refused with `NOT_YET` before anything is built or changed.
 
 | In the file | Not available in | Until then |
 | --- | --- | --- |
@@ -116,8 +112,6 @@ Only `rig publish` reads `publish:`. It is at the top of the file.
 | `processes` | A workspace or an environment | Write one command as `start` |
 | `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
 | `image: postgres@VERSION` | A workspace or an environment | Leave the app out of that place's `apps:`. For a workspace, run Postgres on the machine: `sudo apt-get install postgresql` |
-| `hostnames` | An environment | Remove it. The app has a generated URL |
-| `volumes` on an app | An environment | Leave the app out of the environment's `apps:` |
 | `buildMemory` | An environment | Remove it. A build has the plan's memory |
 | `health.command` | An environment | Write `health` with a path |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |

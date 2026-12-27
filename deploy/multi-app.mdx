@@ -1,17 +1,10 @@
 ---
-title: "Multi-app projects"
-description: "Deploy cooperating applications from one project manifest."
+title: "Several apps in one project"
+sidebarTitle: "Several apps"
+description: "Put each app under apps: and let one call another."
 ---
 
-## Prerequisites
-
-[Install the CLI](/guides/install-cli), sign in, and put each app under the project directory. The [todo example](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app) is a complete frontend/API project.
-
-## Define the application set
-
-Create a `rig.yaml` at the top of the repository with an `apps` map. Each app has a `path`, and its key is its name. An app's own keys, such as `start` or `port`, can't be beside `apps`.
-
-```yaml
+```yaml rig.yaml
 name: my-project
 apps:
   api:
@@ -19,7 +12,6 @@ apps:
     port: 5100
     install: npm ci
     start: npm start
-    health: /healthz
   web:
     path: ./web
     port: 5101
@@ -27,25 +19,26 @@ apps:
     start: npm start
     dependsOn: [api]
     visibility: public
-    health: /healthz
 ```
 
-Adapt commands to each app; both must answer their health paths and listen on `$PORT`. `web` reads the address of `api` from `RIGBOX_API_URL`.
+`api` starts first, and `web` reads its address from `RIGBOX_API_URL`. The name is the other app's in capitals, with `_` for `-`: `todo-api` gives `RIGBOX_TODO_API_URL`.
 
-## Deploy and verify
+Call that address from `web`'s server, not from the browser: a private app answers no visitor, and in a workspace the address is a loopback one.
+
+Where `web` runs, `api` must run too, unless you write `{ name: api, optional: true }`. A project has up to 32 apps in one place.
+
+## Deploy some of them
 
 ```bash
-rig deploy --name my-project
-rig app ls --workspace my-project
-rig app-release ls --workspace my-project
+rig deploy -e staging --app web --app api
 ```
 
-Check every app's health and the frontend's connection to the API. A successful frontend response alone does not prove all app outcomes succeeded.
+The others stay as they are. Into a workspace, `--app` takes one app.
 
-## Ownership and changes
+## Take an app out
 
-A full incremental deploy replaces the managed application set within its deployment scope. Removing a managed app from that project's manifest can remove it from the active set. An unrelated project's apps are not part of that set. Existing unmanaged apps or apps owned by another scope cannot be silently adopted: resolve the name/port conflict or deploy to a new workspace. See [release ownership](/deploy/release-ownership) for which deployment can take over an app.
+Remove it from `rig.yaml` and deploy. An environment deletes the app after asking, and keeps its volumes. A workspace stops running it.
 
-Preserve `.rig.lock` for local project identity. Git projects derive identity from repository and project path when no scope is stored. Use [deploy one app](/deploy/single-app) for a partial update; do not delete other entries merely to skip them.
+In a workspace, an app belongs to the project that deployed it. Another project can't take over its name or its port: see [who owns an app](/deploy/app-releases#who-owns-an-app).
 
-A release has 1 to 32 apps. An app from the [catalog](/guides/catalog) isn't in the file: install it into the workspace.
+The [todo app](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app) is a complete example.

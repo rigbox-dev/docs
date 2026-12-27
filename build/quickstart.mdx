@@ -1,35 +1,33 @@
 ---
-title: "Make your first API request"
-description: "Authenticate from your backend or local terminal and list workspaces."
+title: "Build on the API"
+description: "Give your own users workspaces, apps and sandboxes from your backend."
 ---
 
-## Prerequisites
-
-Create an API key in the Rigbox console, or use `rig login` for CLI-mediated requests. Keep the key outside source control. Run the following locally or on your backend; never embed the key in browser JavaScript.
-
-## Use the CLI
-
 ```bash
-rig login
-rig api GET /v1/workspaces
+export RIG_API_KEY="$(rig api-key new -n my-backend)"
+curl --fail-with-body https://api.rigbox.dev/api/v1/workspaces \
+  -H "Authorization: Bearer $RIG_API_KEY"
 ```
 
-This reuses the CLI's authentication and prints the response. Consult [CLI output](/cli-reference/configuration) before assuming every command emits a single JSON document.
+`rig api GET /v1/workspaces` is the same call with your own sign-in.
 
-## Use HTTP directly
+<Warning>
+The key acts for your whole account. Keep it on your backend: check there which of your users may touch what, and give them neither the key nor a workspace that somebody else is in.
+</Warning>
 
-Set `RIG_API_KEY` through your environment or secret manager, then run:
+## Which calls
 
-```bash
-curl --fail-with-body https://api.rigbox.dev/api/v1/workspaces   -H "Authorization: Bearer $RIG_API_KEY"
-```
+| To | Call |
+| --- | --- |
+| Run one command and get its output | [`POST /sandboxes`](/guides/sandboxes#from-the-api) |
+| Deploy an app to an environment | `rig deploy -e NAME` on your backend, with a [project's key](/cli-reference/authentication#api-keys) |
+| Give a user a machine | [`POST /workspaces`](/api-reference/workspaces/create), then [`GET /workspaces/{id}`](/api-reference/workspaces/get) until it is `running` |
+| Stop or delete it | [`POST /workspaces/{id}/stop`](/api-reference/workspaces/stop), [`DELETE /workspaces/{id}`](/api-reference/workspaces/delete) |
+| Put an app in it | [`POST /workspaces/{id}/app-releases`](/api-reference/app-releases/create), poll [the release](/api-reference/app-releases/get), then [activate it](/api-reference/app-releases/activate) |
+| Say who can open the app | [`PUT /apps/{id}/visibility`](/api-reference/apps/update-visibility) |
+| Read its logs | [`GET /apps/{id}/logs`](/api-reference/app-logs/get-logs) |
+| Limit what each of your users spends on AI | [The AI proxy's subject headers](/guides/managed-proxy#per-subject-cost-and-budgets) |
 
-Read the response envelope and pagination fields shown in [List Workspaces](/api-reference/workspaces/list). An empty collection is a valid result for a new account.
+Store the ids that come back and use the URL an app answers with; don't build either from a name.
 
-## Resolve failures
-
-A 401 indicates missing or invalid credentials. A 403 indicates the caller cannot perform the operation. Check the request URL and authorization header rather than retrying indefinitely. See [authentication](/cli-reference/authentication) and [API conventions](/build/api-conventions).
-
-## Next step
-
-[Manage a workspace lifecycle](/build/workspace-lifecycle) and persist the returned IDs in your application's database.
+An accepted call isn't a running app: follow its [operation](/build/api-conventions#operations). After a lost answer, send the same request with the same [`Idempotency-Key`](/build/api-conventions#retry-safely) rather than a new one.

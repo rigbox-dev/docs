@@ -4,162 +4,25 @@ sidebarTitle: "set"
 description: "Set one or more environment variables on a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+What runs already reads the new value when it restarts. Inside a workspace it acts on that workspace and takes no `--workspace`.
 
 ```bash
-rig workspace env set PAIRS --workspace WORKSPACE_ID
+rig workspace env set LOG_LEVEL=info -w ana-dev
+rig workspace env set API_TOKEN=abc123 --secret -w ana-dev
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig workspace env set --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox workspace env set [OPTIONS] --workspace <WORKSPACE> <PAIRS>...
+rig workspace env set --workspace <WORKSPACE> <PAIRS>...
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `PAIRS` | KEY=VALUE pairs (one or more); with `--secret` or `--variable`, a bare KEY changes the kind of a key the workspace has. Required. |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `--secret` | Make these keys secrets (values never shown). Not with `--variable`. |
+| `--variable` | Make these keys variables (values shown). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `pairs` | KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has | Required; Value: PAIRS |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--secret` | Make these keys secrets (values never shown) | Default: false; Conflicts: variable |
-| `--variable` | Make these keys variables (values shown) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Set one or more environment variables on a workspace
-
-Usage: rigbox workspace env set [OPTIONS] --workspace <WORKSPACE> <PAIRS>...
-
-Arguments:
-  <PAIRS>...
-          KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --secret
-          Make these keys secrets (values never shown)
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --variable
-          Make these keys variables (values shown)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox workspace env set [OPTIONS] <PAIRS>...
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `pairs` | KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has | Required; Value: PAIRS |
-| `--secret` | Make these keys secrets (values never shown) | Default: false; Conflicts: variable |
-| `--variable` | Make these keys variables (values shown) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Set one or more env vars
-
-Usage: rigbox workspace env set [OPTIONS] <PAIRS>...
-
-Arguments:
-  <PAIRS>...
-          KEY=VALUE pairs (one or more); with --secret or --variable, a bare KEY changes the kind of a key the workspace has
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --secret
-          Make these keys secrets (values never shown)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --variable
-          Make these keys variables (values shown)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

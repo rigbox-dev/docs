@@ -4,184 +4,25 @@ sidebarTitle: "add"
 description: "Add a log source to an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
-
 ```bash
-rig app log-source add --app APP_ID --type systemd_unit --ref SOURCE_REF
+rig app log-source add -a web --type systemd_unit --ref nginx.service
+rig app log-source add -a web --type file_path --ref /home/developer/web/app.log
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app log-source add --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --ref <SOURCE_REF>
+rig app log-source add --app <APP> --type <SOURCE_TYPE> --ref <SOURCE_REF>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `--type SOURCE_TYPE` | Source type: systemd_unit, docker_container, or file_path. Required. |
+| `--ref SOURCE_REF` | Unit name, container name, or absolute file path. Required. |
+| `-n, --name NAME` | Display name shown in log views. |
+| `--primary` | Mark this source as primary (default = false). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--type` | Source type: systemd_unit, docker_container, or file_path | Required; Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
-| `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
-| `-n, --name` | Display name shown in log views | Value: NAME |
-| `--primary` | Mark this source as primary (default = false) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Add a log source to an app
-
-Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --ref <SOURCE_REF>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --type <SOURCE_TYPE>
-          Source type: systemd_unit, docker_container, or file_path
-          
-          [possible values: systemd_unit, docker_container, file_path]
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --ref <SOURCE_REF>
-          Unit name, container name, or absolute file path
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-  -n, --name <NAME>
-          Display name shown in log views
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --primary
-          Mark this source as primary (default = false)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --ref <SOURCE_REF>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--type` | Source type: systemd_unit, docker_container, or file_path | Required; Value: SOURCE_TYPE; Choices: systemd_unit, docker_container, file_path |
-| `--ref` | Unit name, container name, or absolute file path | Required; Value: SOURCE_REF |
-| `-n, --name` | Display name shown in log views | Value: NAME |
-| `--primary` | Mark this source as primary (default = false) | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Add a log source to an app
-
-Usage: rigbox app log-source add [OPTIONS] --app <APP> --type <SOURCE_TYPE> --ref <SOURCE_REF>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --type <SOURCE_TYPE>
-          Source type: systemd_unit, docker_container, or file_path
-          
-          [possible values: systemd_unit, docker_container, file_path]
-
-      --ref <SOURCE_REF>
-          Unit name, container name, or absolute file path
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -n, --name <NAME>
-          Display name shown in log views
-
-      --primary
-          Mark this source as primary (default = false)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

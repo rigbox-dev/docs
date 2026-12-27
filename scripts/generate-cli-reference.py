@@ -1,79 +1,202 @@
 #!/usr/bin/env python3
-"""Render offline Clap export. Regenerate: python3 scripts/generate-cli-reference.py.
-Pass --source exported.json to adopt an export, --check to detect generated drift.
-Curated prose/examples live in cli-reference/command-notes.json and are never overwritten.
+"""Write the CLI's command pages from its offline export.
+
+  python3 scripts/generate-cli-reference.py                    write the pages again
+  python3 scripts/generate-cli-reference.py --source new.json  adopt a new export
+  python3 scripts/generate-cli-reference.py --check            fail when a page differs
+
+What the export doesn't say stands in cli-reference/command-notes.json, by command:
+  examples  {"command", "description"?} each; every command that does something needs one
+  note      a line or two about what the command's own help leaves out
+  warning   what it deletes, ends or opens to others
+  inside    what differs inside a workspace, in place of the line made from the export
+  long      false leaves out the help's paragraphs after the first
 """
-import argparse, html, json, pathlib, shlex, sys
+import argparse
+import html
+import json
+import pathlib
+import re
+import shlex
+import sys
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-p = argparse.ArgumentParser(description=__doc__)
-p.add_argument('--source', type=pathlib.Path)
-p.add_argument('--check', action='store_true')
-a=p.parse_args()
-source_path=ROOT/'cli-reference/command-surface.json'
-surface=json.loads((a.source or source_path).read_text())
-notes=json.loads((ROOT/'cli-reference/command-notes.json').read_text())
-commands={}
-for mode in ('local','workspace'):
-    for cmd in surface[mode]:
-        if cmd['path']:
-            key='/'.join(cmd['path'])
-            commands.setdefault(key,{})[mode]=cmd
-missing=set(commands)-set(notes)
-if missing or any(not notes[k].get('examples') for k in commands if k in notes):
-    sys.exit('Missing curated examples: '+', '.join(sorted(missing or {k for k in commands if not notes[k].get('examples')})))
-def escaped(value):
-    return html.escape(str(value)).replace('{','&#123;').replace('}','&#125;').replace('|','&#124;').replace('\n','<br />')
-def inline(value): return '`'+str(value).replace('`','').replace('|','&#124;')+'`'
-outputs={}
-if a.source: outputs[source_path]=json.dumps(surface,indent=2)+'\n'
-for key,modes in sorted(commands.items()):
-    cmd=next(iter(modes.values())); title='rig '+' '.join(cmd['path'])
-    out=['---','title: '+json.dumps(title),'sidebarTitle: '+json.dumps(cmd['path'][-1]),'description: '+json.dumps((cmd['about'] or title).split('\n')[0]),'---','',f'Available **'+ ' and '.join(modes)+'**. Reference source: CLI `'+surface['version']+'` (`'+surface['revision'][:12]+'`).','',notes[key].get('description',''),'','## Examples','']
-    if notes[key].get('warning'):
-        out += ['<Warning>', notes[key]['warning'], '</Warning>', '']
-    for ex in notes[key]['examples']:
-        out += [ex['description'],'','```bash',ex['command'],'```','']
-    aliases=cmd['aliases']
-    if aliases: out+=['Aliases: '+', '.join('['+x+'](/cli-reference/commands/'+key+')' for x in aliases)+'.','']
-    for mode,c in modes.items():
-        out+=['## '+mode.title()+' syntax','','```text',c['usage'],'```','','### Arguments and flags','','| Argument | Description | Details |','| --- | --- | --- |']
-        for arg in c['arguments']:
-            label=', '.join(value for value in [('-'+arg['short']) if arg['short'] else '', ('--'+arg['long']) if arg['long'] else ''] if value) or arg['id']
-            details=[]
-            if arg['required']: details.append('Required')
-            if arg['global']: details.append('Global')
-            if arg['value_names'] and arg.get('num_args', {}).get('max', 0) > 0: details.append('Value: '+', '.join(arg['value_names']))
-            if arg['defaults']: details.append('Default: '+', '.join(arg['defaults']))
-            if arg['values']: details.append('Choices: '+', '.join(arg['values']))
-            if arg['aliases']: details.append('Aliases: '+', '.join(arg['aliases']))
-            if arg['conflicts']: details.append('Conflicts: '+', '.join(arg['conflicts']))
-            out.append('| '+inline(label)+' | '+escaped(arg['help'] or '')+' | '+escaped('; '.join(details))+' |')
-        out+=['','<Accordion title="Complete command help">','','```text',c['help'].rstrip(),'```','','</Accordion>','']
-    children=[x for x in commands if x.startswith(key+'/') and x.count('/')==key.count('/')+1]
-    if children: out+=['## Subcommands','']+['- ['+x.split('/')[-1]+'](/cli-reference/commands/'+x+')' for x in sorted(children)]+['']
-    outputs[ROOT/'cli-reference/commands'/f'{key}.mdx']='\n'.join(out)
-def tree(prefix=''):
-    result=[]
-    for k in sorted(commands):
-        if ('/' not in k if not prefix else k.startswith(prefix+'/') and k.count('/')==prefix.count('/')+1):
-            children=tree(k); route='cli-reference/commands/'+k
-            result.append({'group':k.split('/')[-1],'root':route,'pages':children} if children else route)
+PAGES = ROOT / 'cli-reference/commands'
+SURFACE = ROOT / 'cli-reference/command-surface.json'
+GLOBAL = 'It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).'
+
+
+def own(command):
+    """The command's own arguments by id, without the global ones and --help."""
+    return {a['id']: a for a in command['arguments'] if not a['global'] and a['id'] != 'help'}
+
+
+def text(value):
+    """Help text as MDX: flags are `code`, and angle brackets and braces outside code are escaped."""
+    value = re.sub(r'\brigbox (?=[a-z])', 'rig ', value.strip())
+    parts = re.split(r'(`[^`]*`)', value)
+    value = ''.join(p if p.startswith('`') else re.sub(r"(?<![\w`'-])(--?[a-z][a-z-]*)(?!\w)", r'`\1`', p) for p in parts)
+    parts = re.split(r'(`[^`]*`)', value)
+    return ''.join(p if p.startswith('`') else html.escape(p, quote=False).replace('{', '&#123;').replace('}', '&#125;') for p in parts)
+
+
+def flag(argument):
+    if argument['long']:
+        return '--' + argument['long']
+    return '-' + argument['short'] if argument['short'] else argument['value_names'][0]
+
+
+def row(argument, arguments):
+    label = flag(argument)
+    if argument['long'] and argument['short']:
+        label = f"-{argument['short']}, {label}"
+    if (argument['long'] or argument['short']) and argument['num_args']['max']:
+        label += ' ' + ' '.join(argument['value_names'])
+    says = [text((argument['help'] or '').replace('\n', ' ')).rstrip('.')]
+    if argument['required']:
+        says.append('Required')
+    defaults = [d for d in argument['defaults'] if d != 'false']
+    if defaults and 'default' not in says[0].lower():
+        says.append('Default: ' + ', '.join(f'`{d}`' for d in defaults))
+    if argument['values'] and not all(v in says[0] for v in argument['values']):
+        says.append('One of ' + ', '.join(f'`{v}`' for v in argument['values']))
+    others = [f'`{flag(arguments[i])}`' for i in argument['conflicts'] if i in arguments]
+    if others:
+        says.append('Not with ' + ', '.join(others))
+    return f'| `{label}` | ' + '. '.join(says).replace('|', '&#124;') + '. |'
+
+
+def inside(modes, note):
+    """The line about where the command runs, when that isn't the same everywhere."""
+    if 'inside' in note:
+        return note['inside']
+    if 'workspace' not in modes:
+        return 'Run it on your machine: a workspace refuses it.'
+    if 'local' not in modes:
+        return 'It runs only inside a workspace.'
+    local, workspace = own(modes['local']), own(modes['workspace'])
+    gone = [f'`{flag(a)}`' for i, a in local.items() if i not in workspace]
+    optional = [f'`{flag(a)}`' for i, a in local.items() if a['required'] and i in workspace and not workspace[i]['required']]
+    if gone:
+        listed = ' or '.join([', '.join(gone[:-1]), gone[-1]] if len(gone) > 1 else gone)
+        return f'Inside a workspace it acts on that workspace and takes no {listed}.'
+    if optional:
+        return f'Inside a workspace, {", ".join(optional)} is that workspace unless you name another.'
+    return ''
+
+
+def page(key, modes, note, commands):
+    command = modes.get('local') or modes['workspace']
+    name = 'rig ' + ' '.join(command['path'])
+    first, _, rest = (command['about'] or name).partition('\n\n')
+    children = sorted(k for k in commands if k.startswith(key + '/') and k.count('/') == key.count('/') + 1)
+    out = ['---', 'title: ' + json.dumps(name), 'sidebarTitle: ' + json.dumps(command['path'][-1]),
+           'description: ' + json.dumps(re.sub(r'\s+', ' ', first), ensure_ascii=False), '---', '']
+    if rest and note.get('long', True):
+        out += [text(rest), '']
+    says = ' '.join(s for s in (note.get('note', ''), inside(modes, note)) if s)
+    if says:
+        out += [says, '']
+    if note.get('warning'):
+        out += ['<Warning>', note['warning'], '</Warning>', '']
+    if note.get('examples'):
+        out += ['```bash']
+        for example in note['examples']:
+            if example.get('description'):
+                out += ['# ' + example['description']]
+            out += [example['command']]
+        out += ['```', '']
+    arguments = own(command)
+    if not children or arguments:
+        if arguments:
+            usage = re.sub(r'^Usage: rigbox', 'rig', command['usage'].strip().splitlines()[0]).replace(' [OPTIONS]', '')
+            out += ['## Arguments', '']
+            if usage != name:
+                out += ['```text', usage, '```', '']
+            out += ['| Argument | What it is |', '| --- | --- |']
+            out += [row(a, arguments) for a in sorted(arguments.values(), key=lambda a: bool(a['long'] or a['short']))]
+            out += ['']
+        out += [GLOBAL, '']
+    if command['aliases']:
+        out += ['Also ' + ', '.join('`' + ' '.join(name.split()[:-1] + [a]) + '`' for a in command['aliases']) + '.', '']
+    if children:
+        out += ['## Commands', '']
+        for child in children:
+            about = next(iter(commands[child].values()))['about'] or ''
+            out += [f"- [`rig {child.replace('/', ' ')}`](/cli-reference/commands/{child}): {text(' '.join(about.partition(chr(10) * 2)[0].split()))}"]
+        out += ['']
+    return '\n'.join(out)
+
+
+def argv(example):
+    """The example's words, up to a redirection."""
+    words = shlex.split(example)
+    return words[:words.index('<')] if '<' in words else words
+
+
+def misuse(key, command, words):
+    """What an example gives that the command doesn't take, or leaves out."""
+    words = words[1 + len(command['path']):]
+    words = words[:words.index('--')] if '--' in words else words
+    known = {f: a for a in command['arguments'] for f in (['--' + a['long']] if a['long'] else []) + (['-' + a['short']] if a['short'] else [])}
+    given = [w.split('=')[0] for w in words if re.match(r'--?[a-z]', w)]
+    wrong = [f'{key}: no {w}' for w in given if w not in known]
+    used = {known[w]['id'] for w in given if w in known}
+    wrong += [f'{key}: needs {flag(a)}' for a in command['arguments'] if a['required'] and (a['long'] or a['short']) and a['id'] not in used]
+    return wrong
+
+
+def tree(commands, prefix=''):
+    result = []
+    for key in sorted(commands):
+        if key.rpartition('/')[0] == prefix:
+            children, route = tree(commands, key), 'cli-reference/commands/' + key
+            result.append({'group': key.split('/')[-1], 'root': route, 'pages': children} if children else route)
     return result
-outputs[ROOT/'scripts/cli-navigation.json']=json.dumps(tree(),indent=2)+'\n'
-samples=[]
-for key,modes in sorted(commands.items()):
-    mode=next(iter(modes))
-    for index,example in enumerate(notes[key]['examples']):
-        samples.append({'key':key+':'+str(index),'mode':mode,'argv':shlex.split(example['command'])})
-outputs[ROOT/'scripts/cli-examples.json']=json.dumps(samples,indent=2)+'\n'
-stale=set((ROOT/'cli-reference/commands').rglob('*.mdx'))-set(outputs)
-fail=[]
-for path,content in outputs.items():
-    if a.check:
-        if not path.exists() or path.read_text()!=content: fail.append(str(path.relative_to(ROOT)))
-    else:
-        path.parent.mkdir(parents=True,exist_ok=True); path.write_text(content)
-if a.check and (fail or stale): sys.exit('Generated CLI drift: '+', '.join(fail+[str(x.relative_to(ROOT)) for x in stale]))
-if not a.check:
-    for path in stale: path.unlink()
-print(f'{len(commands)} command pages verified' if a.check else f'Generated {len(commands)} command pages')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument('--source', type=pathlib.Path)
+    parser.add_argument('--check', action='store_true')
+    args = parser.parse_args()
+    surface = json.loads((args.source or SURFACE).read_text())
+    notes = json.loads((ROOT / 'cli-reference/command-notes.json').read_text())
+    commands = {}
+    for mode in ('local', 'workspace'):
+        for command in surface[mode]:
+            if command['path']:
+                commands.setdefault('/'.join(command['path']), {})[mode] = command
+    wrong = [f'{k}: no command' for k in notes if k not in commands]
+    outputs, samples = {}, []
+    if args.source:
+        outputs[SURFACE] = json.dumps(surface, indent=2) + '\n'
+    for key, modes in sorted(commands.items()):
+        note = notes.get(key, {})
+        if not note.get('examples') and not any(k.startswith(key + '/') for k in commands):
+            wrong += [f'{key}: no example in command-notes.json']
+        for index, example in enumerate(note.get('examples', [])):
+            mode = 'local' if 'local' in modes else 'workspace'
+            samples.append({'key': f'{key}:{index}', 'mode': mode, 'argv': argv(example['command'])})
+            wrong += misuse(key, modes[mode], samples[-1]['argv'])
+        outputs[PAGES / f'{key}.mdx'] = page(key, modes, note, commands)
+    if wrong:
+        sys.exit('\n'.join(wrong))
+    outputs[ROOT / 'scripts/cli-navigation.json'] = json.dumps(tree(commands), indent=2) + '\n'
+    outputs[ROOT / 'scripts/cli-examples.json'] = json.dumps(samples, indent=2) + '\n'
+    stale = set(PAGES.rglob('*.mdx')) - set(outputs)
+    if args.check:
+        drift = [p for p, content in outputs.items() if not p.exists() or p.read_text() != content]
+        if drift or stale:
+            sys.exit('Generated CLI drift: ' + ', '.join(str(p.relative_to(ROOT)) for p in [*drift, *stale]))
+        print(f'{len(commands)} command pages verified')
+        return
+    for path, content in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(content)
+    for path in stale:
+        path.unlink()
+    print(f'Generated {len(commands)} command pages')
+
+
+main()

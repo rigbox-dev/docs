@@ -4,103 +4,26 @@ sidebarTitle: "rm"
 description: "Take an answer back: the variable has its default again, or the next deploy asks"
 ---
 
-Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Takes an answer back: the variable has its default again, or the next deploy asks for it. For invited accounts.
-
-## Examples
-
-Take one answer back.
+Run it on your machine: a workspace refuses it.
 
 ```bash
 rig variable rm REPLY_TONE -e staging
 ```
 
-Inspect the supported arguments. Help is offline and does not modify resources.
-
-```bash
-rig variable rm --help
-```
-
-Aliases: [delete](/cli-reference/commands/variable/rm).
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox variable rm [OPTIONS] <NAME>...
+rig variable rm <NAME>...
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `NAME` | Names of variables. Required. |
+| `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
+| `--project PROJECT` | Project name or id (default: the rig.yaml here). |
+| `-a, --app APP` | Only this app's own, when several describe the same name. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `variables` | Names of variables | Required; Value: NAME |
-| `-e, --environment` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads | Value: ENVIRONMENT |
-| `--project` | Project name or id (default: the rig.yaml here) | Value: PROJECT |
-| `-a, --app` | Only this app&#x27;s own, when several describe the same name | Value: APP |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
-<Accordion title="Complete command help">
-
-```text
-Take an answer back: the variable has its default again, or the next deploy asks
-
-Usage: rigbox variable rm [OPTIONS] <NAME>...
-
-Arguments:
-  <NAME>...
-          Names of variables
-
-Options:
-  -e, --environment <ENVIRONMENT>
-          Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --project <PROJECT>
-          Project name or id (default: the rig.yaml here)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -a, --app <APP>
-          Only this app's own, when several describe the same name
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+Also `rig variable delete`.

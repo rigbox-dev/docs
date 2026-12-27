@@ -1,78 +1,45 @@
 ---
 title: Pricing and billing
-description: Paid plans, account allowances, optional AI credits, and subscription changes.
+description: What a plan costs, what it has, and what happens when it ends.
 ---
 
-## Paid compute plans
+<span id="paid-compute-plans" />
 
-You need a paid subscription to create or start compute; there is no free trial. All prices below are monthly, in USD.
+| Plan | A month | RAM | Sustained CPU | Disk | Workspaces | Sandboxes at once |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Starter | $5 | 1 GiB | 0.5 core | 10 GiB | 1 | 1 |
+| Developer | $15 | 4 GiB | 1 core | 30 GiB | 2 | 2 |
+| Pro | $25 | 8 GiB | 2 cores | 60 GiB | 4 | 6 |
 
-| Plan | Subscription | Account RAM | Sustained account CPU | Retained account storage | Stored workspace slots |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Starter | $5 | 1 GiB | 0.5 core | 10 GiB | 1 |
-| Developer | $15 | 4 GiB | 1 core | 30 GiB | 2 |
-| Pro | $25 | 8 GiB | 2 cores | 60 GiB | 4 |
-
-These are account ceilings on shared hosts. Every workspace has an isolated kernel and filesystem, but the subscription does not reserve dedicated physical capacity. Creation, start, build, and expansion require available fleet capacity as well as account allowance. See [resource limits](/concepts/limits) for what counts.
-
-An app's template or recipe may require more RAM or disk than Starter provides. Review those minimums before choosing a plan. A higher guest vCPU count does not raise the account's sustained CPU budget.
-
-## Recurring add-ons
-
-| Add-on | Monthly price | Added account allowance |
+| Add-on | A month | Adds |
 | --- | ---: | --- |
-| Storage | $4 | 25 GiB retained storage |
-| RAM | $3 | 1 GiB allocated RAM |
-| Workspace slot | $1 | 1 stored workspace |
+| Disk | $4 | 25 GiB |
+| RAM | $3 | 1 GiB |
+| Workspace | $1 | 1 workspace |
 
-Add-ons require a paid base subscription. Extra slots or RAM do not add CPU. An add-on increases an account ceiling; it does not provision a disk, start a workspace, or guarantee space on a full host.
+Prices are in USD. There is no free plan and no trial. RAM and disk count for what is stopped too: see [limits](/concepts/limits). No add-on adds CPU.
 
-Retained storage includes workspace root disks, volumes, snapshots, and owned custom images, including those belonging to stopped workspaces. Stopping a workspace releases its running compute allocation but retains its RAM configuration, storage commitment, and workspace slot. Shrinking a root filesystem is not supported. Review your retained resources before requesting a reduction.
+A plan has no AI credits in it. While it is active, $13 buys 1,000, which pay for about $10 of model use: see [AI credits](/ai/managed-wallet).
 
-Image builders temporarily reserve additional RAM and disk until process exit and cleanup are confirmed. Leave room for builds as well as stored workspaces; buying a larger ceiling still requires available node capacity.
+## Change it
 
-## Optional managed AI
+Subscribe, change a plan or an add-on, pay and cancel under **Settings › Billing** in the console. `rig whoami` shows the plan and the day it is paid until.
 
-Starter, Developer, and Pro include **no AI credits**. Buy a managed credit pack separately while your paid subscription is active, or sign in to a tool such as `claude` or `codex` with your own subscription inside the workspace.
+- A larger plan counts once the payment is confirmed. Running workspaces get its CPU within seconds, up to the vCPUs they started with; for more, [resize](/guides/workspaces#resize) them.
+- A smaller plan must fit what you keep. Delete what doesn't first.
+- Cancelling counts from the end of the paid period.
+- Nothing starts by itself after a payment: start your workspace again.
 
-**$13 buys 1,000 managed credits**, representing approximately **$10 of upstream provider usage**. The $3 difference is the managed service charge: a 30% markup on upstream usage. One credit represents approximately $0.01 of upstream usage; the pack price carries the markup, so settlement does not add it again. Model, routing, and token usage determine actual consumption.
+## When it ends
 
-Packs are one-time purchases, not an automatic refill or monthly AI allowance. Changing compute plans does not create an AI grant. Purchased credits have no calendar reset or scheduled expiry. [Managed wallet](/ai/managed-wallet) explains reservations, charges, adjustments, and remaining funds.
+<Warning>
+When the paid time ends, everything that runs can stop, and nothing new starts. Your disks and volumes aren't deleted by that. If a payment fails, change the card under Billing.
+</Warning>
 
-A tool signed in with your own subscription uses that provider's billing, quotas, and rate limits. Rigbox compute needs its own paid subscription.
+<span id="integration-and-retry-behavior" />
 
-## When a subscription ends
+## Billing in the API
 
-When your paid subscription ends, compute can stop and new compute actions are refused. That does not delete your retained disks or volumes. Normal retention, account deletion, and enforcement rules still apply.
+A key can read the [catalog](/api-reference/billing/catalog), the subscription, an operation and the wallet's history. Checkout, plan changes, credit packs and the portal need a signed-in console: a key gets `404`.
 
-## Subscribe or change your allowance
-
-Open Billing to inspect your confirmed plan, add-ons, paid-through date, pending changes, wallet, and recent financial activity.
-
-1. Choose a plan or edit the add-ons loaded from your confirmed subscription.
-2. Review the displayed price and resulting account allowance.
-3. Complete any required payment.
-4. Wait until Billing confirms the operation and the account's new allowance.
-5. Return to your workspace and explicitly retry the desired action.
-
-A checkout redirect, browser success message, or pending invoice does not grant access, extra quota, or credits. Upgrades remain pending until payment is verified. Reductions must fit retained allocations; release resources yourself or choose a sufficient allowance. Do not assume a successful checkout also started or resized a workspace.
-
-A running workspace gets a larger plan's CPU at once, up to the number of vCPUs it started with. More vCPUs need a [resize](/guides/workspaces#resizing-a-workspace). A plan change does not restart a workspace, move it, or change its configured RAM and disk.
-
-Use the billing portal to manage payment methods, invoices, or cancellation. Capacity-sensitive plan and add-on changes use Rigbox's Billing flow. Cancellation is scheduled for period end, with the confirmed paid-through date shown in Billing. Renewal failure can prevent an extension of paid access; resolve payment and check the confirmed projection rather than relying on the next calendar month. If a payment fails, update the card under **Settings › Billing**. A failed payment deletes nothing.
-
-## From the CLI
-
-`rig whoami` shows a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through date, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code.
-
-Subscribing, changing a plan or add-on, buying credits and opening the billing portal happen in the console. The CLI doesn't change billing.
-
-## Integration and retry behavior
-
-Billing writes (checkout, the billing portal, plan and add-on changes, and credit-pack checkout) are **console-only**: they need a signed-in console session, and an API key gets `404` from them. Account billing reads stay API-key readable: the catalog, subscription status, operation status and wallet history.
-
-Billing writes use a UUID `operation_id`. Retry an ambiguous request with the **same ID and same intended purchase**; a different ID represents another operation. Inspect the authenticated operation status rather than inferring completion from return parameters. Financial operations may be `creating`, `pending_payment`, `pending_period_end`, `applied`, `expired`, `failed`, or `canceled`.
-
-Catalog, subscription status, wallet history, and operation status are account-scoped authenticated reads. Workspace bridge identity is not an account billing credential. The [billing API reference](/api-reference/billing/catalog) has every call; several response schemas are generic JSON objects, so rely on the fields a response actually carries.
-
-If account permissions, payment state, or capacity cannot be verified, the app explains the missing prerequisite. Refresh or complete payment, then choose to retry. Billing refresh does not start inactive workspaces, create missing apps, queue the original action, or silently change customer resources.
+Each of those writes has an `operation_id`, a UUID of yours. After an unclear answer, send the same one again: it doesn't buy twice. An operation is `creating`, `pending_payment`, `pending_period_end`, `applied`, `expired`, `failed` or `canceled`; only `applied` means that you have it.

@@ -1,216 +1,28 @@
 ---
-title: Catalog Apps
-description: Install pre-packaged apps like VS Code, Jupyter, and Streamlit in one call.
+title: Catalog apps
+description: Install VS Code, Jupyter, a coding agent and others in a workspace.
 ---
 
 <Note>
-`rig recipe` is part of the `registry` [optional feature](/concepts/optional-features). If it's missing from `rig --help`, or the API answers `FEATURE_OFF`, turn it on with `rig org features set --registry` or under **Settings › Optional features**.
+Off until you turn it on: `rig org features set --registry`. See [optional features](/concepts/optional-features).
 </Note>
 
-The Rigbox app catalog provides curated, pre-packaged applications that you can install into a workspace with sufficient resources with a single CLI command. Service recipes declare their runtime, route, and health checks; CLI recipes install an executable. Review each recipe’s configuration and resource requirements before installation.
-
-## Before you begin
-
-[Install the CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
-
-Start the target workspace and verify its identity with `rig workspace ls`.
-
-## How It Works
-
-When you install a catalog app:
-
-1. Rigbox downloads and configures the app inside your workspace
-2. For **Service-shape** apps: a systemd service is created, an app route maps the port to a `*.rigbox.dev` subdomain, and a readiness probe waits for the service to come up
-3. For **CLI-shape** apps: the binary is dropped into `$PATH` (and any routing/profile.d shims are written), then the install returns — no systemd unit, no port, no route, no probe
-4. The app row is registered either way, so the workspace UI shows the app as installed
-
-You manage installed Service-shape apps with the same endpoints you use for any other app — start, stop, restart, delete, and change visibility. CLI-shape apps have no service process to start or stop; invoke their executable interactively over SSH.
-
-## App shapes
-
-| Shape | What you get | What's missing | Typical use |
-| --- | --- | --- | --- |
-| **Service** | systemd unit, Caddy route, subdomain, health probe | — | VS Code, Jupyter, Streamlit, PGWeb, … |
-| **CLI** | Binary on `$PATH`, optional profile.d routing shim | systemd, route, subdomain, port, probe | `claude`, `codex`, `opencode`, `kilocode`, `junie`, `pi` |
-
-For CLI-shape apps the `install-app` job is finished as soon as `install.sh` exits — there is no service readiness to wait on. Once the job status is `completed`, SSH into the workspace and run the agent directly. See [AI Coding Tools](/guides/ai-coding-tools) for usage patterns once a recipe is installed, and [Managed AI Proxy](/guides/managed-proxy) for how credits are metered for the requests each agent makes.
-
-<Note>
-User-created apps (those you `POST` to [`/apps`](/api-reference/apps/create) directly, instead of installing a catalog recipe) accept the same `app_kind: "service" | "cli"` field. CLI-shape apps must have `port: 0` and omit `protocol`; Service-shape apps default to port `3000` and require a protocol.
-</Note>
-
-## Available Apps
-
-Catalog apps are official **app recipes**, addressed as `@rigbox/<id>@builtin` or simply by their catalog ID, such as `vscode`. The Service-shape and CLI-shape reference tables below show common apps and their catalog IDs. Preview any one before installing:
-
 ```bash
-rig recipe app info @rigbox/vscode@builtin
+rig recipe app ls
+rig recipe app install -r vscode -w my-project
+rig app logs -a <APP> -w my-project --install
 ```
 
-See [List Catalog Apps](/api-reference/app-catalog/list) for the underlying HTTP shape.
+The install returns at once with the app's name and URL, and goes on in the workspace. The URL is private until you [share it](/guides/visibility).
 
-### Service-shape Catalog Reference
+| | |
+| --- | --- |
+| Editors and notebooks | `vscode`, `jupyter`, `marimo` |
+| Other web apps | `streamlit`, `filebrowser`, `excalidraw`, `pgweb`, [`firecrawl`](/guides/firecrawl) |
+| [Coding agents](/guides/ai-coding-tools) | `claude`, `codex`, `opencode`, `kilocode`, `junie`, `pi` |
 
-| App | Catalog ID | Port | Subdomain | Description |
-|-----|-----------|------|-----------|-------------|
-| VS Code Server | `vscode` | 8443 | `vscode` | Browser-based VS Code with full extension support |
-| Jupyter Lab | `jupyter` | 8888 | `jupyter` | Interactive notebooks for Python, Julia, R |
-| Marimo | `marimo` | 8000 | `marimo` | Reactive Python notebooks |
-| Streamlit | `streamlit` | 8501 | `streamlit` | Python data app framework for dashboards |
-| File Browser | `filebrowser` | 8080 | `files` | Web-based file manager with upload/download |
-| Excalidraw | `excalidraw` | 3000 | `excalidraw` | Collaborative whiteboard and diagramming |
-| PGWeb | `pgweb` | 8081 | `pgweb` | PostgreSQL web client with query builder |
+An agent has no URL: run it over [SSH](/guides/ssh-access). `rig workspace spawn --catalog claude` installs one with a new workspace.
 
-<Note>
-Subdomains are prefixed with the workspace name. For example, if your workspace is named `my-workspace` and you install the VS Code catalog app, the resulting app name is `my-workspace-vscode` and the full URL is `https://my-workspace-vscode.rigbox.dev`. Replace `my-workspace` with whatever name you gave your workspace.
-</Note>
+`rig recipe app info vscode` shows what an app needs and sets. `rig app stop`, `start`, `restart` and `rm` work as for your own apps.
 
-### CLI-shape Catalog Reference
-
-These recipes install an interactive AI coding agent into the workspace's `$PATH`. In managed AI mode, Claude Code, OpenCode, Kilo Code and Junie route through the managed AI proxy with no provider API key. Codex needs `eval "$(rig proxy on)"` first, and Pi needs an OpenRouter key of your own.
-
-| Agent | Catalog ID | Invoke as | Routing notes |
-|-------|-----------|-----------|---------------|
-| Claude Code | `claude` | `claude` | `profile.d` shim sets `ANTHROPIC_BASE_URL` to the proxy root and a placeholder `ANTHROPIC_AUTH_TOKEN` in managed mode, only while you have no Claude login or key of your own |
-| Codex CLI | `codex` | `codex` | `profile.d` translates `OPENROUTER_*` to `OPENAI_BASE_URL` / `OPENAI_API_KEY`; a managed login shell has neither, so run `eval "$(rig proxy on)"` first |
-| OpenCode | `opencode` | `opencode` | `profile.d` sets `OPENCODE_CONFIG` to the managed provider in managed mode, unless you have a provider of your own |
-| Kilo Code | `kilocode` | `kilocode` | `profile.d` sets `KILO_CONFIG` to the managed provider in managed mode, unless you have a provider of your own |
-| Junie | `junie` | `junie` | `profile.d` sets `JUNIE_MODEL=custom:rigbox` in managed mode, unless you have Junie auth of your own |
-| Pi | `pi` | `pi` | Reads `OPENROUTER_API_KEY` natively; a managed login shell doesn't set it, so use an OpenRouter key of your own |
-
-Install one into an existing workspace by its catalog ID:
-
-```bash
-rig recipe app install --ref claude --workspace <WORKSPACE_NAME>
-```
-
-To install agents while creating a workspace instead, pass `--catalog claude` (repeatable) to `rig workspace spawn`. Inside a workspace, pass that workspace's own name or ID to `--workspace`. When the install finishes, SSH in with `ssh <WORKSPACE_NAME>` and run the agent. See [AI Coding Tools](/guides/ai-coding-tools#claude-code) for how Claude Code's routing leaves your own Claude login alone.
-
-<Note>
-CLI-shape recipes have no daemon or HTTP route to control with [Start App](/api-reference/apps/start), [Stop App](/api-reference/apps/stop), or visibility settings. To uninstall, delete the app row; the catalog's cleanup paths (e.g. `/etc/profile.d/codex-routing.sh`) are removed automatically.
-</Note>
-
-## Installing a Catalog App
-
-Install an app by its catalog ID:
-
-```bash
-rig recipe app install -r @rigbox/vscode@builtin -w <WORKSPACE_NAME>
-```
-
-`rig recipe app install` starts the install job and returns right away with the app's name, its URL for Service-shape apps, and the job ID; the app is ready once the job completes. Follow the install with `rig app logs --app <APP_NAME> --install`. From inside a workspace, pass that workspace's own name or ID to `-w`/`--workspace`.
-
-For programmatic installs that need to fire-and-forget or track the job ID separately, use [Install Catalog App](/api-reference/app-catalog/install) and [Get Job Status](/api-reference/app-catalog/job-status) directly.
-
-### Access the installed app
-
-Once installed, a Service-shape app is running and accessible at its subdomain URL. CLI-shape apps are invoked over SSH (see [App shapes](#app-shapes) above).
-
-
-## Managing Installed Apps
-
-After installation, catalog apps behave like any other app. Use the standard app endpoints to manage them.
-
-### Start and Stop
-
-```bash
-rig app start --app <APP_NAME>
-rig app stop --app <APP_NAME>
-rig app restart --app <APP_NAME>
-```
-
-See [Start App](/api-reference/apps/start), [Stop App](/api-reference/apps/stop), and [Restart App](/api-reference/apps/restart) for the API form.
-
-### Change Visibility
-
-Catalog apps are private by default. Use `rig app share` to change visibility — pick exactly one mode:
-
-```bash
-rig app share --app $APP_NAME --public                # visible to everyone
-rig app share --app $APP_NAME --private               # visible only to you
-rig app share --app $APP_NAME --emails a@x.com,b@y.com # allowlist specific emails
-```
-
-See [App Visibility](/guides/visibility) for the full set of options and [Update App Visibility](/api-reference/apps/update-visibility) for the API reference.
-
-### Delete
-
-Deleting an installed app removes both the route and the systemd service inside the workspace:
-
-```bash
-rig app rm --app <APP_NAME>
-```
-
-See [Delete App](/api-reference/apps/delete) for the API form.
-
-## App Details
-
-Each app installs with the same one-liner — swap in the catalog ID from the table above:
-
-```bash
-rig recipe app install -r @rigbox/vscode@builtin -w <WORKSPACE_NAME>
-```
-
-### VS Code Server
-
-A full browser-based VS Code instance with extension support, integrated terminal, and file editing. Runs [code-server](https://github.com/coder/code-server).
-
-<Tip>
-VS Code Server supports installing extensions from the Open VSX registry. Search and install extensions directly from the browser UI.
-</Tip>
-
-### Jupyter Lab
-
-Interactive notebooks for Python, Julia, R, and more. Supports inline visualizations, markdown cells, and kernel management.
-
-### Marimo
-
-Reactive Python notebooks where cells automatically re-execute when dependencies change. An alternative to Jupyter with a focus on reproducibility.
-
-### Streamlit
-
-Build interactive data dashboards and web apps in Python. Write a Python script and Streamlit renders it as a web application.
-
-### File Browser
-
-A web-based file manager with drag-and-drop upload, download, and file editing. Useful for managing files inside the workspace without SSH.
-
-### Excalidraw
-
-A collaborative whiteboard for sketching diagrams, wireframes, and architecture drawings. Runs locally inside the workspace — no external dependencies.
-
-### PGWeb
-
-A web-based PostgreSQL client with a query editor, table browser, and export functionality. Useful for inspecting databases running inside the workspace.
-
-## Image Compatibility
-
-Every catalog app works on both the `base` and `dev` images. `dev` ships Node.js 22 and uv; on `base` the installer fetches whatever the app needs the first time (network required, slower first install).
-
-<Tip>
-Installing on `dev` is faster for apps that need Node.js or compilers, because they are already present.
-</Tip>
-
-## Complete Example: Install VS Code and Jupyter
-
-Install both into the same workspace:
-
-```bash
-rig recipe app install -r @rigbox/vscode@builtin -w my-project
-rig recipe app install -r @rigbox/jupyter@builtin -w my-project
-```
-
-Each command starts an install and prints the app's URL. After both installs finish, the apps are accessible at `https://my-project-vscode.rigbox.dev` and `https://my-project-jupyter.rigbox.dev`.
-
-## Verify and troubleshoot
-
-Inspect `rig workspace ls` and `rig workspace services --workspace WORKSPACE_ID`. For installed apps, check their status and health before opening the returned URL. A created resource or running VM does not by itself prove the application is ready.
-
-For failures, start with [runtime logs](/operate/app-logs), [health checks](/operate/health), or [resource exhaustion](/operate/resources).
-
-## Next Steps
-
-- [Expose Ports & Route Apps](/guides/expose-and-route) - understand how app routing works
-- [App Visibility](/guides/visibility) - control who can access installed apps
-- [Workspaces](/guides/workspaces) - manage the workspace where your apps run
-- [Images & Templates](/guides/images-and-templates) - choose the right base image for your catalog apps
+Others publish recipes too, as `@vendor/name@1.2.3`: read what one does before you install it. To publish yours, start with [`rig recipe app init`](/cli-reference/commands/recipe/app/init).

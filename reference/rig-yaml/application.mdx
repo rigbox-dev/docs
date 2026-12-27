@@ -3,8 +3,6 @@ title: "Application"
 description: "The keys of an app: its commands, port, health, memory, volumes and sandboxes."
 ---
 
-An app is an entry of `apps:`. In a file with one app and no `apps:`, its keys are at the top of the file.
-
 ```yaml
 name: shop
 apps:
@@ -19,21 +17,21 @@ apps:
     visibility: public
 ```
 
-The tables leave out `apps.<name>.` before each key. A key is the same in every place unless its row says [a place may change it](/reference/rig-yaml/environments#what-a-place-may-change). Some keys can be written before they can be deployed: see [not available yet](/reference/rig-yaml#not-available-yet).
+With one app and no `apps:`, these keys are at the top of the file. They are the same in every place unless the row says that [a place may change it](/reference/rig-yaml/environments#what-a-place-may-change). Some [can't be deployed yet](/reference/rig-yaml#not-available-yet).
 
 ## What it is and how it runs
 
 | Key | Takes | Default | What it does |
 | --- | --- | --- | --- |
 | `kind` | `service`, `worker`, `job`, `cli` | `service` | `service` answers on a port. `worker` runs with no port. `job` runs once per deploy, then ends. `cli` installs commands on the dev machine, and has no box. |
-| `path` | folder in the repository | required, or image | Your code. Commands run in it. |
+| `path` | folder in the repository | required, or image; the file's own folder with no `apps:` | Your code. Commands run in it. |
 | `image` | `postgres@VERSION` | none | An official image instead of `path`. It is always a service, and needs no `port` or `start`. |
 | `port` | 1 to 65535 | required for a service | Where it listens. Given to it as `PORT`. |
 | `install` | command | none | Installs what it needs. Runs again when its files change. |
 | `build` | command, or map | none | Builds it, after `install`. Reads no secret. |
 | `build.command` | command | required in the map | The command, when the build needs variables. |
 | `build.env` | map of name to text | none | Variables of the build alone. |
-| `buildMemory` | size, 512MB or more | `2GB` | The build's memory, inside the plan's. In a workspace it covers `install` and `build`. |
+| `buildMemory` | size, 512MB or more | the app's `memory` | The memory of `install` and `build` in a workspace, inside the plan's. |
 | `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
 | `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
 | `memory` | size, 512MB or more | `512MB` | In an environment, its box's memory. In a workspace, the most it may use. **A place may change it.** |
@@ -54,8 +52,6 @@ executables:
 | --- | --- | --- | --- |
 | `executables` | map of command to file | required for a cli, or health.command | The commands a `cli` app installs. |
 
-A build that needs variables says so in a map. A build never sees a secret:
-
 ```yaml
 build:
   command: npm run build
@@ -73,7 +69,7 @@ See [commands](/configure/commands).
 | `health.command` | command | none | Must succeed. For an app with no port. |
 | `health.timeout` | time, up to 10m | `60s` | How long it has after it starts. |
 
-Write only a path when that is all: `health: /healthz`. See [health checks](/configure/health).
+See [health](/configure/commands#health).
 
 ## Who may open it and what it calls
 
@@ -113,13 +109,9 @@ See [variables and secrets](/reference/rig-yaml/configuration).
 | Key | Takes | Default | What it does |
 | --- | --- | --- | --- |
 | `dependencyInputs` | list of files | all of its files | Only a change to these runs `install` again. Workspace only. |
-| `dependencyOutputs` | list of folders, up to 32 | none | What `install` leaves, kept between deploys. Needs the two above, and can't go with `build`. Workspace only. |
-
-See [build and dependency caching](/deploy/build-cache).
+| `dependencyOutputs` | list of folders, up to 32 | none | What `install` leaves, kept between deploys. Needs `install` and `dependencyInputs`. Not with `build`, and not in your source. Workspace only. |
 
 ## Volumes
-
-An entry of an app's `volumes`, by its name. It belongs to that app alone.
 
 ```yaml
 volumes:

@@ -1,55 +1,33 @@
 ---
 title: "Network access"
-description: "The hosts your sandboxes, builds and apps can reach, and how to allow another."
+description: "Which hosts sandboxes, builds and an environment's apps can reach."
 ---
 
-A sandbox or a build reaches GitHub, the common package registries and the AI gateway. To let it reach another host, add the host to your organization's policy:
+## Sandboxes and builds
 
 ```bash
+rig egress show --policy default
 rig egress allow --policy default --host sentry.io
 ```
 
-Running sandboxes and builds reach it within seconds. `rig egress show --policy default` lists every allowed host with who added it, and what was refused in the last 24 hours.
-
-These rules cover sandboxes and builds, not workspaces or the apps in them. The apps of an environment have [a list of their own](#what-your-apps-reach).
-
-## What you can allow
+They reach GitHub, the common package registries, the AI gateway and the hosts on your organization's list. A host you add is open within seconds, in running ones too. Only an Owner or Admin changes the list, which holds up to 100 entries:
 
 | Entry | Allows |
 | --- | --- |
-| `sentry.io` | That name only |
+| `sentry.io` | That name |
 | `*.sentry.io` | Every name under it, not `sentry.io` itself |
-| `203.0.113.9` | That address only |
-| `db.example.com:5432` | One port of a host |
+| `203.0.113.9` | Everything at that address |
+| `db.example.com:5432` | One port |
 
-A policy holds at most 100 entries. Owners and Admins can change it; every member can read it. Each organization has its own: in a [team](/concepts/teams), `rig --org acme egress allow` changes acme's.
+To take one away, use **Egress** in the console. Open connections to it are cut.
 
-To take a host away, use **Egress** in the console or `PATCH /api/v1/egress-policies/default` with the hosts to keep. Open connections to it are cut.
+## Your apps
 
-A host opens for connections that ask for it by name. As a connection opens, Rigbox reads the server name of its TLS hello or the host of its first HTTP request, and refuses it if you haven't allowed that host, even at an address you have. It checks a connection once and decrypts nothing: later requests on an open connection can name another host. An address entry opens everything at that address.
+<span id="what-your-apps-reach" />
 
-## What is always blocked
+An app of an [environment](/deploy/environments) can call any host on the internet until you enforce its list:
 
-Private and local addresses, `localhost`, `*.internal`, and ports 25, 53 and 853. No policy opens them.
-
-## When something can't connect
-
-`rig egress show` names each refused destination and why:
-
-- **Not in the policy**: allow the host.
-- **Always blocked**: no policy opens it.
-- **Answered with a private address**: an allowed name points to a private address, which stays blocked.
-- **Asked another resolver**: use the sandbox's own DNS, not one set in your code.
-- **Dialled after its answer expired**: look the name up again before you connect.
-- **Named no host that can be read**: the connection reached an allowed address without saying which host it wanted. Turn on the server name (SNI) in your client. HTTP/3 (QUIC) is always refused this way, and clients fall back to HTTP/2.
-
-For one sandbox, use `rig egress show --sandbox tests`. A build whose source is on a host you haven't allowed stops before it fetches, and its error has the command to run.
-
-## What your apps reach
-
-An app of an [environment](/deploy/environments) can call any host on the internet until you enforce its list. Mail (port 25), private addresses and other customers' machines stay closed. List the hosts an app needs in `rig.yaml`:
-
-```yaml
+```yaml rig.yaml
 apps:
   api:
     path: ./api
@@ -58,31 +36,31 @@ apps:
     egress: [api.stripe.com, "*.sentry.io"]
 ```
 
-The list ships with a deploy, so each release carries its own. To add a host, change `rig.yaml` and deploy: `rig egress allow` refuses an app's host with `APP_HOSTS_IN_RIG_YAML`.
-
-Until you enforce it, the list blocks nothing. See each host an app called that isn't in it:
-
 ```bash
-rig egress show -a api -e production
-```
-
-The console's **Egress** page shows them too. A listed host is shown there if the app looked its name up once and went on using the address after the answer ran out. Look the name up again before connecting, as most clients do, or list the address.
-
-When the list is complete, enforce it:
-
-```bash
+rig egress show -a api -e production      # hosts it called that aren't listed
 rig egress enforce -e production
 ```
 
-It shows what would have been blocked in the last 7 days and asks first. Running apps follow within a minute, without a restart, and connections to hosts that aren't listed are cut:
+`enforce` shows what it would have blocked in the last 7 days and asks. Running apps follow within a minute, without a restart. `--dry-run` only shows, `--yes` is for scripts, and `--observe` goes back. To add a host, change `rig.yaml` and deploy.
 
-```text
-✓ production enforces egress: undeclared hosts are blocked and logged
-  To go back: rig egress enforce -e production --observe
-```
+Apps in a workspace have no such list.
 
-Add `--dry-run` to see what would be blocked and stop there. In a script, add `--yes`: without a terminal the command refuses otherwise. Project maintainers and the organization's Owners and Admins can enforce a list and go back.
+## Always blocked
 
-## What this doesn't stop
+Private and local addresses, `*.internal`, and ports 25, 53 and 853.
 
-The policy guards against accidents, not against code that wants to send your data out. GitHub and the package registries take uploads, and code can ask an allowed host's CDN for another site inside the encrypted connection.
+## When something can't connect
+
+`rig egress show` names each refused host and why. Add `--sandbox NAME` for one sandbox.
+
+| It says | Do |
+| --- | --- |
+| Not in the policy | Allow the host. |
+| Always blocked, or answered with a private address | No list opens it. |
+| Asked another resolver | Use the machine's own DNS. |
+| Dialled after its answer expired | Look the name up again before you connect. |
+| Named no host that can be read | Turn on the server name (SNI) in your client. HTTP/3 is always refused, and clients fall back to HTTP/2. |
+
+<Warning>
+The lists stop accidents, not code that wants to send your data out. Rigbox checks the host's name once for each connection and decrypts nothing, and GitHub and the registries take uploads.
+</Warning>

@@ -1,40 +1,36 @@
 ---
-title: "Install, build, and start commands"
-description: "Separate dependency installation, compilation, and the long-running service."
+title: "Commands and health"
+description: "How an app is installed, built, started and checked."
 ---
 
-## Declare the process lifecycle
-
-```yaml
+```yaml rig.yaml
+port: 3000
 install: npm ci
 build: npm run build
 start: npm start
-env:
-  NODE_ENV: production
-port: 3000
-health: { path: /healthz }
+health: { path: /healthz, timeout: 90s }
 ```
 
-`install` prepares dependencies. `build` is an optional command executed after installation. `start` runs the service. `build` is a command, or a map with `command` and `env` when the build needs variables of its own. It isn't a Dockerfile, and it reads no secret.
+Commands run in the app's `path`, through a shell. `build` is a command, not a Dockerfile. When it needs variables, write `build: { command: npm run build, env: { NAME: value } }`. An app that stops is started again.
 
-Put environment assignments in `env`. An app release runs `start` through Bash; a workspace image may not. Use `env` and a checked-in script rather than inline assignments or shell expansion.
+## Health
 
-## Keep paths portable
+A deploy waits until the app answers, 60 seconds unless `timeout` says otherwise and 10 minutes at most. Without `health`, an environment waits for the port to answer and a workspace asks for `/`. Give it a path that needs no sign-in and answers 200 once the app can do its work.
 
-Incremental releases run in managed release directories. An app's commands run in its `path`. Use paths relative to it. Write mutable data to an explicit [volume](/guides/persistent-volumes), outside the managed code directory.
+## In a workspace
 
-## How app commands run
+- **No `sudo`.** Install system packages yourself over [SSH](/guides/ssh-access), or freeze them in a [workspace image](/deploy/workspace-images).
+- **Each app is its own Linux user**, not `developer`. Postgres peer authentication over the local socket doesn't match it: use a password or a URL.
+- **Memory.** `install` and `build` have the app's `memory`. `buildMemory` gives them a limit of their own, for a build such as `next build`. A step that runs out says its peak and its limit.
+- **30 minutes** at most for each command.
+- **No links out of the release.** A symlink or hardlink that leaves the app's folder is refused. With uv, set `UV_PYTHON_INSTALL_DIR="$PWD/.python"` and `UV_LINK_MODE=copy`.
 
-Incremental deployment runs each app's `install`, `build` and `start` commands under the same restrictions. Each of these has cost a deploy cycle to discover, so plan for them:
+### Install less often
 
-- **No sudo.** Commands run with `NoNewPrivileges`, so `sudo` and setuid programs can't raise privileges. Install system packages with a [setup script](/guides/setup-scripts), which runs as `developer` with sudo, and keep app commands to app-local work.
-- **Each app is its own Linux user.** An app runs as a dedicated system user, not `developer`, with its own home directory. Anything that authenticates by the OS user, such as Postgres peer authentication over the local socket, won't match. Connect with a password or a connection URL from [secrets](/configure/secrets) instead.
-- **Resource limits apply to install and build too.** The CPU cap covers every step, and so does the app's `memory` unless you set `buildMemory`, which caps install and build on their own. Builds such as `next build` often need far more memory than the app does at runtime, so give them a build limit rather than raising the runtime one. Builds run one at a time, so only the largest build limit counts toward the workspace's RAM. A step that runs out of memory says so with its peak and limit, and any failed step ends with the last lines of its output. Each command also has 30 minutes to finish.
-- **A build can't link outside its release.** A build is rejected if it leaves a symlink pointing outside the release directory, or a hardlink to a file outside it. Common causes are a virtual environment linked to a Python installed elsewhere, and package-manager hardlinks from a shared cache. Keep the toolchain inside the app: for uv, set `UV_PYTHON_INSTALL_DIR="$PWD/.python"` and `UV_LINK_MODE=copy`.
-- **A volume belongs to one app.** Other apps can't see it. The app that has the files serves them to the others. See [share files between apps](/guides/persistent-volumes#share-a-volume-between-apps).
+```yaml rig.yaml
+install: npm ci
+dependencyInputs: [package.json, package-lock.json]
+dependencyOutputs: [node_modules]
+```
 
-## Verify preparation and startup
-
-Deploy locally, inspect the release logs, and check app health. A successful install does not establish that `start` exists or listens on the right port. Missing binaries, incompatible base images, and insufficient workspace resources need correction before retrying.
-
-For a `kind: cli` app, omit service `port` and `start`, and declare an `executables` map or `health.command` so incremental deployment can verify its entrypoint. See [application fields](/reference/rig-yaml/application).
+`install` runs again only when an input changes, and the outputs are kept between deploys. `dependencyOutputs` needs the other two and can't go with `build`. Both are for a workspace alone. Never name a folder with data in it as an output.

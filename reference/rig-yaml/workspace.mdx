@@ -3,8 +3,6 @@ title: "Workspace"
 description: "The dev machine each member makes, and what runs on it."
 ---
 
-`workspace` describes the machine that `rig deploy` makes and deploys to. A member's own keys and sign-ins are never in the file.
-
 ```yaml
 name: support-desk
 apps:
@@ -31,18 +29,16 @@ workspace:
 | `install` | command | none | Runs once when the machine is made: the tools you want on it. |
 | `volumes` | map of name to volume | none | Disks of the machine itself. An app's own disk goes on the app. |
 
-`image`, `cpu`, `memory` and `disk` are read when a deploy creates the workspace. A deploy doesn't resize or replace one that exists: see [workspaces](/guides/workspaces). Some keys can be written before they can be deployed: see [not available yet](/reference/rig-yaml#not-available-yet).
+A deploy reads `image`, `cpu`, `memory` and `disk` when it makes the workspace. It doesn't change one that exists: [resize it](/guides/workspaces#resize). `install` [can't be deployed yet](/reference/rig-yaml#not-available-yet).
 
 ## What runs on it
-
-The workspace takes the same two keys as an [environment](/reference/rig-yaml/environments):
 
 | Key | What it does |
 | --- | --- |
 | `env` | Variables of every app on this machine. No environment gets them |
 | `apps` | Exactly the apps that run here, as a list or a map. Without it, every app does |
 
-A map says what differs here beside each app. An app with nothing after its name runs as it is:
+A map says [what differs here](/reference/rig-yaml/environments#what-a-place-may-change):
 
 ```yaml
 workspace:
@@ -53,16 +49,12 @@ workspace:
       hostnames: [desk.example.com]
 ```
 
-See [what a place may change](/reference/rig-yaml/environments#what-a-place-may-change) and [custom hostnames](/guides/custom-domains#declare-hostnames-in-rigyaml).
-
 ## Volumes
 
-An app's data goes on a volume of that app, under [its own `volumes`](/reference/rig-yaml/application#volumes). `workspace.volumes` has disks of the machine itself:
+These are disks of the machine itself. An app's data goes on [a volume of the app](/reference/rig-yaml/application#volumes).
 
 ```yaml
 workspace:
   volumes:
     scratch: { path: /home/developer/scratch, size: 2GB }
 ```
-
-See [persistent volumes](/guides/persistent-volumes).

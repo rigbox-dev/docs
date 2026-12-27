@@ -1,145 +1,68 @@
 ---
-title: "Deploy from your machine"
-description: "Prepare, activate, and verify an incremental application release."
+title: "Deploy your project"
+description: "Write a rig.yaml, check it and deploy."
 ---
 
-Run the [CLI](/guides/install-cli) from a directory containing `rig.yaml`. Ordinary source deployments create managed app releases. For a runnable first project, follow [Deploy your first app](/quickstart).
-
-## Prerequisites
-
-Install the CLI, run `rig login`, and confirm your app has install/start commands, a listening port, and an HTTP health endpoint. Use relative paths and put mutable data outside the managed release directory.
-
-## 1. Create the manifest
-
-Run `rig init` in your project, then review the generated values. The app name comes from `--name`, which has 1 to 30 lowercase letters, digits and `-` and starts with a letter. Without it, the directory name is made to fit. The port comes from `--port`, else from the first `EXPOSE` of the last stage of your `Dockerfile`, else it is 3000. `rig validate` checks the file, and the [reference](/reference/rig-yaml) has every key.
-
-## 2. Deploy
-
 ```bash
-rig deploy --name my-project
+rig init              # writes rig.yaml
+rig validate          # checks it, sends nothing
+rig deploy -e staging
 ```
 
-The CLI prepares a release, installs/builds its code, activates it, and checks affected apps. Keep `.rig.lock` so later deployments retain project identity and workspace bindings.
-
-### What the release uploads
-
-An incremental release uploads each app's source directory as it is on disk, skipping files the workspace already holds. It leaves out:
-
-- credentials such as `.env`, `.env.*`, `.npmrc` and `.netrc`, dependency and build output such as `node_modules`, `.venv`, `target` and `dist`, and VCS metadata;
-- whatever `.gitignore` ignores. In a git work tree git decides, so a file you have committed still ships. Outside one, for example in a `git archive` export, the `.gitignore` files are read directly;
-- whatever a `.rigignore` lists.
-
-A `.rigignore` uses `.gitignore` syntax and applies to its own directory and everything below it, so one at the project root covers every app. Unlike `.gitignore`, it also leaves out files you have committed:
-
-```gitignore .rigignore
-# Committed, but not needed at runtime
-docs/
-**/*.test.ts
-web/.data/
-```
-
-A `!pattern` in a `.rigignore` undoes a pattern from a `.rigignore` further up. It can't bring back what `.gitignore` or the list above leaves out.
-
-Run `rig deploy -v` to list what each app left out and why.
-
-Workspace image deployments (`--strategy image`) follow the same `.gitignore` and `.rigignore` rules when they sync local code to the workspace, except that the credential files in the first item above sync unless `.gitignore` or `.rigignore` lists them. A path left out locally is also left alone on the workspace, so a git-ignored data directory there is neither overwritten nor deleted. An image built from a Git source drops the committed files its committed `.rigignore` files list.
-
-If the API answers an upload or a status check with a temporary error (502, 503 or 504), or a connection drops, the CLI retries it a few times. If an upload still fails, nothing has been released or activated and the files already uploaded are kept, so running `rig deploy` again is safe and uploads only what is still missing.
-
-### What a deploy checks
-
-Before it does anything else, `rig deploy` checks `rig.yaml` with the same rules as [`rig validate`](/reference/rig-yaml/validate). It lists every problem at once on stderr, each with its line and column, and stops before it uploads anything.
-
-A key Rigbox doesn't know is an error. With `--app`, the rules are asked of that app alone. The deploy still reads the whole file, so another app it can't read, such as one with `port: x`, stops it too and is named with its line. A key that [isn't available yet](/reference/rig-yaml#not-available-yet) in the place you deploy to is refused here, not by `rig validate`. Keys at the top that begin with `x-` are yours, for YAML anchors.
-
-Run `rig validate` to see the same list without deploying.
-
-## 3. Check the result
-
-```bash
-rig app ls --workspace my-project
-rig app-release ls --workspace my-project
-rig app health --app <APP_NAME> --output json
-```
-
-Use the actual app name and URL returned by Rigbox. Inspect every app outcome, not just the first URL. Read failed preparation or activation logs with `rig app-release logs --workspace my-project --release <RELEASE_ID>`.
-
-## 4. Deploy a change
-
-Run `rig deploy` from the same directory. Incremental activation briefly restarts affected services without replacing the workspace filesystem. Use [the development loop](/deploy/development-loop), [staging](/deploy/stage-and-activate), or [app rollback](/deploy/app-rollback).
-
-## Configure a GitHub repository in the console
-
-Follow [Deploy from GitHub](/guides/github). The console keeps the deployment strategy you reviewed.
-
-## How rig deploy resolves a workspace
-
-An explicit `--workspace` targets a name or ID. Otherwise the CLI reuses the workspace binding in `.rig.lock` or creates a new workspace. Inspect bindings before reusing a checkout for another environment; specify the target explicitly when uncertain.
-
-Inside a workspace, `rig deploy` deploys into that workspace. It ignores `.rig.lock` bindings, never creates a workspace, and refuses options that would clone, re-image, or replace the workspace it runs in; see [deploying from inside a workspace](/cli-reference/execution-modes#deploy-from-inside-a-workspace).
+`rig init` takes the app's name from `--name`, else from the folder, and its port from `--port`, else from your `Dockerfile`'s `EXPOSE`, else 3000. Set the commands to your own:
 
 <span id="the-rig-yaml-contract" />
 
-## The rig.yaml contract
+```yaml rig.yaml
+name: my-project
+port: 3000
+install: npm ci
+build: npm run build
+start: npm start
+health: /healthz
+```
 
-The [reference](/reference/rig-yaml) has every key. A project has one `rig.yaml`.
+The app listens on `0.0.0.0` and `$PORT`. Files that must last go on a [volume](/guides/persistent-volumes): a deploy replaces the rest. The [reference](/reference/rig-yaml) has every key.
 
-### Single-app shape
+| Command | Where the apps run |
+| --- | --- |
+| `rig deploy -e NAME` | In an [environment](/deploy/environments): each app in a virtual machine of its own, from the commit you are on |
+| `rig deploy` | In a [workspace](/guides/workspaces), to try them while you develop: from the files on disk |
+| A push to GitHub | In the workspace you [connected](/guides/github), or wherever your [workflow](/guides/github-actions) deploys |
 
-Put `name`, `port`, `start` and the app's other keys at the top. See [application fields](/reference/rig-yaml/application).
+`-w` names the workspace. Without `-e` or `-w`, a deploy goes to `$RIG_ENVIRONMENT` when that is set, else to the workspace in `.rig.lock`, which you keep for that, else to a new one named by the file's `name:`.
 
-### Multi-app shape
+`--dry-run` shows what a deploy would do and changes nothing.
 
-Use a name-keyed `apps` map with a `path` for each local app. Do not mix root service fields with `apps`. Follow [multi-app projects](/deploy/multi-app).
+## What a deploy checks
 
-## The health contract
+First the file, with [`rig validate`](/reference/rig-yaml/validate)'s rules. A deploy lists every problem with its line, a key Rigbox doesn't know included, and stops before it uploads anything. It also refuses what [isn't available yet](/reference/rig-yaml#not-available-yet) where you deploy.
 
-Implement a successful HTTP readiness endpoint and declare its path/timeout. See [health checks](/configure/health). An app release of a service needs an HTTP check.
+Then each app must answer on its port, or on its `health` path, within `health.timeout`. If one doesn't, the version that ran keeps running.
 
-## Deploy modes
+## What the release uploads
 
-Choose explicitly between app releases and workspace images. See [deployment strategy](/reference/rig-yaml/deployment).
+An environment gets the files of your commit, and nothing that isn't committed.
 
-### Standard deploy
+<Warning>
+A committed `.env`, `.npmrc` or other credential file goes into the environment's image. The deploy names it. Take it out of Git, or list it in `.rigignore`.
+</Warning>
 
-`rig deploy` makes an app release. It doesn't copy files over the running app. See [the development loop](/deploy/development-loop).
+A workspace gets the files on disk, less:
 
-### Reproducible deploy
+- credentials such as `.env`, `.env.*`, `.npmrc` and `.netrc`
+- what install and build make: `node_modules`, `.venv`, `target`, `dist`
+- what `.gitignore` ignores, except files you have committed
 
-`rig deploy --strategy image` freezes the installation into a workspace image. See [reproducible builds](/deploy/reproducible-builds).
+A `.rigignore` leaves out more, committed files too. It has `.gitignore`'s syntax and covers its own folder and those below:
 
-#### `build:` is always a command
+```gitignore .rigignore
+docs/
+**/*.test.ts
+```
 
-`build: npm run build` is valid, and so is a map with `command` and `env`. A Dockerfile isn't. See [commands](/configure/commands).
+A `!pattern` undoes one from a `.rigignore` further up, and nothing else. `rig deploy -v` lists what a workspace deploy left out and why.
 
-### Local source: freeze dependencies and sync code
+A workspace deploy takes up to 32 MiB of source, 8 MiB for one file and 10,000 files, over all the apps. An upload that fails changes nothing. Run `rig deploy` again: it sends only what is missing.
 
-This image workflow is described in [reproducible builds](/deploy/reproducible-builds). Incremental deployment instead prepares code in managed release directories.
-
-### Git source: deploy the resolved commit
-
-A deploy from GitHub takes the pushed commit, never uncommitted files. See [which files are deployed](/reference/rig-yaml/source#which-files-are-deployed) and [GitHub Actions](/guides/github-actions).
-
-#### Pre-warm the image with `--build-only`
-
-Run `rig deploy --strategy image --build-only` for an image build without deployment. See [build caching](/deploy/build-cache).
-
-#### When to use which
-
-Use [app releases](/deploy/overview) for ordinary code updates and [workspace images](/deploy/reproducible-builds) for a frozen environment.
-
-## Env, secrets, credentials, params, and visibility
-
-Follow [configuration](/configure/overview): [variables](/configure/environment), [variables someone picks](/configure/parameters), [secrets](/configure/secrets) and [visibility](/guides/visibility).
-
-## Blue-green deploys and promotion
-
-See [blue-green deployment](/guides/bluegreen). An app release refuses the preview and promotion flags.
-
-## Deploy via the API
-
-Use the native [API reference](/api-reference/workspaces/list). App releases and workspace image releases are separate APIs; do not use image activation for an app rollback.
-
-## Next steps
-
-Continue with [multi-app projects](/deploy/multi-app), [configuration](/configure/overview), and [deployment strategies](/deploy/overview).
+When a deploy fails, see [troubleshooting](/operate/deployment).

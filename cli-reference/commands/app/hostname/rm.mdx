@@ -4,164 +4,22 @@ sidebarTitle: "rm"
 description: "Remove a hostname from an app; it stops serving right away"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below. Removes a hostname from an app; it stops serving right away. See /guides/custom-domains.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
-
 ```bash
-rig app hostname rm --app APP_ID --hostname app.example.com
+rig app hostname rm -a web --hostname app.example.com
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app hostname rm --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
+rig app hostname rm --app <APP> --hostname <HOSTNAME>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `--hostname HOSTNAME` | Hostname to remove. Required. |
+| `-f, --force` | Skip the confirmation prompt. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--hostname` | Hostname to remove | Required; Value: HOSTNAME |
-| `-f, --force` | Skip the confirmation prompt | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Remove a hostname from an app; it stops serving right away
-
-Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --hostname <HOSTNAME>
-          Hostname to remove
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-  -f, --force
-          Skip the confirmation prompt
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--hostname` | Hostname to remove | Required; Value: HOSTNAME |
-| `-f, --force` | Skip the confirmation prompt | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Remove a hostname from an app; it stops serving right away
-
-Usage: rigbox app hostname rm [OPTIONS] --app <APP> --hostname <HOSTNAME>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --hostname <HOSTNAME>
-          Hostname to remove
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -f, --force
-          Skip the confirmation prompt
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

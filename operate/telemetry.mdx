@@ -1,31 +1,17 @@
 ---
-title: "CLI traces and telemetry"
-description: "Control diagnostics and inspect command stages."
+title: "CLI traces"
+description: "See what a command did, and turn its reporting off."
 ---
 
-## Local diagnostics
-
-Run the original command with `--verbose` to write diagnostic details to stderr. Keep stdout available for structured output:
-
 ```bash
-rig workspace ls --verbose --output json
+rig deploy -e staging --verbose
 ```
 
-If available to your account, open **Traces** in the Rigbox console and find the command by time. Inspect the stage that failed before retrying.
-
-## Body capture and privacy
-
-The CLI supports redacted HTTP body capture in traces. Redaction does not make application data appropriate to share without review. Control capture locally:
+`--verbose` writes what the command does to stderr. The CLI also sends traces of its commands to Rigbox, with request bodies whose secrets are taken out. Where your account has it, the console shows them under **Traces**.
 
 ```bash
-rig config set trace-bodies false
-rig config set telemetry false
+rig config set trace-bodies false   # no request bodies
+rig config set telemetry false      # no traces
 ```
 
-For a single command, `RIGBOX_TRACE_BODIES=false` disables body capture. The environment setting overrides the saved body-capture setting. Disabling telemetry disables export; it does not delete previously recorded traces.
-
-To re-enable, set the corresponding config value to `true`. Bodies not captured at request time cannot be reconstructed later. Streaming responses and uploads are not buffered for body capture.
-
-## Report a problem
-
-Include the CLI version, command, approximate time, resource IDs, and sanitized error. Never include account keys, GitHub tokens, or raw secret-bearing environment output. See [configuration and output](/guides/using-cli).
+`RIGBOX_TRACE_BODIES=false` does the first for one command. Traces already sent stay.

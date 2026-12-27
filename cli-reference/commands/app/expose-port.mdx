@@ -4,164 +4,27 @@ sidebarTitle: "expose-port"
 description: "Detect or expose a workspace port as an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal or inside a workspace. Inside a workspace, `--workspace` defaults to that workspace. `--name` without `--wrap` asks before creating the app route; where it cannot ask (no terminal, JSON output, or CI) it refuses and names `--wrap`. Pass `--wrap --name NAME` to create the route, or leave out both to only detect the listener.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+`--name` without `--wrap` asks first, and is refused where it can't ask. Inside a workspace, `--workspace` is that workspace unless you name another.
 
 ```bash
-rig app expose-port --workspace WORKSPACE_ID --port 3000
+# Say what listens there
+rig app expose-port -w ana-dev -p 3000
+# Give it a URL
+rig app expose-port -w ana-dev -p 3000 --wrap --name preview
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app expose-port --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app expose-port [OPTIONS] --workspace <WORKSPACE> --port <PORT>
+rig app expose-port --workspace <WORKSPACE> --port <PORT>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `-p, --port PORT` | Port to detect or expose. Required. |
+| `-n, --name NAME` | App name to use when wrapping the port. |
+| `--wrap` | Create the app route instead of only detecting the process. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `-p, --port` | Port to detect or expose | Required; Value: PORT |
-| `-n, --name` | App name to use when wrapping the port | Value: NAME |
-| `--wrap` | Create the app route instead of only detecting the process | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Detect or expose a workspace port as an app
-
-Usage: rigbox app expose-port [OPTIONS] --workspace <WORKSPACE> --port <PORT>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-  -p, --port <PORT>
-          Port to detect or expose
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-  -n, --name <NAME>
-          App name to use when wrapping the port
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --wrap
-          Create the app route instead of only detecting the process
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app expose-port [OPTIONS] --port <PORT>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id (default: this workspace) | Value: WORKSPACE |
-| `-p, --port` | Port to detect or expose | Required; Value: PORT |
-| `-n, --name` | App name to use when wrapping the port | Value: NAME |
-| `--wrap` | Create the app route instead of only detecting the process | Default: false |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Detect or expose a workspace port as an app
-
-Usage: rigbox app expose-port [OPTIONS] --port <PORT>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id (default: this workspace)
-
-  -p, --port <PORT>
-          Port to detect or expose
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -n, --name <NAME>
-          App name to use when wrapping the port
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --wrap
-          Create the app route instead of only detecting the process
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

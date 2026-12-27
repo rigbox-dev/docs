@@ -1,60 +1,30 @@
 ---
 title: "Build an AI chat app"
-description: "A FastAPI chat interface calls the managed AI proxy and exposes a validated model selector."
+description: "An app that calls an AI model with no key to hold, and a monthly budget."
 ---
 
-## Before you begin
-
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. Check the app's health after you deploy.
-
-[Open the ai-chat source](https://github.com/rigbox-dev/rigbox-examples/tree/main/ai-chat). It deploys as app releases.
-
-## Deploy from your machine
-
-From a terminal on your machine, clone the repository and enter the example directory:
+[Install the CLI](/guides/install-cli) and sign in, then:
 
 ```bash
-git clone https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples
 cd rigbox-examples/ai-chat
-rig --version
+rig deploy -e staging
 ```
 
-`ai.managed: true` enables managed routing. The `MODEL` variable takes `rigbox/default`, `rigbox/fast`, or `rigbox/free`; these are aliases, not guarantees of a particular model or price.
-
-```bash
-rig deploy --strategy incremental
+```yaml rig.yaml
+name: ai-chat
+port: 8080
+install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+start: .venv/bin/gunicorn --bind 0.0.0.0:8080 --threads 8 --timeout 120 chat:app
+ai:
+  managed: true
+  budgetUsd: 2
+env:
+  MODEL: google/gemini-4-hydrogen
 ```
 
-Record the workspace and app IDs printed by deployment. Use those exact IDs wherever this guide shows `WORKSPACE_ID` or `APP_ID`; do not guess a public URL from an app name.
+Open the URL it prints and ask something. `ai.managed` gives the app `OPENAI_BASE_URL` and a placeholder key, which any OpenAI client reads. `budgetUsd` is the most it spends in a month. `MODEL` also takes `openai/gpt-4o` and `anthropic/claude-sonnet-5.6`.
 
-## Verify the result
+See [managed AI](/guides/managed-proxy). Remove it with `rig environment rm -e staging`.
 
-```bash
-rig app health --app APP_ID
-rig app logs --app APP_ID
-```
-
-Open the app and send a short message. A healthy HTTP process does not prove AI authorization: check a completed response, then inspect logs if the proxy rejects it.
-
-The app starts with `rigbox/default`. To change it, write the value under `workspace.env` in `rig.yaml`, and deploy again:
-
-```yaml
-workspace:
-  env: { MODEL: rigbox/fast }
-```
-
-## Access and recovery
-
-The example uses the authenticated route by default. Managed AI requires your account/workspace to have access and available credits.
-
-If deployment fails, read the terminal error and installation output before retrying. `rig app logs --app APP_ID --install` shows install logs when an app exists. Check required credentials, resource limits, the start command, and the configured health path. An image deployment may require explicit root-filesystem replacement consent; do not add `--reimage` to a workspace containing data you need.
-
-## Clean up
-
-After saving any data you need, delete only the isolated example workspace. This deletes its applications and workspace data; inspect persistent volumes and snapshots separately before removing them.
-
-```bash
-rig workspace rm --workspace WORKSPACE_ID
-```
-
-Continue with [deployment guides](/guides/deploying) or [the manifest reference](/reference/rig-yaml).
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/ai-chat).

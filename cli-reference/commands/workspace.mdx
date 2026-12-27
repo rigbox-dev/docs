@@ -4,184 +4,26 @@ sidebarTitle: "workspace"
 description: "Manage workspace lifecycle and configuration"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
+See [Workspaces](/guides/workspaces).
 
-Run this command in an authenticated local terminal or inside a workspace; see the availability above.
+## Commands
 
-## Examples
-
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig workspace --help
-```
-
-## Local syntax
-
-```text
-Usage: rigbox workspace [OPTIONS] <COMMAND>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Manage workspace lifecycle and configuration
-
-Usage: rigbox workspace [OPTIONS] <COMMAND>
-
-Commands:
-  ls         List all workspaces in your account
-  spawn      Create and start a workspace in one step
-  new        Create a new workspace without starting it
-  rm         Delete a workspace (type its name to confirm)
-  cancel     Cancel an in-progress workspace creation
-  retry      Retry a workspace that failed during creation
-  restart    Restart a workspace
-  start      Start a workspace
-  stop       Stop a workspace
-  logs       View workspace logs
-  ssh-info   Print SSH connection info for a workspace
-  env        Manage workspace environment variables
-  ai         Manage workspace AI configuration
-  show       Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
-  metrics    Show live CPU, RAM, and disk metrics
-  services   List background services tracked in the workspace
-  ports      List ports the workspace is currently listening on
-  resize     Resize workspace resources
-  reconcile  Reconcile workspace apps with the template
-  help       Print this message or the help of the given subcommand(s)
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox workspace [OPTIONS] <COMMAND>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Manage this workspace's config and logs
-
-Usage: rigbox workspace [OPTIONS] <COMMAND>
-
-Commands:
-  ai         Manage workspace AI configuration
-  cancel     Cancel an in-progress workspace creation
-  env        Manage workspace environment variables
-  logs       View this workspace's logs
-  ls         List all workspaces in your account
-  metrics    Show live CPU, RAM, and disk metrics
-  new        Create a new workspace without starting it
-  ports      List ports the workspace is currently listening on
-  reconcile  Reconcile workspace apps with the template
-  resize     Resize workspace resources
-  restart    Restart a workspace
-  retry      Retry a workspace that failed during creation
-  rm         Delete a workspace (type its name to confirm)
-  services   List background services tracked in the workspace
-  show       Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
-  spawn      Create and start a workspace in one step
-  ssh-info   Print this workspace's SSH connection info
-  start      Start a workspace
-  stop       Stop a workspace
-  help       Print this message or the help of the given subcommand(s)
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Subcommands
-
-- [ai](/cli-reference/commands/workspace/ai)
-- [cancel](/cli-reference/commands/workspace/cancel)
-- [env](/cli-reference/commands/workspace/env)
-- [logs](/cli-reference/commands/workspace/logs)
-- [ls](/cli-reference/commands/workspace/ls)
-- [metrics](/cli-reference/commands/workspace/metrics)
-- [new](/cli-reference/commands/workspace/new)
-- [ports](/cli-reference/commands/workspace/ports)
-- [reconcile](/cli-reference/commands/workspace/reconcile)
-- [resize](/cli-reference/commands/workspace/resize)
-- [restart](/cli-reference/commands/workspace/restart)
-- [retry](/cli-reference/commands/workspace/retry)
-- [rm](/cli-reference/commands/workspace/rm)
-- [services](/cli-reference/commands/workspace/services)
-- [show](/cli-reference/commands/workspace/show)
-- [spawn](/cli-reference/commands/workspace/spawn)
-- [ssh-info](/cli-reference/commands/workspace/ssh-info)
-- [start](/cli-reference/commands/workspace/start)
-- [stop](/cli-reference/commands/workspace/stop)
+- [`rig workspace ai`](/cli-reference/commands/workspace/ai): Manage workspace AI configuration
+- [`rig workspace cancel`](/cli-reference/commands/workspace/cancel): Cancel an in-progress workspace creation
+- [`rig workspace env`](/cli-reference/commands/workspace/env): Manage workspace environment variables
+- [`rig workspace logs`](/cli-reference/commands/workspace/logs): View workspace logs
+- [`rig workspace ls`](/cli-reference/commands/workspace/ls): List all workspaces in your account
+- [`rig workspace metrics`](/cli-reference/commands/workspace/metrics): Show live CPU, RAM, and disk metrics
+- [`rig workspace new`](/cli-reference/commands/workspace/new): Create a new workspace without starting it
+- [`rig workspace ports`](/cli-reference/commands/workspace/ports): List ports the workspace is currently listening on
+- [`rig workspace reconcile`](/cli-reference/commands/workspace/reconcile): Reconcile workspace apps with the template
+- [`rig workspace resize`](/cli-reference/commands/workspace/resize): Resize workspace resources
+- [`rig workspace restart`](/cli-reference/commands/workspace/restart): Restart a workspace
+- [`rig workspace retry`](/cli-reference/commands/workspace/retry): Retry a workspace that failed during creation
+- [`rig workspace rm`](/cli-reference/commands/workspace/rm): Delete a workspace (type its name to confirm)
+- [`rig workspace services`](/cli-reference/commands/workspace/services): List background services tracked in the workspace
+- [`rig workspace show`](/cli-reference/commands/workspace/show): Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
+- [`rig workspace spawn`](/cli-reference/commands/workspace/spawn): Create and start a workspace in one step
+- [`rig workspace ssh-info`](/cli-reference/commands/workspace/ssh-info): Print SSH connection info for a workspace
+- [`rig workspace start`](/cli-reference/commands/workspace/start): Start a workspace
+- [`rig workspace stop`](/cli-reference/commands/workspace/stop): Stop a workspace

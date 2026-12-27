@@ -4,170 +4,21 @@ sidebarTitle: "init"
 description: "Scaffold a rig.yaml for the current directory"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Scaffolds `rig.yaml` for the current directory. The app name comes from `--name`, or from the directory name, and is converted to lowercase letters, digits, and dashes (at most 48 characters) so that `rig deploy` accepts it. An existing `rig.yaml` is kept unless you pass `--force`.
-
-## Examples
-
-From your application directory, scaffold rig.yaml and review it before deploying.
+A `rig.yaml` that is there stays unless you pass `--force`.
 
 ```bash
 rig init
+rig init --name web --port 8080
 ```
 
-Name the app and its port. This writes `name: my-app`.
+## Arguments
 
-```bash
-rig init --name "My App" --port 8080
-```
+| Argument | What it is |
+| --- | --- |
+| `--from FROM` | Directory to scaffold (defaults to current directory). |
+| `-n, --name NAME` | App name: 1 to 30 lowercase letters, digits and dashes, starting with a letter [default: the directory's name]. |
+| `-p, --port PORT` | Port the app listens on [default: the Dockerfile's EXPOSE, else 3000]. |
+| `--force` | Overwrite an existing rig.yaml. |
+| `--multi` | Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on the port its Dockerfile exposes or else ones counting up from `--port`. Not with `--name`. |
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig init --help
-```
-
-## Local syntax
-
-```text
-Usage: rigbox init [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--from` | Directory to scaffold (defaults to current directory) | Value: FROM |
-| `-n, --name` | App name: 1 to 30 lowercase letters, digits and dashes, starting with a letter [default: the directory&#x27;s name] | Value: NAME |
-| `-p, --port` | Port the app listens on [default: the Dockerfile&#x27;s EXPOSE, else 3000] | Value: PORT |
-| `--force` | Overwrite an existing rig.yaml | Default: false |
-| `--multi` | Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on the port its Dockerfile exposes or else ones counting up from --port | Default: false; Conflicts: name |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Scaffold a rig.yaml for the current directory
-
-Usage: rigbox init [OPTIONS]
-
-Options:
-      --from <FROM>
-          Directory to scaffold (defaults to current directory)
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -n, --name <NAME>
-          App name: 1 to 30 lowercase letters, digits and dashes, starting with a letter [default: the directory's name]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-  -p, --port <PORT>
-          Port the app listens on [default: the Dockerfile's EXPOSE, else 3000]
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --force
-          Overwrite an existing rig.yaml
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --multi
-          Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on the port its Dockerfile exposes or else ones counting up from --port
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox init [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--from` | Directory to scaffold (defaults to current directory) | Value: FROM |
-| `-n, --name` | App name: 1 to 30 lowercase letters, digits and dashes, starting with a letter [default: the directory&#x27;s name] | Value: NAME |
-| `-p, --port` | Port the app listens on [default: the Dockerfile&#x27;s EXPOSE, else 3000] | Value: PORT |
-| `--force` | Overwrite an existing rig.yaml | Default: false |
-| `--multi` | Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on the port its Dockerfile exposes or else ones counting up from --port | Default: false; Conflicts: name |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Scaffold a rig.yaml for the current directory
-
-Usage: rigbox init [OPTIONS]
-
-Options:
-      --from <FROM>
-          Directory to scaffold (defaults to current directory)
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -n, --name <NAME>
-          App name: 1 to 30 lowercase letters, digits and dashes, starting with a letter [default: the directory's name]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -p, --port <PORT>
-          Port the app listens on [default: the Dockerfile's EXPOSE, else 3000]
-
-      --force
-          Overwrite an existing rig.yaml
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --multi
-          Write a multi-app project: a `workspace:` block and one `path:` app per subfolder, named after the folder, on the port its Dockerfile exposes or else ones counting up from --port
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

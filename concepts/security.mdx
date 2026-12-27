@@ -1,65 +1,37 @@
 ---
-title: "Security boundaries"
-description: "Understand workspace isolation, credentials, and application access."
+title: "Security"
+description: "What Rigbox keeps apart, and what it doesn't."
 ---
 
-Rigbox runs workspaces in separate Firecracker micro-VMs. Isolation boundaries and application credentials are different concerns: an app can read the credentials you deliberately provide to it.
+## What is a boundary
 
-## VM-level isolation
+| Thing | Kept apart from others by |
+| --- | --- |
+| A workspace | A virtual machine: its own kernel, disk and private address |
+| An app in an environment | The same: each app has a machine of its own |
+| A sandbox | The same, and it reaches only [listed hosts](/guides/network-access) |
 
-Each workspace has its own guest kernel and root filesystem. Workspace apps share that VM; app releases do not create a separate micro-VM for each app. Treat workspace administrators and code with guest root access as trusted with that workspace's contents.
+<Warning>
+Apps in one workspace share its machine. Whoever has a shell there, an agent included, can read every app's files, variables and secrets. Don't put code you don't trust beside a credential you care about.
+</Warning>
 
-The platform uses network and service authorization boundaries in addition to VM isolation. Do not interpret a VM boundary as a guarantee that all outbound network access is blocked or that malicious code cannot contact public APIs.
+A machine never reaches another customer's, the host's services or private networks, and nothing sends mail on port 25. The rest of the internet is open to workspaces.
 
-## Credential protection
+## Secrets
 
-### Platform secrets
+- An environment's [secrets](/configure/secrets) are never shown again. In a workspace they are ordinary variables, and whoever may read the app's environment can read them.
+- With [managed AI](/guides/managed-proxy), the provider's key stays outside your machines.
+- An [API key](/cli-reference/authentication#api-keys) can have a project, a policy and an end date. Without them it has your whole account.
+- A command in a workspace acts as that workspace. It can't read your API or SSH keys, or change what runs in your other workspaces.
 
-Control-plane credentials are not required in ordinary workspace code. VM-local Rigbox services use the workspace's bridge-network identity, scoped to its compute node, rather than a personal account key copied into the guest.
+## Who gets in
 
-The CLI inside a workspace uses this ambient identity for supported workspace-scoped commands. Use the [execution-mode reference](/cli-reference/execution-modes) for its actual command surface.
+- An app's URL is [private](/guides/visibility) until you say otherwise. That guards the URL, not the app from others in its workspace.
+- [SSH](/guides/ssh-access) takes your registered keys only, and `rig` refuses a host whose key changed.
+- Every change, shell and refused call is in the [audit log](/operate/audit).
 
-The workspace bridge that carries those commands serves only the calling workspace's resources. It doesn't serve account API keys or SSH keys, and it serves account-wide settings (AI defaults, setup scripts, and service specs) read-only. Code in one workspace, including an AI agent, can't use it to add a key that reaches your other workspaces or to change a script that runs in them. Deploys from inside a workspace upload into that workspace only.
+## Data
 
-### AI provider keys
+A rollback restores code, not data. Back up your [volumes](/guides/persistent-volumes) yourself.
 
-[Managed AI](/guides/managed-proxy) routes requests through the platform proxy without requiring your provider key in application code. If a credential is injected into the guest or application's environment, code there can read it. Do not claim that environment injection makes a secret inaccessible or guarantees it never reaches disk.
-
-Application `secrets:` are deployment inputs, not a promise of an encrypted application secret store. Treat environment output, app metadata, logs, and process access as potential disclosure paths.
-
-### API keys
-
-Personal `rb_` API keys grant account access. Keep them on a trusted local machine or backend, rotate them when exposed, and never distribute your own key to end-user browser code or an untrusted workspace.
-
-GitHub deployment credentials are a distinct short-lived credential flow bound to a repository/workspace. They are not interchangeable with personal account keys.
-
-## App access control
-
-Private, public, and email-restricted app visibility governs access through the app route. It does not isolate apps sharing a workspace or secure a database against other code with local access. Apply application authentication when your own product needs it.
-
-For programmatic access to a private route, use an authorized key as described in [authentication](/cli-reference/authentication). A valid key alone does not grant access to every owner's app.
-
-## SSH authentication
-
-Workspace SSH uses public keys registered on your account. `rig login` registers your local key and writes a host entry per workspace, and the target returned by `rig workspace ssh-info` is the one to use; see [SSH access](/guides/ssh-access).
-
-The CLI pins the host keys Rigbox serves in `~/.config/rigbox/known_hosts.pinned.d/`. If they change, SSH refuses them until you run `rig ssh trust`. A workspace login runs a fixed command that connects you to your own VM. Port, agent, and X11 forwarding and tunnels are turned off for these logins, so an SSH session can't reach services on the host it passes through.
-
-## Network model
-
-Workspace apps can make outbound connections for dependencies and supported services. The managed proxy is a bridge-local service with its own identity checks. Public API calls and private app requests have separate authentication rules.
-
-## Rate limiting
-
-Handle rate-limit responses using the endpoint's returned guidance and bounded backoff. Use [effective resource limits](/concepts/limits) rather than assuming a fixed numeric table applies to every account and endpoint.
-
-## App release integrity
-
-Managed source and dependency caches are protected from ordinary app writes and checked during reuse and activation. This is not protection against a workspace administrator with root access. Rollback restores retained app code/configuration, not application data or a compromised whole workspace.
-
-## Learn more
-
-- [Architecture](/concepts/architecture)
-- [Authentication](/cli-reference/authentication)
-- [Recovery boundaries](/workspaces/recovery-limits)
-- [App visibility](/guides/visibility)
+Found a hole? Write to support@rigbox.dev.

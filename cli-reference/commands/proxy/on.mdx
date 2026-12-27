@@ -4,69 +4,21 @@ sidebarTitle: "on"
 description: "Print export statements to activate the proxy"
 ---
 
-Available **workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command inside a workspace.
-
-## Examples
-
-Run inside a workspace. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Apply it with `eval "$(rig proxy on)"`. It runs only inside a workspace.
 
 ```bash
 rig proxy on
+rig proxy on openai
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig proxy on --help
-```
-
-## Workspace syntax
+## Arguments
 
 ```text
-Usage: rigbox proxy on [OPTIONS] [PROVIDER]
+rig proxy on [PROVIDER]
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `PROVIDER` | Route alias: openrouter, openai, or v1. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `provider` | Route alias: openrouter, openai, or v1 | Value: PROVIDER |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Print export statements to activate the proxy
-
-Usage: rigbox proxy on [OPTIONS] [PROVIDER]
-
-Arguments:
-  [PROVIDER]
-          Route alias: openrouter, openai, or v1
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

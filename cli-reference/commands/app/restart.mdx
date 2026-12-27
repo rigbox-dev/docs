@@ -4,158 +4,26 @@ sidebarTitle: "restart"
 description: "Restart an app"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
+With `-e` it starts again from the image it runs, with the variables and secrets its environment has now.
 
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-<Warning>
-This command changes an existing resource or its configuration and may affect a running application. Confirm the target and review the complete help before running the example.
-</Warning>
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Inside a workspace it acts on that workspace and takes no `--environment`, `--project` or `--workspace`.
 
 ```bash
-rig app restart --app APP_ID
+rig app restart -a web -e production
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app restart --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app restart [OPTIONS] --app <APP>
+rig app restart --app <APP>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain (repeatable with `-e`). Required. |
+| `-e, --environment ENVIRONMENT` | The environment it runs in. Not with `--workspace`. |
+| `--project PROJECT` | Project name or id, with `-e` (default: the rig.yaml here). |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain (repeatable with -e) | Required; Value: APP |
-| `-e, --environment` | The environment it runs in | Value: ENVIRONMENT; Conflicts: workspace |
-| `--project` | Project name or id, with -e (default: the rig.yaml here) | Value: PROJECT |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
-
-<Accordion title="Complete command help">
-
-```text
-Restart an app
-
-With -e it starts again from the image it runs, with the variables and secrets its environment has now.
-
-Usage: rigbox app restart [OPTIONS] --app <APP>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain (repeatable with -e)
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -e, --environment <ENVIRONMENT>
-          The environment it runs in
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --project <PROJECT>
-          Project name or id, with -e (default: the rig.yaml here)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help (see a summary with '-h')
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app restart [OPTIONS] --app <APP>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Restart an app
-
-Usage: rigbox app restart [OPTIONS] --app <APP>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

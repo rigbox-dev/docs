@@ -4,172 +4,28 @@ sidebarTitle: "share"
 description: "Set app visibility (public, private, or shared with emails)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+See [Visibility](/guides/visibility). Inside a workspace it acts on that workspace and takes no `--workspace`.
 
 ```bash
-rig app share --app APP_ID
+rig app share -a web --public
+rig app share -a web --emails ana@example.com,ben@example.com
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app share --help
-```
-
-Aliases: [visibility](/cli-reference/commands/app/share).
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app share [OPTIONS] --app <APP>
+rig app share --app <APP>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `--public` | Make the app public (visible to everyone). Not with `--private`, `--emails`. |
+| `--private` | Make the app private (visible only to you). Not with `--public`, `--emails`. |
+| `--emails EMAILS` | Share with these emails (comma-separated). Sets the app to shared visibility. Not with `--public`, `--private`. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
-| `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
-| `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
-<Accordion title="Complete command help">
-
-```text
-Set app visibility (public, private, or shared with emails)
-
-Pick exactly one mode: --public           visible to everyone --private          visible only to you --emails a,b,c     shared with these emails only
-
-Usage: rigbox app share [OPTIONS] --app <APP>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --public
-          Make the app public (visible to everyone)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --private
-          Make the app private (visible only to you)
-
-      --emails <EMAILS>
-          Share with these emails (comma-separated). Sets the app to shared visibility
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help (see a summary with '-h')
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app share [OPTIONS] --app <APP>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `--public` | Make the app public (visible to everyone) | Default: false; Conflicts: private, emails |
-| `--private` | Make the app private (visible only to you) | Default: false; Conflicts: public, emails |
-| `--emails` | Share with these emails (comma-separated). Sets the app to shared visibility | Value: EMAILS; Conflicts: public, private |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Set app visibility (public, private, or shared with emails)
-
-Usage: rigbox app share [OPTIONS] --app <APP>
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --public
-          Make the app public (visible to everyone)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --private
-          Make the app private (visible only to you)
-
-      --emails <EMAILS>
-          Share with these emails (comma-separated). Sets the app to shared visibility
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+Also `rig app visibility`.

@@ -1,391 +1,79 @@
 ---
-title: Managed AI Proxy
-description: Use optional managed AI credits without placing provider API keys in your workspace.
+title: AI on Rigbox credits
+description: Call OpenAI, Anthropic, Google and other models from an app without a provider key.
 ---
 
-The managed AI proxy lets your workspace code call supported AI providers without putting provider API keys in the VM. Rigbox holds managed provider keys on your behalf, injects them at request time, and tracks usage against your credit balance.
+```yaml rig.yaml
+ai: { managed: true, budgetUsd: 20 }
+```
 
-Paid plans include no AI credits. See [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet) for purchases and reservations.
+The app gets `OPENAI_BASE_URL`, `OPENAI_API_KEY` and the same for each provider, so an SDK works as it is. The key is a placeholder: Rigbox adds the real one outside your machine. Calls are paid from your [credits](/ai/managed-wallet), and `budgetUsd` is the most the app spends in a month in one environment.
 
-To use your own subscription instead of credits, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.
+Pick the model by its name, whoever makes it: `anthropic/claude-sonnet-5.6`, `openai/gpt-4o`, `google/gemini-4-hydrogen`.
 
-## Before you begin
-
-[Install the CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
-
-Start the target workspace first and verify its identity with `rig workspace ls`. AI calls require managed credits or an appropriately configured provider account.
-
-## How It Works
-
-Every workspace can reach the proxy at `http://172.16.0.1:9090` from inside the VM. When the workspace's AI mode is `credits`, SDK requests configured to use this endpoint pass through that bridge-local proxy, which fronts an OpenRouter gateway. The proxy:
-
-1. Receives the request addressed to the proxy by your workspace code
-2. Resolves the workspace from the VM's source IP on the compute bridge
-3. Injects Rigbox's managed OpenRouter key (your VM never sees it)
-4. Forwards the request to OpenRouter, which routes to the appropriate upstream provider for the requested model
-5. Reserves estimated funds before forwarding and settles confirmed usage in the account wallet
-6. Returns the response to your code
-
-OpenRouter acts as a single gateway in front of every supported model family, so you only point your SDK at one endpoint regardless of which provider's model you ask for. Pick the upstream provider by choosing the model slug (e.g.&nbsp;`anthropic/claude-sonnet-5.6`, `openai/gpt-4o`, `google/gemini-4-hydrogen`).
-
-<Tip>
-Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`, not `OPENROUTER_*` variables. For tools that read the OpenAI variables instead, `rig proxy on` prints the matching `export` statements for your shell, scripts, or CI.
-</Tip>
-
-## Endpoints
-
-The proxy speaks two HTTP shapes — OpenAI-compatible (used by most SDKs and tools) and an Anthropic-shaped passthrough for Claude Code. Both terminate on the same OpenRouter gateway behind the scenes.
-
-| Endpoint | Shape | Notes |
-|----------|-------|-------|
-| `http://172.16.0.1:9090/v1/chat/completions` | OpenAI | Default route for everything OpenAI-compatible. Pick the upstream model with the `model` field (`anthropic/...`, `openai/...`, `google/...`, etc.). |
-| `http://172.16.0.1:9090/v1/embeddings` | OpenAI | Embedding models. |
-| `http://172.16.0.1:9090/v1/models` | OpenAI | List the models the managed gateway offers. |
-| `http://172.16.0.1:9090/v1/messages` | Anthropic | Native Anthropic Messages-API passthrough used by Claude Code. Anthropic clients reach it with the proxy root as their base URL. Streams reserve funds and settle confirmed completed usage; interrupted or uncertain usage retains a durable hold for reconciliation. |
-| `http://172.16.0.1:9090/rig/v1/usage` | Rigbox | Per-subject AI spend over a rolling window. See [Per-subject cost and budgets](#per-subject-cost-and-budgets). |
-| `http://172.16.0.1:9090/brave` | Brave Search | Web Search API when configured for your environment. |
-
-<Tip>
-OpenAI-shape responses carry the settled credit cost of a call when the provider reports it (`X-Rigbox-Cost-*` headers + `usage.cost_micro`/`cost_credits`), and multi-tenant apps can attribute and read cost per end-user and set budgets that stop metered calls. See [Per-subject cost and budgets](#per-subject-cost-and-budgets).
-</Tip>
-
-<Note>
-A configured `free` alias is a model route, not an account free trial or promise of zero cost. Zero-credit settlement requires provider-confirmed zero usage. Missing cost metadata or a model name alone does not establish a free request.
-</Note>
-
-## Base URLs for clients
-
-Clients take a base URL and add the endpoint path themselves, so the base URL depends on the API shape:
-
-| Client | Base URL variable | Value | The client adds |
-|--------|-------------------|-------|-----------------|
-| OpenAI-compatible SDKs and tools | `OPENAI_BASE_URL` (or `OPENROUTER_BASE_URL`) | `http://172.16.0.1:9090/v1` | `/chat/completions`, `/embeddings`, … |
-| Anthropic SDKs and Claude Code | `ANTHROPIC_BASE_URL` | `http://172.16.0.1:9090` | `/v1/messages` |
-
-Don't add `/v1` to an Anthropic base URL: the client would request `/v1/v1/messages`. The [Claude Code catalog item](/guides/ai-coding-tools#claude-code) sets `ANTHROPIC_BASE_URL` to the proxy root for you.
-
-## Credit Tiers
-
-Use `rig whoami` or the credits API to see available credits, reserved credits, and balance; Billing shows available and reserved credits. Starter, Developer, and Pro include no AI grant. An active paid subscriber may buy $13 / 1,000 credits separately, representing approximately $10 of upstream usage and a 30% service markup.
-
-One credit represents approximately $0.01 of upstream usage; the pack's markup is not added again at settlement. Purchased credits don't expire. See [the wallet contract](/ai/managed-wallet).
-
-## Activate Managed Mode
-
-### With the CLI
-
-A workspace's AI mode is `credits` (model calls go through this proxy and are paid in Rigbox credits) or `tool` (each tool uses its own sign-in, and nothing is metered). The organization's mode applies unless the workspace sets its own:
+## In a workspace
 
 ```bash
-rig workspace ai mode --workspace <workspace_id> credits
+rig workspace ai mode -w my-project credits   # from your computer; counts from the next start
+eval "$(rig proxy on)"                        # in the workspace, for this shell
+curl "$OPENAI_BASE_URL/chat/completions" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
+  -d '{"model":"google/gemini-4-hydrogen","max_tokens":100,
+       "messages":[{"role":"user","content":"What is a micro-VM?"}]}'
 ```
 
-```text
-✓ my-project → credits · model google/gemini-4-hydrogen
-  Model calls go through the Rigbox AI proxy and are paid in Rigbox credits.
-  A mode change reaches my-project at its next start.
-```
+`rig proxy status` shows the address, the mode and the credits left. `eval "$(rig proxy off)"` undoes it and leaves your own keys alone. In mode `tool`, a tool uses its own sign-in and nothing is metered.
 
-`rig workspace ai show --workspace <workspace_id>` shows the workspace's mode and model and where each comes from. Inside the workspace, `rig workspace ai mode credits` changes that workspace without `-w`.
+<span id="base-urls-for-clients" />
 
-The organization's AI defaults hold its provider, model, mode and a monthly budget for metered calls:
+| Client | Variable | Address |
+| --- | --- | --- |
+| OpenAI SDKs and tools | `OPENAI_BASE_URL` | `http://172.16.0.1:9090/v1` |
+| Anthropic SDKs, Claude Code | `ANTHROPIC_BASE_URL` | `http://172.16.0.1:9090`, without `/v1` |
+
+It serves chat completions, responses, embeddings, audio and the list of models (`/v1/models`), and Anthropic's `/v1/messages`. See the [API](/api-reference/managed-proxy/chat-completions).
+
+## Defaults and a budget
 
 ```bash
-rig ai defaults --mode credits --budget 50
-rig ai defaults --budget none
-```
-
-A metered call that would pass the budget is refused with `402 BUDGET_EXCEEDED`; the budget resets at the start of each month (UTC).
-
-Provider and model are account-level defaults. `rig ai defaults` with no flags shows them; pass flags to change them:
-
-```bash
-rig ai defaults
-rig ai defaults --provider google --model google/gemini-4-hydrogen
-```
-
-Inside a workspace, `rig ai defaults` shows the defaults but can't change them; change them from your machine.
-
-### Inside a Workspace VM
-
-Login shells export `RIGBOX_AI_PROXY_URL=http://172.16.0.1:9090`; tools don't use the proxy until you point them at it. `rig proxy on` prints the exports for your shell, scripts, or CI:
-
-```bash
-eval "$(rig proxy on)"
-```
-
-It prints `export` statements for the proxy's root and its OpenAI-compatible `/v1` base, with the `managed-by-rigbox` placeholder key that the proxy replaces:
-
-```text
-export OPENAI_API_KEY='managed-by-rigbox';
-export OPENAI_BASE_URL='http://172.16.0.1:9090/v1';
-export RIGBOX_AI_PROXY_URL='http://172.16.0.1:9090';
-```
-
-Tools that read those variables use the proxy; explicit SDK settings may override them. For Anthropic clients, set `ANTHROPIC_BASE_URL` to the proxy root as described in [Base URLs for clients](#base-urls-for-clients).
-
-<Tip>
-Use `rig proxy status` to see the configured endpoints, current shell state, and credit balance.
-</Tip>
-
-To deactivate:
-
-```bash
-eval "$(rig proxy off)"
-```
-
-`rig proxy off` unsets `RIGBOX_AI_PROXY_URL`, and unsets a provider variable only while it still points at the proxy: a base URL such as `OPENAI_BASE_URL` or `ANTHROPIC_BASE_URL` whose value is the proxy address, or a key such as `OPENAI_API_KEY` or `ANTHROPIC_API_KEY` that holds the `managed-by-rigbox` placeholder. Your own keys and base URLs stay set.
-
-## Check Your Credit Balance
-
-The fastest path is the CLI:
-
-```bash
-rig whoami
-```
-
-`rig whoami` prints your available credits, reserved credits, and balance under **Billing**; inside a workspace, `rig proxy status` prints available credits, balance, and mode. `remaining` and `total` are not monthly allowances. For programmatic access, see the [Credits API reference](/api-reference/ai/get-credits).
-
-## View Usage Breakdown
-
-Get a daily breakdown of credit consumption across your workspaces.
-
-<CodeGroup>
-```bash CLI
+rig ai defaults --provider google --mode credits --budget 50
 rig ai usage
 ```
 
-```json Response
-{
-  "usage": [
-    {
-      "date": "2026-04-07",
-      "workspace_id": "ws_abc123",
-      "workspace_name": "my-ml-project",
-      "provider": "google",
-      "model": "google/gemini-4-hydrogen",
-      "credits_used": 42,
-      "requests": 15
-    },
-    {
-      "date": "2026-04-06",
-      "workspace_id": "ws_abc123",
-      "workspace_name": "my-ml-project",
-      "provider": "anthropic",
-      "model": "anthropic/claude-sonnet-5.6",
-      "credits_used": 108,
-      "requests": 23
-    }
-  ]
-}
-```
-</CodeGroup>
+These count for the whole organization. `--provider` alone takes that provider's default model, and `--model` alone sets the provider too. The budget is in dollars and starts again each month (UTC): past it, a metered call answers `402 BUDGET_EXCEEDED`. `--budget none` removes it.
 
-See the [AI Usage API reference](/api-reference/ai/get-usage) for full response schema and query parameters.
+Without enough credits a call answers `402` before it is sent. Your apps go on running.
 
 ## Per-subject cost and budgets
 
-If your app fronts many end-users through a single workspace — a multi-tenant SaaS, an agent platform, a shared chatbot — you can attribute managed-AI cost to each end-user ("subject"), read their spend, and set a budget that stops their metered calls. The proxy is the **mechanism** (accurate cost, attribution, enforcement); your app owns the **policy** (which tiers exist, the amounts, the windows) and asserts the subject id over the already-IP-attested channel.
+An app with many users of its own can say who a call is for, read what each one spent, and stop a user at a limit:
 
-This covers the OpenAI-shape endpoints (`/v1/chat/completions`, `/v1/completions`, `/v1/responses`, `/v1/embeddings`). Subject attribution and limits also cover Anthropic's `/v1/messages` and the audio endpoints (`/v1/audio/speech`, `/v1/audio/transcriptions`).
-
-### Read the settled cost of a call
-
-The settled rigbox-credit cost rides on the response — no second lookup. **1 credit ≈ $0.01; 1,000,000 microcredits = 1 credit.** `cost_micro` is the exact integer; `cost_credits` is the convenience float. The fields are best-effort: present only when the upstream model reports a cost, so **don't treat their absence as zero.**
-
-<CodeGroup>
-```bash Buffered
-curl -i "$OPENAI_BASE_URL/chat/completions" \
+```bash
+curl "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"openai/gpt-4o-mini","max_tokens":16,
-       "messages":[{"role":"user","content":"hi"}]}'
-```
-
-```http Response headers + body
-X-Rigbox-Cost-Micro: 360
-X-Rigbox-Cost-Credits: 0.000360
-
-{"usage":{"prompt_tokens":12,"completion_tokens":3,"cost":3.6e-06,
-          "cost_micro":360,"cost_credits":0.00036}}
-```
-</CodeGroup>
-
-For streaming (`"stream": true`), the same `cost_micro` / `cost_credits` are spliced into the final `usage` chunk:
-
-```
-data: {"usage":{"completion_tokens":2,"cost_micro":300,"cost_credits":0.0003}}
-data: [DONE]
-```
-
-### Attribute a call to a subject
-
-Tag any call with `X-Rigbox-Subject` (it wins) or the OpenAI `user` body field. Trimmed; empty = unattributed; capped at 256 characters.
-
-```bash
-curl "$OPENAI_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "X-Rigbox-Subject: tenant-42" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}'
-```
-
-### Read a subject's rolling spend
-
-```bash
-curl "http://172.16.0.1:9090/rig/v1/usage?subject=tenant-42&window=24h"
-```
-```json
-{"subject":"tenant-42","window_seconds":86400,
- "credits":0.00072,"credits_micro":720,
- "input_tokens":8,"output_tokens":10,"requests":1}
-```
-
-`window` accepts `30s` / `15m` / `5h` / `7d` or a bare number of seconds (default `86400`). It's a rolling window over your account: a subject's spend counts calls from all your workspaces, and you can only read your own subjects. Attribution is forward-only. This read alone is enough to enforce policy yourself (read spend → decide whether to call); the next section is for letting the proxy do it. See the [Get Subject Usage API reference](/api-reference/managed-proxy/get-subject-usage).
-
-### Enforce budgets and rate limits
-
-Declare the policy inline on each request and the proxy checks it **before** the call runs, against the subject's recorded spend and the calls it still has running:
-
-```bash
-curl "$OPENAI_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
   -H "X-Rigbox-Subject: tenant-42" \
   -H "X-Rigbox-Subject-Budget: 50;period=30d" \
-  -H "X-Rigbox-Subject-Rate: 5;window=1h" \
   -H "X-Rigbox-Subject-Rate: 100req;window=1m" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"hi"}]}'
+  -d '{"model":"openai/gpt-4o-mini","max_tokens":100,"messages":[{"role":"user","content":"hi"}]}'
+
+curl "http://172.16.0.1:9090/rig/v1/usage?subject=tenant-42&window=24h"
 ```
 
-| Header | Cardinality | Meaning |
-|--------|-------------|---------|
-| `X-Rigbox-Subject-Budget` | at most one | Spend budget: `<amount>;period=<window>` |
-| `X-Rigbox-Subject-Rate` | repeatable | Sliding limit: `<amount>;window=<window>` |
+- **Subject**: up to 256 characters. The OpenAI field `user` works too. Without one, the limits are ignored.
+- **Amount**: `50` is credits, `100req` is requests. **Window**: `30s`, `15m`, `5h`, `7d` or seconds, and it slides.
+- A call has one budget and any number of rates.
 
-- **Amount** — a bare number is credits (`5` = 5 credits); a `req` suffix is a request count (`100req`).
-- **Window** — `5h` / `30m` / `3600` / `7d`.
-- Enforcement needs a subject (`X-Rigbox-Subject` or the `user` field); without one, the limit headers are ignored.
+The answer has what the call cost, when the provider says: `X-Rigbox-Cost-Micro` in the headers, and `cost_micro` in `usage`, which is in the last chunk of a stream. 1,000,000 micro is one credit. A missing cost isn't zero.
 
-On breach the call is rejected before any spend, with a `Retry-After` header and a structured body. OpenAI SDKs read `error.message` / `error.code`; `error.details` is the rich payload for your UX, and `details.reason` keeps the proxy's own cause (`subject_over_budget` or `subject_rate_limited`):
+| Answer | Why |
+| --- | --- |
+| `402 BUDGET_EXCEEDED` | The subject is at its budget, or this call could pass it |
+| `429 RATE_LIMITED` | A rate is reached |
+| `503 SUBJECT_LIMIT_UNAVAILABLE` | What it spent can't be read. The call wasn't sent |
+| `400 SUBJECT_LIMIT_MALFORMED` | A limit header can't be read |
 
-<CodeGroup>
-```json 429 RATE_LIMITED
-{"error":{
-  "code":"RATE_LIMITED",
-  "message":"Subject 'tenant-42' hit a rate limit: 5 credits per 3600s.",
-  "details":{
-    "reason":"subject_rate_limited","subject":"tenant-42",
-    "limit":{"kind":"credits","amount":5.0,"window_seconds":3600},
-    "used":{"credits":5.0,"credits_micro":5000000},
-    "resets_at":"2026-06-15T13:00:00Z","retry_after":3600}}}
-```
-
-```json 402 BUDGET_EXCEEDED
-{"error":{
-  "code":"BUDGET_EXCEEDED",
-  "message":"Subject 'tenant-42' is over its budget: 50 credits per 2592000s.",
-  "details":{
-    "reason":"subject_over_budget","subject":"tenant-42",
-    "limit":{"kind":"credits","amount":50.0,"window_seconds":2592000},
-    "used":{"credits":50.3,"credits_micro":50300000},
-    "resets_at":"2026-07-15T06:04:15Z","retry_after":2592000}}}
-```
-
-```json 503 SUBJECT_LIMIT_UNAVAILABLE
-{"error":{
-  "code":"SUBJECT_LIMIT_UNAVAILABLE",
-  "message":"The budget for subject 'tenant-42' (50 credits per 2592000s) couldn't be checked, so the call was not sent. Retry in a few seconds.",
-  "details":{
-    "reason":"subject_limit_unavailable","subject":"tenant-42",
-    "limit":{"kind":"credits","amount":50.0,"window_seconds":2592000},
-    "retry_after":5}}}
-```
-</CodeGroup>
-
-When the call itself would take the subject past its budget, the 402's message says `would go over its budget with this call`, and `details` adds `reserved` (held for the subject's calls still running) and `estimate` (this call's maximum cost), next to `used` (settled spend). When only the subject's running calls stand in the way, the message says `with the calls it has running` and `Retry-After` is 5 seconds: retry once they finish.
-
-A budget breach returns **402 `BUDGET_EXCEEDED`**, a rate breach **429 `RATE_LIMITED`** (budget is evaluated first if several trip), and a malformed limit header **400 `SUBJECT_LIMIT_MALFORMED`**. If the subject's spend can't be read (a failed read, or one slower than 5 seconds), the call is refused with **503 `SUBJECT_LIMIT_UNAVAILABLE`** and `Retry-After: 5`. A standalone proxy keeps no usage records, so it refuses a call that carries limit headers with **501 `SUBJECT_LIMIT_UNSUPPORTED`**. The full schema is in the [Chat Completion API reference](/api-reference/managed-proxy/chat-completions).
+The first three have `Retry-After`, and `error.details` has the limit, what is used and when it resets. A running call counts at its highest possible cost, so set `max_tokens`: without it, calls near the budget are refused. A provider can still bill more than that estimate.
 
 <Warning>
-Budgets stop metered calls: a call is refused before it runs when its subject is at its budget, when the call could take the subject past it, or when the subject's spend can't be read. A running call counts against the budget at its maximum cost (the request plus `max_tokens` at the model's price; 50 credits for a transcription) until it settles at its real cost, so calls running at the same time can't pass the budget together. If calls near the budget are refused, set or lower `max_tokens`. A provider can still report more usage than the estimate allowed for; that usage is charged as debt. `resets_at` / `retry_after` are about the subject's budget, not wallet renewal. Because your app asserts the subject ID and limits, this guards against ordinary tenant over-spend, not a compromised app process.
+Your app says who the subject is, so a limit holds your users, not somebody who controls the app.
 </Warning>
-
-## What Happens When Credits Run Out
-
-When available funds cannot cover a new managed request's reservation:
-
-1. **API requests return HTTP 402** - the proxy rejects new managed AI calls until credits are available
-2. **Billing offers separate credit purchases** while your paid plan is active. A compute plan does not include AI credits.
-3. **Wallet exhaustion alone does not stop non-AI services**. Separate compute entitlement, policy, and resource limits still apply.
-
-<Warning>
-If you have a long-running agent or automated pipeline, it will start receiving 402 errors once credits are exhausted. Consider monitoring your balance programmatically using the credits endpoint.
-</Warning>
-
-## End-to-End Example
-
-Here is a complete flow: set a workspace to Rigbox credits, make an AI call from inside the workspace, then check remaining credits.
-
-**Step 1 - Set a workspace to Rigbox credits:**
-
-```bash
-rig workspace ai mode --workspace ws_abc123 credits
-rig ai defaults --provider google --model google/gemini-2.5-flash-lite
-```
-
-**Step 2 - Inside the workspace VM, configure the shell and make a call:**
-
-```bash
-# Point this shell at the proxy: exports OPENAI_BASE_URL and a placeholder OPENAI_API_KEY.
-eval "$(rig proxy on)"
-
-curl -sS "$OPENAI_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "google/gemini-2.5-flash-lite",
-    "messages": [
-      {"role": "user", "content": "Explain microVMs in one paragraph."}
-    ]
-  }' | jq .
-```
-
-**Step 3 - Check remaining credits:**
-
-Inside the workspace, `rig proxy status` prints your balance. For the raw payload, query the endpoint with `rig api`:
-
-```bash
-rig api GET /v1/users/me/credits
-# {"remaining": 1795, "total": 2000, "mode": "managed"}
-```
-
-<Note>
-Reservation happens before forwarding. Financial settlement can complete after the response, and uncertain or interrupted requests keep a durable reservation. Refresh the wallet for confirmed financial state; a received response is not proof that all holds are finalized.
-</Note>
-
-## Switching Providers and Models
-
-Because the managed gateway is OpenRouter, you can switch the upstream provider and model at any time by changing the `model` field on your request — there's no environment change, no proxy restart, and no separate "configure provider" step:
-
-```bash
-# Same endpoint, different upstream model
-curl -sS "$OPENAI_BASE_URL/chat/completions" \
-  -H "Authorization: Bearer $OPENAI_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model": "openai/gpt-4o", "messages": [{"role": "user", "content": "hi"}]}'
-```
-
-The account-level AI defaults (set with `rig ai defaults`) hold your preferred provider and model; `rig ai defaults` shows them.
-
-## Verify and troubleshoot
-
-Inside the workspace, inspect `rig proxy status`, then make one small request with your chosen tool. Verify the configured endpoint and check the corresponding Rigbox or provider usage. After changing keys or mode, start a fresh shell and restart processes that retained their old configuration. Never print a provider key to verify it.
-
-For failures, start with [runtime logs](/operate/app-logs), [health checks](/operate/health), or [resource exhaustion](/operate/resources).
-
-## Next Steps
-
-- [AI Coding Tools](/guides/ai-coding-tools) - use Rigbox credits with Claude Code, Codex, OpenCode, and Kilocode
-- [App Catalog](/guides/catalog#cli-shape-catalog-reference) - install the built-in coding agents with one command
-- [Setup Scripts](/guides/setup-scripts) - automate SDK installation in new workspaces
-- [Service Specs](/guides/service-specs) - run AI-powered services as background daemons
