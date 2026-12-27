@@ -16,12 +16,13 @@ rig release ls -w ana-dev
 
 | Argument | What it is |
 | --- | --- |
-| `-w, --workspace WORKSPACE` | List the image releases pinned to this workspace instead. Not with `--project`, `--environment`, `--status`, `--max-items`, `--starting-token`. |
+| `-w, --workspace WORKSPACE` | List the image releases pinned to this workspace instead. Not with `--project`, `--environment`, `--status`. |
 | `--project PROJECT` | Project [default: the rig.yaml here, else every project]. |
 | `-e, --environment ENVIRONMENT` | Only releases this environment has run. |
 | `--status STATUS` | building, failed or ready [default: all]. |
-| `--max-items MAX_ITEMS` | Stop after N releases and print the token to resume from. |
-| `--starting-token STARTING_TOKEN` | Resume from a token an earlier `--max-items` printed. |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 

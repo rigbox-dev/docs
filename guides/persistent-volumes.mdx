@@ -18,7 +18,7 @@ What the app writes under `path` stays across deploys and restarts. The rest of 
 A volume belongs to one app, which can have up to 8, each from 16 MiB to 1 TiB within your plan's disk. `size` can grow, never shrink. For two apps to use the same files, one has the volume and serves them to the other, which names it in [`dependsOn`](/deploy/multi-app).
 
 <Warning>
-Back up a volume yourself: a [snapshot](/guides/snapshots) leaves it out. Copy the data elsewhere with your database's own tool, and try restoring it.
+Back up a volume yourself: a [snapshot](/guides/snapshots) leaves it out. Copy the data elsewhere, and try restoring it. A [PostgreSQL database](/deploy/databases) dumps itself every night, onto its own volume.
 </Warning>
 
 ## In an environment
@@ -28,7 +28,7 @@ rig volume ls -e production
 rig volume rm -e production --app notes --volume data
 ```
 
-A volume you take out of `rig.yaml` is kept, and the deploy says so. `rig volume rm` deletes it with its data once no app declares it. Deleting the environment deletes its volumes.
+A volume you take out of `rig.yaml` is kept, and the deploy says so. `rig volume rm` deletes it with its data once no app declares it. In the console, **Delete** is in the volume's menu, on the environment's page. Deleting the environment deletes its volumes.
 
 ## In a workspace
 

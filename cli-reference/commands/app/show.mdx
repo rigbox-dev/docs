@@ -1,0 +1,26 @@
+---
+title: "rig app show"
+sidebarTitle: "show"
+description: "Show one app: its state, where it runs, its address and who may open it"
+---
+
+Inside a workspace it acts on that workspace and takes no `--workspace`, `--environment` or `--project`.
+
+```bash
+rig app show -a web -e production
+```
+
+## Arguments
+
+```text
+rig app show --app <APP>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `-e, --environment ENVIRONMENT` | The environment the app is in. Not with `--workspace`. |
+| `--project PROJECT` | Project name or id, with `-e`. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

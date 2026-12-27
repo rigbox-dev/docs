@@ -1,8 +1,10 @@
 ---
 title: "rig sandbox cp"
 sidebarTitle: "cp"
-description: "Copy files into a running sandbox, or out of one"
+description: "Copy files into a sandbox, or out of one"
 ---
+
+A sandbox whose disk is kept is resumed first, and stays until its lifetime ends or rig sandbox rm.
 
 ```bash
 rig sandbox cp -s tests:/home/developer/report.json report.json
@@ -18,9 +20,10 @@ Usage: rig sandbox cp <SRC> <DST>  (one side is -s <SANDBOX>:<PATH>)
 | Argument | What it is |
 | --- | --- |
 | `LOCAL` | The other side: a file or directory here. Required. |
-| `-s, --sandbox SANDBOX>:<PATH` | The sandbox's side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination. Required. |
+| `-s, --sandbox SANDBOX:PATH` | The sandbox's side: its id, name or unique prefix, and a path in it. Written first it is the source, last the destination. Required. |
 | `-r, --recursive` | Copy a directory and what it holds. |
 | `--dry-run` | Print what would be copied where, and copy nothing. |
+| `--no-resume` | Refuse a sandbox that isn't running instead of resuming its kept disk. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 

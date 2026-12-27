@@ -1,0 +1,30 @@
+---
+title: "rig app shell"
+sidebarTitle: "shell"
+description: "Open a shell in a running app; opening one is recorded in the audit log"
+---
+
+It runs as the app's own user, in the app's directory and with its variables, and can do there what the app can. It ends after 30 minutes, or when a deploy replaces the app.
+
+What is typed isn't recorded. Run it on your machine: a workspace refuses it.
+
+```bash
+rig app shell -a web -e production
+# In a protected environment
+rig app shell -a web -e production --reason 'inspect a stuck job'
+```
+
+## Arguments
+
+```text
+rig app shell --app <APP> --environment <ENVIRONMENT>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name or id. Required. |
+| `-e, --environment ENVIRONMENT` | The environment it runs in. Required. |
+| `--project PROJECT` | Project name or id, when several have that environment. |
+| `--reason TEXT` | Why. Required in a protected environment; kept in the audit log. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

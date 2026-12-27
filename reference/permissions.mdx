@@ -79,10 +79,12 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
+| <a id="apps.copy"></a>`apps.copy` | Copy files into or out of an app of an environment. | `POST /v1/apps/{id}/copy` |
 | <a id="apps.create"></a>`apps.create` | Make an app. | `POST /v1/apps` |
 | <a id="apps.delete"></a>`apps.delete` | Delete an app. | `DELETE /v1/apps/{id}` |
 | <a id="apps.env.get"></a>`apps.env.get` | Read an app's variables and their values. | `GET /v1/apps/{id}/env` |
 | <a id="apps.env.update"></a>`apps.env.update` | Change an app's variables. | `PUT /v1/apps/{id}/env` |
+| <a id="apps.exec"></a>`apps.exec` | Run a command in an app of an environment. | `POST /v1/apps/{id}/exec` |
 | <a id="apps.get"></a>`apps.get` | See one app. | `GET /v1/apps/{id}` |
 | <a id="apps.health"></a>`apps.health` | Check whether an app answers. | `GET /v1/apps/{id}/health` |
 | <a id="apps.list"></a>`apps.list` | List apps. | `GET /v1/apps` |
@@ -93,6 +95,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="apps.refresh_source"></a>`apps.refresh_source` | Fetch an app's source again and run it. | `POST /v1/apps/{id}/refresh-source` |
 | <a id="apps.refresh_source_status"></a>`apps.refresh_source_status` | See how far fetching an app's source is. | `GET /v1/apps/{id}/refresh-source/{job_id}` |
 | <a id="apps.restart"></a>`apps.restart` | Restart an app. | `POST /v1/apps/{id}/restart` |
+| <a id="apps.shell"></a>`apps.shell` | Open a shell in an app of an environment. | `POST /v1/apps/{id}/shell` |
 | <a id="apps.start"></a>`apps.start` | Start an app. | `POST /v1/apps/{id}/start` |
 | <a id="apps.stop"></a>`apps.stop` | Stop an app. | `POST /v1/apps/{id}/stop` |
 | <a id="apps.stream_logs"></a>`apps.stream_logs` | Follow an app's logs as they are written. | `GET /v1/apps/{id}/logs/stream` |
@@ -223,9 +226,13 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
+| <a id="environments.create"></a>`environments.create` | Make an environment before its first deploy. | `POST /v1/environments` |
 | <a id="environments.delete"></a>`environments.delete` | Delete an environment with its apps and their disks. | `DELETE /v1/environments/{id}` |
+| <a id="environments.env.get"></a>`environments.env.get` | Read an environment's variables, and the names of its secrets. A secret's value is never shown. | `GET /v1/environments/{id}/env` |
+| <a id="environments.env.update"></a>`environments.env.update` | Answer an environment's variables and set its secrets. | `PATCH /v1/environments/{id}/env`<br />`PUT /v1/environments/{id}/env` |
 | <a id="environments.get"></a>`environments.get` | See one environment. | `GET /v1/environments/{id}` |
 | <a id="environments.list"></a>`environments.list` | List environments. | `GET /v1/environments` |
+| <a id="environments.restart"></a>`environments.restart` | Start an environment's apps again, with the values it has now. | `POST /v1/environments/{id}/restart` |
 
 ## feature_flags
 
@@ -393,6 +400,8 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | --- | --- | --- |
 | <a id="projects.create"></a>`projects.create` | Make a project. | `POST /v1/projects` |
 | <a id="projects.delete"></a>`projects.delete` | Delete a project with no environments left. | `DELETE /v1/projects/{id}` |
+| <a id="projects.env.get"></a>`projects.env.get` | Read the variables a project's previews use, and the names of their secrets. A secret's value is never shown. | `GET /v1/projects/{id}/env` |
+| <a id="projects.env.update"></a>`projects.env.update` | Answer the variables and set the secrets a project's previews use. | `PATCH /v1/projects/{id}/env` |
 | <a id="projects.get"></a>`projects.get` | See one project. | `GET /v1/projects/{id}` |
 | <a id="projects.list"></a>`projects.list` | List projects. | `GET /v1/projects` |
 | <a id="projects.update"></a>`projects.update` | Change a project. | `PATCH /v1/projects/{id}` |
@@ -437,9 +446,11 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
+| <a id="sandboxes.clear"></a>`sandboxes.clear` | Clear ended sandboxes from an organization's lists. | `POST /v1/sandboxes/clear` |
 | <a id="sandboxes.copy"></a>`sandboxes.copy` | Copy files into or out of a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/copy` |
 | <a id="sandboxes.create"></a>`sandboxes.create` | Start a sandbox. | `POST /v1/sandboxes` |
-| <a id="sandboxes.delete"></a>`sandboxes.delete` | Remove a sandbox. | `DELETE /v1/sandboxes/{id}` |
+| <a id="sandboxes.delete"></a>`sandboxes.delete` | Remove a sandbox, or clear one that has ended. | `DELETE /v1/sandboxes/{id}` |
+| <a id="sandboxes.discard_layer"></a>`sandboxes.discard_layer` | Discard what Rigbox installed for the runs of a repository, so the next installs it again. | `POST /v1/sandboxes/{id}/discard-layer` |
 | <a id="sandboxes.exec"></a>`sandboxes.exec` | Run a command in a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/exec` |
 | <a id="sandboxes.follow"></a>`sandboxes.follow` | Follow what a sandbox's command prints. Only the member who made it can. | `POST /v1/sandboxes/{id}/follow` |
 | <a id="sandboxes.get"></a>`sandboxes.get` | See one sandbox. | `GET /v1/sandboxes/{id}` |
@@ -548,8 +559,9 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | Permission | What it allows | Calls |
 | --- | --- | --- |
 | <a id="volumes.create"></a>`volumes.create` | Add a volume to a workspace. | `POST /v1/workspaces/{id}/volumes` |
-| <a id="volumes.delete"></a>`volumes.delete` | Delete a volume and its data. | `DELETE /v1/workspaces/{id}/volumes/{volume_id}` |
-| <a id="volumes.list"></a>`volumes.list` | List a workspace's volumes. | `GET /v1/workspaces/{id}/volumes` |
+| <a id="volumes.delete"></a>`volumes.delete` | Delete a volume and its data. | `DELETE /v1/volumes/{id}`<br />`DELETE /v1/workspaces/{id}/volumes/{volume_id}` |
+| <a id="volumes.get"></a>`volumes.get` | See one volume. | `GET /v1/volumes/{id}` |
+| <a id="volumes.list"></a>`volumes.list` | List volumes. | `GET /v1/volumes`<br />`GET /v1/workspaces/{id}/volumes` |
 | <a id="volumes.resize"></a>`volumes.resize` | Make a volume larger. | `POST /v1/workspaces/{id}/volumes/{volume_id}/resize` |
 
 ## wallets

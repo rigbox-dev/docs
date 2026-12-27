@@ -41,4 +41,12 @@ Remove it from `rig.yaml` and deploy. An environment deletes the app after askin
 
 In a workspace, an app belongs to the project that deployed it. Another project can't take over its name or its port: see [who owns an app](/deploy/app-releases#who-owns-an-app).
 
+## Rename an app
+
+```bash
+rig app rename -a web --name site -e staging
+```
+
+Its URL stays. Change its name in `rig.yaml` too, before the next deploy: a deploy goes by the name there. Apps that depend on it then read `RIGBOX_SITE_URL`.
+
 The [todo app](https://github.com/rigbox-dev/rigbox-examples/tree/main/todo-app) is a complete example.

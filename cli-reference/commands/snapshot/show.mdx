@@ -1,0 +1,21 @@
+---
+title: "rig snapshot show"
+sidebarTitle: "show"
+description: "Show one snapshot: the workspace it was taken of, its size and when it was taken"
+---
+
+```bash
+rig snapshot show -s before-upgrade
+```
+
+## Arguments
+
+```text
+rig snapshot show --snapshot <SNAPSHOT>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-s, --snapshot SNAPSHOT` | Snapshot id, name or unique prefix (from `rig snapshot ls`). Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

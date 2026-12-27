@@ -14,7 +14,7 @@ set -e
 pip install pandas scikit-learn
 EOF
 rig setup-script create --name data-tools --file data-tools.sh
-rig workspace spawn --name analysis --template dev --setup-script-id <ID>
+rig workspace new --name analysis --template dev --setup-script-id <ID>
 ```
 
 It runs as `developer` in `/home/developer`, with `sudo`, once at the first start. Without `set -e`, a script goes on after a command that failed. Repeat `--setup-script-id` for more: they run in that order, after the template's own.

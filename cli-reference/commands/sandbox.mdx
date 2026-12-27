@@ -8,12 +8,14 @@ See [Sandboxes](/guides/sandboxes).
 
 ## Commands
 
-- [`rig sandbox cp`](/cli-reference/commands/sandbox/cp): Copy files into a running sandbox, or out of one
-- [`rig sandbox exec`](/cli-reference/commands/sandbox/exec): Run one command in a running sandbox and return its output and exit code
+- [`rig sandbox cp`](/cli-reference/commands/sandbox/cp): Copy files into a sandbox, or out of one
+- [`rig sandbox discard-layer`](/cli-reference/commands/sandbox/discard-layer): Discard the prepared layers of a sandbox's repository, on every branch
+- [`rig sandbox exec`](/cli-reference/commands/sandbox/exec): Run one command in a sandbox and return its output and exit code
 - [`rig sandbox logs`](/cli-reference/commands/sandbox/logs): Read a sandbox's output: what it has printed, or the end of it that was kept
-- [`rig sandbox ls`](/cli-reference/commands/sandbox/ls): List your sandboxes: state, age, spend and result
+- [`rig sandbox ls`](/cli-reference/commands/sandbox/ls): List your sandboxes: state, age, AI budget and result
 - [`rig sandbox resume`](/cli-reference/commands/sandbox/resume): Boot a kept sandbox's disk again, on its node, and run a command in it
 - [`rig sandbox rm`](/cli-reference/commands/sandbox/rm): Delete sandboxes, kept disks too; a running task gets SIGTERM and 60 s to finish first
 - [`rig sandbox run`](/cli-reference/commands/sandbox/run): Run a command in a fresh sandbox, showing what it prints until it exits
-- [`rig sandbox shell`](/cli-reference/commands/sandbox/shell): Open a shell in a running sandbox; opening one is recorded in the audit log
-- [`rig sandbox wait`](/cli-reference/commands/sandbox/wait): Wait for a sandbox's task to end, and exit with its exit code
+- [`rig sandbox shell`](/cli-reference/commands/sandbox/shell): Open a shell in a sandbox; opening one is recorded in the audit log
+- [`rig sandbox show`](/cli-reference/commands/sandbox/show): Show one sandbox: its state, size, AI budget, and how it ended
+- [`rig sandbox wait`](/cli-reference/commands/sandbox/wait): Wait for a sandbox's task to end, and exit with its exit code, or 124 when its time limit ran out

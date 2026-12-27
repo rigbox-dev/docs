@@ -16,7 +16,7 @@ Output can hold secrets: read it before you share it. More files of an app can b
 
 | What failed | Command |
 | --- | --- |
-| A deploy to an environment | The deploy prints the failed step. `rig release ls --status failed` lists them |
+| A deploy to an environment | The deploy prints the failed step. `rig release show --release <RELEASE_ID> --log` has all of it |
 | An app release in a workspace | `rig app-release logs -w my-project --release <RELEASE_ID>` |
 | An app from the catalog | `rig app logs -a jupyter --install` |
 | A workspace image | `rig build ls`, then `rig build logs <BUILD_ID>` |

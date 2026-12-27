@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Delete an app"
 ---
 
-In an environment, the next `rig deploy -e` brings the app back unless you take it out of `rig.yaml` first. Inside a workspace it acts on that workspace and takes no `--workspace` or `--environment`.
+In an environment, the next `rig deploy -e` brings the app back unless you take it out of `rig.yaml` first. It asks first; a script passes `--force`. Inside a workspace it acts on that workspace and takes no `--workspace`, `--environment` or `--project`.
 
 <Warning>
 `--force-delete` deletes files that you or your users may have changed. Copy them out first.
@@ -13,6 +13,8 @@ In an environment, the next `rig deploy -e` brings the app back unless you take 
 ```bash
 rig app rm -a web -w ana-dev --dry-run
 rig app rm -a web -w ana-dev
+# In a script
+rig app rm -a web -e staging --force
 ```
 
 ## Arguments
@@ -26,8 +28,9 @@ rig app rm --app <APP>
 | `-a, --app APP` | App name, id, or subdomain. Required. |
 | `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
 | `-e, --environment ENVIRONMENT` | The environment the app is in. Not with `--workspace`. |
-| `--force` | Confirm deletion of system-managed apps. |
-| `--force-delete` | Confirm deletion of apps containing user-modifiable files. |
+| `--project PROJECT` | Project name or id, with `-e`. |
+| `--force` | Skip the confirmation, and delete a system-managed app too. |
+| `--force-delete` | Skip the confirmation, and delete an app whose files you can change too. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

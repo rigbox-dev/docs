@@ -1,0 +1,26 @@
+---
+title: "rig project new"
+sidebarTitle: "new"
+description: "Create a project before its first deploy, which otherwise makes it"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig project new --name shop
+```
+
+## Arguments
+
+```text
+rig project new --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-n, --name NAME` | The name its rig.yaml has: 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig project create`.

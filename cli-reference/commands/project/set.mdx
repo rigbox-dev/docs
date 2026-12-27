@@ -1,0 +1,29 @@
+---
+title: "rig project set"
+sidebarTitle: "set"
+description: "Rename a project; its rig.yaml's name: has to follow"
+---
+
+Its environments, apps and URLs stay. Until rig.yaml has the new name, a deploy from it is refused.
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig project set --project shop --name store
+```
+
+## Arguments
+
+```text
+rig project set --project <PROJECT> --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--project PROJECT` | Project name, id or unique prefix (from `rig project ls`). Required. |
+| `-n, --name NAME` | Its new name: 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig project update`.

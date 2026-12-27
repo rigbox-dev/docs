@@ -107,13 +107,12 @@ Only `rig publish` reads `publish:`.
 
 | In the file | Not available in | Until then |
 | --- | --- | --- |
-| `kind: worker` | A workspace or an environment | Leave the app out of that place's `apps:` |
+| `kind: worker` | A workspace | Leave the app out of that place's `apps:` |
 | `kind: job` | A workspace or an environment | Leave the app out of that place's `apps:`, and run the step yourself |
-| `processes` | A workspace or an environment | Write one command as `start` |
+| `processes` | A workspace | Write one command as `start` |
 | `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
-| `image: postgres@VERSION` | A workspace or an environment | Leave the app out of that place's `apps:`. For a workspace, run Postgres on the machine: `sudo apt-get install postgresql` |
+| `image: postgres@17` | A workspace | Leave the app out of that place's `apps:`, and run Postgres on the machine: `sudo apt-get install postgresql` |
 | `buildMemory` | An environment | Remove it. A build has the plan's memory |
-| `health.command` | An environment | Write `health` with a path |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |
 | A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |
 | `workspace.install` | A workspace | Run it yourself on the machine |

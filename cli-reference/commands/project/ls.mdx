@@ -1,0 +1,23 @@
+---
+title: "rig project ls"
+sidebarTitle: "ls"
+description: "List your projects, with each one's repository and environments"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig project ls
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig project list`.

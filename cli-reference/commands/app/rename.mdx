@@ -1,0 +1,30 @@
+---
+title: "rig app rename"
+sidebarTitle: "rename"
+description: "Rename an app; its URL stays"
+---
+
+Change its name in rig.yaml too: a deploy goes by the name there.
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig app rename -a web --name site -e staging
+```
+
+## Arguments
+
+```text
+rig app rename --app <APP> --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
+| `-e, --environment ENVIRONMENT` | The environment the app is in. Not with `--workspace`. |
+| `--project PROJECT` | Project name or id, with `-e`. |
+| `-n, --name NAME` | The new name. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

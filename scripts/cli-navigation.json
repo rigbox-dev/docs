@@ -23,13 +23,15 @@
       "cli-reference/commands/api-key/ls",
       "cli-reference/commands/api-key/new",
       "cli-reference/commands/api-key/rm",
-      "cli-reference/commands/api-key/set"
+      "cli-reference/commands/api-key/set",
+      "cli-reference/commands/api-key/show"
     ]
   },
   {
     "group": "app",
     "root": "cli-reference/commands/app",
     "pages": [
+      "cli-reference/commands/app/cp",
       {
         "group": "env",
         "root": "cli-reference/commands/app/env",
@@ -39,6 +41,7 @@
           "cli-reference/commands/app/env/unset"
         ]
       },
+      "cli-reference/commands/app/exec",
       "cli-reference/commands/app/expose-port",
       "cli-reference/commands/app/health",
       {
@@ -73,9 +76,12 @@
           "cli-reference/commands/app/param/unset"
         ]
       },
+      "cli-reference/commands/app/rename",
       "cli-reference/commands/app/restart",
       "cli-reference/commands/app/rm",
       "cli-reference/commands/app/share",
+      "cli-reference/commands/app/shell",
+      "cli-reference/commands/app/show",
       "cli-reference/commands/app/start",
       "cli-reference/commands/app/stop"
     ]
@@ -101,7 +107,6 @@
       "cli-reference/commands/build/ls"
     ]
   },
-  "cli-reference/commands/capacity",
   {
     "group": "ci",
     "root": "cli-reference/commands/ci",
@@ -155,6 +160,17 @@
   "cli-reference/commands/login",
   "cli-reference/commands/logout",
   {
+    "group": "project",
+    "root": "cli-reference/commands/project",
+    "pages": [
+      "cli-reference/commands/project/ls",
+      "cli-reference/commands/project/new",
+      "cli-reference/commands/project/rm",
+      "cli-reference/commands/project/set",
+      "cli-reference/commands/project/show"
+    ]
+  },
+  {
     "group": "proxy",
     "root": "cli-reference/commands/proxy",
     "pages": [
@@ -198,7 +214,8 @@
     "pages": [
       "cli-reference/commands/release/activate",
       "cli-reference/commands/release/create",
-      "cli-reference/commands/release/ls"
+      "cli-reference/commands/release/ls",
+      "cli-reference/commands/release/show"
     ]
   },
   "cli-reference/commands/rollback",
@@ -207,6 +224,7 @@
     "root": "cli-reference/commands/sandbox",
     "pages": [
       "cli-reference/commands/sandbox/cp",
+      "cli-reference/commands/sandbox/discard-layer",
       "cli-reference/commands/sandbox/exec",
       "cli-reference/commands/sandbox/logs",
       "cli-reference/commands/sandbox/ls",
@@ -214,6 +232,7 @@
       "cli-reference/commands/sandbox/rm",
       "cli-reference/commands/sandbox/run",
       "cli-reference/commands/sandbox/shell",
+      "cli-reference/commands/sandbox/show",
       "cli-reference/commands/sandbox/wait"
     ]
   },
@@ -257,7 +276,8 @@
       "cli-reference/commands/snapshot/new",
       "cli-reference/commands/snapshot/restore",
       "cli-reference/commands/snapshot/rm",
-      "cli-reference/commands/snapshot/set"
+      "cli-reference/commands/snapshot/set",
+      "cli-reference/commands/snapshot/show"
     ]
   },
   {
@@ -268,6 +288,7 @@
       "cli-reference/commands/ssh/ls",
       "cli-reference/commands/ssh/rm",
       "cli-reference/commands/ssh/set",
+      "cli-reference/commands/ssh/show",
       "cli-reference/commands/ssh/sync",
       "cli-reference/commands/ssh/trust"
     ]
@@ -314,7 +335,8 @@
       "cli-reference/commands/volume/create",
       "cli-reference/commands/volume/ls",
       "cli-reference/commands/volume/resize",
-      "cli-reference/commands/volume/rm"
+      "cli-reference/commands/volume/rm",
+      "cli-reference/commands/volume/show"
     ]
   },
   "cli-reference/commands/whoami",
@@ -352,8 +374,8 @@
       "cli-reference/commands/workspace/retry",
       "cli-reference/commands/workspace/rm",
       "cli-reference/commands/workspace/services",
+      "cli-reference/commands/workspace/set",
       "cli-reference/commands/workspace/show",
-      "cli-reference/commands/workspace/spawn",
       "cli-reference/commands/workspace/ssh-info",
       "cli-reference/commands/workspace/start",
       "cli-reference/commands/workspace/stop"

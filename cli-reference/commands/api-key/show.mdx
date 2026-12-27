@@ -1,0 +1,23 @@
+---
+title: "rig api-key show"
+sidebarTitle: "show"
+description: "Show one API key: what it may do, when it expires and when it was last used"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig api-key show --key ci
+```
+
+## Arguments
+
+```text
+rig api-key show --key <KEY>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--key KEY` | API key name, id or unique prefix (from `rig api-key ls`), never the key itself. Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -10,7 +10,18 @@ rig workspace ls --output json --query 'items[].id'
 
 `--output` takes `json`, `yaml`, `text` or `table`, and `--query` a [JMESPath](https://jmespath.org) expression. `rig config set output json` makes a format the default.
 
+`ls` lists a kind of thing, and `show` has all about one: `rig app show -a web -e production`.
+
 In a script, set `RIG_API_KEY` to an [API key](/cli-reference/authentication#api-keys).
+
+## Read a long list in parts
+
+```bash
+rig sandbox ls --state all --max-items 20
+rig sandbox ls --state all --max-items 20 --starting-token TOKEN
+```
+
+A list that stops early ends with the token to go on from, `next_token` in JSON. Without `--max-items` you get all of it.
 
 ## See a change before you make it
 
@@ -22,13 +33,13 @@ $ rig snapshot rm -w ana-dev -s before-upgrade --dry-run
 
 `--dry-run` works on the commands that change something. Rigbox checks permissions, values and limits as for the real change, and writes nothing. When the change wouldn't pass, it prints the error and exits 1. A few, such as `rig ci` and `rig rollback`, can't be checked yet: their dry run says so. Inside a workspace only `rig deploy` and `rig publish` take it.
 
-A command that deletes data asks for the name of what goes. A script passes `--confirm NAME`.
+A command that deletes data asks for the name of what goes. A script passes `--confirm NAME`. Others, such as `rig app rm` and `rig api-key rm`, ask yes or no, and a script passes `--force`. Without either and without a terminal, nothing is deleted and the command fails.
 
 ## Input from a file
 
 ```bash
-rig workspace spawn --generate-cli-skeleton > spawn.json
-rig workspace spawn --cli-input-json spawn.json
+rig workspace new --generate-cli-skeleton > workspace.json
+rig workspace new --cli-input-json workspace.json
 ```
 
 `--cli-input-yaml` reads YAML.
@@ -41,7 +52,7 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
   request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
 ```
 
-- The exit status is 2 for `UNAUTHORIZED` and 1 for any other [error](/reference/errors). `rig sandbox run`, `exec`, `shell` and `wait` exit with their command's own.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other [error](/reference/errors). `rig sandbox run`, `exec`, `shell` and `wait` exit with their command's own, and `run` and `wait` with 124 when `--timeout` ended the sandbox.
 - Errors go to stdout. `rig sandbox run`, `exec` and `logs` print theirs on stderr.
 - With `--output json` an error is one line with `event`, `code`, `message`, `next_step` and `request_id`.
 - `UNAVAILABLE` means that Rigbox can't be reached.

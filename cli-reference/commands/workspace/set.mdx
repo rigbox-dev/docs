@@ -1,0 +1,35 @@
+---
+title: "rig workspace set"
+sidebarTitle: "set"
+description: "Rename a workspace, or change its size"
+---
+
+A new size restarts a running workspace, and this waits until it is back.
+
+Inside a workspace it acts on that workspace and takes no `--workspace`, `--name`, `--vcpu`, `--ram`, `--disk` or `--dry-run`.
+
+```bash
+# Rename it
+rig workspace set -w my-project --name shop-dev
+# Resize it
+rig workspace set -w my-project --vcpu 4 --ram 8192
+```
+
+## Arguments
+
+```text
+rig workspace set --workspace <WORKSPACE> <--name <NAME>|--vcpu <N>|--ram <MIB>|--disk <MIB>>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `-n, --name NAME` | A new name; its apps' URLs stay. |
+| `--vcpu N` | A new vCPU count; a running workspace restarts to take it. |
+| `--ram MIB` | A new memory size in MiB; a running workspace restarts to take it. |
+| `--disk MIB` | A new disk size in MiB, which only grows; a running workspace restarts to take it. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig workspace update`.

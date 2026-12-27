@@ -34,6 +34,7 @@
               "configure/environment",
               "configure/secrets",
               "guides/persistent-volumes",
+              "deploy/databases",
               "deploy/multi-app",
               "configure/commands",
               "guides/custom-domains",
@@ -68,6 +69,7 @@
             "group": "Operate",
             "pages": [
               "operate/app-logs",
+              "operate/app-shell",
               "operate/telemetry",
               "operate/deployment"
             ]
@@ -269,7 +271,9 @@
                   "api-reference/sandboxes/follow",
                   "api-reference/sandboxes/exec",
                   "api-reference/sandboxes/shell",
-                  "api-reference/sandboxes/copy"
+                  "api-reference/sandboxes/copy",
+                  "api-reference/sandboxes/clear",
+                  "api-reference/sandboxes/discard-layer"
                 ]
               },
               {
@@ -313,7 +317,10 @@
                   "api-reference/apps/metrics-series",
                   "api-reference/apps/metrics-summary",
                   "api-reference/apps/refresh-source",
-                  "api-reference/apps/refresh-source-status"
+                  "api-reference/apps/refresh-source-status",
+                  "api-reference/apps/shell",
+                  "api-reference/apps/exec",
+                  "api-reference/apps/copy"
                 ]
               },
               {
@@ -321,7 +328,17 @@
                 "pages": [
                   "api-reference/environments/list",
                   "api-reference/environments/get",
-                  "api-reference/environments/delete"
+                  "api-reference/environments/delete",
+                  "api-reference/environments/create",
+                  "api-reference/environments/restart",
+                  "api-reference/environments/get-env",
+                  "api-reference/environments/update-env",
+                  "api-reference/environments/replace-env",
+                  "api-reference/environments/get-preview-env",
+                  "api-reference/environments/update-preview-env",
+                  "api-reference/environments/list-volumes",
+                  "api-reference/environments/get-volume",
+                  "api-reference/environments/delete-volume"
                 ]
               },
               {
@@ -831,6 +848,14 @@
       "destination": "/concepts/teams"
     },
     {
+      "source": "/cli-reference/commands/workspace/spawn",
+      "destination": "/cli-reference/commands/workspace/new"
+    },
+    {
+      "source": "/cli-reference/commands/capacity",
+      "destination": "/concepts/limits"
+    },
+    {
       "source": "/cli-reference/commands/snapshot/create",
       "destination": "/cli-reference/commands/snapshot/new"
     },
@@ -939,6 +964,10 @@
       "destination": "/reference/errors#FORBIDDEN"
     },
     {
+      "source": "/errors/GENERATED_SECRET",
+      "destination": "/reference/errors#GENERATED_SECRET"
+    },
+    {
       "source": "/errors/GITHUB_REPO_UNAVAILABLE",
       "destination": "/reference/errors#GITHUB_REPO_UNAVAILABLE"
     },
@@ -1043,6 +1072,10 @@
       "destination": "/reference/errors#RATE_LIMITED"
     },
     {
+      "source": "/errors/REASON_REQUIRED",
+      "destination": "/reference/errors#REASON_REQUIRED"
+    },
+    {
       "source": "/errors/REQUEST_TIMEOUT",
       "destination": "/reference/errors#REQUEST_TIMEOUT"
     },
@@ -1097,6 +1130,10 @@
     {
       "source": "/errors/VALIDATE_ONLY_UNSUPPORTED",
       "destination": "/reference/errors#VALIDATE_ONLY_UNSUPPORTED"
+    },
+    {
+      "source": "/errors/VARIABLE_IN_RIG_YAML",
+      "destination": "/reference/errors#VARIABLE_IN_RIG_YAML"
     },
     {
       "source": "/errors/VOLUME_UNAVAILABLE",

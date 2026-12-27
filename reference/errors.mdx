@@ -39,7 +39,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Pick another name and send the request again.
 
-**Answered by:** 35 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 37 of the API's 281 calls. The API reference names it on each.
 
 <a id="ALWAYS_BLOCKED"></a>
 
@@ -59,7 +59,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Use more of the id, or the whole id, of one of details.candidates.
 
-**Answered by:** 118 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 127 of the API's 281 calls. The API reference names it on each.
 
 <a id="API_KEY_EXPIRED"></a>
 
@@ -69,7 +69,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Make a new key (rig api-key new) and use it instead.
 
-**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
 
 <a id="APP_HOSTS_IN_RIG_YAML"></a>
 
@@ -99,7 +99,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait the seconds in Retry-After, then send the request again. If there is none, give support the request_id.
 
-**Answered by:** 17 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 19 of the API's 281 calls. The API reference names it on each.
 
 <a id="CONFIRMATION_REQUIRED"></a>
 
@@ -109,7 +109,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send confirm with the resource's exact name to delete it.
 
-**Answered by:** `DELETE /v1/environments/{id}`, `DELETE /v1/members/{id}`, `DELETE /v1/organizations/{id}`, `DELETE /v1/projects/{id}`, `DELETE /v1/snapshots/{id}`, `DELETE /v1/workspaces/{id}`.
+**Answered by:** `DELETE /v1/environments/{id}`, `DELETE /v1/members/{id}`, `DELETE /v1/organizations/{id}`, `DELETE /v1/projects/{id}`, `DELETE /v1/snapshots/{id}`, `DELETE /v1/volumes/{id}`, `DELETE /v1/workspaces/{id}`.
 
 <a id="CONFLICT"></a>
 
@@ -119,7 +119,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then retry against its current state.
 
-**Answered by:** 108 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 118 of the API's 281 calls. The API reference names it on each.
 
 <a id="CREATOR_LEFT_TEAM"></a>
 
@@ -145,9 +145,9 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 ### ENVIRONMENT_PROTECTED
 
-`409` The environment is protected; an Owner or Admin unprotects it first.
+`409` The environment is protected, so it can't be deleted; its protection can't be changed yet.
 
-**What to do:** Have an Owner or Admin unprotect the environment, then send the request again.
+**What to do:** Leave it: a protected environment's protection can't be changed yet.
 
 **Answered by:** `DELETE /v1/environments/{id}`.
 
@@ -159,7 +159,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** 79 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 92 of the API's 281 calls. The API reference names it on each.
 
 <a id="FORBIDDEN"></a>
 
@@ -169,7 +169,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask an owner of the organization for the permission the detail or details.permission names.
 
-**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
+
+<a id="GENERATED_SECRET"></a>
+
+### GENERATED_SECRET
+
+`409` Rigbox makes this secret's value: nobody sets or removes it.
+
+**What to do:** Leave it: change or remove what makes it in rig.yaml, then deploy.
+
+**Answered by:** `PATCH /v1/environments/{id}/env`, `PATCH /v1/projects/{id}/env`.
 
 <a id="GITHUB_REPO_UNAVAILABLE"></a>
 
@@ -179,7 +189,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
 
 <a id="GITHUB_UNAVAILABLE"></a>
 
@@ -189,7 +199,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send the request again in a few minutes.
 
-**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
 
 <a id="IDEMPOTENCY_IN_FLIGHT"></a>
 
@@ -199,7 +209,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait for the first call with this Idempotency-Key to finish, then retry it once.
 
-**Answered by:** 103 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 111 of the API's 281 calls. The API reference names it on each.
 
 <a id="IDEMPOTENCY_MISMATCH"></a>
 
@@ -209,7 +219,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send this body with a new Idempotency-Key, or repeat the first body.
 
-**Answered by:** 103 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 111 of the API's 281 calls. The API reference names it on each.
 
 <a id="INTERNAL_ERROR"></a>
 
@@ -229,7 +239,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Fix the field the detail names and send the request again.
 
-**Answered by:** 247 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 264 of the API's 281 calls. The API reference names it on each.
 
 <a id="INVITATION_EXPIRED"></a>
 
@@ -259,7 +269,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Free what the detail names, or change plan under Billing.
 
-**Answered by:** 23 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 24 of the API's 281 calls. The API reference names it on each.
 
 <a id="METHOD_NOT_ALLOWED"></a>
 
@@ -299,7 +309,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Check the id or name with the resource's list command; it may belong to another organization.
 
-**Answered by:** 182 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 194 of the API's 281 calls. The API reference names it on each.
 
 <a id="NOT_UPDATABLE"></a>
 
@@ -309,7 +319,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave the field out, or make a new resource with the value you want.
 
-**Answered by:** `PATCH /v1/api-keys/{id}`, `PATCH /v1/snapshots/{id}`, `PATCH /v1/ssh-keys/{id}`, `PATCH /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}/ai`, `PATCH /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/env`.
+**Answered by:** `PATCH /v1/api-keys/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/snapshots/{id}`, `PATCH /v1/ssh-keys/{id}`, `PATCH /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}/ai`, `PATCH /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/env`.
 
 <a id="OPERATION_NOT_CANCELLABLE"></a>
 
@@ -335,11 +345,11 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 ### PAYLOAD_TOO_LARGE
 
-`413` The body is larger than the route reads, or a copy larger than the disk its sandbox has left.
+`413` The body is larger than the route reads, or a copy larger than the disk its sandbox or app has left.
 
 **What to do:** Send a smaller body.
 
-**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `POST /v1/sandboxes/{id}/copy`, `POST /v1/snapshots`.
+**Answered by:** `POST /v1/apps/{id}/copy`, `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `POST /v1/sandboxes/{id}/copy`, `POST /v1/snapshots`.
 
 <a id="PAYMENT_REQUIRED"></a>
 
@@ -349,7 +359,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Add credit or change plan under Billing, then retry.
 
-**Answered by:** 28 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 28 of the API's 281 calls. The API reference names it on each.
 
 <a id="POLICY_DENIED"></a>
 
@@ -369,7 +379,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then send the change with its new ETag in If-Match.
 
-**Answered by:** 27 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 31 of the API's 281 calls. The API reference names it on each.
 
 <a id="PROJECT_NOT_EMPTY"></a>
 
@@ -389,7 +399,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Put the new name in rig.yaml, then send the request again.
 
-**Answered by:** `POST /v1/releases`.
+**Answered by:** `POST /v1/environments`, `POST /v1/releases`.
 
 <a id="PROVIDER_MODE_NOT_READY"></a>
 
@@ -431,6 +441,16 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **Answered by:** Every call.
 
+<a id="REASON_REQUIRED"></a>
+
+### REASON_REQUIRED
+
+`400` The environment is protected, so the call needs a reason for the audit log.
+
+**What to do:** Send reason with a line that says why: it is kept in the audit log.
+
+**Answered by:** `POST /v1/apps/{id}/copy`, `POST /v1/apps/{id}/exec`, `POST /v1/apps/{id}/shell`.
+
 <a id="REQUEST_TIMEOUT"></a>
 
 ### REQUEST_TIMEOUT
@@ -449,7 +469,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask whom the detail names to do it, or an Owner to change your role.
 
-**Answered by:** 111 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 114 of the API's 281 calls. The API reference names it on each.
 
 <a id="SANDBOX_DISK_GONE"></a>
 
@@ -489,7 +509,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Answer our email about it, or write to support@rigbox.dev.
 
-**Answered by:** 32 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 32 of the API's 281 calls. The API reference names it on each.
 
 <a id="TEAMS_NOT_OPEN"></a>
 
@@ -529,7 +549,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.
 
-**Answered by:** 255 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
 
 <a id="UNAVAILABLE"></a>
 
@@ -569,7 +589,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave validate_only out to make the change.
 
-**Answered by:** 64 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 64 of the API's 281 calls. The API reference names it on each.
+
+<a id="VARIABLE_IN_RIG_YAML"></a>
+
+### VARIABLE_IN_RIG_YAML
+
+`409` rig.yaml gives the variable its value there, and the file wins; the detail names the line.
+
+**What to do:** Change the value in rig.yaml, then deploy.
+
+**Answered by:** `PATCH /v1/environments/{id}/env`, `PATCH /v1/projects/{id}/env`.
 
 <a id="VOLUME_UNAVAILABLE"></a>
 
@@ -609,7 +639,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait until the workspace has stopped, then send the request again if you still need it.
 
-**Answered by:** 42 of the API's 266 calls. The API reference names it on each.
+**Answered by:** 42 of the API's 281 calls. The API reference names it on each.
 
 <a id="ai-gateway"></a>
 
@@ -670,6 +700,7 @@ An operation's `error.code`: the call was accepted and its work failed after.
 | <a id="operations-NOTHING_LISTENING"></a>`NOTHING_LISTENING` | An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. | Have the app listen on 0.0.0.0 at its declared port, then deploy again. |
 | <a id="operations-SANDBOX_FAILED"></a>`SANDBOX_FAILED` | The sandbox's boot failed; remove it to free what it holds. | Remove the sandbox and start a new one. |
 | <a id="operations-SNAPSHOT_COPY_FAILED"></a>`SNAPSHOT_COPY_FAILED` | A snapshot's copy failed; the message says what was undone and what, if anything, is left. | Do what the message says, then run it again. |
+| <a id="operations-UNHEALTHY"></a>`UNHEALTHY` | A worker, a process of an app, or an app's `health.command` in the deploy: it didn't keep running, or didn't succeed, in the app's health wait. `details.reason` is process_stopped, with the `process` by name when the app has several, health_command, or unread when its box didn't say. | Read the output the message quotes, fix what stops, then deploy again. |
 | <a id="operations-WORKSPACE_DELETED"></a>`WORKSPACE_DELETED` | The workspace or sandbox was deleted before the work finished. | Nothing: what the work was for is gone. |
 | <a id="operations-WORKSPACE_FAILED"></a>`WORKSPACE_FAILED` | The workspace's boot failed; the message says why and what to do next. | Do what the message says; details.failure_code is one of the codes under Failed boots. |
 
@@ -703,15 +734,22 @@ A workspace's or a sandbox's `failure_code`.
 | --- | --- | --- |
 | <a id="fields-CONFLICT"></a>`CONFLICT` | Two fields can't both be set. | Keep one of them. |
 | <a id="fields-DUPLICATE"></a>`DUPLICATE` | The name is used twice. | Give each its own name. |
+| <a id="fields-LEFT_OUT"></a>`LEFT_OUT` | A place doesn't run this app or read this variable. | Nothing, when that is what you mean. |
 | <a id="fields-MISPLACED"></a>`MISPLACED` | The key belongs in another place of rig.yaml. | Move it where the message says. |
+| <a id="fields-NOT_FOUND"></a>`NOT_FOUND` | rig.yaml names an app, a variable or a place it doesn't have. | Fix the name, or add what it names. |
 | <a id="fields-NOT_ONE_OF"></a>`NOT_ONE_OF` | The value isn't one of those the field takes. | Use one the message names. |
 | <a id="fields-NOT_YAML"></a>`NOT_YAML` | The file isn't valid YAML. | Fix the line the message names. |
+| <a id="fields-NOT_YET"></a>`NOT_YET` | rig.yaml is right, and Rigbox can't run this there yet. | Leave it out of what this place runs until it can. |
 | <a id="fields-OUT_OF_RANGE"></a>`OUT_OF_RANGE` | The number is too small or too large. | Use one inside the range the message names. |
 | <a id="fields-PATTERN"></a>`PATTERN` | The value isn't spelled as the field takes it. | Spell it as the message says. |
+| <a id="fields-REPLACED"></a>`REPLACED` | The key has another spelling now. | Write what the message says. |
 | <a id="fields-REQUIRED"></a>`REQUIRED` | The field is missing. | Send it. |
 | <a id="fields-RESERVED"></a>`RESERVED` | Rigbox keeps the name for itself. | Pick another name. |
 | <a id="fields-TOO_LONG"></a>`TOO_LONG` | The value is longer than the field takes. | Shorten it. |
 | <a id="fields-TOO_SHORT"></a>`TOO_SHORT` | The value is shorter than the field takes. | Send a longer one. |
 | <a id="fields-TYPE"></a>`TYPE` | The value is of the wrong kind: text where a list goes, for example. | Send the kind the message names. |
+| <a id="fields-UNFIT"></a>`UNFIT` | The value doesn't fit what its description says. | Give one the message describes. |
 | <a id="fields-UNKNOWN_KEY"></a>`UNKNOWN_KEY` | rig.yaml has no such key. | Fix its spelling or take it out. |
 | <a id="fields-UNSUPPORTED"></a>`UNSUPPORTED` | Rigbox doesn't take this here. | Take it out, or do what the message says instead. |
+| <a id="fields-UNUSED"></a>`UNUSED` | Nothing reads this where it is written. | Take it out, or do what the message says. |
+| <a id="fields-WORKSPACE_ONLY"></a>`WORKSPACE_ONLY` | A variable under workspace: isn't given to an environment. | Write it under env: at the top for every place. |

@@ -4,7 +4,7 @@ sidebarTitle: "ls"
 description: "List apps in a workspace (or all your workspaces)"
 ---
 
-Inside a workspace it acts on that workspace and takes no `--workspace` or `--environment`.
+Inside a workspace it acts on that workspace and takes no `--workspace`, `--environment` or `--project`.
 
 ```bash
 rig app ls -w ana-dev
@@ -17,6 +17,10 @@ rig app ls -e production
 | --- | --- |
 | `-w, --workspace WORKSPACE` | Workspace name or id (default: all your workspaces). |
 | `-e, --environment ENVIRONMENT` | Only the apps of this environment. Not with `--workspace`. |
+| `--project PROJECT` | Project name or id, with `-e`. |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 

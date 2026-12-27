@@ -15,7 +15,7 @@ Commands run in the app's `path`, through a shell. `build` is a command, not a D
 
 ## Health
 
-A deploy waits until the app answers, 60 seconds unless `timeout` says otherwise and 10 minutes at most. Without `health`, an environment waits for the port to answer and a workspace asks for `/`. Give it a path that needs no sign-in and answers 200 once the app can do its work.
+A deploy waits until the app answers, 60 seconds unless `timeout` says otherwise and 10 minutes at most. Without `health`, an environment waits for the port to answer and a workspace asks for `/`. Give it a path that needs no sign-in and answers 200 once the app can do its work. An app without a page for that can give a [command](/reference/rig-yaml/application#health) that exits 0.
 
 ## In a workspace
 

@@ -1,0 +1,44 @@
+---
+title: "Get into a running app"
+description: "Open a shell in an app, run one command, and copy files in or out."
+---
+
+```bash
+rig app shell -a web -e production
+```
+
+You are the app's own user, in its directory, with its variables and secrets, and can do there what the app can. A shell ends after 30 minutes. Type `exit` to leave sooner.
+
+In the console, it is the app's **Shell** tab, there while the app runs.
+
+## Run one command
+
+You get its output and its exit code.
+
+```bash
+rig app exec -a web -e production -- python manage.py check
+cat fix.py | rig app exec -a web -e production -i -- python manage.py shell
+```
+
+`-i` sends what you pipe in. A command may run for 10 minutes; `--timeout 30m` gives it longer.
+
+## Copy files
+
+The app's side is `-a APP:/path`, with the whole path.
+
+```bash
+rig app cp ./uploads -a web:/data/ -e production -r
+rig app cp -a web:/data/site.db ./site.db -e production
+```
+
+<Warning>
+Only what is on a [volume](/guides/persistent-volumes) stays. A deploy or a restart starts the app from its image again.
+</Warning>
+
+An app that fails its health check can still be entered. One that is stopped can't: start it with `rig app start -a web -e production`. When a deploy or a restart replaces the app, open sessions end.
+
+## Who can, and what is recorded
+
+Anyone who may deploy to the environment: in a team, its Owners and Admins, and whoever maintains the project. A protected environment also needs `--reason`.
+
+Each shell, command and copy is one entry in the [audit log](/operate/audit): who, which app, the reason, how long it ran, a command's exit code and a copy's paths. What you type, a command's text, its output and a file's content are not recorded.

@@ -64,7 +64,10 @@
       "api-reference/apps/metrics-series",
       "api-reference/apps/metrics-summary",
       "api-reference/apps/refresh-source",
-      "api-reference/apps/refresh-source-status"
+      "api-reference/apps/refresh-source-status",
+      "api-reference/apps/shell",
+      "api-reference/apps/exec",
+      "api-reference/apps/copy"
     ]
   },
   {
@@ -233,7 +236,9 @@
       "api-reference/sandboxes/follow",
       "api-reference/sandboxes/exec",
       "api-reference/sandboxes/shell",
-      "api-reference/sandboxes/copy"
+      "api-reference/sandboxes/copy",
+      "api-reference/sandboxes/clear",
+      "api-reference/sandboxes/discard-layer"
     ]
   },
   {
@@ -360,7 +365,17 @@
     "pages": [
       "api-reference/environments/list",
       "api-reference/environments/get",
-      "api-reference/environments/delete"
+      "api-reference/environments/delete",
+      "api-reference/environments/create",
+      "api-reference/environments/restart",
+      "api-reference/environments/get-env",
+      "api-reference/environments/update-env",
+      "api-reference/environments/replace-env",
+      "api-reference/environments/get-preview-env",
+      "api-reference/environments/update-preview-env",
+      "api-reference/environments/list-volumes",
+      "api-reference/environments/get-volume",
+      "api-reference/environments/delete-volume"
     ]
   }
 ]

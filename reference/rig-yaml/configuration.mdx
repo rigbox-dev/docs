@@ -99,6 +99,7 @@ A name can't be both a variable and a secret of one app. See [secrets](/configur
 | --- | --- |
 | `PORT` | Every app with a `port` |
 | `RIGBOX_<NAME>_URL` | An app with `dependsOn`, one for each app it names. `todo-api` gives `RIGBOX_TODO_API_URL` |
+| `DATABASE_URL` | An app whose `dependsOn` names one [database](/deploy/databases), unless `rig.yaml` gives it another |
 | `OPENAI_BASE_URL`, `OPENAI_API_KEY`, and the same for each provider | An app with `ai.managed`. The key is a placeholder |
 
 ## Names an app can't set
