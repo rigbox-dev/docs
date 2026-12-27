@@ -1,0 +1,31 @@
+---
+title: "rig release show"
+sidebarTitle: "show"
+description: "Show a release: what it was built from, its images, where it runs and its build log"
+---
+
+Rigbox signs a record of each build. This checks the signature against the key published on docs.rigbox.dev, and exits 1 when the record doesn't verify.
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig release show --release wp4y5cuq
+# With the whole build log
+rig release show --release wp4y5cuq --log
+```
+
+## Arguments
+
+```text
+rig release show --release <RELEASE>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--release RELEASE` | Release id or unique prefix (from `rig release ls`). Required. |
+| `--log` | Print the whole build log, not only a failed build's last lines. |
+| `-f, --follow` | Follow the log of a release that is still building. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig release get`.

@@ -1,0 +1,32 @@
+---
+title: "rig project rm"
+sidebarTitle: "rm"
+description: "Delete a project with its releases, once it has no environment (type its name to confirm)"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+Its releases go with it, so none can be deployed or rolled back to.
+</Warning>
+
+```bash
+rig project rm --project shop --dry-run
+rig project rm --project shop
+```
+
+## Arguments
+
+```text
+rig project rm --project <PROJECT>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--project PROJECT` | Project name, id or unique prefix (from `rig project ls`). Required. |
+| `-f, --force` | Skip the confirmation. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig project delete`.

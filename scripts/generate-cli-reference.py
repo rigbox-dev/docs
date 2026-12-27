@@ -51,7 +51,7 @@ def row(argument, arguments):
     if argument['long'] and argument['short']:
         label = f"-{argument['short']}, {label}"
     if (argument['long'] or argument['short']) and argument['num_args']['max']:
-        label += ' ' + ' '.join(argument['value_names'])
+        label += ' ' + ' '.join(argument['value_names']).replace('>:<', ':')
     says = [text((argument['help'] or '').replace('\n', ' ')).rstrip('.')]
     if argument['required']:
         says.append('Required')

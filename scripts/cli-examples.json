@@ -222,6 +222,35 @@
     ]
   },
   {
+    "key": "app/cp:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "cp",
+      "./uploads",
+      "-a",
+      "web:/data/",
+      "-e",
+      "production",
+      "-r"
+    ]
+  },
+  {
+    "key": "app/cp:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "cp",
+      "-a",
+      "web:/data/site.db",
+      "./site.db",
+      "-e",
+      "production"
+    ]
+  },
+  {
     "key": "app/env/ls:0",
     "mode": "local",
     "argv": [
@@ -257,6 +286,41 @@
       "-a",
       "web",
       "LOG_LEVEL"
+    ]
+  },
+  {
+    "key": "app/exec:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "exec",
+      "-a",
+      "web",
+      "-e",
+      "production",
+      "--",
+      "python",
+      "manage.py",
+      "check"
+    ]
+  },
+  {
+    "key": "app/exec:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "exec",
+      "-a",
+      "web",
+      "-e",
+      "production",
+      "-i",
+      "--",
+      "python",
+      "manage.py",
+      "shell"
     ]
   },
   {
@@ -588,6 +652,34 @@
       "web",
       "--emails",
       "ana@example.com,ben@example.com"
+    ]
+  },
+  {
+    "key": "app/shell:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "shell",
+      "-a",
+      "web",
+      "-e",
+      "production"
+    ]
+  },
+  {
+    "key": "app/shell:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "shell",
+      "-a",
+      "web",
+      "-e",
+      "production",
+      "--reason",
+      "inspect a stuck job"
     ]
   },
   {
@@ -1024,6 +1116,82 @@
     ]
   },
   {
+    "key": "project/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "ls"
+    ]
+  },
+  {
+    "key": "project/new:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "new",
+      "--name",
+      "shop"
+    ]
+  },
+  {
+    "key": "project/rm:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "rm",
+      "--project",
+      "shop",
+      "--dry-run"
+    ]
+  },
+  {
+    "key": "project/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "rm",
+      "--project",
+      "shop"
+    ]
+  },
+  {
+    "key": "project/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "set",
+      "--project",
+      "shop",
+      "--name",
+      "store"
+    ]
+  },
+  {
+    "key": "project/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "show"
+    ]
+  },
+  {
+    "key": "project/show:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "project",
+      "show",
+      "--project",
+      "shop"
+    ]
+  },
+  {
     "key": "proxy/dotenv:0",
     "mode": "workspace",
     "argv": [
@@ -1312,6 +1480,29 @@
     ]
   },
   {
+    "key": "release/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "release",
+      "show",
+      "--release",
+      "wp4y5cuq"
+    ]
+  },
+  {
+    "key": "release/show:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "release",
+      "show",
+      "--release",
+      "wp4y5cuq",
+      "--log"
+    ]
+  },
+  {
     "key": "rollback:0",
     "mode": "local",
     "argv": [
@@ -1343,6 +1534,17 @@
       "fixtures.sql",
       "-s",
       "tests:/home/developer/fixtures.sql"
+    ]
+  },
+  {
+    "key": "sandbox/discard-layer:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "discard-layer",
+      "-s",
+      "tests"
     ]
   },
   {
@@ -1930,7 +2132,7 @@
       "rig",
       "update",
       "--version",
-      "v0.17.0"
+      "v0.17.1"
     ]
   },
   {
@@ -2306,6 +2508,34 @@
       "services",
       "-w",
       "ana-dev"
+    ]
+  },
+  {
+    "key": "workspace/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "workspace",
+      "set",
+      "-w",
+      "my-project",
+      "--name",
+      "shop-dev"
+    ]
+  },
+  {
+    "key": "workspace/set:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "workspace",
+      "set",
+      "-w",
+      "my-project",
+      "--vcpu",
+      "4",
+      "--ram",
+      "8192"
     ]
   },
   {

@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Delete an environment with its apps, their disks and volumes (type its name to confirm)"
 ---
 
-Its releases stay in the project. A protected environment is refused until an Owner or Admin unprotects it.
+Its releases stay in the project. A protected environment is refused: its protection can't be changed yet.
 
 Run it on your machine: a workspace refuses it.
 
@@ -26,7 +26,7 @@ rig environment rm --environment <ENVIRONMENT>
 | Argument | What it is |
 | --- | --- |
 | `-e, --environment ENVIRONMENT` | Environment name or id (from `rig environment ls`). Required. |
-| `--project PROJECT` | Project name or id (default: the rig.yaml here). |
+| `--project PROJECT` | Project name or id, from `rig project ls` (default: the rig.yaml here). |
 | `--confirm ENVIRONMENT` | Its name, instead of typing it at the prompt. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 

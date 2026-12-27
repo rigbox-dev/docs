@@ -1,0 +1,23 @@
+---
+title: "rig project show"
+sidebarTitle: "show"
+description: "Show a project: its repository, environments and Maintainers"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig project show
+# From another folder
+rig project show --project shop
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig project get`.

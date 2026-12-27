@@ -4,7 +4,7 @@ sidebarTitle: "run"
 description: "Run a command in a fresh sandbox, showing what it prints until it exits"
 ---
 
-The command's stdout and stderr come as one stream, on stdout; all that rig says goes to stderr. The last 256 KiB of the output stays after the sandbox has gone, for 14 days, for you alone: rig sandbox logs reads it. The values you give with `--env` and `--env-file`, and your sign-in with `--auth`, are taken out of what is kept, those of 8 characters or more. A secret the command gets any other way is kept if it prints it.
+The command's stdout and stderr come as one stream, on stdout; all that rig says goes to stderr. It gets no terminal: a program that needs one, such as tmux, goes in rig sandbox shell `-s` NAME, in a sandbox that is running. The last 256 KiB of the output stays after the sandbox has gone, for 14 days, for you alone: rig sandbox logs reads it. The values you give with `--env` and `--env-file`, and your sign-in with `--auth`, are taken out of what is kept, those of 8 characters or more. A secret the command gets any other way is kept if it prints it.
 
 It exits with the command's own status.
 
@@ -22,7 +22,7 @@ rig sandbox run -- <COMMAND>...
 
 | Argument | What it is |
 | --- | --- |
-| `COMMAND` | What to run, such as make test. Required. |
+| `COMMAND` | What to run, such as python3 `--version`. Required. |
 | `--repo OWNER/REPO` | Work on this GitHub repository: cloned to /work on a new branch, worker/&lt;name&gt;, with git and gh signed in to it alone. |
 | `--branch BRANCH` | Branch to start from [default: the repository's default branch]. |
 | `--auth TOOL` | Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it. One of `claude`, `codex`, `pi`. |

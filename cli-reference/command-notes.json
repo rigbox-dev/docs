@@ -135,6 +135,19 @@
       }
     ]
   },
+  "app/cp": {
+    "note": "Paths in the app are whole ones, such as `/data/site.db`.",
+    "examples": [
+      {
+        "description": "Files into a volume",
+        "command": "rig app cp ./uploads -a web:/data/ -e production -r"
+      },
+      {
+        "description": "A file out of it",
+        "command": "rig app cp -a web:/data/site.db ./site.db -e production"
+      }
+    ]
+  },
   "app/env": {},
   "app/env/ls": {
     "examples": [
@@ -154,6 +167,18 @@
     "examples": [
       {
         "command": "rig app env unset -a web LOG_LEVEL"
+      }
+    ]
+  },
+  "app/exec": {
+    "note": "Neither the command's text nor its output is recorded.",
+    "examples": [
+      {
+        "command": "rig app exec -a web -e production -- python manage.py check"
+      },
+      {
+        "description": "Send it what you pipe in",
+        "command": "rig app exec -a web -e production -i -- python manage.py shell"
       }
     ]
   },
@@ -319,6 +344,18 @@
       },
       {
         "command": "rig app share -a web --emails ana@example.com,ben@example.com"
+      }
+    ]
+  },
+  "app/shell": {
+    "note": "What is typed isn't recorded.",
+    "examples": [
+      {
+        "command": "rig app shell -a web -e production"
+      },
+      {
+        "description": "In a protected environment",
+        "command": "rig app shell -a web -e production --reason 'inspect a stuck job'"
       }
     ]
   },
@@ -599,6 +636,49 @@
       }
     ]
   },
+  "project/ls": {
+    "examples": [
+      {
+        "command": "rig project ls"
+      }
+    ]
+  },
+  "project/new": {
+    "examples": [
+      {
+        "command": "rig project new --name shop"
+      }
+    ]
+  },
+  "project/rm": {
+    "warning": "Its releases go with it, so none can be deployed or rolled back to.",
+    "examples": [
+      {
+        "command": "rig project rm --project shop --dry-run"
+      },
+      {
+        "command": "rig project rm --project shop"
+      }
+    ]
+  },
+  "project/set": {
+    "examples": [
+      {
+        "command": "rig project set --project shop --name store"
+      }
+    ]
+  },
+  "project/show": {
+    "examples": [
+      {
+        "command": "rig project show"
+      },
+      {
+        "description": "From another folder",
+        "command": "rig project show --project shop"
+      }
+    ]
+  },
   "proxy": {
     "note": "See [Managed AI](/guides/managed-proxy)."
   },
@@ -784,6 +864,17 @@
       }
     ]
   },
+  "release/show": {
+    "examples": [
+      {
+        "command": "rig release show --release wp4y5cuq"
+      },
+      {
+        "description": "With the whole build log",
+        "command": "rig release show --release wp4y5cuq --log"
+      }
+    ]
+  },
   "rollback": {
     "note": "See [Blue-green](/guides/bluegreen).",
     "warning": "It replaces the workspace and merges no data: what was written since the promotion stays in the one it replaces.",
@@ -803,6 +894,13 @@
       },
       {
         "command": "rig sandbox cp fixtures.sql -s tests:/home/developer/fixtures.sql"
+      }
+    ]
+  },
+  "sandbox/discard-layer": {
+    "examples": [
+      {
+        "command": "rig sandbox discard-layer -s tests"
       }
     ]
   },
@@ -1187,7 +1285,7 @@
         "command": "rig update"
       },
       {
-        "command": "rig update --version v0.17.0"
+        "command": "rig update --version v0.17.1"
       }
     ]
   },
@@ -1416,6 +1514,18 @@
     "examples": [
       {
         "command": "rig workspace services -w ana-dev"
+      }
+    ]
+  },
+  "workspace/set": {
+    "examples": [
+      {
+        "description": "Rename it",
+        "command": "rig workspace set -w my-project --name shop-dev"
+      },
+      {
+        "description": "Resize it",
+        "command": "rig workspace set -w my-project --vcpu 4 --ram 8192"
       }
     ]
   },

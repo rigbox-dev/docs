@@ -68,6 +68,7 @@
             "group": "Operate",
             "pages": [
               "operate/app-logs",
+              "operate/app-shell",
               "operate/telemetry",
               "operate/deployment"
             ]

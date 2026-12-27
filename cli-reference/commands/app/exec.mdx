@@ -1,0 +1,33 @@
+---
+title: "rig app exec"
+sidebarTitle: "exec"
+description: "Run one command in a running app and return its output and exit code"
+---
+
+It runs as the app's own user, in the app's directory and with its variables, and can do there what the app can. The audit log shows a command while it runs and keeps that it ran, its exit code and how long it took, never the command.
+
+Neither the command's text nor its output is recorded. Run it on your machine: a workspace refuses it.
+
+```bash
+rig app exec -a web -e production -- python manage.py check
+# Send it what you pipe in
+rig app exec -a web -e production -i -- python manage.py shell
+```
+
+## Arguments
+
+```text
+rig app exec --app <APP> --environment <ENVIRONMENT> -- <COMMAND>...
+```
+
+| Argument | What it is |
+| --- | --- |
+| `COMMAND` | What to run, such as node scripts/check.js. Required. |
+| `-a, --app APP` | App name or id. Required. |
+| `-e, --environment ENVIRONMENT` | The environment it runs in. Required. |
+| `--reason TEXT` | Why. Required in a protected environment; kept in the audit log. |
+| `-i, --interactive` | Pipe this terminal's stdin to the command. |
+| `--timeout DURATION` | Stop the command after this long, such as 90s, 10m or 2h. Default: `10m`. |
+| `--dry-run` | Print what would run where, and run nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -30,6 +30,7 @@
     "group": "app",
     "root": "cli-reference/commands/app",
     "pages": [
+      "cli-reference/commands/app/cp",
       {
         "group": "env",
         "root": "cli-reference/commands/app/env",
@@ -39,6 +40,7 @@
           "cli-reference/commands/app/env/unset"
         ]
       },
+      "cli-reference/commands/app/exec",
       "cli-reference/commands/app/expose-port",
       "cli-reference/commands/app/health",
       {
@@ -76,6 +78,7 @@
       "cli-reference/commands/app/restart",
       "cli-reference/commands/app/rm",
       "cli-reference/commands/app/share",
+      "cli-reference/commands/app/shell",
       "cli-reference/commands/app/start",
       "cli-reference/commands/app/stop"
     ]
@@ -155,6 +158,17 @@
   "cli-reference/commands/login",
   "cli-reference/commands/logout",
   {
+    "group": "project",
+    "root": "cli-reference/commands/project",
+    "pages": [
+      "cli-reference/commands/project/ls",
+      "cli-reference/commands/project/new",
+      "cli-reference/commands/project/rm",
+      "cli-reference/commands/project/set",
+      "cli-reference/commands/project/show"
+    ]
+  },
+  {
     "group": "proxy",
     "root": "cli-reference/commands/proxy",
     "pages": [
@@ -198,7 +212,8 @@
     "pages": [
       "cli-reference/commands/release/activate",
       "cli-reference/commands/release/create",
-      "cli-reference/commands/release/ls"
+      "cli-reference/commands/release/ls",
+      "cli-reference/commands/release/show"
     ]
   },
   "cli-reference/commands/rollback",
@@ -207,6 +222,7 @@
     "root": "cli-reference/commands/sandbox",
     "pages": [
       "cli-reference/commands/sandbox/cp",
+      "cli-reference/commands/sandbox/discard-layer",
       "cli-reference/commands/sandbox/exec",
       "cli-reference/commands/sandbox/logs",
       "cli-reference/commands/sandbox/ls",
@@ -352,6 +368,7 @@
       "cli-reference/commands/workspace/retry",
       "cli-reference/commands/workspace/rm",
       "cli-reference/commands/workspace/services",
+      "cli-reference/commands/workspace/set",
       "cli-reference/commands/workspace/show",
       "cli-reference/commands/workspace/spawn",
       "cli-reference/commands/workspace/ssh-info",

@@ -21,7 +21,7 @@ group('Start',['introduction','quickstart','guides/install-cli','concepts/core']
 group('Deploy',['guides/deploying','deploy/environments','configure/environment','configure/secrets','guides/persistent-volumes','deploy/multi-app','configure/commands','guides/custom-domains','guides/visibility','guides/expose-and-route','guides/network-access','guides/github','guides/github-actions','guides/deploy-button']),
 group('Sandboxes',['guides/sandboxes']),
 group('Workspaces',['guides/workspaces','guides/ssh-access','deploy/app-releases','deploy/workspace-images','guides/bluegreen','guides/snapshots','guides/ai-coding-tools','guides/managed-proxy',]),
-group('Operate',['operate/app-logs','operate/telemetry','operate/deployment',]),
+group('Operate',['operate/app-logs','operate/app-shell','operate/telemetry','operate/deployment',]),
 group('Your organization',['concepts/teams','cli-reference/authentication','concepts/limits','concepts/pricing-and-billing','ai/managed-wallet','operate/audit','concepts/security','concepts/optional-features']),
 group('rig.yaml',['reference/rig-yaml','reference/rig-yaml/application','reference/rig-yaml/configuration','reference/rig-yaml/workspace','reference/rig-yaml/environments','reference/rig-yaml/validate']),
 group('CLI',['cli-reference/cli','cli-reference/configuration','cli-reference/execution-modes']),
