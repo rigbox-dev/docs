@@ -1,71 +1,52 @@
 ---
-title: "Validate application configuration"
-description: "A Django link shortener demonstrates string, URL, number, boolean, select, email, secret, and textarea parameters."
+title: "Describe your variables"
+description: "A link shortener whose variables say what they take."
 ---
 
-## Before you begin
-
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. Check the app's health after you deploy.
-
-[Open the url-shortener source](https://github.com/rigbox-dev/rigbox-examples/tree/main/url-shortener). It deploys as app releases.
-
-## Deploy from your machine
-
-From a terminal on your machine, clone the repository and enter the example directory:
+[Install the CLI](/guides/install-cli) and sign in, then:
 
 ```bash
-git clone https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples
 cd rigbox-examples/url-shortener
-rig --version
+rig deploy -e staging
+rig variable set ID_STRATEGY=sequential -e staging
 ```
 
-Install runs Django migrations and collectstatic. Migrations affect persistent data; returning to an earlier app release does not undo schema changes.
-
-```bash
-rig deploy --strategy incremental
-```
-
-Record the workspace and app IDs printed by deployment. Use those exact IDs wherever this guide shows `WORKSPACE_ID` or `APP_ID`; do not guess a public URL from an app name.
-
-## Verify the result
-
-```bash
-rig app health --app APP_ID
-rig app logs --app APP_ID
-```
-
-Create a short link and follow it. The header shows `SITE_NAME`, which the file describes:
-
-```yaml
+```yaml rig.yaml
+name: url-shortener
+port: 5100
+visibility: public
+install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+start: .venv/bin/python manage.py migrate && exec .venv/bin/gunicorn --bind 0.0.0.0:5100 config.wsgi
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
 env:
   SITE_NAME:
     title: Site name
-    description: Shown in the header and page title.
     pattern: "^[A-Za-z0-9 ]{2,32}$"
     default: Tiny Links
+  MAX_LINKS:
+    title: Most links it keeps
+    type: integer
+    minimum: 1
+    default: 100
+  ID_STRATEGY:
+    title: Short codes
+    description: random is 6 characters, sequential is 0001, 0002 and so on.
+    enum: [random, sequential]
+    default: random
+  REQUIRE_HTTPS:
+    title: Take only https links
+    type: boolean
+    default: false
+  DEFAULT_REDIRECT_URL:
+    title: Where an unknown code goes
+    format: uri
+    default: https://rigbox.dev
 ```
 
-To change it from the default, write the value under `workspace.env` in `rig.yaml`, and deploy again:
+Open the URL it prints and shorten a link: the page shows the values in use. A value that does not fit is refused before the deploy starts. Deploy again: the link is still there, on the volume.
 
-```yaml
-workspace:
-  env: { SITE_NAME: Example }
-```
+See [variables someone picks](/configure/parameters). Remove it with `rig environment rm -e staging`.
 
-Then write `SITE_NAME: "No/slashes"` and run `rig validate`: the value doesn't match the pattern, and is refused with its line. See [variables someone picks](/configure/parameters).
-
-## Access and recovery
-
-The web app is public. Treat it as a demonstration; public link creation requires abuse controls before production use.
-
-If deployment fails, read the terminal error and installation output before retrying. `rig app logs --app APP_ID --install` shows install logs when an app exists. Check required credentials, resource limits, the start command, and the configured health path. An image deployment may require explicit root-filesystem replacement consent; do not add `--reimage` to a workspace containing data you need.
-
-## Clean up
-
-After saving any data you need, delete only the isolated example workspace. This deletes its applications and workspace data; inspect persistent volumes and snapshots separately before removing them.
-
-```bash
-rig workspace rm --workspace WORKSPACE_ID
-```
-
-Continue with [deployment guides](/guides/deploying) or [the manifest reference](/reference/rig-yaml).
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/url-shortener).

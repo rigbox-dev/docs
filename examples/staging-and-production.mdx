@@ -1,0 +1,33 @@
+---
+title: "Run staging and production"
+description: "One app in two environments, each with its own variable and its own secret."
+---
+
+[Install the CLI](/guides/install-cli) and sign in, then:
+
+```bash
+git clone https://github.com/rigbox-dev/rigbox-examples
+cd rigbox-examples/staging-and-production
+openssl rand -hex 32 | rig secret set --name API_KEY -e staging
+openssl rand -hex 32 | rig secret set --name API_KEY -e production
+rig deploy -e staging
+rig deploy -e production
+```
+
+```yaml rig.yaml
+name: staging-and-production
+port: 8080
+start: python3 server.py
+secrets: [API_KEY]
+environments:
+  staging:
+    env: { GREETING: Hello from staging }
+  production:
+    env: { GREETING: Hello from production }
+```
+
+Open both URLs: the greeting and the key's fingerprint differ. The second deploy builds nothing: both environments run the same release.
+
+See [environments in rig.yaml](/reference/rig-yaml/environments) and [secrets](/configure/secrets). Remove each with `rig environment rm -e NAME`.
+
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/staging-and-production).

@@ -41,8 +41,8 @@ area('Operate and troubleshoot',[
  group('Observe',['operate/overview','operate/app-logs','operate/build-logs','operate/telemetry','operate/audit']),
  group('Troubleshoot',['operate/health','operate/deployment','operate/github','operate/ssh','operate/resources','operate/storage'])]),
 area('Examples',[
- group('Build an app',['examples/overview','examples/first-app','examples/frontend-api','examples/ai-chat','examples/webhook','examples/background-worker','examples/persistent-notes','examples/parameters']),
- group('Environments',['examples/bluegreen','examples/self-hosted','examples/catalog'])]),
+ group('Build an app',['examples/overview','examples/first-app','examples/persistent-notes','examples/ai-chat','examples/frontend-api','examples/parameters']),
+ group('Environments',['examples/staging-and-production','examples/workspace-to-production'])]),
 area('CLI reference',[
  group('Use the CLI',['cli-reference/cli','cli-reference/authentication','guides/using-cli','cli-reference/configuration','cli-reference/execution-modes'])]),
 area('Build on Rigbox',[

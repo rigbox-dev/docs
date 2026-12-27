@@ -174,15 +174,12 @@
             "pages": [
               "examples/overview",
               "examples/first-app",
-              "examples/frontend-api",
-              "examples/ai-chat",
-              "examples/webhook",
-              "examples/background-worker",
               "examples/persistent-notes",
+              "examples/ai-chat",
+              "examples/frontend-api",
               "examples/parameters",
-              "examples/bluegreen",
-              "examples/self-hosted",
-              "examples/catalog"
+              "examples/staging-and-production",
+              "examples/workspace-to-production"
             ]
           },
           {
@@ -710,6 +707,26 @@
     "drilldown": false
   },
   "redirects": [
+    {
+      "source": "/examples/webhook",
+      "destination": "/examples/staging-and-production"
+    },
+    {
+      "source": "/examples/background-worker",
+      "destination": "/examples/overview"
+    },
+    {
+      "source": "/examples/bluegreen",
+      "destination": "/guides/bluegreen"
+    },
+    {
+      "source": "/examples/self-hosted",
+      "destination": "/guides/catalog"
+    },
+    {
+      "source": "/examples/catalog",
+      "destination": "/guides/catalog"
+    },
     {
       "source": "/guides/byok",
       "destination": "/guides/managed-proxy"

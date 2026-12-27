@@ -28,18 +28,12 @@ git clone https://github.com/rigbox-dev/rigbox-examples.git
 cd rigbox-examples/quickstart
 ```
 
-The example is a TypeScript HTTP service. Its `rig.yaml` declares port 8080, `npm ci`, `npm start`, and `/healthz`. This is the part that matters:
+The example is one small HTTP service. This is its whole `rig.yaml`:
 
 ```yaml
 name: quickstart
 port: 8080
-install: npm ci
-start: npm start
-health: { path: /healthz, timeout: 30s }
-workspace:
-  cpu: 1
-  memory: 1GB
-  disk: 3GB
+start: node server.js
 ```
 
 Add `visibility: public` at the top level if you want anyone to open the example URL; otherwise the route stays private.
@@ -52,7 +46,7 @@ From the example directory:
 rig deploy --name my-first-app
 ```
 
-Rigbox creates a workspace, prepares the app in a managed release directory, installs dependencies, activates it, and checks health. Subsequent deploys reuse the workspace recorded in `.rig.lock`. Keep that file locally; do not copy a production binding into an unrelated project.
+Rigbox creates a workspace, prepares the app in a managed release directory, starts it, and checks that it answers. Subsequent deploys reuse the workspace recorded in `.rig.lock`. Keep that file locally; do not copy a production binding into an unrelated project.
 
 <span id="step-3-list-apps-and-validate-live-health" />
 
@@ -74,7 +68,7 @@ Edit the example and run `rig deploy` again from the same directory. Activation 
 
 ## Troubleshooting
 
-If install or health checking fails, find the release ID with `rig app-release ls --workspace my-first-app` and read `rig app-release logs --workspace my-first-app --release <RELEASE_ID>`. Confirm the process listens on port 8080 and `/healthz` returns success before retrying.
+If the deploy fails, find the release ID with `rig app-release ls --workspace my-first-app` and read `rig app-release logs --workspace my-first-app --release <RELEASE_ID>`. Confirm the process listens on `0.0.0.0` and port 8080 before retrying.
 
 ## Cleanup
 

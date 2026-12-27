@@ -1,53 +1,27 @@
 ---
-title: "Keep data across app releases"
-description: "A Flask Markdown editor stores notes in SQLite on an explicitly declared workspace volume."
+title: "Keep data on a volume"
+description: "A notes app whose notes stay when you deploy again."
 ---
 
-## Before you begin
-
-Install the [CLI](/guides/install-cli), authenticate with `rig login`, and use an isolated test workspace. Check the app's health after you deploy.
-
-[Open the markdown-notes source](https://github.com/rigbox-dev/rigbox-examples/tree/main/markdown-notes). It deploys as app releases.
-
-## Deploy from your machine
-
-From a terminal on your machine, clone the repository and enter the example directory:
+[Install the CLI](/guides/install-cli) and sign in, then:
 
 ```bash
-git clone https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples
 cd rigbox-examples/markdown-notes
-rig --version
+rig deploy -e staging
 ```
 
-App release rollback changes code/configuration, not SQLite contents. Back up the volume before incompatible migrations, volume deletion, or destructive recovery.
-
-```bash
-rig deploy --strategy incremental
+```yaml rig.yaml
+name: markdown-notes
+port: 8080
+install: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+start: .venv/bin/gunicorn --bind 0.0.0.0:8080 app:app
+volumes:
+  data: { path: /home/developer/data, size: 1GB }
 ```
 
-Record the workspace and app IDs printed by deployment. Use those exact IDs wherever this guide shows `WORKSPACE_ID` or `APP_ID`; do not guess a public URL from an app name.
+Open the URL it prints and save a note. Deploy again: the note is still there. The app's own folder is new at every deploy, so data belongs on the [volume](/guides/persistent-volumes).
 
-## Verify the result
+`rig environment rm -e staging` removes it, with the volume and its notes.
 
-```bash
-rig app health --app APP_ID
-rig app logs --app APP_ID
-```
-
-Create a note, redeploy, and confirm the note remains. Compare `volumes.data.path` and `DATA_DIR` in `rig.yaml`: they must be the same folder. A variable alone doesn't make a volume.
-
-## Access and recovery
-
-The example defaults to an authenticated route. Review authorization before allowing multiple people to edit notes.
-
-If deployment fails, read the terminal error and installation output before retrying. `rig app logs --app APP_ID --install` shows install logs when an app exists. Check required credentials, resource limits, the start command, and the configured health path. An image deployment may require explicit root-filesystem replacement consent; do not add `--reimage` to a workspace containing data you need.
-
-## Clean up
-
-After saving any data you need, delete only the isolated example workspace. This deletes its applications and workspace data; inspect persistent volumes and snapshots separately before removing them.
-
-```bash
-rig workspace rm --workspace WORKSPACE_ID
-```
-
-Continue with [deployment guides](/guides/deploying) or [the manifest reference](/reference/rig-yaml).
+[See the source](https://github.com/rigbox-dev/rigbox-examples/tree/main/markdown-notes).

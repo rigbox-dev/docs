@@ -1,23 +1,21 @@
 ---
 title: "Runnable examples"
-description: "Learn one Rigbox capability at a time with a complete application."
+description: "Small apps to run and copy, each showing one thing."
 ---
 
-Each example includes application source and a `rig.yaml`. Start with the first app, then choose the capability you need. Run examples in isolated workspaces and remove them when finished.
+| Example | Shows |
+| --- | --- |
+| [First app](/examples/first-app) | One web app |
+| [Persistent notes](/examples/persistent-notes) | Data on a volume |
+| [AI chat](/examples/ai-chat) | AI with a budget and no key |
+| [Frontend and API](/examples/frontend-api) | A web app that calls a private API |
+| [Described variables](/examples/parameters) | Variables that say what they take |
+| [Staging and production](/examples/staging-and-production) | Two environments, with a variable and a secret |
+| [Workspace to production](/examples/workspace-to-production) | Develop in a workspace, then deploy |
+| [Local tunnel](/guides/local-tunnels) | Share a service on your computer |
 
-[Install the CLI](/guides/install-cli) to deploy them. `rig validate` checks a file, not the running app, so check its health after you deploy.
+Each has a `rig.yaml` and deploys into an [environment](/deploy/environments) with `rig deploy -e staging`. [Browse the source](https://github.com/rigbox-dev/rigbox-examples).
 
-| Example | Learn | Strategy |
-| --- | --- | --- |
-| [First app](/examples/first-app) | Deploy, verify health, redeploy | Incremental |
-| [Frontend and API](/examples/frontend-api) | Multi-app dependencies and service discovery | Incremental |
-| [AI chat](/examples/ai-chat) | Managed AI and model selection | Incremental |
-| [Webhook receiver](/examples/webhook) | Required secrets | Incremental |
-| [Background worker](/examples/background-worker) | Application-managed timers and health | Incremental |
-| [Persistent notes](/examples/persistent-notes) | Volume-backed SQLite | Incremental |
-| [Validated configuration](/examples/parameters) | Variables that describe their values | Incremental |
-| [Blue-green blog](/examples/bluegreen) | Stage and inspect before promotion | Image |
-| [Self-hosted applications](/examples/self-hosted) | Install code-server, Gitea, and n8n | Image |
-| [Catalog agents and services](/examples/catalog) | CLI agents and HTTP services | Image |
-
-[Browse the source repository](https://github.com/rigbox-dev/rigbox-examples). Use the [manifest reference](/reference/rig-yaml) when adapting an example. Keep durable application data on declared volumes; app rollback does not restore data.
+<Note>
+Environments aren't open to every account yet. While yours isn't, `rig deploy -e` answers `403 FEATURE_OFF`. `rig deploy` runs the same example in a workspace.
+</Note>
