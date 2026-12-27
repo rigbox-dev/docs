@@ -48,7 +48,7 @@ A place is `workspace` or `environments.<name>`:
 | `apps.<name>.sandboxes` | map of kind | the app's | Only `max`. |
 | `apps.<name>.sandboxes.<name>.max` | 1 or more | the kind's | Replaces it. |
 
-In a map, an app with nothing after its name runs as it is. Everything else about an app, such as `start` or `port`, is the same in every place. `hostnames` [can't be deployed to an environment yet](/reference/rig-yaml#not-available-yet).
+In a map, an app with nothing after its name runs as it is. Everything else about an app, such as `start` or `port`, is the same in every place. [Custom hostnames](/guides/custom-domains#in-an-environment) says how a hostname is added, moved and removed.
 
 ## Check it for one environment
 

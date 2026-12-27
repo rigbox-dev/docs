@@ -112,7 +112,6 @@ Only `rig publish` reads `publish:`.
 | `processes` | A workspace or an environment | Write one command as `start` |
 | `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
 | `image: postgres@VERSION` | A workspace or an environment | Leave the app out of that place's `apps:`. For a workspace, run Postgres on the machine: `sudo apt-get install postgresql` |
-| `hostnames` | An environment | Remove it. The app has a generated URL |
 | `buildMemory` | An environment | Remove it. A build has the plan's memory |
 | `health.command` | An environment | Write `health` with a path |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |

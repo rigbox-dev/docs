@@ -1,6 +1,6 @@
 ---
 title: Custom hostnames
-description: Serve an app of a workspace on your own domain, with HTTPS.
+description: Serve an app on your own domain, with HTTPS.
 ---
 
 ```bash
@@ -17,11 +17,35 @@ The first command prints the records to add with your DNS provider:
 
 Set them to **DNS only** if your provider proxies traffic, as Cloudflare's orange cloud does. Rigbox looks about every minute, then gets the certificate. The app's `*.rigbox.dev` URL goes on working.
 
-An app has 1 hostname on Starter, 10 on Developer and 100 on Pro. An account can add 50 an hour. In an environment, hostnames [aren't available yet](/reference/rig-yaml#not-available-yet).
-
-## In rig.yaml
+An app has 1 hostname on Starter, 10 on Developer and 100 on Pro. An account can add 50 an hour.
 
 <span id="declare-hostnames-in-rigyaml" />
+
+## In an environment
+
+```yaml rig.yaml
+environments:
+  production:
+    apps:
+      web: { hostnames: [shop.example.com, example.com] }
+```
+
+`rig deploy -e production` adds them once the deploy is live, and prints their records. Take one out of the list and the next deploy removes it. `apps` lists every app that runs there, so name the others too. `preview` takes no hostnames.
+
+### Move one from a workspace
+
+List a hostname that an app of your workspace has. Its DNS stays as it is.
+
+```bash
+rig deploy -e production --dry-run
+rig deploy -e production --confirm shop.example.com
+```
+
+The workspace's app answers until the deploy is live, then the environment's does. A `*.rigbox.dev` address moves the same way. Move a hostname before you delete its workspace: afterwards, your own domain needs new records.
+
+To move it back, take it out of the list and deploy with the same `--confirm`.
+
+## In a workspace
 
 ```yaml rig.yaml
 workspace:
