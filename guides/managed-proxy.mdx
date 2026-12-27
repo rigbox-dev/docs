@@ -9,7 +9,7 @@ ai: { managed: true, budgetUsd: 20 }
 
 The app gets `OPENAI_BASE_URL`, `OPENAI_API_KEY` and the same for each provider, so an SDK works as it is. The key is a placeholder: Rigbox adds the real one outside your machine. Calls are paid from your [credits](/ai/managed-wallet), and `budgetUsd` is the most the app spends in a month in one environment.
 
-Pick the model by its name, whoever makes it: `anthropic/claude-sonnet-5.6`, `openai/gpt-4o`, `google/gemini-2.5-flash-lite`.
+Pick the model by its name, whoever makes it: `anthropic/claude-sonnet-5.6`, `openai/gpt-4o`, `google/gemini-4-hydrogen`.
 
 ## In a workspace
 
@@ -18,7 +18,7 @@ rig workspace ai mode -w my-project credits   # from your computer; counts from 
 eval "$(rig proxy on)"                        # in the workspace, for this shell
 curl "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
-  -d '{"model":"google/gemini-2.5-flash-lite","max_tokens":100,
+  -d '{"model":"google/gemini-4-hydrogen","max_tokens":100,
        "messages":[{"role":"user","content":"What is a micro-VM?"}]}'
 ```
 
