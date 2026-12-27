@@ -25,6 +25,7 @@ Sandboxes are on for some accounts only. Others get `403 FEATURE_OFF`: write to 
 | Size | 1 vCPU, 1 GiB of memory (512 MiB on Starter), a 2 GiB disk. On Developer and Pro, `medium` has 2 vCPUs, 4 GiB and 20 GiB: pick it in the console or send `size` to the API |
 | Tools | Claude Code, Codex, Pi, Node.js 22, Python 3, `git`, `gh`, `curl`. No compilers and no `rig` |
 | Network | GitHub, the package registries and AI on your credits, up to $5 a sandbox. Nothing else, until you [allow a host](/guides/network-access) |
+| AI budget | $5. The console and the API's `ai_budget_usd` take less, and 0 for no AI |
 | Lifetime | 4 hours at most |
 | At once | 1 on Starter, 2 on Developer, 6 on Pro. Their memory comes out of your plan's |
 
@@ -109,6 +110,8 @@ rig sandbox rm -s tests
 
 `ls` shows what runs, what is kept and what ended in the last day; `--state` picks one. `rm` gives the command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
 
+The record of one that ended stays for 90 days: what ran, when and how it ended. To clear it sooner, call [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete), or [`POST /sandboxes/clear`](/api-reference/sandboxes/clear) for all that ended. Your usage and the audit log stay as they are.
+
 One that failed to start counts until you remove it.
 
 <span id="authentication" />
@@ -122,4 +125,4 @@ One that failed to start counts until you remove it.
 | Read what it printed | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) |
 | End it, or delete its kept disk | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |
 
-An [API key](/cli-reference/authentication#api-keys) made with `--policy default` does this and nothing else. [`exec`](/api-reference/sandboxes/exec), [`shell`](/api-reference/sandboxes/shell), [`copy`](/api-reference/sandboxes/copy) and [`follow`](/api-reference/sandboxes/follow) answer with a WebSocket to connect to within 30 seconds; the CLI does that for you.
+An [API key](/cli-reference/authentication#api-keys) made with `--policy default` does this and nothing else. Its sandboxes have no AI unless the key was made with an `ai_budget_usd`. [`exec`](/api-reference/sandboxes/exec), [`shell`](/api-reference/sandboxes/shell), [`copy`](/api-reference/sandboxes/copy) and [`follow`](/api-reference/sandboxes/follow) answer with a WebSocket to connect to within 30 seconds; the CLI does that for you.

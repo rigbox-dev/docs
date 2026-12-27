@@ -668,7 +668,7 @@
           "API Keys"
         ],
         "summary": "Create an API key.",
-        "description": "Make an API key. With `project` it acts only in that project, with `policy` it only runs sandboxes, and without either it does whatever you may. It never expires unless `expires_at` says when. The key is in this answer and nowhere else: store it now.",
+        "description": "Make an API key. With `project` it acts only in that project, with `policy` it only runs sandboxes, which make no AI call unless `ai_budget_usd` gives them a budget, and without either it does whatever you may. It never expires unless `expires_at` says when. The key is in this answer and nowhere else: store it now.",
         "operationId": "create_api_key",
         "parameters": [
           {
@@ -1149,7 +1149,7 @@
             }
           },
           "400": {
-            "description": "INVALID_ARGUMENT: the body is not an object of fields the update takes, or a field breaks its limits (errors[] names each); NOT_UPDATABLE: it changes project, policy, expires_at, set only when the api key is made",
+            "description": "INVALID_ARGUMENT: the body is not an object of fields the update takes, or a field breaks its limits (errors[] names each); NOT_UPDATABLE: it changes project, policy, ai_budget_usd, expires_at, set only when the api key is made",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1250,6 +1250,7 @@
           "create_only": [
             "project",
             "policy",
+            "ai_budget_usd",
             "expires_at"
           ],
           "kind": "api_key",
@@ -1963,6 +1964,168 @@
         ]
       }
     },
+    "/api/v1/apps/{id}/copy": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Copy files into or out of an environment's app.",
+        "description": "Copy files into or out of an environment's app, as the app's own user. Answers a ticket that opens the session's WebSocket once, within 30 s. Only what is on one of the app's volumes outlives its box: a deploy or a restart starts the app from its image again. The audit log keeps the paths and the size, never what is in a file.",
+        "operationId": "copy_app_files",
+        "parameters": [
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "App ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CopyAppFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The session, and the ticket that opens it With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SandboxSession"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "413": {
+            "$ref": "#/components/responses/Problem413"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "PAYLOAD_TOO_LARGE",
+            "status": 413
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "REASON_REQUIRED",
+            "status": 400
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          },
+          {
+            "code": "ROLE_REQUIRED",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "copy",
+          "permission": "apps.copy",
+          "safe": false
+        }
+      }
+    },
     "/api/v1/apps/{id}/env": {
       "get": {
         "tags": [
@@ -2167,6 +2330,161 @@
             "status": 403
           }
         ]
+      }
+    },
+    "/api/v1/apps/{id}/exec": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Run a command in an environment's app.",
+        "description": "Run a command in an environment's app, as the app's own user, in its directory and with its variables. Answers a ticket that opens the session's WebSocket once, within 30 s; its last frame has the command's exit code. The audit log keeps that a command ran, its exit code and how long it took, never the command.",
+        "operationId": "exec_in_app",
+        "parameters": [
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "App ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunInApp"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The session, and the ticket that opens it With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SandboxSession"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "REASON_REQUIRED",
+            "status": 400
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          },
+          {
+            "code": "ROLE_REQUIRED",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "exec",
+          "permission": "apps.exec",
+          "safe": false
+        }
       }
     },
     "/api/v1/apps/{id}/health": {
@@ -2499,7 +2817,7 @@
           "Apps"
         ],
         "summary": "Remove a custom hostname from an app.",
-        "description": "Remove a custom hostname from an app. A routed hostname stops serving at once.",
+        "description": "Remove a custom hostname from an app. A routed hostname stops serving at once. One that rig.yaml moved here from a workspace's app leads there again, while that app is there.",
         "operationId": "remove_hostname",
         "parameters": [
           {
@@ -2554,7 +2872,18 @@
             }
           },
           "204": {
-            "description": "Hostname removed"
+            "description": "Hostname removed",
+            "headers": {
+              "Rig-Notice": {
+                "schema": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "description": "For a hostname that goes back to a workspace's app, or a rigbox.dev name: where it leads now"
+              }
+            }
           },
           "400": {
             "$ref": "#/components/responses/Problem400"
@@ -4336,6 +4665,161 @@
         ]
       }
     },
+    "/api/v1/apps/{id}/shell": {
+      "post": {
+        "tags": [
+          "Apps"
+        ],
+        "summary": "Open a shell in an environment's app.",
+        "description": "Open a shell in an environment's app, as the app's own user, in its directory and with its variables. Answers a ticket that opens the session's WebSocket once, within 30 s; the shell ends after 30 minutes, or when a deploy replaces the app. The audit log keeps that it was opened and why, never what is typed.",
+        "operationId": "open_app_shell",
+        "parameters": [
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "id",
+            "in": "path",
+            "description": "App ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OpenAppShell"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The session, and the ticket that opens it With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/SandboxSession"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "$ref": "#/components/responses/Problem404"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "REASON_REQUIRED",
+            "status": 400
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          },
+          {
+            "code": "ROLE_REQUIRED",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "shell",
+          "permission": "apps.shell",
+          "safe": false
+        }
+      }
+    },
     "/api/v1/apps/{id}/start": {
       "post": {
         "tags": [
@@ -5319,7 +5803,30 @@
         "tags": [
           "Auth"
         ],
+        "description": "One page of the AI credits wallet's entries, newest first, as `entries`; `next_cursor` starts the next page and is absent on the last.",
         "operationId": "wallet_history",
+        "parameters": [
+          {
+            "name": "max_results",
+            "in": "query",
+            "description": "The most items a page has, 1 to 200. 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor returned by a prior call's `next_cursor`. Omit on the\nfirst page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -5328,6 +5835,9 @@
                 "schema": {}
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
           },
           "401": {
             "$ref": "#/components/responses/Problem401"
@@ -5345,6 +5855,10 @@
           }
         ],
         "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
           {
             "code": "UNAUTHORIZED",
             "status": 401
@@ -6996,6 +7510,26 @@
           {
             "name": "workspace_id",
             "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "max_results",
+            "in": "query",
+            "description": "The most items a page has, 1 to 200. 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor returned by a prior call's `next_cursor`. Omit on the\nfirst page.",
             "required": false,
             "schema": {
               "type": "string"
@@ -11962,12 +12496,181 @@
           {
             "code": "RATE_LIMITED",
             "status": 429
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
           }
         ],
         "x-rig-resource": {
           "kind": "environment",
           "method": "list",
           "permission": "environments.list"
+        }
+      },
+      "post": {
+        "tags": [
+          "Environments"
+        ],
+        "summary": "Create an environment.",
+        "description": "Make an environment.",
+        "operationId": "create_environment",
+        "parameters": [
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateEnvironment"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DryRun"
+                }
+              }
+            }
+          },
+          "201": {
+            "description": "The new environment; Location names it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Environment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT: a field breaks its limits; errors[] names each bad field",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "description": "The caller may not make it",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "ALREADY_EXISTS: its name is taken. CONFLICT: its source can't be copied now",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "ALREADY_EXISTS",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "CAPACITY_UNAVAILABLE",
+            "status": 503
+          },
+          {
+            "code": "PROJECT_RENAMED",
+            "status": 409
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "create",
+          "permission": "environments.create"
         }
       }
     },
@@ -12065,6 +12768,10 @@
           {
             "code": "RATE_LIMITED",
             "status": 429
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
           }
         ],
         "x-rig-resource": {
@@ -12264,6 +12971,10 @@
           {
             "code": "ENVIRONMENT_PROTECTED",
             "status": 409
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
           }
         ],
         "x-rig-resource": {
@@ -12284,6 +12995,668 @@
           },
           "method": "delete",
           "permission": "environments.delete"
+        }
+      }
+    },
+    "/api/v1/environments/{id}/env": {
+      "get": {
+        "tags": [
+          "Environments"
+        ],
+        "summary": "Get an environment's env.",
+        "description": "Get the environment's variables with their values and where each comes from (rig.yaml, an answer or a default), its secrets by name, what it does without, and what the next deploy asks for. What an app describes itself is under apps. A secret's value is never returned.",
+        "operationId": "get_environment_env",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Environment ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The environment's env",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, for If-Match"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentEnv"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller has no environment with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "get",
+          "permission": "environments.env.get",
+          "singleton": "env"
+        }
+      },
+      "put": {
+        "tags": [
+          "Environments"
+        ],
+        "summary": "Replace what rig.yaml says of an environment's env.",
+        "description": "State what rig.yaml says of the environment's variables and secrets, as a deploy that sends the file does. The answers the environment gave stay. Nothing restarts: the file's values come with a deploy.",
+        "operationId": "replace_environment_env",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Environment ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the env you read: the write is refused with 412 when it has changed since",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentEnvReplacement"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The environment's env as it now is With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, for If-Match"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EnvironmentEnv"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT: errors[] names what the file can't say, with its line",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller has no environment with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED: the env changed since the version If-Match names; nothing was written",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "NOT_UPDATABLE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "PRECONDITION_FAILED",
+            "status": 412
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "update",
+          "permission": "environments.env.update",
+          "singleton": "env"
+        }
+      },
+      "patch": {
+        "tags": [
+          "Environments"
+        ],
+        "summary": "Answer an environment's variables and set its secrets.",
+        "description": "Change some of the environment's answers: a JSON merge patch (RFC 7396). null takes one back, and every name it doesn't send stays as it is. Each is checked against what the last rig.yaml says of it. An app that reads a changed variable starts again from the image it runs; one that reads a changed secret has the new value after its next restart.",
+        "operationId": "patch_environment_env",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Environment ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the env you read: the write is refused with 412 when it has changed since",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentEnvPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The environment's env as it now is, and what starts again With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, for If-Match"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EnvironmentEnv"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT: errors[] names each value that can't be taken, never a secret's value",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller has no environment with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VARIABLE_IN_RIG_YAML: the file gives the variable its value. GENERATED_SECRET: Rigbox makes the secret",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED: the env changed since the version If-Match names; nothing was written",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "NOT_UPDATABLE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "PRECONDITION_FAILED",
+            "status": 412
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "VARIABLE_IN_RIG_YAML",
+            "status": 409
+          },
+          {
+            "code": "GENERATED_SECRET",
+            "status": 409
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "update",
+          "permission": "environments.env.update",
+          "singleton": "env"
+        }
+      }
+    },
+    "/api/v1/environments/{id}/restart": {
+      "post": {
+        "tags": [
+          "Environments"
+        ],
+        "summary": "Restart an environment.",
+        "operationId": "restart_environment",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The environment's id (env-…), a unique start of it, or its name where only one project has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RestartApps"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DryRun"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Started; poll the Operation at Location",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The operation to poll, /v1/operations/{id}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller's organization has no environment with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONFLICT: the resource's state refuses it now",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "LIMIT_REACHED",
+            "status": 429
+          },
+          {
+            "code": "CAPACITY_UNAVAILABLE",
+            "status": 503
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "environment",
+          "long_running": true,
+          "method": "restart",
+          "permission": "environments.restart",
+          "safe": false
         }
       }
     },
@@ -18165,6 +19538,306 @@
         }
       }
     },
+    "/api/v1/projects/{id}/env": {
+      "get": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Get what a project's previews read.",
+        "description": "Get the variables and the names of the secrets the project keeps for its previews: every environment its rig.yaml doesn't list reads them, under its own answers. A secret's value is never returned.",
+        "operationId": "get_project_env",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The previews' env",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, for If-Match"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EnvironmentEnv"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller has no project with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "get",
+          "permission": "projects.env.get",
+          "singleton": "env"
+        }
+      },
+      "patch": {
+        "tags": [
+          "Projects"
+        ],
+        "summary": "Answer the variables and set the secrets a project's previews read.",
+        "description": "Change some of what the project keeps for its previews: a JSON merge patch (RFC 7396). null takes one back, and every name it doesn't send stays as it is. The apps of each preview that read a changed variable start again from the image they run.",
+        "operationId": "patch_project_env",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "Project ID",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the env you read: the write is refused with 412 when it has changed since",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/EnvironmentEnvPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The previews' env as it now is, and what starts again With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, for If-Match"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/EnvironmentEnv"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "INVALID_ARGUMENT: errors[] names each value that can't be taken, never a secret's value",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller has no project with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "VARIABLE_IN_RIG_YAML: the file gives the variable its value. GENERATED_SECRET: Rigbox makes the secret",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "412": {
+            "description": "PRECONDITION_FAILED: the env changed since the version If-Match names; nothing was written",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "ALREADY_EXISTS",
+            "status": 409
+          },
+          {
+            "code": "PRECONDITION_FAILED",
+            "status": 412
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "VARIABLE_IN_RIG_YAML",
+            "status": 409
+          },
+          {
+            "code": "GENERATED_SECRET",
+            "status": 409
+          },
+          {
+            "code": "FEATURE_OFF",
+            "status": 403
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "update",
+          "permission": "projects.env.update",
+          "singleton": "env"
+        }
+      }
+    },
     "/api/v1/quick-deploy": {
       "post": {
         "tags": [
@@ -18937,7 +20610,7 @@
           {
             "name": "state",
             "in": "query",
-            "description": "Only sandboxes in this state: `creating`, `running`, `ending`,\n`failed`, `kept` or `ended`.",
+            "description": "Only sandboxes in this state: `creating`, `running`, `ending`,\n`failed`, `kept` or `ended`. Several, separated by commas, list the\nsandboxes in any of them.",
             "required": false,
             "schema": {
               "type": "string"
@@ -19216,13 +20889,151 @@
         }
       }
     },
+    "/api/v1/sandboxes/clear": {
+      "post": {
+        "tags": [
+          "Sandboxes"
+        ],
+        "summary": "Clear ended sandboxes.",
+        "description": "Clears the ended sandboxes of the organization the request names (`Rig-Organization`), or without one of your own: they are gone from the lists, and a get answers 404. An Owner or an Admin clears every member's, a Member their own. One whose disk is kept stays, and so does one Rigbox holds after a report; `skipped` counts them. What they used and what they cost doesn't change. `validate_only=true` answers in `after` how many it would clear.",
+        "operationId": "clear_sandboxes",
+        "parameters": [
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "requestBody": {
+          "description": "Nothing clears every ended one",
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "#/components/schemas/ClearSandboxes"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "How many were cleared With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/ClearedSandboxes"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "The body is not this shape",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "clear",
+          "on_collection": true,
+          "permission": "sandboxes.clear",
+          "safe": false
+        }
+      }
+    },
     "/api/v1/sandboxes/{id}": {
       "get": {
         "tags": [
           "Sandboxes"
         ],
         "summary": "Get a sandbox.",
-        "description": "One sandbox; after it ends, its record (state `ended`, or `kept` while its disk stays to be resumed).",
+        "description": "One sandbox; after it ends, its record (state `ended`, or `kept` while its disk stays to be resumed) for 90 days, until it is cleared.",
         "operationId": "get_sandbox",
         "parameters": [
           {
@@ -19403,6 +21214,9 @@
                 }
               }
             }
+          },
+          "204": {
+            "description": "It had ended: it is cleared, gone from the lists and from a get"
           },
           "400": {
             "$ref": "#/components/responses/Problem400"
@@ -19689,6 +21503,167 @@
           "long_running": false,
           "method": "copy",
           "permission": "sandboxes.copy",
+          "safe": false
+        }
+      }
+    },
+    "/api/v1/sandboxes/{id}/discard-layer": {
+      "post": {
+        "tags": [
+          "Sandboxes"
+        ],
+        "summary": "Discard-layer a sandbox.",
+        "operationId": "discard_layer_sandbox",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The sandbox's id (sbx-…) or name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Done With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "$ref": "#/components/schemas/DiscardedLayers"
+                    },
+                    {
+                      "$ref": "#/components/schemas/DryRun"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller's organization has no sandbox with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "CONFLICT: the resource's state refuses it now",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          },
+          "503": {
+            "$ref": "#/components/responses/Problem503"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          },
+          {
+            "code": "GITHUB_REPO_UNAVAILABLE",
+            "status": 422
+          },
+          {
+            "code": "GITHUB_UNAVAILABLE",
+            "status": 503
+          }
+        ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "discard-layer",
+          "permission": "sandboxes.discard_layer",
           "safe": false
         }
       }
@@ -23677,7 +25652,30 @@
         "tags": [
           "Tunnels"
         ],
+        "description": "One page of the account's tunnels, newest first.",
         "operationId": "list_tunnels",
+        "parameters": [
+          {
+            "name": "max_results",
+            "in": "query",
+            "description": "The most items a page has, 1 to 200. 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor returned by a prior call's `next_cursor`. Omit on the\nfirst page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "",
@@ -23688,6 +25686,9 @@
                 }
               }
             }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
           },
           "401": {
             "$ref": "#/components/responses/Problem401"
@@ -23708,6 +25709,10 @@
           }
         ],
         "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
           {
             "code": "UNAUTHORIZED",
             "status": 401
@@ -24592,6 +26597,417 @@
             "status": 429
           }
         ]
+      }
+    },
+    "/api/v1/volumes": {
+      "get": {
+        "tags": [
+          "Volumes"
+        ],
+        "summary": "List volumes.",
+        "description": "The volumes your apps in environments keep their data on, newest first. A deploy makes them from an app's volumes: in rig.yaml. A workspace's volumes are listed under the workspace.",
+        "operationId": "list_volumes",
+        "parameters": [
+          {
+            "name": "max_results",
+            "in": "query",
+            "description": "The most items a page has, 1 to 200. 50 by default.",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int32",
+              "minimum": 0
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "description": "Opaque cursor returned by a prior call's `next_cursor`. Omit on the\nfirst page.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "environment",
+            "in": "query",
+            "description": "Only this environment's, by its id (`env-…`). One that isn't there\nanswers 404.",
+            "required": false,
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "A page of volumes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Page_AppVolume"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "max_results is not a number, or cursor is not one a page of volumes gave",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "volume",
+          "method": "list",
+          "permission": "volumes.list"
+        }
+      }
+    },
+    "/api/v1/volumes/{id}": {
+      "get": {
+        "tags": [
+          "Volumes"
+        ],
+        "summary": "Get a volume.",
+        "description": "One volume: its app and environment, where the app sees it, its size, and whether it is in use.",
+        "operationId": "get_volume",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The volume's id (vol-…), a unique start of it, or its name where only one app has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The volume",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Its version, which If-Match takes"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppVolume"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Problem400"
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller's organization has no volume with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          }
+        ],
+        "x-rig-resource": {
+          "kind": "volume",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "get",
+          "permission": "volumes.get"
+        }
+      },
+      "delete": {
+        "tags": [
+          "Volumes"
+        ],
+        "summary": "Delete a volume.",
+        "description": "Delete a volume.",
+        "operationId": "delete_volume",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "description": "The volume's id (vol-…), a unique start of it, or its name where only one app has it.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag a GET answered: the call is made only while the volume is still at that version. Without it, or with *, it is made over any version.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "validate_only",
+            "in": "query",
+            "description": "true checks the call without making it (a dry run): the same permission, validation and admission checks run, and the answer is 200 with what would change, or the problem the call would get. Nothing is written or audited.",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "confirm",
+            "in": "query",
+            "description": "The volume's name, typed to confirm the delete",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "idempotency-key",
+            "in": "header",
+            "description": "Makes a retry safe: the call runs once per key and its answer, status included, is replayed for 24 hours. 409 while the first call is running, 422 if the body differs. 1 to 255 visible ASCII characters.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 255,
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "With validate_only=true, a DryRun: what the call would change. Nothing changed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DryRun"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Deleting; the Operation finishes when it is gone",
+            "headers": {
+              "Location": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "The operation to poll, /v1/operations/{id}"
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Operation"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "CONFIRMATION_REQUIRED: confirm is not the resource's name",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Problem401"
+          },
+          "403": {
+            "$ref": "#/components/responses/Problem403"
+          },
+          "404": {
+            "description": "The caller's organization has no volume with this id",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "409": {
+            "$ref": "#/components/responses/Problem409"
+          },
+          "412": {
+            "$ref": "#/components/responses/Problem412"
+          },
+          "422": {
+            "$ref": "#/components/responses/Problem422"
+          },
+          "429": {
+            "$ref": "#/components/responses/Problem429"
+          }
+        },
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
+        "x-rig-problems": [
+          {
+            "code": "INVALID_ARGUMENT",
+            "status": 400
+          },
+          {
+            "code": "CONFIRMATION_REQUIRED",
+            "status": 400
+          },
+          {
+            "code": "AMBIGUOUS_REFERENCE",
+            "status": 400
+          },
+          {
+            "code": "UNAUTHORIZED",
+            "status": 401
+          },
+          {
+            "code": "API_KEY_EXPIRED",
+            "status": 401
+          },
+          {
+            "code": "FORBIDDEN",
+            "status": 403
+          },
+          {
+            "code": "NOT_FOUND",
+            "status": 404
+          },
+          {
+            "code": "CONFLICT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_IN_FLIGHT",
+            "status": 409
+          },
+          {
+            "code": "IDEMPOTENCY_MISMATCH",
+            "status": 422
+          },
+          {
+            "code": "PRECONDITION_FAILED",
+            "status": 412
+          },
+          {
+            "code": "RATE_LIMITED",
+            "status": 429
+          }
+        ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [],
+            "keeps": [],
+            "tier": "typed"
+          },
+          "kind": "volume",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "delete",
+          "permission": "volumes.delete"
+        }
       }
     },
     "/api/v1/workspaces": {
@@ -33800,6 +36216,15 @@
           "updated_at"
         ],
         "properties": {
+          "ai_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "With `policy`: the AI budget of each sandbox it starts, in dollars, and\nthe most one may ask for. Null for a key held to no policy, whose\nsandboxes are its owner's own.",
+            "example": 0.0
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -33837,11 +36262,7 @@
               "string",
               "null"
             ],
-            "example": "deploy-billing",
-            "maxLength": 63,
-            "minLength": 1,
-            "pattern": "^[a-z][a-z0-9-]{0,62}$",
-            "x-rig-message": "1 to 63 characters: lowercase letters, digits and -, starting with a letter."
+            "example": "deploy-billing"
           },
           "policy": {
             "type": [
@@ -34036,6 +36457,14 @@
           "workspace_id": {
             "type": "string"
           }
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "apps/{id}"
+          ],
+          "plural": "apps",
+          "singular": "app",
+          "type": "rigbox.dev/app"
         }
       },
       "AppAi": {
@@ -34137,6 +36566,18 @@
             "description": "Author-declared discovery tags. Merged into the auto-generated\n`[\"catalog:{id}-{ws}\", \"catalog\"]` tags on the installed app."
           }
         }
+      },
+      "AppEnvPatch": {
+        "type": "object",
+        "properties": {
+          "not_used": {
+            "type": "object"
+          },
+          "variables": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
       },
       "AppEnvResponse": {
         "allOf": [
@@ -34565,6 +37006,44 @@
           }
         }
       },
+      "AppValues": {
+        "type": "object",
+        "description": "An app's own variables: the ones it describes, or gives a value, itself.",
+        "required": [
+          "variables",
+          "not_used",
+          "missing"
+        ],
+        "properties": {
+          "missing": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MissingValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "not_used": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NotUsed"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "variables": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/VariableValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
       "AppView": {
         "allOf": [
           {
@@ -34583,10 +37062,151 @@
                     "description": "Its AI calls' budget and spend. Only one app's own read has it, and only\nfor an app in an environment whose `rig.yaml` has `ai:`."
                   }
                 ]
+              },
+              "processes": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The names of the processes it runs side by side, each started again by\nitself: only an app in an environment whose `rig.yaml` has `processes:`."
               }
             }
           }
         ]
+      },
+      "AppVolume": {
+        "type": "object",
+        "description": "A disk an app in an environment keeps its data on. It outlives every deploy\nof the app, and goes only when it or its environment is deleted.",
+        "required": [
+          "id",
+          "name",
+          "app",
+          "environment",
+          "environment_id",
+          "project",
+          "project_id",
+          "state",
+          "size_mb",
+          "created_at",
+          "updated_at"
+        ],
+        "properties": {
+          "app": {
+            "type": "string",
+            "description": "The app it belongs to, by name.",
+            "example": "web",
+            "readOnly": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "readOnly": true
+          },
+          "environment": {
+            "type": "string",
+            "description": "Its environment's name.",
+            "example": "production",
+            "readOnly": true
+          },
+          "environment_id": {
+            "type": "string",
+            "example": "env-2k9d4m1x",
+            "readOnly": true
+          },
+          "id": {
+            "type": "string",
+            "example": "vol-8d2k1m5q",
+            "readOnly": true,
+            "pattern": "^vol-[a-z0-9]{8}$"
+          },
+          "mount_path": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the app sees it; none while it is detached.",
+            "example": "/data",
+            "readOnly": true
+          },
+          "name": {
+            "type": "string",
+            "description": "Unique in its app.",
+            "example": "data",
+            "readOnly": true
+          },
+          "project": {
+            "type": "string",
+            "description": "Its project's name.",
+            "example": "support-desk",
+            "readOnly": true
+          },
+          "project_id": {
+            "type": "string",
+            "example": "prj-7c1d5e0a",
+            "readOnly": true
+          },
+          "size_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "It grows with a larger `size` in rig.yaml, at the next deploy, and\nnever shrinks.",
+            "example": 1024,
+            "readOnly": true
+          },
+          "state": {
+            "$ref": "#/components/schemas/VolumeState"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When it last grew, or its delete began: its version, which `If-Match`\nchecks.",
+            "readOnly": true
+          }
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "volumes/{id}"
+          ],
+          "plural": "volumes",
+          "singular": "volume",
+          "type": "rigbox.dev/volume"
+        },
+        "x-rig-ui": {
+          "columns": [
+            {
+              "field": "name",
+              "header": "NAME"
+            },
+            {
+              "field": "app",
+              "header": "APP"
+            },
+            {
+              "field": "environment",
+              "header": "ENVIRONMENT"
+            },
+            {
+              "field": "size_mb",
+              "header": "SIZE",
+              "unit": "MiB"
+            },
+            {
+              "field": "state",
+              "header": "STATE"
+            }
+          ],
+          "create_label": "",
+          "empty": {
+            "command": "rig deploy -e staging",
+            "message": "An app with volumes: in its rig.yaml keeps its data on one."
+          },
+          "icon": "hard-drive",
+          "tabs": [
+            "overview",
+            "activity",
+            "settings"
+          ],
+          "title": "Volumes"
+        }
       },
       "ApproveCliSessionResponse": {
         "type": "object",
@@ -35407,6 +38027,46 @@
           }
         }
       },
+      "ClearSandboxes": {
+        "type": "object",
+        "description": "Which ended sandboxes a clear takes: every one, unless it says otherwise.",
+        "properties": {
+          "ended_before": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "Only sandboxes that ended before this.",
+            "example": "2026-12-20T00:00:00Z"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ClearedSandboxes": {
+        "type": "object",
+        "description": "What a clear did.",
+        "required": [
+          "cleared",
+          "skipped"
+        ],
+        "properties": {
+          "cleared": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many are cleared: gone from the lists, and from a get.",
+            "example": 214,
+            "minimum": 0
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many it left: their disk is kept to be resumed, or Rigbox holds\nthem after a report.",
+            "example": 2,
+            "minimum": 0
+          }
+        }
+      },
       "CloneSnapshot": {
         "type": "object",
         "description": "Clone a snapshot into a new stopped workspace:\n`POST /v1/snapshots/{id}/clone`. It has the snapshot's disk and the size of\nthe workspace the snapshot is of, with its own id, name (also its host\nname), address, machine id and SSH host keys, and an empty data volume.\nWhat isn't on that disk isn't in it: apps, hostnames, variables, secrets and\nvolumes. Files that catalog apps kept their generated credentials in are\ntaken out: the Operation's `response.credentials_removed` lists those apps\nby id, to install again on the clone.",
@@ -35670,6 +38330,53 @@
           }
         }
       },
+      "CopyAppFiles": {
+        "type": "object",
+        "description": "Copy files: `POST /v1/apps/{id}/copy`.",
+        "required": [
+          "direction",
+          "path"
+        ],
+        "properties": {
+          "bytes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Into the app: the bytes to come, checked against the disk left there.",
+            "example": 4404019,
+            "minimum": 0
+          },
+          "direction": {
+            "$ref": "#/components/schemas/CopyDirection"
+          },
+          "local": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The caller's side, for the audit row and the messages: Rigbox never\nreads it.",
+            "example": "orders.csv"
+          },
+          "path": {
+            "type": "string",
+            "description": "The path in the app's box, absolute. Into it: a directory, or a path\nending in `/`, takes the file inside it. Only what is on one of the\napp's volumes outlives its box.",
+            "example": "/data/"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why, kept in the audit log. Required in a protected environment.",
+            "example": "move the site's data",
+            "maxLength": 200
+          },
+          "recursive": {
+            "type": "boolean",
+            "description": "Copy a directory and what it holds."
+          }
+        },
+        "additionalProperties": false
+      },
       "CopyDirection": {
         "type": "string",
         "description": "Which way a copy goes.",
@@ -35720,6 +38427,16 @@
         "type": "object",
         "description": "Make a key: `POST /v1/api-keys`. With neither `project` nor `policy` it\ndoes whatever its owner may, as the answer says.",
         "properties": {
+          "ai_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "With `policy`: what each sandbox it starts may spend on AI at most, in\ndollars. 0 unless given: its sandboxes then make no AI call.",
+            "example": 1.0,
+            "minimum": 0
+          },
           "expires_at": {
             "type": [
               "string",
@@ -35821,6 +38538,13 @@
           "replace_app_set": {
             "type": "boolean"
           },
+          "rig_yaml": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The `rig.yaml` as it is written, at most 256 KiB. The server refuses\nwhat its rules refuse and what a workspace can't run yet, by line, and\nonly then an app here that lacks a field. It is not kept."
+          },
           "source_commit": {
             "type": [
               "string",
@@ -35890,6 +38614,33 @@
             "type": "string"
           }
         }
+      },
+      "CreateEnvironment": {
+        "type": "object",
+        "description": "Make an environment before its first deploy, so that it can be given its\nvalues: `POST /v1/environments`.",
+        "required": [
+          "name",
+          "project"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The name its `rig.yaml` has under `environments:`, or a preview's.",
+            "example": "staging",
+            "pattern": "^[a-z][a-z0-9-]{0,19}$",
+            "x-rig-message": "At most 20 lowercase letters, digits and dashes, starting with a letter."
+          },
+          "project": {
+            "type": "string",
+            "description": "The `rig.yaml`'s `name:`. A new one makes the project, as a deploy does.",
+            "example": "support-desk",
+            "maxLength": 63,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "x-rig-message": "1 to 63 characters: lowercase letters, digits and -, starting with a letter."
+          }
+        },
+        "additionalProperties": false
       },
       "CreateGithubBindingRequest": {
         "type": "object",
@@ -36035,6 +38786,13 @@
             "maxLength": 200,
             "pattern": "^[^\\x00-\\x1f\\x7f]*$",
             "x-rig-message": "One line of at most 200 characters."
+          },
+          "rig_yaml": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The `rig.yaml` as it is written, at most 256 KiB. The server refuses\nwhat its rules refuse and what no environment can run yet, by line, and\nonly then an app here that lacks a field. It is not kept."
           }
         },
         "additionalProperties": false
@@ -36043,6 +38801,16 @@
         "type": "object",
         "description": "Make a sandbox: `POST /v1/sandboxes`. It starts as it is made.",
         "properties": {
+          "ai_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The most its AI calls may spend of the organization's credits, in\ndollars, over its life: from 0, for a sandbox that makes no AI call,\nto the policy's `sandbox_ai_budget_usd`. 5 unless given, and for an API\nkey that only runs sandboxes what the key was made with, which is 0\nunless it was made with more; such a key can't ask for more than that.",
+            "example": 0.0,
+            "minimum": 0
+          },
           "auth": {
             "$ref": "#/components/schemas/RunAuth",
             "description": "What its model calls are paid with: Rigbox credits, or your own\nsign-in for `claude`, `codex` or `pi`, sent in `auth_token`. A run that\nbrings one also reaches that tool's own API: `api.anthropic.com` for\n`claude`, `chatgpt.com` for `codex`, both for `pi`."
@@ -36074,8 +38842,8 @@
             },
             "description": "What to run, as the worker user, once the box is up: a program and\nits arguments, run as given (no shell). It sees each value of `env`\nand `RIGBOX_SANDBOX_ENDS_AT`.",
             "example": [
-              "make",
-              "test"
+              "python3",
+              "--version"
             ]
           },
           "env": {
@@ -36422,6 +39190,15 @@
           "key"
         ],
         "properties": {
+          "ai_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "With `policy`: the AI budget of each sandbox it starts, in dollars, and\nthe most one may ask for. Null for a key held to no policy, whose\nsandboxes are its owner's own.",
+            "example": 0.0
+          },
           "created_at": {
             "type": "string",
             "format": "date-time",
@@ -36501,6 +39278,29 @@
           }
         }
       },
+      "DashboardCounts": {
+        "type": "object",
+        "description": "How many workspaces and apps the organization has where the caller looks.",
+        "required": [
+          "workspaces",
+          "apps"
+        ],
+        "properties": {
+          "apps": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The apps in its workspaces and environments.",
+            "example": 31,
+            "minimum": 0
+          },
+          "workspaces": {
+            "type": "integer",
+            "format": "int32",
+            "example": 12,
+            "minimum": 0
+          }
+        }
+      },
       "DashboardSandboxes": {
         "type": "object",
         "description": "How many sandboxes run in the organization, of how many may.",
@@ -36545,7 +39345,8 @@
             "description": "The variable the app sees."
           },
           "optional": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "Whether a push deploys without it, and says so: any but one with\n`required: true`."
           },
           "set": {
             "type": "boolean",
@@ -37002,6 +39803,28 @@
           }
         }
       },
+      "DiscardedLayers": {
+        "type": "object",
+        "description": "What a sandbox's `discard-layer` did: no run is given these layers again,\nand the next run has one built from its own commit. A sandbox that runs on\none keeps it.",
+        "required": [
+          "repository",
+          "discarded"
+        ],
+        "properties": {
+          "discarded": {
+            "type": "integer",
+            "format": "int32",
+            "description": "How many, over all its branches, those being built included; 0 when it\nhad none.",
+            "example": 1,
+            "minimum": 0
+          },
+          "repository": {
+            "type": "string",
+            "description": "The repository they were built from.",
+            "example": "acme/support-desk"
+          }
+        }
+      },
       "DiscoveryStrategy": {
         "oneOf": [
           {
@@ -37194,6 +40017,10 @@
           "running_sandboxes": {
             "$ref": "#/components/schemas/PolicyFieldNumber",
             "description": "How many sandboxes may run at once."
+          },
+          "sandbox_ai_budget_usd": {
+            "$ref": "#/components/schemas/PolicyFieldAmount",
+            "description": "The most a sandbox's AI calls may spend, in dollars, over its life: what\nits create's `ai_budget_usd` may ask for."
           },
           "sandbox_hosts": {
             "$ref": "#/components/schemas/PolicyFieldStrings",
@@ -37492,6 +40319,40 @@
           "secret"
         ]
       },
+      "EnvRestart": {
+        "type": "object",
+        "description": "The apps of an environment that start again with their new variables, from\nthe images they run. Nothing is built.",
+        "required": [
+          "environment",
+          "apps"
+        ],
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "environment": {
+            "type": "string",
+            "example": "production"
+          },
+          "operation": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Its Operation. None when they could not restart now, which `refused`\nsays why: the change is kept, and the next deploy brings it.",
+            "example": "operations/0194c6f2-7b2e-7a10-8c4d-1f2e3d4c5b6a"
+          },
+          "refused": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
       "EnvView": {
         "type": "object",
         "description": "An env split by kind: the variables with their values, the secrets by name.",
@@ -37560,7 +40421,7 @@
               "string",
               "null"
             ],
-            "description": "The member whose deploy made it, by their sign-in email.",
+            "description": "The member who made it, most often with a deploy, by their sign-in email.",
             "example": "ana@example.com",
             "readOnly": true
           },
@@ -37601,7 +40462,8 @@
             "type": "string",
             "description": "Unique in its project.",
             "example": "staging",
-            "readOnly": true
+            "pattern": "^[a-z][a-z0-9-]{0,19}$",
+            "x-rig-message": "At most 20 lowercase letters, digits and dashes, starting with a letter."
           },
           "previous_release_id": {
             "type": [
@@ -37616,7 +40478,10 @@
             "type": "string",
             "description": "Its project's name.",
             "example": "support-desk",
-            "readOnly": true
+            "maxLength": 63,
+            "minLength": 1,
+            "pattern": "^[a-z][a-z0-9-]{0,62}$",
+            "x-rig-message": "1 to 63 characters: lowercase letters, digits and -, starting with a letter."
           },
           "project_id": {
             "type": "string",
@@ -37625,7 +40490,7 @@
           },
           "protected": {
             "type": "boolean",
-            "description": "It can't be deleted until an Owner or Admin unprotects it.",
+            "description": "It can't be deleted, and its protection can't be changed yet.",
             "readOnly": true
           },
           "release_id": {
@@ -37725,6 +40590,10 @@
             "type": "string",
             "example": "ar-5h2k8d1q"
           },
+          "kind": {
+            "$ref": "#/components/schemas/EnvironmentAppKind",
+            "description": "A `worker` answers no calls: its `port`, `visibility` and `subdomain`\nlead nowhere."
+          },
           "name": {
             "type": "string",
             "example": "web"
@@ -37732,9 +40601,16 @@
           "port": {
             "type": "integer",
             "format": "int32",
-            "description": "The port it listens on.",
+            "description": "The port it listens on; 0 for a worker.",
             "example": 3000,
             "minimum": 0
+          },
+          "processes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The names of the processes it runs side by side; none when it has one\n`start:`."
           },
           "ram_mb": {
             "type": [
@@ -37770,6 +40646,14 @@
           }
         }
       },
+      "EnvironmentAppKind": {
+        "type": "string",
+        "description": "What an app of an environment is, its `rig.yaml`'s `kind:`.",
+        "enum": [
+          "service",
+          "worker"
+        ]
+      },
       "EnvironmentAppState": {
         "type": "string",
         "description": "How an app of an environment does, from its box.",
@@ -37779,6 +40663,127 @@
           "down",
           "deleting"
         ]
+      },
+      "EnvironmentEnv": {
+        "type": "object",
+        "description": "An environment's variables, with their values, and its secrets, by name; or\nthose kept for a project's previews.",
+        "required": [
+          "variables",
+          "secrets",
+          "not_used",
+          "missing",
+          "apps",
+          "updated_at"
+        ],
+        "properties": {
+          "apps": {
+            "type": "object",
+            "description": "What each app describes or gives a value itself, by the app's name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AppValues"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "missing": {
+            "type": "object",
+            "description": "Those the next deploy asks for, by name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/MissingValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "not_used": {
+            "type": "object",
+            "description": "Those it answered it does without, by name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NotUsed"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "restarts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/EnvRestart"
+            },
+            "description": "What a change restarts: only on a write's answer."
+          },
+          "secrets": {
+            "type": "object",
+            "description": "Those that have a value, by name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SecretValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Its version, which If-Match takes.",
+            "readOnly": true
+          },
+          "variables": {
+            "type": "object",
+            "description": "Those every app reads that has none of its own, by name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/VariableValue"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "EnvironmentEnvPatch": {
+        "type": "object",
+        "description": "A merge patch of the answers (RFC 7396): `null` takes one back, and every\nname it doesn't send stays as it is. Each is checked against what the last\ndeploy's `rig.yaml` says of it.",
+        "properties": {
+          "apps": {
+            "type": "object",
+            "description": "One app's own answers, by the app's name.",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/AppEnvPatch"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "not_used": {
+            "type": "object",
+            "description": "Variables and secrets the environment does without, by name."
+          },
+          "secrets": {
+            "type": "object",
+            "description": "Secrets' values, by name."
+          },
+          "variables": {
+            "type": "object",
+            "description": "Variables `rig.yaml` describes, by name. One that only apps describe is\nanswered for each of them."
+          }
+        },
+        "additionalProperties": false
+      },
+      "EnvironmentEnvReplacement": {
+        "type": "object",
+        "description": "What a deploy states of an environment's values: its file. The answers the\nenvironment gave stay.",
+        "required": [
+          "rig_yaml"
+        ],
+        "properties": {
+          "rig_yaml": {
+            "type": "string",
+            "description": "The text of the root `rig.yaml`.",
+            "example": "name: support-desk\nport: 3000\nstart: npm start\nsecrets: [STRIPE_KEY]\n"
+          }
+        },
+        "additionalProperties": false
       },
       "EnvironmentState": {
         "type": "string",
@@ -38038,7 +41043,8 @@
             ]
           },
           "repository": {
-            "type": "string"
+            "type": "string",
+            "description": "Not in the file: a deploy takes the repository and branch it is in."
           },
           "settings": {
             "$ref": "#/components/schemas/Settings"
@@ -38205,6 +41211,7 @@
         "required": [
           "workspaces",
           "apps",
+          "counts",
           "limits",
           "ai_credits"
         ],
@@ -38216,14 +41223,33 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/AppView"
-            }
+            },
+            "description": "The newest apps, at most 2,000: those of the workspaces listed here and\nof environments."
+          },
+          "apps_next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the apps after the 2,000 newest start: the `cursor` of\n`GET /v1/apps`. Absent when there are no more."
+          },
+          "counts": {
+            "$ref": "#/components/schemas/DashboardCounts",
+            "description": "How many there are, listed here or not."
           },
           "environments": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Environment"
             },
-            "description": "The newest environments of your organization of one, at most 5; absent\nwithout any, and in a team."
+            "description": "The newest environments you see in the organization, at most 5; absent\nwithout any."
+          },
+          "environments_next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the environments after these start: the `cursor` of\n`GET /v1/environments`. Absent when there are no more."
           },
           "limits": {
             "$ref": "#/components/schemas/GetUserLimitsResponse"
@@ -38239,11 +41265,30 @@
               }
             ]
           },
+          "team_usage": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/TeamUsage",
+                "description": "In a team, what its boxes and disks hold of what you see there; absent\nin your organization of one. `limits` is your own account's in both."
+              }
+            ]
+          },
           "workspaces": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Vm"
-            }
+            },
+            "description": "The newest workspaces, at most 500."
+          },
+          "workspaces_next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the workspaces that are not listed here start: the `cursor` of\n`GET /v1/workspaces`. Absent when every one is here."
           }
         }
       },
@@ -38739,7 +41784,8 @@
           "status",
           "reason",
           "records",
-          "created_at"
+          "created_at",
+          "declared"
         ],
         "properties": {
           "checked_at": {
@@ -38752,6 +41798,10 @@
           "created_at": {
             "type": "string",
             "format": "date-time"
+          },
+          "declared": {
+            "type": "boolean",
+            "description": "Whether the `rig.yaml` of the app's environment lists it. Those come\nfirst, in the file's order, and a deploy whose file no longer lists one\nremoves it. False for a hostname added by a call alone."
           },
           "hostname": {
             "type": "string"
@@ -39266,7 +42316,7 @@
       },
       "LaunchFromManifestRequest": {
         "type": "object",
-        "description": "Install a recipe whose manifest the caller is supplying inline,\nwithout going through the recipe registry. Used by\n`rig app deploy --bluegreen <suffix>` to skip the publish step for\npreview deploys: the local rig.yaml renders straight to a manifest\nthat the workspace installs and then forgets, leaving no `@user/<base>-<suffix>@<ver>`\nrows cluttering the registry.",
+        "description": "Install a recipe whose manifest the caller is supplying inline,\nwithout going through the recipe registry. Used by\n`rig deploy --bluegreen <suffix>` to skip the publish step for\npreview deploys: the local rig.yaml renders straight to a manifest\nthat the workspace installs and then forgets, leaving no `@user/<base>-<suffix>@<ver>`\nrows cluttering the registry.",
         "required": [
           "manifest"
         ],
@@ -39894,6 +42944,61 @@
           }
         }
       },
+      "MissingValue": {
+        "type": "object",
+        "description": "A variable or a secret with no value in an environment.",
+        "required": [
+          "name",
+          "secret",
+          "read_by",
+          "description",
+          "command"
+        ],
+        "properties": {
+          "app": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The app whose own variable it is: answer it under `apps`. None for one\nanswer that every app in `read_by` reads.",
+            "example": "web"
+          },
+          "command": {
+            "type": "string",
+            "description": "The command that answers it.",
+            "example": "rig variable set SUPPORT_EMAIL=... -e staging"
+          },
+          "description": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What rig.yaml says of its value, in JSON Schema's words: any of `title`,\n`description`, `type`, `enum`, `format`, `pattern`, `minimum` and\n`maximum`. With `required: true`, \"not used here\" is no answer."
+          },
+          "name": {
+            "type": "string",
+            "example": "SUPPORT_EMAIL"
+          },
+          "read_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The apps that read it."
+          },
+          "secret": {
+            "type": "boolean",
+            "description": "Its value is a secret: read it without showing it, and never print it."
+          },
+          "wrong": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the answer it had is refused now, when it had one."
+          }
+        }
+      },
       "NextInvoice": {
         "type": "object",
         "description": "The invoice Stripe makes next, as it stands now.",
@@ -39920,6 +43025,62 @@
             "description": "What it is for; the amounts add up to `amount_cents`."
           }
         }
+      },
+      "NotUsed": {
+        "type": "object",
+        "description": "A variable or a secret the environment said it does without.",
+        "required": [
+          "secret",
+          "read_by",
+          "set_at"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What rig.yaml says of its value, in the words `missing` uses; none when\nit says nothing."
+          },
+          "read_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The apps that run without it."
+          },
+          "secret": {
+            "type": "boolean"
+          },
+          "set_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "set_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "example": "ana@example.com"
+          }
+        }
+      },
+      "OpenAppShell": {
+        "type": "object",
+        "description": "Open a shell: `POST /v1/apps/{id}/shell`.",
+        "properties": {
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why, kept in the audit log. Required in a protected environment.",
+            "default": null,
+            "example": "inspect stuck sync job",
+            "maxLength": 200
+          }
+        },
+        "additionalProperties": false
       },
       "OpenSandboxShell": {
         "type": "object",
@@ -39994,7 +43155,7 @@
       },
       "OperationError": {
         "type": "object",
-        "description": "Why an operation did not succeed. Its codes: CANCELLED: The caller cancelled the work before it finished. WORKSPACE_FAILED: The workspace's boot failed; the message says why and what to do next. WORKSPACE_DELETED: The workspace or sandbox was deleted before the work finished. AGENT_RESTARTED: The node's agent restarted while the work ran; the message says what is left. Run it again. SANDBOX_FAILED: The sandbox's boot failed; remove it to free what it holds. SNAPSHOT_COPY_FAILED: A snapshot's copy failed; the message says what was undone and what, if anything, is left. DOWNLOAD_FAILED: A download of a workspace's data stopped part way; the message says why. Nothing in it changed. BUILD_FAILED: An app of the release could not be built; the message names it and how to read its log. DISK_NOT_GROWN: The workspace runs, but its disk could not be grown to its new size inside. NOTHING_LISTENING: An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only.",
+        "description": "Why an operation did not succeed. Its codes: CANCELLED: The caller cancelled the work before it finished. WORKSPACE_FAILED: The workspace's boot failed; the message says why and what to do next. WORKSPACE_DELETED: The workspace or sandbox was deleted before the work finished. AGENT_RESTARTED: The node's agent restarted while the work ran; the message says what is left. Run it again. SANDBOX_FAILED: The sandbox's boot failed; remove it to free what it holds. SNAPSHOT_COPY_FAILED: A snapshot's copy failed; the message says what was undone and what, if anything, is left. DOWNLOAD_FAILED: A download of a workspace's data stopped part way; the message says why. Nothing in it changed. BUILD_FAILED: An app of the release could not be built; the message names it and how to read its log. DISK_NOT_GROWN: The workspace runs, but its disk could not be grown to its new size inside. NOTHING_LISTENING: An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. UNHEALTHY: A worker, a process of an app, or an app's `health.command` in the deploy: it didn't keep running, or didn't succeed, in the app's health wait. `details.reason` is process_stopped, with the `process` by name when the app has several, health_command, or unread when its box didn't say.",
         "required": [
           "code",
           "message"
@@ -40472,7 +43633,9 @@
           },
           "sandbox_app": {
             "type": "boolean",
-            "description": "The standalone Sandbox app."
+            "description": "Deprecated since 2026-12-26; it may be gone from 2027-04-30. Nothing replaces it: sandboxes are at /v1/sandboxes, and Open Terminal installs from the catalog.",
+            "deprecated": true,
+            "x-sunset": "2027-04-30"
           },
           "service_specs": {
             "type": "boolean",
@@ -40761,10 +43924,38 @@
                           "description": "Its AI calls' budget and spend. Only one app's own read has it, and only\nfor an app in an environment whose `rig.yaml` has `ai:`."
                         }
                       ]
+                    },
+                    "processes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "The names of the processes it runs side by side, each started again by\nitself: only an app in an environment whose `rig.yaml` has `processes:`."
                     }
                   }
                 }
               ]
+            }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Page_AppVolume": {
+        "type": "object",
+        "description": "A page of volumes. Pass `next_cursor` back as `cursor` for the next page; it is absent on the last page.",
+        "required": [
+          "items"
+        ],
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AppVolume"
             }
           },
           "next_cursor": {
@@ -41477,6 +44668,24 @@
           }
         }
       },
+      "PolicyFieldAmount": {
+        "type": "object",
+        "description": "An amount in dollars, as the spec names it.",
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "source": {
+            "$ref": "#/components/schemas/PolicySource"
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "example": 5.0
+          }
+        }
+      },
       "PolicyFieldNumber": {
         "type": "object",
         "description": "A number field, as the spec names it.",
@@ -41972,7 +45181,15 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/GithubJob"
-            }
+            },
+            "description": "Their deploys, newest first: one page, `max_results` of them."
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the next page of `jobs` starts; absent on the last. `projects`\nare the same on each."
           },
           "projects": {
             "type": "array",
@@ -42300,8 +45517,7 @@
         "required": [
           "name",
           "source",
-          "working_directory",
-          "start"
+          "working_directory"
         ],
         "properties": {
           "base_image": {
@@ -42336,12 +45552,23 @@
             "type": "string",
             "example": "web"
           },
+          "processes": {
+            "type": "object",
+            "description": "Several commands instead of `start`, by name: each runs in the app's one\nbox and is started again by itself. `rig_yaml`'s, when that has the app.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "source": {
             "type": "string",
             "description": "The SHA-256 of its source tree."
           },
           "start": {
             "type": "string",
+            "description": "The command that starts it; none for an app with `processes`.",
             "example": "node server.js"
           },
           "working_directory": {
@@ -42888,6 +46115,16 @@
             "type": "string",
             "example": "web"
           },
+          "processes": {
+            "type": "object",
+            "description": "The commands it runs side by side instead of `start`, by name.",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
           "size_mb": {
             "type": [
               "integer",
@@ -42903,7 +46140,8 @@
             "description": "The SHA-256 of its source tree."
           },
           "start": {
-            "type": "string"
+            "type": "string",
+            "description": "The command that starts it; empty for an app with `processes`."
           },
           "state": {
             "$ref": "#/components/schemas/ReleaseAppState"
@@ -43113,6 +46351,23 @@
         },
         "additionalProperties": false
       },
+      "RestartApps": {
+        "type": "object",
+        "description": "Start apps of an environment again, from the images they run, with the\nvalues it has now: `POST /v1/environments/{id}/restart`.",
+        "properties": {
+          "apps": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Which, by name. Left out, all of them.",
+            "example": [
+              "api"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
       "ResumeSandbox": {
         "type": "object",
         "description": "Start a kept sandbox again: `POST /v1/sandboxes/{id}/resume`. Its disk is\nas its last run left it; the values of `env` and the tool sign-in it was\nmade with are not there, because Rigbox kept neither.",
@@ -43143,6 +46398,51 @@
           "pi"
         ]
       },
+      "RunInApp": {
+        "type": "object",
+        "description": "Run a command: `POST /v1/apps/{id}/exec`.",
+        "required": [
+          "command"
+        ],
+        "properties": {
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A program and its arguments, run as the app's user in the app's\ndirectory with its variables, as given (no shell reads them). The audit\nlog never has it.",
+            "example": [
+              "node",
+              "scripts/check.js"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why, kept in the audit log. Required in a protected environment.",
+            "example": "check the import",
+            "maxLength": 200
+          },
+          "stdin": {
+            "type": "boolean",
+            "description": "Whether the session's stdin reaches the command."
+          },
+          "timeout_seconds": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The command is ended after this long; 600 unless given.",
+            "example": 600,
+            "maximum": 86400,
+            "minimum": 1
+          }
+        },
+        "additionalProperties": false
+      },
       "RunInSandbox": {
         "type": "object",
         "description": "Run a command: `POST /v1/sandboxes/{id}/exec`.",
@@ -43157,8 +46457,8 @@
             },
             "description": "A program and its arguments, run as the worker user, as given (no\nshell reads them).",
             "example": [
-              "make",
-              "test"
+              "python3",
+              "--version"
             ]
           },
           "stdin": {
@@ -43193,6 +46493,15 @@
           "updated_at"
         ],
         "properties": {
+          "ai_budget_usd": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The most its AI calls may spend of the organization's credits, in\ndollars, over its life; 0 for one that makes none. None for one that\nended before Rigbox recorded it.",
+            "example": 5.0
+          },
           "auth": {
             "$ref": "#/components/schemas/AuthKind",
             "description": "What its model calls are paid with: `credits`, or `tool` for a\nsign-in of the member's own, which Rigbox doesn't meter."
@@ -43555,7 +46864,7 @@
           ],
           "create_label": "New sandbox",
           "empty": {
-            "command": "rig sandbox run --repo acme/support-desk -- make test",
+            "command": "rig sandbox run -- python3 --version",
             "message": "A sandbox runs one task in its own small VM, then goes away."
           },
           "icon": "box",
@@ -43875,6 +47184,52 @@
           },
           "workspace_id": {
             "type": "string"
+          }
+        }
+      },
+      "SecretValue": {
+        "type": "object",
+        "description": "A secret that has a value, which is never returned.",
+        "required": [
+          "read_by",
+          "generated",
+          "from_preview",
+          "set_at"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What rig.yaml says of its value, in the words `missing` uses; none when\nit says nothing."
+          },
+          "from_preview": {
+            "type": "boolean",
+            "description": "It is read from the project's `preview` set."
+          },
+          "generated": {
+            "type": "boolean",
+            "description": "Rigbox made its value: nobody sets or removes it."
+          },
+          "read_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The apps that read it."
+          },
+          "set_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "set_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who set it, by their sign-in email; none for one Rigbox made.",
+            "example": "ana@example.com"
           }
         }
       },
@@ -44334,11 +47689,7 @@
           },
           "name": {
             "type": "string",
-            "example": "laptop",
-            "maxLength": 63,
-            "minLength": 1,
-            "pattern": "^[a-z][a-z0-9-]{0,62}$",
-            "x-rig-message": "1 to 63 characters: lowercase letters, digits and -, starting with a letter."
+            "example": "laptop"
           },
           "public_key": {
             "type": "string"
@@ -44583,6 +47934,38 @@
             ],
             "format": "date-time",
             "description": "The date of the last invoice, while its payment has failed and it is\nunpaid."
+          }
+        }
+      },
+      "TeamUsage": {
+        "type": "object",
+        "description": "What a team holds. No limit bounds it: what each member runs counts against\ntheir own plan.",
+        "required": [
+          "total_ram_mb",
+          "running_vcpus",
+          "total_disk_mb"
+        ],
+        "properties": {
+          "running_vcpus": {
+            "type": "integer",
+            "format": "int64",
+            "description": "vCPUs of its running workspaces and apps; sandboxes' don't count.",
+            "example": 5,
+            "minimum": 0
+          },
+          "total_disk_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Disks, volumes, snapshots and images.",
+            "example": 40960,
+            "minimum": 0
+          },
+          "total_ram_mb": {
+            "type": "integer",
+            "format": "int64",
+            "description": "RAM of its workspaces, apps and sandboxes.",
+            "example": 6144,
+            "minimum": 0
           }
         }
       },
@@ -44998,6 +48381,13 @@
             "items": {
               "$ref": "#/components/schemas/Tunnel"
             }
+          },
+          "next_cursor": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Where the next page starts; absent on the last."
           }
         }
       },
@@ -45334,7 +48724,10 @@
             "type": [
               "boolean",
               "null"
-            ]
+            ],
+            "description": "Deprecated since 2026-12-26; it may be gone from 2027-04-30. Nothing replaces it: sandboxes are at /v1/sandboxes, and Open Terminal installs from the catalog.",
+            "deprecated": true,
+            "x-sunset": "2027-04-30"
           },
           "service_specs": {
             "type": [
@@ -45697,6 +49090,71 @@
           }
         }
       },
+      "ValueSource": {
+        "type": "string",
+        "description": "Where a variable's value comes from.",
+        "enum": [
+          "file",
+          "answer",
+          "default"
+        ]
+      },
+      "VariableValue": {
+        "type": "object",
+        "description": "A variable, its value and where that comes from.",
+        "required": [
+          "value",
+          "source",
+          "read_by"
+        ],
+        "properties": {
+          "description": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "What rig.yaml says of its value, in the words `missing` uses, with its\n`default`; none when\nit says nothing."
+          },
+          "line": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The line of `rig.yaml` that gives or describes it; none before a deploy.",
+            "example": 6,
+            "minimum": 0
+          },
+          "read_by": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "The apps that read it."
+          },
+          "set_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "set_by": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Who answered, by their sign-in email.",
+            "example": "ana@example.com"
+          },
+          "source": {
+            "$ref": "#/components/schemas/ValueSource"
+          },
+          "value": {
+            "type": "string",
+            "example": "formal"
+          }
+        }
+      },
       "VerifiedPromotionResult": {
         "type": "object",
         "required": [
@@ -46011,6 +49469,15 @@
             "$ref": "#/components/schemas/Volume"
           }
         }
+      },
+      "VolumeState": {
+        "type": "string",
+        "description": "Whether a volume is in use.",
+        "enum": [
+          "attached",
+          "detached",
+          "deleting"
+        ]
       },
       "Workspace": {
         "type": "object",
@@ -47388,7 +50855,7 @@
     },
     "responses": {
       "Problem400": {
-        "description": "A problem+json; x-rig-problems lists the codes this operation answers. INVALID_ARGUMENT: A parameter or field is not one this operation takes; errors[] names each bad field. CONFIRMATION_REQUIRED: A typed-tier delete without confirm equal to the resource's name. AMBIGUOUS_REFERENCE: The name or the start of an id is that of several resources; details.candidates names each. NOT_UPDATABLE: The update changes a property set only when the resource is made. BYOK_REMOVED: byok, the AI mode that kept a provider key in a workspace, is gone. VALIDATE_ONLY_UNSUPPORTED: validate_only=true on a change that can't be checked without running it; nothing ran. TOOL_AUTH_MISSING: The run names a tool's sign-in and brings none; the problem names the command that prints it.",
+        "description": "A problem+json; x-rig-problems lists the codes this operation answers. INVALID_ARGUMENT: A parameter or field is not one this operation takes; errors[] names each bad field. CONFIRMATION_REQUIRED: A typed-tier delete without confirm equal to the resource's name. AMBIGUOUS_REFERENCE: The name or the start of an id is that of several resources; details.candidates names each. NOT_UPDATABLE: The update changes a property set only when the resource is made. BYOK_REMOVED: byok, the AI mode that kept a provider key in a workspace, is gone. VALIDATE_ONLY_UNSUPPORTED: validate_only=true on a change that can't be checked without running it; nothing ran. TOOL_AUTH_MISSING: The run names a tool's sign-in and brings none; the problem names the command that prints it. REASON_REQUIRED: The environment is protected, so the call needs a reason for the audit log.",
         "content": {
           "application/problem+json": {
             "schema": {
@@ -47438,7 +50905,7 @@
         }
       },
       "Problem409": {
-        "description": "A problem+json; x-rig-problems lists the codes this operation answers. CONFLICT: The resource's state refuses the call. ALREADY_EXISTS: The name is another resource's of its kind in the organization (an organization's, a subdomain's or a community username's, across Rigbox), or the person is a member or invited already. WORKSPACE_BUSY: A snapshot or a download is using the workspace's disk; the problem names the Operation to wait for. WORKSPACE_STOPPING: The workspace is still stopping, or the call fits only once others have stopped; the problem names them. It takes a few seconds. SANDBOX_EXITED: The sandbox has ended or is ending, and a shell, a command and a copy need it running. OPERATION_NOT_CANCELLABLE: Only a workspace that is being created can be cancelled, and the operation is something else or has finished. TUNNEL_RECORD_ACTIVE: The tunnel is still open, and only a stopped one's record can be deleted. ACCOUNT_RECOVERY_REQUIRED: The account is an old one that has to be recovered with support before it can do this. IDEMPOTENCY_IN_FLIGHT: A call with this Idempotency-Key is still running. SOURCE_NOT_UPLOADED: The release needs building and files of its source aren't uploaded yet. PROJECT_NOT_EMPTY: The project still has environments; the problem names each one to delete first. ENVIRONMENT_PROTECTED: The environment is protected; an Owner or Admin unprotects it first. PROJECT_RENAMED: The project was renamed and rig.yaml still has its old name; the problem says the new one. LAST_OWNER: It would leave an organization with other members without an Owner; the problem names whom to make one first. NOT_AN_OWNER: What a former member made goes only to an Owner; the problem names the organization's Owners. ORGANIZATION_HAS_MEMBERS: The organization has other members, and every plan but Team is for one person. INVITATION_EXPIRED: The invitation's 7 days passed; an Owner or Admin invites again.",
+        "description": "A problem+json; x-rig-problems lists the codes this operation answers. CONFLICT: The resource's state refuses the call. ALREADY_EXISTS: The name is another resource's of its kind in the organization (an organization's, a subdomain's or a community username's, across Rigbox), or the person is a member or invited already. WORKSPACE_BUSY: A snapshot or a download is using the workspace's disk; the problem names the Operation to wait for. WORKSPACE_STOPPING: The workspace is still stopping, or the call fits only once others have stopped; the problem names them. It takes a few seconds. SANDBOX_EXITED: The sandbox has ended or is ending, and a shell, a command and a copy need it running. OPERATION_NOT_CANCELLABLE: Only a workspace that is being created can be cancelled, and the operation is something else or has finished. TUNNEL_RECORD_ACTIVE: The tunnel is still open, and only a stopped one's record can be deleted. ACCOUNT_RECOVERY_REQUIRED: The account is an old one that has to be recovered with support before it can do this. IDEMPOTENCY_IN_FLIGHT: A call with this Idempotency-Key is still running. SOURCE_NOT_UPLOADED: The release needs building and files of its source aren't uploaded yet. VARIABLE_IN_RIG_YAML: rig.yaml gives the variable its value there, and the file wins; the detail names the line. GENERATED_SECRET: Rigbox makes this secret's value: nobody sets or removes it. PROJECT_NOT_EMPTY: The project still has environments; the problem names each one to delete first. ENVIRONMENT_PROTECTED: The environment is protected, so it can't be deleted; its protection can't be changed yet. PROJECT_RENAMED: The project was renamed and rig.yaml still has its old name; the problem says the new one. LAST_OWNER: It would leave an organization with other members without an Owner; the problem names whom to make one first. NOT_AN_OWNER: What a former member made goes only to an Owner; the problem names the organization's Owners. ORGANIZATION_HAS_MEMBERS: The organization has other members, and every plan but Team is for one person. INVITATION_EXPIRED: The invitation's 7 days passed; an Owner or Admin invites again.",
         "content": {
           "application/problem+json": {
             "schema": {
@@ -47468,7 +50935,7 @@
         }
       },
       "Problem413": {
-        "description": "A problem+json; x-rig-problems lists the codes this operation answers. PAYLOAD_TOO_LARGE: The body is larger than the route reads, or a copy larger than the disk its sandbox has left.",
+        "description": "A problem+json; x-rig-problems lists the codes this operation answers. PAYLOAD_TOO_LARGE: The body is larger than the route reads, or a copy larger than the disk its sandbox or app has left.",
         "content": {
           "application/problem+json": {
             "schema": {

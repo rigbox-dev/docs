@@ -66,10 +66,28 @@ See [commands](/configure/commands).
 | --- | --- | --- | --- |
 | `health` | `/path`, or map | the port answers | How a deploy knows it works. If it fails, the old version keeps running. |
 | `health.path` | `/path` | none | Must answer below 500. |
-| `health.command` | command | none | Must succeed. For an app with no port. |
+| `health.command` | command | none | Must exit 0. It runs in the app's box, as its user and in its folder. |
 | `health.timeout` | time, up to 10m | `60s` | How long it has after it starts. |
 
 See [health](/configure/commands#health).
+
+## A worker
+
+A worker has no port and no address, so no app calls it. It can call others, read secrets and keep a volume.
+
+```yaml
+apps:
+  mailer:
+    kind: worker
+    path: ./worker
+    install: pip install -r requirements.txt
+    processes:
+      queue: python queue.py
+      clock: python clock.py
+    health: { command: python check_queue.py }
+```
+
+Each process is started again when it stops. With no `health`, the deploy goes live once the worker has run for 10 seconds without stopping.
 
 ## Who may open it and what it calls
 
