@@ -82,7 +82,6 @@
               "ai/managed-wallet",
               "operate/audit",
               "concepts/security",
-              "concepts/architecture",
               "concepts/optional-features"
             ]
           },
@@ -103,7 +102,6 @@
             "group": "CLI",
             "pages": [
               "cli-reference/cli",
-              "guides/using-cli",
               "cli-reference/configuration",
               "cli-reference/execution-modes"
             ]
@@ -111,15 +109,8 @@
           {
             "group": "Build on Rigbox",
             "pages": [
-              "build/overview",
               "build/quickstart",
-              "build/api-conventions",
-              "build/workspace-lifecycle",
-              "build/deploy-monitor",
-              "guides/build-hosting-platform",
-              "sandbox-api-surface",
-              "clawd-api-surface",
-              "clawd-runtime-services"
+              "build/api-conventions"
             ]
           },
           {
@@ -633,6 +624,42 @@
     "drilldown": false
   },
   "redirects": [
+    {
+      "source": "/concepts/architecture",
+      "destination": "/concepts/security"
+    },
+    {
+      "source": "/guides/using-cli",
+      "destination": "/cli-reference/configuration"
+    },
+    {
+      "source": "/guides/build-hosting-platform",
+      "destination": "/build/quickstart"
+    },
+    {
+      "source": "/build/deploy-monitor",
+      "destination": "/build/quickstart"
+    },
+    {
+      "source": "/build/workspace-lifecycle",
+      "destination": "/build/quickstart"
+    },
+    {
+      "source": "/build/overview",
+      "destination": "/build/quickstart"
+    },
+    {
+      "source": "/clawd-runtime-services",
+      "destination": "/guides/managed-proxy"
+    },
+    {
+      "source": "/clawd-api-surface",
+      "destination": "/build/quickstart"
+    },
+    {
+      "source": "/sandbox-api-surface",
+      "destination": "/guides/sandboxes#from-the-api"
+    },
     {
       "source": "/guides/workspace-services",
       "destination": "/guides/workspaces"
