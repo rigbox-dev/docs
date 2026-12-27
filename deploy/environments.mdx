@@ -12,7 +12,7 @@ rig deploy -e staging
 Each environment has its own apps, and each app runs in a virtual machine of its own. Each app has its own URL there, `https://<app>-<id>.rigbox.dev`, which stays the same from one deploy to the next. `rig deploy` without `-e` [deploys into a workspace](/guides/deploying).
 
 <Note>
-Environments need CLI 0.16.0 and aren't open to every account yet. While yours isn't, the answer is `403 FEATURE_OFF` and nothing changes.
+Environments aren't open to every account yet. While yours isn't, the answer is `403 FEATURE_OFF` and nothing changes.
 </Note>
 
 The project is `name:` in the root `rig.yaml`. Use `--project` to name another. An environment's name has 1 to 20 characters and an app's 1 to 30: lowercase letters, digits and `-`, starting with a letter.

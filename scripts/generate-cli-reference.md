@@ -1,8 +1,8 @@
 # CLI reference maintenance
 
-The committed `cli-reference/command-surface.json` is an export of CLI v0.15.0
-(revision e0004eea2a6ad7fa770cb6c20ed603f535217db8), made with the exporter below. Every
-example in `scripts/cli-examples.json` parses against that revision.
+The committed `cli-reference/command-surface.json` is an export of the CLI, made with the exporter
+below. It names the CLI's version and revision. Every example in `scripts/cli-examples.json` parses
+against that revision.
 
 Generate the export with `cargo run --example export_docs` from the CLI checkout. The
 exporter is a Cargo example, not a production command.

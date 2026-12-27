@@ -7,7 +7,7 @@ Every workspace runs on a **base image** - a pre-built Debian 12 root filesystem
 
 ## Before you begin
 
-Use the [v0.13 CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
+[Install the CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
 
 ## Images
 
@@ -48,11 +48,9 @@ Usage is `rigbox-ensure-tools [--group] node|uv|native ...`. `gh` is not provisi
 - strace, gdb and valgrind for debugging
 - PostgreSQL client (`psql`)
 
-Existing workspaces keep the files they already have. This applies to workspaces created from now on.
-
 ### Listing Available Images
 
-List the server’s available templates and their readiness before selecting a starting environment. The legacy `template` commands remain callable in v0.13 but are hidden from general help:
+List the server’s available templates and their readiness before selecting a starting environment. `rig template` isn't listed in `rig --help`:
 
 ```bash
 rig template ls

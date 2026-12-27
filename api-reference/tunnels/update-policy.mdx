@@ -5,8 +5,8 @@ playground: "none"
 ---
 
 <Info>
-These endpoints manage HTTPS tunnels under `rigbox.link`. Use the signed CLI
-0.13.1 or later to run the local connector. Read the
+These endpoints manage HTTPS tunnels under `rigbox.link`. [Install the
+CLI](/guides/install-cli) to run the local connector. Read the
 [exposure and shared-browser-site risks](/guides/local-tunnels#shared-browser-site)
 before sharing an app.
 </Info>
@@ -18,6 +18,5 @@ Submit the current policy epoch and connection generation from [inspect](/api-re
 The invitation list replaces the previous list and is valid only with `privileged` access. A policy change invalidates existing viewer sessions and closes streams admitted under the previous policy. See [local tunnels](/guides/local-tunnels) for sharing behavior.
 
 <Note>
-Tunnels keep the word invited, and `privileged` on the wire, until they are next
-worked on. Apps call the same level shared, and their API value is `shared`.
+Apps call this level shared, and their API value is `shared`.
 </Note>

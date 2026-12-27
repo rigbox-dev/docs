@@ -4,7 +4,7 @@ sidebarTitle: Overview
 description: Find Rigbox commands, flags, execution modes, and examples for Rigbox.
 ---
 
-The `rig` and `rigbox` commands run the same CLI. This reference is generated from CLI revision `554ecb2`, which reports its version as **0.13.8**.
+The `rig` and `rigbox` commands run the same CLI.
 
 Start with [installation](/guides/install-cli) and [authentication](/cli-reference/authentication). For a working application, follow the [quickstart](/quickstart).
 
@@ -55,12 +55,9 @@ Choose a command below, then follow its subcommand links. Each page includes its
 
 [Configuration and output](/cli-reference/configuration) explains scripting options. [Local versus workspace CLI](/cli-reference/execution-modes) explains which command surface to use.
 
-<span id="planned-local-tunnels" />
-
 ## Local tunnels
 
-[`rig tunnel`](/guides/local-tunnels) requires the signed stable CLI 0.13.1 or
-later and the `tunnels` [optional feature](/concepts/optional-features). It gives a fixed loopback service an HTTPS
+[`rig tunnel`](/guides/local-tunnels) needs the `tunnels` [optional feature](/concepts/optional-features). It gives a fixed loopback service an HTTPS
 URL under `rigbox.link`. Start privately and review the whole-app exposure and
 [shared-browser-site limitation](/guides/local-tunnels#shared-browser-site)
 before sharing. Rigbox protects its own access cookies; another tunnel can still
@@ -68,150 +65,6 @@ set parent-domain cookies that interfere with your app's cookies.
 
 ## Source and coverage
 
-The command tree comes from the CLI's Clap definitions at v0.13.8 (revision `554ecb2`), including both local and workspace modes. Inside a workspace, some commands parse but refuse with a one-line message saying where they work; their pages say so. Hidden internal commands and Clap's automatically generated `help` routing aliases are excluded; every documented command supports `--help`.
+The command pages are generated from the CLI, in both local and workspace modes. Inside a workspace, some commands parse but refuse with a one-line message saying where they work; their pages say so. Hidden internal commands and Clap's automatically generated `help` routing aliases are excluded; every documented command supports `--help`.
 
 Syntax and flags are generated independently of maintained examples. Examples containing uppercase placeholders require your values. Commands that create, change, or delete resources perform those operations when run; `--help` is always offline.
-
-## Install
-
-This material now lives in the [dedicated guide or command reference](/guides/install-cli).
-
-### Inside a workspace
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/execution-modes).
-
-### On your local machine
-
-This material now lives in the [dedicated guide or command reference](/guides/install-cli).
-
-#### Pin a version or change the install directory
-
-This material now lives in the [dedicated guide or command reference](/guides/install-cli).
-
-#### Shell completions
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-## Authentication
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/authentication).
-
-### Log in (local machine)
-
-This material now lives in the [dedicated guide or command reference](/guides/install-cli).
-
-### API keys
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/authentication).
-
-### Runtime modes
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/execution-modes).
-
-## Global flags
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-## HTTP traces and body capture
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-## Persisted defaults
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-### Raw API access
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-## Deploy
-
-This material now lives in the [dedicated guide or command reference](/guides/deploying).
-
-### Loading `.env` files
-
-This material now lives in the [dedicated guide or command reference](/guides/deploying).
-
-### Blue-green and promote
-
-This material now lives in the [dedicated guide or command reference](/guides/deploying).
-
-### Scaffold a manifest
-
-This material now lives in the [dedicated guide or command reference](/reference/rig-yaml).
-
-## The rig.yaml manifest
-
-This material now lives in the [dedicated guide or command reference](/reference/rig-yaml).
-
-### Single-app form
-
-This material now lives in the [dedicated guide or command reference](/reference/rig-yaml).
-
-#### Field reference
-
-This material now lives in the [dedicated guide or command reference](/reference/rig-yaml).
-
-### Multi-app form
-
-This material now lives in the [dedicated guide or command reference](/reference/rig-yaml).
-
-## Command reference
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-### Account
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-### workspace
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/workspace).
-
-### app
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/app).
-
-### snapshot
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/snapshot).
-
-### volume
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/volume).
-
-### build, release, rollback
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/release).
-
-### ssh
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/ssh).
-
-### tools
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/tools).
-
-### template
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/configuration).
-
-### recipe
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/recipe).
-
-### publish
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/publish).
-
-### setup-script & service-spec
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/commands/setup-script).
-
-### proxy (workspace-only)
-
-This material now lives in the [dedicated guide or command reference](/cli-reference/execution-modes).
-
-## API reference
-
-This material now lives in the [dedicated guide or command reference](/api-reference/workspaces/list).

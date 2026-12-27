@@ -1,6 +1,6 @@
 # Rigbox documentation
 
-Rigbox documentation uses Mintlify. The documentation redesign was approved for publication on 2026-09-08. v0.13 commands currently require the release candidate; installation guides state this explicitly. See `verification/sources.json` for reviewed revisions and `verification/live-tests.md` for outstanding runtime verification.
+Rigbox documentation uses Mintlify.
 
 ## Preview
 
@@ -12,11 +12,13 @@ Open http://localhost:3000/introduction. Publishing to `main` triggers the conne
 
 ## Structure
 
-`docs.json` retains Mintlify's `mint` theme, Docs/API Reference tabs, a single visible sidebar, search, mobile navigation, breadcrumbs, and API playground. Nine always-visible sidebar sections separate app deployment, configuration, workspaces, AI, operations, examples, CLI lookup, and API integrations. Group overviews are explicit first links: Mintlify's `root` setting navigates on expansion, so it is deliberately normalized into a page by the navigation builder.
+`docs.json` uses Mintlify's `mint` theme, Docs/API Reference tabs, a single visible sidebar, search, mobile navigation, breadcrumbs, and API playground. Nine always-visible sidebar sections separate app deployment, configuration, workspaces, AI, operations, examples, CLI lookup, and API integrations. Group overviews are explicit first links: Mintlify's `root` setting navigates on expansion, so it is deliberately normalized into a page by the navigation builder.
 
 `style.css` keeps the sidebar at the edge and centers content in the remaining space. Homepage styles are scoped under `.rigbox-home`. Articles use a 720px column and a 208px outline on wide screens; API prose and samples share a wider centered container. Geist Sans/Mono, neutral surfaces, and restrained green work in light and dark appearance.
 
-Existing routes and heading anchors are inventoried in `scripts/legacy-routes.json`. Keep extracted sections as short signposts at their original anchors. Guide pages have one canonical navigation location. Individual CLI command pages are reached through the CLI reference article directory and subcommand links, rather than appearing in the sidebar. The integrity check verifies those pages remain reachable.
+The pages describe only how Rigbox works today: no earlier versions, no before and after. When you delete a page, add a redirect to `docs.json`. The CLI and the API link to some headings, such as `guides/local-tunnels#compatibility-and-limits`, so search their code before you rename one.
+
+Guide pages have one canonical navigation location. Individual CLI command pages are reached through the CLI reference article directory and subcommand links, rather than appearing in the sidebar. The integrity check verifies those pages remain reachable.
 
 ## Maintenance and verification
 
@@ -58,16 +60,7 @@ The script keeps the summaries and descriptions written here where the specifica
 
 `reference/errors.mdx`, `permissions.mdx` and `events.mdx` are written by the server's repository. Copy them again with each release and never edit them here. `scripts/build-navigation.py` writes one redirect for each error code, because Mintlify fills no parameter into a destination's anchor.
 
-## Paid pricing pages
-
-The pricing, limits, managed wallet and billing reference pages describe paid plans
-in the present tense. Whether paid pricing is live is decided in one place:
-`snippets/paid-pricing.mdx`, which every one of those pages imports and shows as
-`<PaidPricingStatus />`. It holds a comment and one `<Warning>` line, the rollout
-banner. **Going live is a one-line change: delete that `<Warning>` line.** No other
-page text needs to change. Keep the banner on one line, and don't wrap it in a
-condition: Mintlify 4.2.375 doesn't render an expression that contains a component
-inside an imported snippet, so `{live && <Warning>…}` silently shows nothing.
+## Billing pages
 
 The billing calls the console alone makes (checkout, the portal, plan changes and credit packs) aren't in the published specification, so their pages have no schema.
 

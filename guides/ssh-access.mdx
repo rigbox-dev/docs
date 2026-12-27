@@ -88,11 +88,7 @@ The second `ssh` line is the full command, which works without the managed confi
 
 ### Connecting to the right region
 
-The full SSH target is `<WORKSPACE_NAME>-<WORKSPACE_ID_SUFFIX>@<REGION>.rigbox.dev`: the workspace name, its ID without the leading `ws-`, and the host of the region the workspace runs in (today `eu-west-1`). The CLI takes the host from the workspace record, and the dashboard shows the same command. There is no central `rigbox.dev:22` gateway to fall back on.
-
-<Note>
-  Older `ssh <name>+rig@rigbox.dev` instructions referred to a gateway router that is no longer deployed. If a third-party guide or older script still uses that format, replace it with the workspace alias or the region hostname.
-</Note>
+The full SSH target is `<WORKSPACE_NAME>-<WORKSPACE_ID_SUFFIX>@<REGION>.rigbox.dev`: the workspace name, its ID without the leading `ws-`, and the host of the region the workspace runs in (such as `eu-west-1`). The CLI takes the host from the workspace record, and the dashboard shows the same command.
 
 ### Stopped workspaces
 
@@ -218,7 +214,7 @@ This returns the keys currently in the workspace's `authorized_keys` file.
 
 ### Rename a key
 
-Workspaces keep accepting a key you rename. With CLI 0.16.0:
+Workspaces keep accepting a key you rename:
 
 ```text
 $ rig ssh set --key laptop --name ana-laptop

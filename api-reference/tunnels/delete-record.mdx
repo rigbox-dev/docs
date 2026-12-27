@@ -11,10 +11,10 @@ and pending login transactions. Deletion cannot be undone.
 A live tunnel or valid pending start returns `409` with error code
 `TUNNEL_RECORD_ACTIVE` and the message "Stop this tunnel before deleting its
 history". [Stop the tunnel](/api-reference/tunnels/stop) first, then delete the
-record. Stopped, expired, and already timed-out records can be removed.
+record. Stopped, expired and timed-out records can be removed.
 
-Deleted and other accounts' records return `404`. Deleted records no longer
+Deleted and other accounts' records return `404`. Deleted records don't
 appear in [List local tunnels](/api-reference/tunnels/list) or
 [Inspect a local tunnel](/api-reference/tunnels/get).
 
-The existing `DELETE /api/v1/tunnels/{id}` remains Stop and keeps history.
+`DELETE /api/v1/tunnels/{id}` stops a tunnel and keeps its history.

@@ -12,7 +12,7 @@ Start with the [API quickstart](/build/quickstart) to make an authenticated requ
 - [Workspaces](/api-reference/workspaces/list): lifecycle and resources.
 - [Sandboxes](/api-reference/sandboxes/list) and the [hosts they reach](/api-reference/egress-policies/list).
 - [Apps](/api-reference/apps/list): installed applications and runtime controls.
-- [App releases](/api-reference/app-releases/list): prepare and activate v0.13 deployments.
+- [App releases](/api-reference/app-releases/list): prepare and activate app deployments.
 - [Local tunnels](/api-reference/tunnels/list): HTTPS access to a local service, with private, invited, or public sharing.
 - [Snapshots](/api-reference/snapshots/list-all): copies of a workspace's disk, to restore or clone.
 - [Operations](/api-reference/operations/list): follow work that goes on after its call was answered.
@@ -24,9 +24,9 @@ The account API uses the public HTTPS endpoint and an authorized credential. The
 
 A call can be listed here and not be open to your account: it then answers `403 FEATURE_OFF`. See [optional features](/concepts/optional-features). [API conventions](/build/api-conventions) covers organizations, paging, operations, dry runs and errors.
 
-The catalogs list every [error code](/reference/errors), [permission](/reference/permissions) and [event type](/reference/events). The [changelog](/api/changelog) says what changed in `/v1`.
+The catalogs list every [error code](/reference/errors), [permission](/reference/permissions) and [event type](/reference/events).
 
 The tunnel API pages are reference-only and do not offer a live request
-playground. Use the signed CLI 0.13.1 or later to run a connector, and read the
+playground. [Install the CLI](/guides/install-cli) to run a connector, and read the
 [exposure and shared-browser-site risks](/guides/local-tunnels#shared-browser-site)
 before sharing an app.

@@ -70,7 +70,7 @@ Some resources answer with an `ETag`: an organization's settings and AI settings
 
 Rigbox may add operations, fields, enum values and error codes to `/v1` at any time. Write your client to ignore a field it doesn't know and to treat a code it doesn't know as an error to show.
 
-Rigbox removes nothing without 90 days of notice. An operation or field that is going away answers with a `Deprecation` header, and with a `Sunset` header that has the day it stops. The CLI warns once on stderr when a command uses an API with an end date: update it with `rig update`. The [changelog](/api/changelog) lists what is going away and when.
+Rigbox removes nothing without 90 days of notice. An operation or field that is going away answers with a `Deprecation` header, and with a `Sunset` header that has the day it stops. The CLI warns once on stderr when a command uses an API with an end date: update it with `rig update`.
 
 ## Errors
 

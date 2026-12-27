@@ -4,8 +4,4 @@ openapi: "/openapi/rigbox-api.json GET /api/v1/organizations/{id}/credits"
 description: "Get your organization's AI credit balance."
 ---
 
-import PaidPricingStatus from '/snippets/paid-pricing.mdx';
-
-<PaidPricingStatus />
-
 `remaining` is the funds available for requests and `total` is the balance before reservations; neither is a monthly grant. The `_micro` fields carry exact microcredits. See [managed wallet](/ai/managed-wallet).

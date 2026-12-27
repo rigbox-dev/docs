@@ -5,13 +5,6 @@ description: The API calls that start, use and remove a sandbox, and what each i
 
 A sandbox runs one command in a micro-VM of its own and is removed when the command ends. The Rigbox console and `rig sandbox` both use the calls below, at `https://api.rigbox.dev/api/v1`. For what a sandbox is, see [sandboxes](/guides/sandboxes).
 
-<Note>
-Until December 2026, sandbox.rigbox.dev made workspaces with the Open Terminal app in them, and this page listed the workspace calls it used. That site is now a page about sandboxes. For workspaces, see [create and manage a workspace](/build/workspace-lifecycle).
-</Note>
-
-<a id="core-rigbox-apis-used-by-sandbox"></a>
-<a id="app-management-apis-used-by-sandbox"></a>
-
 ## API groups
 
 | Call | What it does |
@@ -22,16 +15,12 @@ Until December 2026, sandbox.rigbox.dev made workspaces with the Open Terminal a
 | [`POST /sandboxes/{id}/resume`](/api-reference/sandboxes/resume) | Start a kept one again on its disk |
 | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) | End a running one, or remove a kept one with its disk |
 
-<a id="log-streaming-apis"></a>
-
 ## Output
 
 | Call | What it does |
 | --- | --- |
 | [`POST /sandboxes/{id}/follow`](/api-reference/sandboxes/follow) | Follow what it prints while it runs |
 | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) | Read the last 256 KiB it printed, for 14 days after it ends |
-
-<a id="terminal-access"></a>
 
 ## Work in a running sandbox
 
@@ -43,13 +32,9 @@ Until December 2026, sandbox.rigbox.dev made workspaces with the Open Terminal a
 
 These three and `follow` answer a session, not the result: connect a WebSocket to its `attach` path within 30 seconds, offering the protocols the session names. `rig sandbox exec`, `shell`, `cp` and `logs -f` do that for you, so a script is simpler with the CLI.
 
-<a id="api-key-management"></a>
-
 ## Authentication
 
 Send an API key as `Authorization: Bearer rb_...`. A key made with `policy` set to `default` runs sandboxes and does nothing else: see [create an API key](/api-reference/api-keys/create).
-
-<a id="minimal-sandbox-like-integration-flow"></a>
 
 ## A minimal run
 
@@ -58,7 +43,5 @@ Send an API key as `Authorization: Bearer rb_...`. A key made with `policy` set 
 3. Read `exit_code`, then `GET /sandboxes/{id}/output`.
 
 A sandbox has no public web address. To publish an app, deploy it to a [workspace](/guides/workspaces).
-
-<a id="key-differences-from-clawd"></a>
 
 For the apps Clawd runs in workspaces, see the [Clawd API surface](/clawd-api-surface).

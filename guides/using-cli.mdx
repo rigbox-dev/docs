@@ -15,7 +15,7 @@ rig workspace --help
 rig workspace spawn --help
 ```
 
-If a guide uses a command missing from your installation, run `rig --version` and [update the CLI](/guides/install-cli#update-the-cli). GitHub Actions bindings require CLI v0.12.64 or newer.
+If a guide uses a command missing from your installation, run `rig --version` and [update the CLI](/guides/install-cli#update-the-cli).
 
 ## Select a workspace
 
@@ -61,11 +61,11 @@ rig workspace ls --output json
 rig app health --app <APP_NAME> --output json
 ```
 
-Use `--query` to select values from structured output, and consult [global flags](/cli-reference/cli#global-flags) for input files and persistent output settings.
+Use `--query` to select values from structured output, and consult [configuration and output](/cli-reference/configuration) for input files and persistent output settings.
 
 ## Check a change before you make it
 
-From CLI 0.16.0, more commands take `--dry-run`. Rigbox runs the same permission, validation and limit checks and says what would change. Nothing is written:
+Commands that change something take `--dry-run`. Rigbox runs the same permission, validation and limit checks and says what would change. Nothing is written:
 
 ```text
 $ rig ssh add --name laptop --key ~/.ssh/id_ed25519.pub --dry-run

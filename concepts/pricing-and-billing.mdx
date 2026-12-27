@@ -3,13 +3,9 @@ title: Pricing and billing
 description: Paid plans, account allowances, optional AI credits, and subscription changes.
 ---
 
-import PaidPricingStatus from '/snippets/paid-pricing.mdx';
-
-<PaidPricingStatus />
-
 ## Paid compute plans
 
-A new account needs a paid subscription before it can create or start compute; there is no free trial. All prices below are monthly, in USD.
+You need a paid subscription to create or start compute; there is no free trial. All prices below are monthly, in USD.
 
 | Plan | Subscription | Account RAM | Sustained account CPU | Retained account storage | Stored workspace slots |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -41,23 +37,17 @@ Starter, Developer, and Pro include **no AI credits**. Buy a managed credit pack
 
 **$13 buys 1,000 managed credits**, representing approximately **$10 of upstream provider usage**. The $3 difference is the managed service charge: a 30% markup on upstream usage. One credit represents approximately $0.01 of upstream usage; the pack price carries the markup, so settlement does not add it again. Model, routing, and token usage determine actual consumption.
 
-Packs are one-time purchases, not an automatic refill or monthly AI allowance. Changing compute plans does not create an AI grant. Purchased balances and preserved opening balances have no calendar reset or scheduled expiry. [Managed wallet](/ai/managed-wallet) explains reservations, charges, adjustments, and remaining funds.
+Packs are one-time purchases, not an automatic refill or monthly AI allowance. Changing compute plans does not create an AI grant. Purchased credits have no calendar reset or scheduled expiry. [Managed wallet](/ai/managed-wallet) explains reservations, charges, adjustments, and remaining funds.
 
-A tool signed in with your own subscription uses that provider's billing, quotas, and rate limits. Rigbox compute still requires its own paid entitlement.
+A tool signed in with your own subscription uses that provider's billing, quotas, and rate limits. Rigbox compute needs its own paid subscription.
 
-## Existing accounts
+## When a subscription ends
 
-Accounts that existed before paid plans launched keep their access until **25 November 2026 at 08:01 UTC**, 30 days after the rollout. Billing and `rig whoami` show your own deadline. A new account gets neither a transition nor a trial.
-
-Previously held AI balances become a non-expiring opening grant. Existing paid subscriptions retain their legacy subscription and resource allowance until the customer explicitly changes plan. Legacy Pro Managed receives **2,000 credits for each uniquely verified paid subscription period**; there is no additional recurring 250-credit free grant or calendar reset. A subscription status label or month boundary alone does not prove a funded renewal.
-
-Eligible grants come from non-proration initial subscription or renewal periods with positive, verified provider-funded invoice evidence. Zero-total or out-of-band paid labels remain subject to financial review and do not automatically create grants.
-
-Choose a paid plan to use compute. When entitlement expires, compute can stop and new compute actions are refused. The pricing transition does not delete your retained disks or volumes. Normal retention, account deletion, and enforcement rules still apply.
+When your paid subscription ends, compute can stop and new compute actions are refused. That does not delete your retained disks or volumes. Normal retention, account deletion, and enforcement rules still apply.
 
 ## Subscribe or change your allowance
 
-Open Billing to inspect your confirmed plan, add-ons, paid-through date, transition deadline, pending changes, wallet, and recent financial activity.
+Open Billing to inspect your confirmed plan, add-ons, paid-through date, pending changes, wallet, and recent financial activity.
 
 1. Choose a plan or edit the add-ons loaded from your confirmed subscription.
 2. Review the displayed price and resulting account allowance.
@@ -73,7 +63,7 @@ Use the billing portal to manage payment methods, invoices, or cancellation. Cap
 
 ## From the CLI
 
-`rig whoami` shows a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through and transition dates, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code. These need a CLI newer than 0.13.2.
+`rig whoami` shows a **Billing** block in human and `--output json` output: your plan, whether compute is allowed, the paid-through date, the subscription with its add-ons and any pending change, the managed wallet, and a link to Billing. Any command the platform refuses for payment (`402`) says what went over and links to [Billing settings](https://rigbox.dev/settings/billing), keeping the `PAYMENT_REQUIRED` error code.
 
 Subscribing, changing a plan or add-on, buying credits and opening the billing portal happen in the console. The CLI doesn't change billing.
 
@@ -83,6 +73,6 @@ Billing writes (checkout, the billing portal, plan and add-on changes, and credi
 
 Billing writes use a UUID `operation_id`. Retry an ambiguous request with the **same ID and same intended purchase**; a different ID represents another operation. Inspect the authenticated operation status rather than inferring completion from return parameters. Financial operations may be `creating`, `pending_payment`, `pending_period_end`, `applied`, `expired`, `failed`, or `canceled`.
 
-Catalog, subscription status, wallet history, and operation status are account-scoped authenticated reads. Workspace bridge identity is not an account billing credential. The [billing API reference](/api-reference/billing/catalog) is generated from the auth service ([source provenance](/verification/paid-pricing)); several response schemas are generic JSON objects, so rely on the fields a response actually carries.
+Catalog, subscription status, wallet history, and operation status are account-scoped authenticated reads. Workspace bridge identity is not an account billing credential. The [billing API reference](/api-reference/billing/catalog) has every call; several response schemas are generic JSON objects, so rely on the fields a response actually carries.
 
 If account permissions, payment state, or capacity cannot be verified, the app explains the missing prerequisite. Refresh or complete payment, then choose to retry. Billing refresh does not start inactive workspaces, create missing apps, queue the original action, or silently change customer resources.

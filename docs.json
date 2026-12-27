@@ -206,7 +206,6 @@
               "build/api-conventions",
               "concepts/architecture",
               "concepts/security",
-              "verification/paid-pricing",
               "sandbox-api-surface",
               "clawd-api-surface",
               "clawd-runtime-services"
@@ -220,8 +219,7 @@
           {
             "group": "Start",
             "pages": [
-              "api-reference/overview",
-              "api/changelog"
+              "api-reference/overview"
             ]
           },
           {
@@ -763,6 +761,14 @@
     {
       "source": "/cli-reference/commands/api-key/create",
       "destination": "/cli-reference/commands/api-key/new"
+    },
+    {
+      "source": "/api/changelog",
+      "destination": "/api-reference/overview"
+    },
+    {
+      "source": "/verification/paid-pricing",
+      "destination": "/concepts/pricing-and-billing"
     },
     {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",

@@ -3,15 +3,11 @@ title: Resource Limits & Quotas
 description: Account-pooled resource ceilings, paid compute prerequisites, optional AI credits, and capacity.
 ---
 
-import PaidPricingStatus from '/snippets/paid-pricing.mdx';
-
 Every Rigbox account has resource ceilings. Managed AI uses a separate wallet, rather than being a resource allowance included in every compute plan.
-
-<PaidPricingStatus />
 
 ## Plan tiers
 
-Starter, Developer, and Pro offer account-pooled RAM, sustained CPU, retained storage, and stored workspace slots. See [the plan and add-on table](/concepts/pricing-and-billing#paid-compute-plans) for prices. Legacy subscriptions and explicit account configurations can have different allowances; the authenticated limits response is authoritative.
+Starter, Developer, and Pro offer account-pooled RAM, sustained CPU, retained storage, and stored workspace slots. See [the plan and add-on table](/concepts/pricing-and-billing#paid-compute-plans) for prices. `rig limits` shows what your account has.
 
 | Resource | What consumes the account allowance |
 | --- | --- |
@@ -70,7 +66,7 @@ override; past the ceiling is a plan change.
 
 The sandbox limits show only while sandboxes are on for your account. Your plan, billing state and AI credits are under **Billing** in `rig whoami`.
 
-The older account view, `GET /v1/users/me/limits`, still answers with `compute_allowed`, `entitlement_status`, `pricing_transition_until`, `billing_paid_through` and `billing_revision`. Its CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores are one core. A plan label alone is not permission to allocate resources. See [Get User Limits](/api-reference/ai/get-limits).
+`GET /v1/users/me/limits` says whether the account may use compute, with `compute_allowed`, `entitlement_status`, `billing_paid_through` and `billing_revision`. Its CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores are one core. A plan label alone is not permission to allocate resources. See [Get User Limits](/api-reference/ai/get-limits).
 
 ## What one account may use at once
 
@@ -126,7 +122,7 @@ rig workspace spawn \
 
 Requests that exceed a resource limit are rejected with an error identifying the constraint. Do not assume every quota failure uses the same HTTP status.
 
-If payment, a transition deadline, an inactive workspace, cross-node compute, or missing capacity prevents an action, resolve that prerequisite and explicitly retry. Reading Billing or refreshing account state does not start workspaces or queue your original action. A pending invoice leaves the confirmed allowance in effect.
+If payment, an inactive workspace, cross-node compute, or missing capacity prevents an action, resolve that prerequisite and explicitly retry. Reading Billing or refreshing account state does not start workspaces or queue your original action. A pending invoice leaves the confirmed allowance in effect.
 
 ### Resizing
 
@@ -161,7 +157,7 @@ rig api GET /v1/organizations/<ORG_ID>/credits
 }
 ```
 
-This abbreviated example has 200 credits reserved: `remaining` is available funds, and `total` is balance before reservations. Neither is a monthly allowance. The [managed wallet](/ai/managed-wallet) defines compatibility fields, exact precision, preserved funds, verified legacy grants, and unresolved charges.
+This abbreviated example has 200 credits reserved: `remaining` is available funds, and `total` is balance before reservations. Neither is a monthly allowance. The [managed wallet](/ai/managed-wallet) explains exact precision, reservations and unresolved charges.
 
 ### View usage breakdown
 
@@ -176,7 +172,7 @@ Shows daily totals and totals for each workspace.
 - New managed AI requests return `402` when available funds cannot cover the reservation
 - Wallet exhaustion alone does not stop non-AI services; compute entitlement and resource rules still apply
 - Sign in to the tool (for example `claude` or `codex`) with your own subscription inside the workspace, subject to that provider's limits
-- Buying a pack is separate from upgrading compute; a new-tier plan upgrade includes no AI grant
+- Buying a pack is separate from upgrading compute; a plan upgrade includes no AI credits
 
 ## Rate limits
 

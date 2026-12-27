@@ -1,11 +1,7 @@
 ---
 title: Managed AI wallet
-description: Managed AI wallet balance, durable reservations, exact charges, and verified renewal behavior.
+description: Managed AI wallet balance, durable reservations, and exact charges.
 ---
-
-import PaidPricingStatus from '/snippets/paid-pricing.mdx';
-
-<PaidPricingStatus />
 
 Managed AI uses an account wallet shared by your workspaces. Paid compute plans include no AI credits. **1,000 credits represent approximately $10 of upstream usage.** An active paid subscriber may buy those credits as a **$13 pack**, whose price includes a 30% managed service markup on that upstream usage.
 
@@ -13,13 +9,13 @@ Managed AI uses an account wallet shared by your workspaces. Paid compute plans 
 
 | Value | Meaning |
 | --- | --- |
-| Balance | Funds remaining after completed grants, charges, and adjustments, before open reservations |
+| Balance | Funds remaining after completed purchases, charges, and adjustments, before open reservations |
 | Reserved | Funds reserved for requests whose financial outcome is not yet finalized |
 | Available | Balance minus reserved funds; the amount available for new reservations |
 
 For example, a 100-credit balance with 12 credits reserved has 88 available credits. A reservation is not a final charge. When confirmed usage settles to 3 credits, the 12-credit reservation is removed, the balance becomes 97, and available funds become 97 if no other holds exist.
 
-Billing shows available and reserved credits and the latest 100 ledger entries. Entries distinguish pack purchases, preserved opening funds, verified legacy paid-period grants, reservations, settled usage, cancellations, and adjustments. This is a combined wallet: historical labels do not establish a remaining purchased-versus-included spending split.
+Billing shows available and reserved credits and the latest 100 ledger entries. Entries distinguish pack purchases, reservations, settled usage, cancellations, and adjustments.
 
 Use the [credits API](/api-reference/ai/get-credits) or `rig whoami` for the available balance and balance before reservations:
 
@@ -29,13 +25,11 @@ rig api GET /v1/organizations                    # your organization's id, org-â
 rig api GET /v1/organizations/<ORG_ID>/credits
 ```
 
-`remaining` means available funds; `total` means balance before reservations. Neither is a monthly allowance. Use the exact `remaining_micro` and `total_micro` integers for calculations: **1,000,000 microcredits = 1 credit**. Compatibility fields `free` and `free_micro` are zero; `pro` and `pro_micro` alias the available fields. They do not identify funding provenance.
-
-Older CLI versions can use historical bucket labels or round small values. The authenticated wallet projection and microcredit fields are authoritative. Do not use rounded text to authorize spending or hide a negative balance.
+`remaining` means available funds; `total` means balance before reservations. Neither is a monthly allowance. Use the exact `remaining_micro` and `total_micro` integers for calculations: **1,000,000 microcredits = 1 credit**. `free` and `free_micro` are always zero, and `pro` and `pro_micro` equal the available funds. Do not use rounded text to authorize spending or hide a negative balance.
 
 ## Reserve before forwarding
 
-Before forwarding a managed request, Rigbox atomically reserves an estimated cost in the primary wallet. Concurrent requests across workspaces cannot spend the same available funds. Missing output limits receive a compatible bound used for reservation and forwarding. Unknown pricing or unsupported bounded admission is refused before forwarding.
+Before forwarding a managed request, Rigbox atomically reserves an estimated cost in the primary wallet. Concurrent requests across workspaces cannot spend the same available funds. Missing output limits receive a bound used for reservation and forwarding. Unknown pricing or unsupported bounded admission is refused before forwarding.
 
 A reservation estimates potential usage, not a quoted final price. A request can be refused because its estimate exceeds available funds even when a typical response would cost less. Lower the request's output bound, select a cheaper supported model, or buy credits. To use your own subscription instead, sign in to the tool itself (claude, codex) inside the workspace.
 
@@ -67,18 +61,14 @@ Refund and dispute records adjust the financial projection cumulatively and idem
 
 Adjustment of a subscription payment can also revoke compute eligibility for the affected paid period while retaining resources. Winning a dispute can reverse its wallet adjustment cumulatively, but compute eligibility is not automatically restored: that requires operator review. Wallet funds and permission to run compute are separate projections.
 
-## Purchases and legacy renewals
+## Purchases
 
 Credit-pack funds appear only after the purchase is verified and its durable operation is applied. A success URL alone does not confirm a grant. There is no automatic refill.
 
-At cutover, previously held funds are preserved as a non-expiring opening grant. Paid plans include no AI credits. Legacy Pro Managed retains a 2,000-credit grant for each uniquely verified paid subscription period. Duplicate or reordered payment events do not create duplicate grants. Failed or unfunded renewal does not create a grant; later verified payment can reconcile the eligible period once.
-
-Only eligible non-proration initial subscription or renewal periods with positive, verified provider-funded invoice evidence create that legacy grant. Zero-total or out-of-band paid labels are review-pending, not evidence of a grant.
-
-Wallet funds do not reset at the beginning of a calendar month. Unspent preserved and purchased funds remain in the wallet. Plan changes do not erase them.
+Paid plans include no AI credits. Purchased credits don't expire or reset with the month, and a plan change does not erase them.
 
 ## Exhausted credits
 
-Insufficient available funds produce HTTP `402` for new managed requests. Buy a pack while your paid plan is active. Upgrading a new compute plan alone does not add credits.
+Insufficient available funds produce HTTP `402` for new managed requests. Buy a pack while your paid plan is active. Changing your compute plan does not add credits.
 
 An AI wallet failure does not itself stop non-AI services. Separate compute entitlement, capacity, policy, or resource failures can still affect the workspace. [Resource limits](/concepts/limits) explains those prerequisites.

@@ -3,7 +3,7 @@ title: "Deploy your first app"
 description: "Deploy the quickstart example as an incremental app release."
 ---
 
-<Note>Use CLI 0.17.0 or later. See [installation requirements](/guides/install-cli) and verify `rig --version` before starting.</Note>
+<Note>[Install the CLI](/guides/install-cli) before you start.</Note>
 
 ## Prerequisites
 
@@ -78,19 +78,7 @@ If install or health checking fails, find the release ID with `rig app-release l
 
 ## Cleanup
 
-When you no longer need this test environment, inspect its apps and data first, then remove the workspace with `rig workspace rm --workspace my-first-app`. This removes the workspace; export data you want to retain before cleanup.
-
-<span id="step-1-create-a-workspace" />
-
-## 2. Create a workspace
-
-For the earlier workspace-first quickstart, use [Create and manage workspaces](/guides/workspaces), then [install a catalog app](/guides/catalog).
-
-<span id="step-2-install-an-app" />
-
-## 3. Install an app
-
-Catalog recipes are documented in [Catalog apps](/guides/catalog). Source deployment above uses an app release instead.
+When you're done, inspect its apps and data first, then remove the workspace with `rig workspace rm --workspace my-first-app`. This removes the workspace; export data you want to retain before cleanup.
 
 ## Optional: Configure AI Settings
 
@@ -98,4 +86,4 @@ Follow [AI coding tools](/guides/ai-coding-tools) and [Managed AI proxy](/guides
 
 ## Next Steps
 
-Continue with [multi-app projects](/deploy/multi-app), [GitHub deployment](/guides/github), or the [manifest reference](/reference/rig-yaml).
+Continue with [multi-app projects](/deploy/multi-app), [workspaces](/guides/workspaces), [catalog apps](/guides/catalog), [GitHub deployment](/guides/github), or the [manifest reference](/reference/rig-yaml).

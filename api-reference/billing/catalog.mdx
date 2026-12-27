@@ -4,10 +4,6 @@ openapi: "/openapi/rigbox-api.json GET /api/v1/auth/billing/catalog"
 description: "Read the paid plans, add-ons and credit-pack prices. Readable with an API key."
 ---
 
-import PaidPricingStatus from '/snippets/paid-pricing.mdx';
-
-<PaidPricingStatus />
-
 <Note>
 Readable with an API key, so scripts and `rig whoami` can show billing state. See [pricing and billing](/concepts/pricing-and-billing#integration-and-retry-behavior).
 </Note>

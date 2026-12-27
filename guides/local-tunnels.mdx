@@ -8,8 +8,8 @@ description: "Local website tunnels, access controls, and exposure risks."
 </Note>
 
 <Info>
-Use the signed CLI 0.13.1 or later. Tunnels give a local service an HTTPS URL under
-`rigbox.link` without deploying the app. Start privately and review what the app
+Tunnels give a local service an HTTPS URL under `rigbox.link` without deploying
+the app. Start privately and review what the app
 exposes before sharing it.
 </Info>
 
@@ -24,8 +24,6 @@ That can include files, debug consoles, commands, and access to other services
 through an app vulnerability. Rigbox does not sandbox the app or your laptop.
 Review the service before sharing it, even when the tunnel is private.
 </Warning>
-
-<span id="start-privately-when-available" />
 
 ## Start privately
 
@@ -45,8 +43,7 @@ choose Continue to app. Opening a tunnel does not itself require a new password
 or MFA check. A CLI API key does not mint a browser viewer session.
 Private and invited tunnel traffic uses browser access only.
 Keep Rigbox account API keys on the control API; never send them to a tunnel URL.
-Public native HTTP callers can use credentials issued by their local application,
-with the explicit client header described below.
+Public native HTTP callers can use credentials issued by the local application.
 
 A link opened from another website first shows a Rigbox Continue page. That page
 does not contact the local app. Review its exposure and shared-cookie warning,
@@ -58,17 +55,6 @@ Browser access requires support for Rigbox's protected cookies and Fetch Metadat
 If those checks fail, the local app receives no request. Use a supported current
 browser and reopen the URL. Concurrent entry tabs can invalidate an earlier
 tab's binding and require it to restart the entry flow.
-
-An older account can sign in but remain blocked from tunnel controls pending
-reviewed ownership recovery. If the CLI reports a conflict for an older account,
-[contact Rigbox support](mailto:support@rigbox.dev). Recovery requires an independent
-ownership review. If the review confirms that the original account and its
-credentials belong to the same person, support can migrate the account while
-preserving its credentials and workspaces. If ownership of old credentials remains
-unresolved, those credentials must be revoked, followed by a wait of at least
-24 hours plus 60 seconds from the final revocation before approval.
-Signing in again, password linking, an email claim, or an API key does not bypass
-this review.
 
 Creation always starts private. Each new local session receives a new hostname
 under `rigbox.link`, separate from Rigbox's login and console domain. The destination
@@ -108,8 +94,7 @@ will continue owning the mailbox. Viewers can use the whole application; this is
 not a read-only permission or permission to manage the tunnel.
 
 <Note>
-Tunnels call this level invited until they are next worked on, and the tunnel
-API's value for it is `privileged`. Apps call the same level shared.
+The tunnel API's value for this level is `privileged`. Apps call it shared.
 </Note>
 
 Public access admits anyone on the internet, including anonymous native HTTP
@@ -139,8 +124,8 @@ rig tunnel stop --tunnel TUNNEL_ID
 ```
 
 Stop revokes the session and connector and keeps the record in your history.
-Changing access closes flows admitted
-under the old policy. The connector renews short authority leases and closes its
+Changing access closes the flows the
+previous policy admitted. The connector renews short authority leases and closes its
 local connections if renewal fails or expires. The 15-second bound runs from a
 gateway-observed change and valid lease issuance; it does not promise instant
 detection of an external identity-provider change.
@@ -150,7 +135,7 @@ the connector and requires an explicit new session. A fixed port does not identi
 a process: an undetected replacement on the same port can still be reached.
 Close the tunnel before restarting or replacing the local service. Expired
 leases and sessions that never started within 60 seconds cannot be revived.
-Starting another tunnel marks the previous stale record expired; it remains
+Starting another tunnel marks a stale record expired; it stays
 in your history until you delete it.
 
 ### Delete history
@@ -161,7 +146,7 @@ cannot be undone. Stop an active tunnel first; deletion does not stop it for you
 
 The API provides the same cleanup through
 [`DELETE /api/v1/tunnels/{id}/record`](/api-reference/tunnels/delete-record).
-The existing `DELETE /api/v1/tunnels/{id}` remains Stop. A live tunnel or valid
+`DELETE /api/v1/tunnels/{id}` stops a tunnel. A live tunnel or valid
 pending start returns `409 TUNNEL_RECORD_ACTIVE` when you try to delete its
 history.
 
@@ -169,8 +154,7 @@ history.
 
 The Clerk identity-deletion handler revokes tunnel browser
 access created through the deleted identity after Rigbox verifies and commits
-the signed deletion event. Older browser grants whose sign-in identity is unknown
-are revoked for the affected Rigbox account and Clerk issuer.
+the signed deletion event.
 
 Your Rigbox account, native credentials and other linked identities remain
 intact. Another undeleted, verified Clerk identity can keep that account eligible
@@ -212,8 +196,8 @@ curl -X POST -H 'Content-Type: application/json' -d '{"event":"test"}' "$TUNNEL_
 ```
 
 Public mode permits anonymous access, so verify webhook signatures in your app.
-Private and invited tunnels accept only signed-in browsers. The older
-`X-Rigbox-Tunnel-Client: native` header is still accepted and is removed before
+Private and invited tunnels accept only signed-in browsers. A request may send
+`X-Rigbox-Tunnel-Client: native` once; Rigbox removes it before
 forwarding. Application WebSockets require the exact tunnel origin and a
 completed browser boundary check; native WebSockets are unsupported.
 Service workers, PWAs, and Web Workers are unsupported.

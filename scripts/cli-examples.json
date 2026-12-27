@@ -3435,6 +3435,8 @@
       "--workspace",
       "WORKSPACE_ID",
       "--volume",
+      "VOLUME",
+      "--confirm",
       "VOLUME"
     ]
   },

@@ -1,7 +1,7 @@
 ---
 title: Update Workspace AI Mode
 openapi: "/openapi/rigbox-api.json PUT /api/v1/workspaces/{id}/mode"
-description: Set a workspace's AI mode (managed).
+description: Set a workspace's AI mode: credits or tool.
 ---
 
-Accepts `mode` — `"managed"` or `null` to clear the per-workspace override and fall back to your account default. Provider and model are account-level; set them with [Update AI Defaults](/api-reference/ai/update-defaults). `"byok"` is refused with `400`: managed is the only AI mode. To use your own subscription instead, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.
+`mode` is `"credits"` (paid in Rigbox credits), `"tool"` (each tool uses its own sign-in), or `null` to follow your account default. Provider and model are account-level; set them with [Update AI Defaults](/api-reference/ai/update-defaults). With `tool`, sign in to the tool itself (for example `claude` or `codex`) inside the workspace.

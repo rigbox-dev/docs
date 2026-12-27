@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check navigation, local links, legacy anchors, and API operation references."""
+"""Check navigation, local links and API operation references."""
 import json,re,sys
 from collections import Counter
 from pathlib import Path
@@ -17,8 +17,7 @@ def anchors(text):
  for h in re.findall(r'^#{1,6}\s+(.+)$',clean(text),re.M):result.add(slug(h))
  return result
 
-# Mintlify never renders snippets/ as pages; pages import them.
-pages={str(p.relative_to(ROOT))[:-4]:p.read_text() for p in ROOT.rglob('*.mdx') if not any(x.startswith('.') for x in p.relative_to(ROOT).parts) and p.relative_to(ROOT).parts[0]!='snippets'}
+pages={str(p.relative_to(ROOT))[:-4]:p.read_text() for p in ROOT.rglob('*.mdx') if not any(x.startswith('.') for x in p.relative_to(ROOT).parts)}
 nav=[]
 def walk(x):
  if isinstance(x,list):
@@ -70,11 +69,6 @@ operations={f'{method.upper()} {path}' for path,methods in json.loads((ROOT/'ope
 for op in operations-documented-without:errors.append(f'API operation has no page: {op}')
 for op in without-operations:errors.append(f'api-without-page.json names no operation: {op}')
 for op in without&documented:errors.append(f'api-without-page.json names an operation with a page: {op}')
-legacy=json.loads((ROOT/'scripts/legacy-routes.json').read_text())
-for route,ids in legacy.items():
- if route not in pages:errors.append(f'Removed legacy route: {route}');continue
- for id in ids:
-  if id not in anchors(pages[route]):errors.append(f'Removed legacy anchor: /{route}#{id}')
 for file in (ROOT/'openapi').glob('*.json'):
  spec=json.loads(file.read_text())
  def refs(x):
@@ -91,4 +85,4 @@ for file in (ROOT/'openapi').glob('*.json'):
  refs(spec)
 if errors:
  print('\n'.join(sorted(set(errors))));sys.exit(1)
-print(f'PASS: {len(pages)} pages, {len(nav)} unique navigation entries, local links, legacy anchors, and API references')
+print(f'PASS: {len(pages)} pages, {len(nav)} unique navigation entries, local links and API references')

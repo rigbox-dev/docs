@@ -44,13 +44,13 @@ These are the APIs that manage AI provider configuration:
 | Endpoint | Responsibility |
 | --- | --- |
 | `GET /workspaces/{id}/mode` | Read the workspace's effective AI mode |
-| `PUT /workspaces/{id}/mode` | Set the workspace AI mode (`managed` only; `byok` is refused with 400) |
+| `PUT /workspaces/{id}/mode` | Set the workspace AI mode (`credits` or `tool`) |
 | `GET /users/me/ai-defaults`, `PUT /users/me/ai-defaults` | Read/set the account default provider and model |
 | `GET /organizations/{id}/credits` | Managed AI credit balance |
 | `GET /organizations/{id}/ai-usage` | AI usage history |
 
 <Note>
-  AI config is split: `PUT /workspaces/{id}/mode` sets a workspace's AI mode (always `managed`), and `PUT /users/me/ai-defaults` sets the account-wide default provider and model. There is no combined per-workspace `ai-config` endpoint.
+  AI config is split: `PUT /workspaces/{id}/mode` sets a workspace's AI mode (`credits` or `tool`), and `PUT /users/me/ai-defaults` sets the account-wide default provider and model. There is no combined per-workspace `ai-config` endpoint.
 </Note>
 
 ## Billing and Subscriptions

@@ -5,7 +5,7 @@ description: Stage a change, verify it, then swap production over atomically —
 
 Stage a change and verify it before switching production routing. These preview workflows are distinct from managed incremental app releases. `--strategy incremental` refuses `--bluegreen` and `--promote`; use [stage and activate](/deploy/stage-and-activate) for app releases.
 
-For an existing preview workflow, retain its reviewed image/legacy configuration. Rehearse promotion and state handling on a test workspace first. There are two preview modes:
+Rehearse promotion and state handling on a test workspace first. There are two preview modes:
 
 ## `--bluegreen preview` — clone the whole workspace
 

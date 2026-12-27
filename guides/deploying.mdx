@@ -3,7 +3,7 @@ title: "Deploy from your machine"
 description: "Prepare, activate, and verify an incremental application release."
 ---
 
-Run CLI 0.17.0 or later from a directory containing `rig.yaml`. Ordinary source deployments create managed app releases. For a runnable first project, follow [Deploy your first app](/quickstart).
+Run the [CLI](/guides/install-cli) from a directory containing `rig.yaml`. Ordinary source deployments create managed app releases. For a runnable first project, follow [Deploy your first app](/quickstart).
 
 ## Prerequisites
 
@@ -11,7 +11,7 @@ Install the CLI, run `rig login`, and confirm your app has install/start command
 
 ## 1. Create the manifest
 
-Run `rig init` in your project, then review the generated values. The app name comes from `--name`, which has 1 to 30 lowercase letters, digits and `-` and starts with a letter. Without it, the directory name is made to fit. The port comes from `--port`, else from the first `EXPOSE` of the last stage of your `Dockerfile`, else it is 3000. CLIs before 0.16.0 convert the name you give and don't read the `Dockerfile`. `rig validate` checks the file, and the [reference](/reference/rig-yaml) has every key.
+Run `rig init` in your project, then review the generated values. The app name comes from `--name`, which has 1 to 30 lowercase letters, digits and `-` and starts with a letter. Without it, the directory name is made to fit. The port comes from `--port`, else from the first `EXPOSE` of the last stage of your `Dockerfile`, else it is 3000. `rig validate` checks the file, and the [reference](/reference/rig-yaml) has every key.
 
 ## 2. Deploy
 
@@ -45,8 +45,6 @@ Run `rig deploy -v` to list what each app left out and why.
 Workspace image deployments (`--strategy image`) follow the same `.gitignore` and `.rigignore` rules when they sync local code to the workspace, except that the credential files in the first item above sync unless `.gitignore` or `.rigignore` lists them. A path left out locally is also left alone on the workspace, so a git-ignored data directory there is neither overwritten nor deleted. An image built from a Git source drops the committed files its committed `.rigignore` files list.
 
 If the API answers an upload or a status check with a temporary error (502, 503 or 504), or a connection drops, the CLI retries it a few times. If an upload still fails, nothing has been released or activated and the files already uploaded are kept, so running `rig deploy` again is safe and uploads only what is still missing.
-
-<Note>`.rigignore`, the `-v` list of left-out files, and these retries need a CLI newer than 0.13.2. Earlier versions already skip git-ignored files inside a work tree.</Note>
 
 ### What a deploy checks
 
@@ -96,7 +94,7 @@ Use a name-keyed `apps` map with a `path` for each local app. Do not mix root se
 
 ## The health contract
 
-Implement a successful HTTP readiness endpoint and declare its path/timeout. See [health checks](/configure/health). Incremental service releases currently require HTTP.
+Implement a successful HTTP readiness endpoint and declare its path/timeout. See [health checks](/configure/health). An app release of a service needs an HTTP check.
 
 ## Deploy modes
 
