@@ -33,8 +33,7 @@ A build takes RAM and disk too while it runs. Stopping a workspace frees CPU alo
 
 | Answer | What to do |
 | --- | --- |
-| `402 RESOURCE_LIMIT_EXCEEDED` | RAM, disk, vCPUs or workspaces are used up. Delete something, or raise the limit |
-| `429 LIMIT_REACHED` | Too many sandboxes, or no RAM for one. The message says which to remove |
+| `429 LIMIT_REACHED` | RAM, disk, vCPUs, workspaces or sandboxes are used up: `details` names which. Delete or stop something, or raise the limit |
 | `429 RATE_LIMITED` | Wait the seconds in `Retry-After`. `rig` does that for you on reads |
 | `503 CAPACITY_UNAVAILABLE` | No machine of ours has room at this moment. Nothing changed: try again after `Retry-After`, usually 30 s |
 
