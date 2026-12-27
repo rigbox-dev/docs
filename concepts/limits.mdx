@@ -1,36 +1,10 @@
 ---
-title: Resource Limits & Quotas
-description: Account-pooled resource ceilings, paid compute prerequisites, optional AI credits, and capacity.
+title: Limits
+description: What your organization may use, and what happens past it.
 ---
 
-Every Rigbox account has resource ceilings. Managed AI uses a separate wallet, rather than being a resource allowance included in every compute plan.
-
-## Plan tiers
-
-Starter, Developer, and Pro offer account-pooled RAM, sustained CPU, retained storage, and stored workspace slots. See [the plan and add-on table](/concepts/pricing-and-billing#paid-compute-plans) for prices. `rig limits` shows what your account has.
-
-| Resource | What consumes the account allowance |
-| --- | --- |
-| RAM | Configured RAM across stored workspaces, including stopped workspaces |
-| Sustained CPU | Running workspace and builder compute sharing the account's parent CPU budget |
-| Retained storage | Logical workspace roots, volumes, snapshots, and owned custom images, including stopped resources |
-| Workspace slots | Stored workspaces, including stopped workspaces |
-
-Image builds also reserve temporary RAM and disk against the account while the builder runs and cleanup remains pending. Those reservations count alongside stored resources; a build can need headroom beyond its target workspace's retained allocation.
-
-Workspace processor count is distinct from available host CPU time. A Developer account's two running workspaces share one sustained core; they do not receive one dedicated core each. Extra workspace slots and RAM do not increase sustained CPU. Active compute for one account must remain on one node until distributed account CPU enforcement is available.
-
-The CPU usage field represents admitted allocation, not a sampled utilization percentage. Use workspace metrics to observe actual activity. Changing to a larger plan gives your running workspaces its CPU within seconds, without a restart. A workspace keeps the number of vCPUs it started with: to use more, stop it, raise its vCPUs and start it.
-
-## Check your limits
-
-Every limit belongs to an organization. `rig limits` shows your organization of one's, with what it uses now, its value and its ceiling:
-
-```bash
-rig limits
-```
-
 ```text
+$ rig limits
 acme · Pro · an organization of one
 LIMIT                        USE          VALUE         CEILING
 RAM                          6 GiB        8 GiB         16 GiB
@@ -42,177 +16,38 @@ Running sandboxes            0 sandboxes  6 sandboxes   12 sandboxes
 Workspace requests a minute  0            180           180
 Sandbox lifetime             —            4 hours       4 hours
 Audit kept                   —            90 days       90 days
-Near a value with room below its ceiling? Write to support@rigbox.dev for an
-override; past the ceiling is a plan change.
 ```
 
-- **Value** is what you can use: your plan's, add-ons included, or an override Rigbox set for you, marked `(override)`.
-- **Ceiling** is the most an override can reach on your plan. Past it is a plan change. Starter's ceiling is Developer's values, Developer's is Pro's, and Pro's is twice Pro's.
-- Limits are read-only to you. To raise a value below its ceiling, write to support@rigbox.dev. Every override is recorded in the [audit log](/operate/audit) with who made it.
+**Value** is your plan's, with add-ons. For more, up to the **ceiling**, write to support@rigbox.dev; past it, [change your plan](/concepts/pricing-and-billing). The console has the same under **Settings › Limits**, and the API at [`GET /v1/limits`](/api-reference/limits/list).
 
-`rig limits --output json` gives each limit's `name`, `title`, `description`, `value`, `use`, `floor` (the plan's value), `ceiling` and `unit`. The same list is `GET /v1/limits`, and the console shows it under **Settings › Limits**.
-
-| Limit | What it counts |
+| Limit | What counts |
 | --- | --- |
-| `ram` | The RAM each workspace and app is given, running or stopped. Each sandbox draws its RAM from it too: 1 GiB, or 512 MiB on Starter. |
-| `sustained_cpu` | The CPU running workspaces share, in thousandths of a core |
-| `disk` | Workspace disks, volumes, snapshots, images, running sandboxes and the disks [kept](/guides/sandboxes#keep-a-sandboxs-disk-and-resume-it) of ended ones |
-| `running_vcpus` | vCPUs of running workspaces |
-| `workspaces` | Workspaces, running or stopped |
-| `running_sandboxes` | [Sandboxes](/guides/sandboxes) starting, running or failed |
-| `api_requests` | Calls to your workspaces a minute. Apps get 240, API keys 120, sign-in 120 and the rest of the API 180. |
-| `sandbox_lifetime` | How long a sandbox lives, 4 hours on every plan |
-| `audit_retention` | How long the audit log keeps an event, 90 days on every plan |
+| RAM | What each workspace and app is given, stopped ones too, and each running sandbox |
+| Sustained CPU | What everything that runs shares. A machine's vCPUs don't add to it |
+| Disk | Workspaces, volumes, snapshots, images, running sandboxes and kept ones, stopped or not |
+| Requests a minute | Calls about workspaces. Apps have 240, API keys and sign-in 120 each, the rest 180 |
 
-The sandbox limits show only while sandboxes are on for your account. Your plan, billing state and AI credits are under **Billing** in `rig whoami`.
+A build takes RAM and disk too while it runs. Stopping a workspace frees CPU alone; deleting it frees the rest.
 
-`GET /v1/users/me/limits` says whether the account may use compute, with `compute_allowed`, `entitlement_status`, `billing_paid_through` and `billing_revision`. Its CPU fields are `limits.sustained_cpu_millis` and `usage.running_cpu_millis`; 1,000 millicores are one core. A plan label alone is not permission to allocate resources. See [Get User Limits](/api-reference/ai/get-limits).
+## When you reach one
 
-## What one account may use at once
+| Answer | What to do |
+| --- | --- |
+| `402 RESOURCE_LIMIT_EXCEEDED` | RAM, disk, vCPUs or workspaces are used up. Delete something, or raise the limit |
+| `429 LIMIT_REACHED` | Too many sandboxes, or no RAM for one. The message says which to remove |
+| `429 RATE_LIMITED` | Wait the seconds in `Retry-After`. `rig` does that for you on reads |
+| `503 CAPACITY_UNAVAILABLE` | No machine of ours has room at this moment. Nothing changed: try again after `Retry-After`, usually 30 s |
 
-These keep one account from filling a machine that others share. They are the same on every plan.
+`details` in the error has the numbers. A plan is a limit, not a reserved machine, and `rig capacity` gives only a rough idea of the room.
 
-| What | At once | Past it |
+## The same on every plan
+
+| | At once | Past it |
 | --- | --- | --- |
-| AI calls | 64 running, and 200 MiB of requests not yet answered | Waits up to 2 seconds, then `429 RATE_LIMITED` with `Retry-After` |
-| Calls to Rigbox from inside your workspaces | 8 | The same |
-| New network connections of a workspace or sandbox | 100 a second, after a first burst of 1,000 | New connections time out; open ones go on |
-| Open network connections of a workspace or sandbox | 2,000 | The same |
+| AI calls | 64, and 200 MiB of requests; 4 calls for one sandbox | `429 RATE_LIMITED`. The call wasn't sent or charged |
+| Calls to Rigbox from inside your workspaces | 8 | `429 RATE_LIMITED` |
+| New connections of a workspace or sandbox | 100 a second, after 1,000 at first | They time out |
+| Open connections of a workspace or sandbox | 2,000 | New ones time out |
 | Disk reads and writes of a workspace | 120 MiB a second | They wait |
 
-A refused AI call wasn't sent and wasn't charged. A request without a `Content-Length` counts as 50 MiB until it has arrived. A UDP exchange, such as a DNS lookup, counts as open for 30 seconds after its last packet.
-
-A sandbox makes at most 4 model calls at a time. The next answers `429 RATE_LIMITED` with `Retry-After`.
-
-### Floods and scans
-
-Rigbox watches for workspaces and sandboxes that attack others. Two things count:
-
-- **A flood**: it asks for 200 or more new connections a second, or sends 50,000 packets a second that almost nothing answers, for 3 minutes out of 4.
-- **A scan**: within a minute it tries more than 200 different addresses and ports that refuse it or never answer.
-
-Builds, package installs, crawlers and load tests against your own app stay well under both. Rigbox notes a flood or a scan once in your organization's [audit log](/operate/audit), such as `workspaces.report` for a workspace. If you didn't mean it, something in the workspace may be running without you.
-
-## When a limit refuses
-
-A refusal names the limit, what it holds and what to do. The [error reference](/reference/errors) lists every code.
-
-| Over | Answer | Example |
-| --- | --- | --- |
-| RAM, disk, running vCPUs or workspaces | `402 RESOURCE_LIMIT_EXCEEDED` | `RAM budget exceeded. Account limit is 8192 MB total, currently using 6144 MB. 2048 MB remaining.` |
-| The size one workspace may have | `402 RESOURCE_LIMIT_EXCEEDED` | `Your plan allows up to 4 vCPUs per workspace; this asks for 8.` |
-| Running sandboxes | `429 LIMIT_REACHED` | `6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.` |
-| The RAM a sandbox needs | `429 LIMIT_REACHED` | The RAM in use, and the workspaces or sandboxes to stop |
-| Request rate | `429 RATE_LIMITED` | How many calls your organization made in the last minute, and `Retry-After` |
-
-`details` carries the numbers: for `RESOURCE_LIMIT_EXCEEDED`, the `resource`, `limit`, `current` and `requested`; for `LIMIT_REACHED` and `RATE_LIMITED`, the `limit` by its name in `rig limits`. A vCPU refusal that only a stopping workspace holds answers `409 CONFLICT` and says to try again in a few seconds.
-
-## Workspace resources
-
-When creating a workspace, you specify RAM, guest vCPU count, and disk allocation. Template and recipe floors, account allowance, paid entitlement, and node capacity are checked before allocation:
-
-```bash
-rig workspace spawn \
-  --name <WORKSPACE_NAME> \
-  --template dev \
-  --ram 2048 \
-  --vcpu 2 \
-  --disk 4096
-```
-
-Requests that exceed a resource limit are rejected with an error identifying the constraint. Do not assume every quota failure uses the same HTTP status.
-
-If payment, an inactive workspace, cross-node compute, or missing capacity prevents an action, resolve that prerequisite and explicitly retry. Reading Billing or refreshing account state does not start workspaces or queue your original action. A pending invoice leaves the confirmed allowance in effect.
-
-### Resizing
-
-You can resize a workspace after creation. The workspace must be stopped first:
-
-```bash
-rig workspace resize --workspace <WORKSPACE_ID> --ram 4096 --vcpu 4
-```
-
-See [Update Workspace Resources](/api-reference/workspaces/update-resources) for details.
-
-Root disk shrinking is refused; metadata alone cannot prove a smaller filesystem. Reducing a plan or add-on must fit retained allocations first. Stopping a workspace does not free its retained RAM, storage, or slot allowance. Deletion releases storage only after backing-file cleanup succeeds.
-
-## AI credits
-
-AI credits fund requests through the [managed AI proxy](/guides/managed-proxy). Paid plans include no AI credits. An optional $13 pack buys 1,000 credits, approximately $10 of upstream usage with a 30% managed service markup. One credit represents approximately $0.01 of upstream usage; the pack carries the markup, not an extra charge at settlement.
-
-### Check your balance
-
-```bash
-rig api GET /v1/organizations                    # your organization's id, org-…
-rig api GET /v1/organizations/<ORG_ID>/credits
-```
-
-```json
-{
-  "remaining": 1800,
-  "total": 2000,
-  "remaining_micro": 1800000000,
-  "total_micro": 2000000000,
-  "mode": "managed"
-}
-```
-
-This abbreviated example has 200 credits reserved: `remaining` is available funds, and `total` is balance before reservations. Neither is a monthly allowance. The [managed wallet](/ai/managed-wallet) explains exact precision, reservations and unresolved charges.
-
-### View usage breakdown
-
-```bash
-rig ai usage
-```
-
-Shows daily totals and totals for each workspace.
-
-### When credits run out
-
-- New managed AI requests return `402` when available funds cannot cover the reservation
-- Wallet exhaustion alone does not stop non-AI services; compute entitlement and resource rules still apply
-- Sign in to the tool (for example `claude` or `codex`) with your own subscription inside the workspace, subject to that provider's limits
-- Buying a pack is separate from upgrading compute; a plan upgrade includes no AI credits
-
-## Rate limits
-
-Calls are counted per organization a minute, by kind of call (the `api_requests` row of `rig limits`). Past the rate, the API answers `429 RATE_LIMITED` with `Retry-After` in seconds, and `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`. Wait the seconds it asks, then send the request again. The CLI does this for you on reads.
-
-```python
-import time
-import requests
-
-def api_call(url, headers, max_retries=3):
-    for attempt in range(max_retries):
-        resp = requests.get(url, headers=headers)
-        if resp.status_code == 429:
-            time.sleep(int(resp.headers.get("Retry-After", 2 ** attempt)))
-            continue
-        return resp
-    raise Exception("Rate limited after retries")
-```
-
-## Capacity
-
-`rig capacity` gives a rough count only. Creating or starting a workspace is the real check.
-
-```bash
-rig capacity
-```
-
-Inspect the returned availability before provisioning. Capacity is a point-in-time observation, not a reservation. A create or start that no node can hold right now answers `503 CAPACITY_UNAVAILABLE`, changes nothing, and gives a `Retry-After`, usually 30 s.
-
-Plans and add-ons are ceilings on shared hosts, not dedicated capacity promises. Admission checks node memory, sustained CPU, storage commitments, and fresh capacity observations. A full host or stale observation can refuse allocation even while your account has unused allowance. Renewing an existing subscription does not itself allocate a full plan's resources.
-
-Rigbox also tracks per-node runtime capacity internally, including bridge IP leases for running VMs. Each compute node has 253 active VM bridge IPs available (`172.16.0.2` through `172.16.0.254`), and stopped or deleted workspaces release their active IP lease.
-
-## Learn more
-
-<CardGroup cols={2}>
-  <Card title="Architecture" icon="sitemap" href="/concepts/architecture">
-    How the platform is structured
-  </Card>
-  <Card title="Managed AI Proxy" icon="sparkles" href="/guides/managed-proxy">
-    How credits and the AI proxy work
-  </Card>
-</CardGroup>
+Rigbox notes in your [audit log](/operate/audit) when a workspace or sandbox looks like it attacks others: 200 or more new connections a second, or 50,000 packets a second that almost nothing answers, for 3 minutes out of 4; or more than 200 addresses and ports in a minute that refuse it. Builds, crawlers and load tests of your own app stay well below. If you didn't mean it, something may run there without you.

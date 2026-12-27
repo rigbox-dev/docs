@@ -1,216 +1,50 @@
 ---
-title: Authentication
-description: How to authenticate with the Rigbox CLI and API using login or API keys.
+title: Sign in and API keys
+description: Sign in on your computer, and make a key for everything else.
 ---
 
 <span id="authentication" />
 
-The `rig` CLI is the primary way to authenticate. Run `rig login` once and every subsequent command (including raw `rig api` calls) reuses your stored credentials — no headers to manage.
-
-## Log in with the CLI
-
 ```bash
-rig login          # opens your browser to approve a CLI session and saves its API key locally
-rig whoami         # confirm the current user and workspace
-rig logout         # remove saved credentials
+rig login     # opens the browser
+rig whoami
+rig logout
 ```
 
-For headless environments, you can paste a token interactively or import a token instead of opening a browser:
-
-```bash
-rig login --token          # paste a token at the prompt
-rig login --import-token   # read a token from stdin and validate it
-```
-
-Without a terminal, for example in a script, `rig login` stops and names what works instead: set `RIG_API_KEY` for each command (it isn't saved), or pipe the key to `rig login --import-token`, which validates and saves it. Only a key the server rejects is reported as invalid; if the server can't be reached, the error says so.
-
-Signing in also sets up [SSH access](/guides/ssh-access) from this machine. Inside a workspace you don't sign in: the CLI there already acts as the workspace, and `rig login` and `rig logout` refuse.
-
-Once logged in, any command works without further setup, for example:
-
-```bash
-rig workspace ls
-```
+On a machine without a browser, set `RIG_API_KEY`, or save a key once with `rig login --import-token < key.txt`. Signing in on a second computer ends the first one's sign-in: give that one an API key of its own.
 
 ## API keys
 
-For GitHub deployments, use [GitHub Actions OIDC credentials](/guides/github-actions). For other backend services or agents that need account API access, create an API key. An API key (`rb_…`) is shown once, when it is made: Rigbox keeps only its hash. Unless you limit it, it does whatever you may, in your whole account. Create one from the [dashboard](https://rigbox.dev) under **Settings → API Keys**, or with the CLI:
-
 ```bash
-rig api-key new --name ci-runner   # plaintext printed once — copy it now
+rig api-key new -n deploy-billing --project billing-api --expires 90d
 rig api-key ls
-rig api-key rm --id <KEY_ID>
+rig api-key rm -n deploy-billing
 ```
+
+The key (`rb_…`) is printed once, alone on stdout, so `KEY=$(rig api-key new …)` works. The console has them under **Settings › API Keys**.
 
 <Warning>
-  A key you haven't limited has full access to your account. Store keys in environment variables or a secrets manager - never commit them to source control.
+A key without `--project` or `--policy` can do whatever you can, in your whole account. Keep keys out of Git, browsers and workspaces.
 </Warning>
 
-A key's name is 1 to 63 lowercase letters, digits and `-`, starting with a letter. A name outside that is made to fit: `CI deploy` becomes `ci-deploy`.
+| Option | The key |
+| --- | --- |
+| `--project NAME` | Acts in that project alone: it deploys there, reads its apps, logs and audit log, and runs sandboxes in it |
+| `--policy default` | Runs [sandboxes](/guides/sandboxes) and does nothing else |
+| `--expires 90d` | Answers `401 API_KEY_EXPIRED` after that. It can't make something that outlives it, such as another key |
 
-### Give a key only what it needs
+These can't be changed later. `rig api-key set --key OLD --name NEW` renames a key. To replace one, make the new key, use it, then remove the old one. Sandboxes a removed key started run on until they end.
 
-Choose them when you make the key. They can't be changed later: make another key instead.
+A refusal has `details.reason`: `key_scope` when the key isn't for this, `key_expires` when it can't make what would outlive it.
 
-- **What it may do.** With the sandbox policy `default`, the key [runs sandboxes](/guides/sandboxes) and nothing else. It can't see your workspaces, your apps or your other keys.
-- **Where it acts.** With `--project`, the key acts in that one project. It can deploy and release there, read its apps, logs, builds and audit log, and run sandboxes in it. It can do nothing in another project, in your workspaces or on the account itself. Its sandboxes work on the repositories the project's environments deploy from, once somebody has deployed from there with their own sign-in. Projects come with [environments](/deploy/environments).
-- **When it ends.** From that day calls with it answer `401 API_KEY_EXPIRED`. Without a day it never ends.
-
-Set them with the CLI. Each command prints the key once, alone on stdout, so `KEY=$(rig api-key new …)` works:
-
-```text
-$ rig api-key new -n coordinator --policy default
-  ✓ coordinator · acme · runs sandboxes under the default policy and
-    nothing else · no expiry. Shown once; store it now:
-  rb_<new key, shown once>
-$ rig api-key new -n deploy-billing --project billing-api --expires 90d
-  ✓ deploy-billing · billing-api · expires in 90 days
-  rb_<new key, shown once>
-```
-
-`--expires` takes hours, days or weeks: `12h`, `90d`, `2w`. `--dry-run` checks the command and makes no key.
-
-The console has the same choices under **Settings → API Keys**, and so has the API. This makes a key that only runs sandboxes and ends on 1 March 2027:
+## Call the API
 
 ```bash
-curl -X POST https://api.rigbox.dev/api/v1/api-keys \
-  -H "Authorization: Bearer ${RIGBOX_API_KEY}" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "coordinator", "policy": "default", "expires_at": "2027-03-01T00:00:00Z"}'
-```
-
-Check that the answer has the `policy` and `expires_at` you asked for before you use the key: a field the API doesn't know is ignored.
-
-| Answer | Why | What to do |
-| --- | --- | --- |
-| `401 API_KEY_EXPIRED` | The key's day has passed. | Make a new key. |
-| `403 FORBIDDEN`, `details.reason` is `key_scope` | The key isn't for this. | Use another key. |
-| `403 FORBIDDEN`, `details.reason` is `key_expires` | A key that expires can't give access that outlives it, such as another key, a sign-in, an invitation or a GitHub connection. | Do it signed in, or with a key that doesn't expire. |
-
-### Rotate a key
-
-1. Make a new key.
-2. Switch what uses the old one to it.
-3. Delete the old one with `rig api-key rm -n <NAME>`. Calls with it answer `401` from then on. Sandboxes it started keep running until they end.
-
-`rig api-key ls` marks a key that ends soon.
-
-To rename a key, name it with `--key`. It keeps working:
-
-```text
-$ rig api-key set --key ci-deploy --name ci-deploy-old
-  ✓ ci-deploy is now ci-deploy-old
-```
-
-`--key` takes the key's name or id, never the key itself.
-
-To authenticate raw HTTP calls from a non-Rigbox client, all API keys use the `rb_` prefix in a `Bearer` header:
-
-```bash
-export RIGBOX_API_KEY="rb_..."
-
-curl https://api.rigbox.dev/api/v1/workspaces \
-  -H "Authorization: Bearer ${RIGBOX_API_KEY}"
-```
-
-## Raw API access
-
-To hit any endpoint directly without managing headers, use `rig api`. It reuses your stored credentials and sends an authenticated request:
-
-```bash
+curl https://api.rigbox.dev/api/v1/workspaces -H "Authorization: Bearer $RIG_API_KEY"
 rig api GET /v1/workspaces
 rig api PATCH /v1/apps/APP_ID --body '{"name":"web"}'
-rig api POST /v1/snapshots --body snapshot.json
 ```
 
-`--body` takes inline JSON, a path to a JSON file, or `-` to read standard input; a body that isn't valid JSON fails before anything is sent. When the server returns an error, `rig api` prints the response body as the server sent it, reports the HTTP status, and exits non-zero. With `--output json`, the error event carries `status` and `body` alongside `code` and `message`. Inside a workspace, `rig api` sends requests through the workspace bridge, which serves only that workspace's routes.
+`rig api` uses your sign-in. `--body` takes JSON, a file or `-` for stdin. A call acts in your own organization unless the [`Rig-Organization`](/concepts/teams#in-the-api) header names a team.
 
-## Bearer tokens (JWT)
-
-If you authenticate through the dashboard login flow, you receive a short-lived JWT. The dashboard handles refresh automatically — for terminal use, prefer `rig login` (which manages the token for you) or an API key for non-interactive clients.
-
-## CLI session approval (`rig login`)
-
-When you run `rig login` on your local machine, the CLI walks you through a browser-approval device flow rather than asking for credentials at the prompt. The flow uses three endpoints:
-
-| Caller | Endpoint | Purpose |
-| --- | --- | --- |
-| CLI | `POST /api/v1/auth/cli-session` | Open a pending session with a one-time `code` |
-| CLI | `GET /api/v1/auth/cli-session/{code}` | Poll until the browser approves; the approved response carries the API key |
-| Dashboard | `POST /api/v1/auth/cli-session/{code}/approve` | Approve the pending session (requires a fresh dashboard JWT) |
-
-The approval step **rotates a single canonical `"CLI login"` API key**: any prior CLI-login key on your account is revoked before a fresh one is issued. The new key is returned to the polling CLI and written to `~/.config/rigbox/config.json`.
-
-<Note>
-  If you want a long-lived key that survives re-logging in (e.g. for a CI runner or a second laptop), create it explicitly under **Settings → API Keys** instead of relying on the `rig login` slot.
-</Note>
-
-<Warning>
-  Approval requires a valid dashboard session in the browser tab. If the dashboard's Clerk JWT has expired you may see a sign-in prompt or a 401 from `/approve` — refresh the dashboard tab and re-approve.
-</Warning>
-
-## Dashboard session tokens
-
-The Rigbox frontends (`rigbox.dev`, `clawd.rigbox.dev`, `agents.rigbox.dev`) handle authentication automatically. Session tokens are managed by the dashboard - no extra setup needed for first-party UIs.
-
-## Choosing an auth method
-
-| Client type | Recommended | Why |
-| --- | --- | --- |
-| Local terminal | `rig login` | Browser-approved CLI session |
-| GitHub Actions deployment | OIDC deploy credential | Short-lived and scoped to a bound workspace |
-| Backend service or agent | API key | Account API access without an interactive session |
-| First-party dashboard | Session token | User-scoped, automatic refresh |
-| Third-party web app | Your backend + API key | Keep keys server-side, proxy requests |
-
-## Public endpoints
-
-These endpoints do not require authentication:
-
-- `GET /capacity` - check platform availability
-- `GET /templates` - list available workspace templates
-
-## Private app authentication (X-Rigbox-Key)
-
-When an app's visibility is set to **private** or **shared**, requests from outside the workspace must include an `X-Rigbox-Key` header. This is separate from the `Authorization` header used for the main API.
-
-Use an API key authorized to access the target app; a valid key for another owner is not sufficient:
-
-```bash
-curl https://<APP_NAME>.rigbox.dev/endpoint \
-  -H "X-Rigbox-Key: $RIGBOX_API_KEY"
-```
-
-Use the URL returned in the app details; do not infer the subdomain from a display name.
-
-<Note>
-Requests made from inside the workspace (e.g. between services on `localhost`) do not need this header. It is only required for requests arriving from the public internet.
-</Note>
-
-The app detail page in the dashboard includes this header automatically in the Usage tab examples when the app is private. See [App Visibility](/guides/visibility) for more details.
-
-## Access control
-
-A key acts as the account that made it, in its organization of one. To act in a [team](/concepts/teams), send the `Rig-Organization` header; what the key can do there follows your role. A call the role doesn't allow answers `403 ROLE_REQUIRED`, naming who can.
-
-## Error responses
-
-| Status | Code | When |
-| --- | --- | --- |
-| `401` | `UNAUTHORIZED` | The credential is missing, expired or not valid |
-| `403` | `FORBIDDEN` | The credential is valid, but lacks the permission or the resource is another organization's |
-
-```json
-{
-  "type": "https://docs.rigbox.dev/errors/UNAUTHORIZED",
-  "title": "Unauthorized",
-  "status": 401,
-  "detail": "Missing Authorization header",
-  "code": "UNAUTHORIZED",
-  "next_step": "Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.",
-  "request_id": "01a2a5d7-6d95-7572-9c2a-255a7bb6436d",
-  "trace_id": "ed1fa8dc55d24bf693189080cd2ab6fa"
-}
-```
-
-See [errors](/reference/errors) for every code.
+A [private app](/guides/visibility#call-a-private-app-from-code) takes the key in `X-Rigbox-Key`. GitHub can deploy a workspace [without a key](/guides/github-actions#deploy-a-workspace).

@@ -18,7 +18,7 @@ What the app writes under `path` stays across deploys and restarts. The rest of 
 A volume belongs to one app, which can have up to 8, each from 16 MiB to 1 TiB within your plan's disk. `size` can grow, never shrink. For two apps to use the same files, one has the volume and serves them to the other, which names it in [`dependsOn`](/deploy/multi-app).
 
 <Warning>
-Rigbox makes no backup of a volume, and a [snapshot](/guides/snapshots) leaves it out. Copy your data elsewhere with your database's own tool, and try restoring it.
+Back up a volume yourself: a [snapshot](/guides/snapshots) leaves it out. Copy the data elsewhere with your database's own tool, and try restoring it.
 </Warning>
 
 ## In an environment

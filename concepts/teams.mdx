@@ -1,152 +1,76 @@
 ---
 title: "Teams"
-description: "Organizations, roles, invitations, and whose plan a team's work runs on."
+description: "Work in a team: who can do what, how to invite, and whose plan pays."
 ---
 
-Everything you make on Rigbox belongs to an **organization**. Every account has its own, an *organization of one*, named after the part of your email before the `@`. A **team** is an organization with members, each with a role.
-
-<Note>
-You can't make a team yourself yet: **New organization** says "Teams aren't open yet". You can join a team you're invited to, and Rigbox gives a team to some accounts. Write to support@rigbox.dev to hear when teams open.
-</Note>
-
-## Switch organizations
-
-The console works in one organization at a time. Open the account menu at the foot of the sidebar to see every organization you're in, each with **Team** or **Just you** and your role, and pick one. The pages that follow show that organization's workspaces, apps and settings.
-
-### In the CLI
-
-Every command takes `--org <NAME>`, by name or id:
-
 ```bash
+rig whoami                          # your organizations
 rig --org acme sandbox run -- make test
-export RIG_ORG=acme      # for a shell or a CI job
+export RIG_ORG=acme                 # for a shell or a CI job
 ```
 
-A command acts in the first of these it finds:
+Everything belongs to an **organization**: your own, which has only you in it, or a **team**.
 
-1. `--org`.
-2. `RIG_ORG`.
-3. The organization of the project's workspace in `.rig.lock`, or of a resource you name by its whole id.
-4. Your organization of one. Joining a team never changes what a script does.
+<Note>
+You can't make a team yourself yet, but you can join one. Write to support@rigbox.dev to hear when teams open.
+</Note>
 
-It never falls back to another organization than the one you name:
+## Which organization a command acts in
 
-- One you're not in, or have left, is refused: `You're not in an organization called acme-team. Yours: acme, ana`.
-- A resource in another one is refused with `INVALID_ARGUMENT`, which says where it is.
-- Tunnels, API keys, setup scripts, service specs, AI defaults and usage, and the recipes you publish are only in your organization of one. Naming a team there is refused.
-- `rig login`, `rig ssh add`, `rig config` and other commands about you or your machine don't take `--org`. `RIG_ORG` doesn't change them. Neither do `rig operation show`, `rig operation cancel` and `rig audit-event show`: an id finds its operation or event in whichever of your organizations it is in.
-- A deploy token works in its own workspace only. `--org` or `RIG_ORG` may name the organization that workspace is in; with any other, the API refuses the call and nothing is done.
-- `rig org` commands manage an organization itself, so with several to choose from they ask which: `ORG_REQUIRED`.
+`--org`, else `RIG_ORG`, else the one that the project's workspace or the id you named is in, else your own. Joining a team never changes what a script does, and `rig` never falls back to another organization than the one you name.
 
-`rig whoami` lists your organizations and says which one commands act in now.
+Tunnels, API keys, setup scripts, service specs, AI defaults and published recipes are in your own organization only. A deploy token works in its own workspace only.
 
-`rig limits` shows your own limits in a team too, and says so: what you make there counts against your own plan.
+In the console, pick the organization at the foot of the sidebar.
 
 ### In the API
 
-The API acts in your organization of one unless the request names another with the `Rig-Organization` header, which takes the organization's id or name:
-
 ```bash
 curl https://api.rigbox.dev/api/v1/workspaces \
-  -H "Authorization: Bearer $RIGBOX_API_KEY" \
-  -H "Rig-Organization: acme"
+  -H "Authorization: Bearer $RIG_API_KEY" -H "Rig-Organization: acme"
 ```
 
-`GET /v1/organizations` lists the organizations you're in, with your role in each. An organization you're not in answers `404 NOT_FOUND`, and a workspace, app, snapshot, build or sandbox that is in another organization than the one named answers `400 INVALID_ARGUMENT`.
+Without the header, a call acts in your own organization. `GET /v1/organizations` lists yours.
 
 ## Roles
 
 | | Owner | Admin | Member |
 | --- | --- | --- | --- |
-| Make, start, stop and delete their own workspaces and apps | Yes | Yes | Yes |
-| Act on another member's workspaces and apps | Yes | Yes | No |
-| See and end another member's sandboxes | Yes | Yes | No |
-| Invite people, revoke invitations, change roles, remove members | Yes | Yes, except Owners | No |
-| Make someone an Owner, or invite one | Yes | No | No |
-| Delete the team, or restore it | Yes | No | No |
-| Rename the team, turn [optional features](/concepts/optional-features) on or off, read Billing | Yes | Yes | No |
+| Work with their own workspaces, apps and sandboxes | Yes | Yes | Yes |
+| See and change another member's; end their sandboxes | Yes | Yes | No |
+| Invite and remove people, change roles | Yes | Yes, except Owners | No |
+| Rename the team, change [features](/concepts/optional-features), read Billing | Yes | Yes | No |
+| Make an Owner, delete or restore the team | Yes | No | No |
 
-A shell, a command, a file copy and an SSH login belong to the member who made the workspace or the sandbox. Nobody else gets them, not even an Owner.
+A shell, a command or SSH in a workspace or a sandbox is for the member who made it, and for nobody else. What your role doesn't allow answers `403 ROLE_REQUIRED` and names who can. The last Owner makes another one before leaving.
 
-A call your role doesn't allow is refused with `403 ROLE_REQUIRED`, and the error names the Owners and Admins who can do it.
+## Invite
 
-A team with other members always keeps an Owner. To step down as the last one, make another member an Owner first; until then `409 LAST_OWNER` names whom to promote.
+```bash
+rig --org acme org invite new --email ben@example.com
+```
 
-## Look before you change a team
+Rigbox sends no email: copy the link and send it. It works for 7 days, and only for an account that has verified that email address. A team has up to 20 members and open invitations. The console has the same under **Settings › Members**.
 
-Every command that changes an organization, its members or its invitations takes `--dry-run`. It prints the request and what Rigbox says it would change, and changes nothing. When the change wouldn't pass, it exits 1 and says why.
+## Leave or remove somebody
 
 ```bash
 rig --org acme org leave --dry-run
+rig --org acme org leave
 ```
 
-The commands are `rig org new`, `set`, `rm`, `restore` and `leave`, `rig org member set` and `rm`, and `rig org invite new`, `rm` and `accept`.
+Access ends at once. What the member made stays with the team, and their SSH keys leave its workspaces.
 
-## Invite people
+<Warning>
+A workspace whose maker left can't start and makes no AI calls (`403 CREATOR_LEFT_TEAM`) until an Owner takes it over on the **Members** page, within 30 days.
+</Warning>
 
-An Owner or Admin invites from **Settings › Members**, by email and role (Member unless you pick another).
+## Delete the team
 
-1. The invitation comes with a link. Rigbox doesn't email it: copy it and send it to them yourself.
-2. They open the link signed in with that email and press **Join** followed by the team's name. The page says who invited them, their role, when the invitation ends, and who pays for their seat.
-3. Only an account that has verified that email can accept. Anyone else gets a not-found, or `403 EMAIL_UNVERIFIED` while the email isn't verified yet.
+An Owner deletes an empty team under **Settings › General** and can restore it for 30 days under **Settings › Organizations**. After that it is gone for good. A team that pays for its Team plan can't be deleted yet.
 
-An invitation lasts 7 days, then answers `409 INVITATION_EXPIRED`; invite again. An email has one open invitation per team: to send a new one, revoke the old one first. A team holds at most 20 members and open invitations together.
+## Who pays
 
-## Leave a team
+A workspace or a sandbox counts against the plan and credits of the member who made it, also in a team. A Member without a plan is refused with `402`. The hosts that a team's sandboxes reach are [the team's](/guides/network-access).
 
-Open **Settings › General** in the team and choose **Leave** followed by the team's name. You lose access at once. Your workspaces in it stay with the team, and your SSH keys leave the team's workspaces you made. To come back, an Owner or Admin invites you again.
-
-Removing a member has the same effect.
-
-What a member made in the team stays with the team. `rig account delete --dry-run` says, before you delete your account, which Owner takes over what you made in a team.
-
-## Delete a team
-
-An Owner deletes a team from **Settings › General**, by typing its name. It has to be empty first: while it still holds workspaces, sandboxes, apps, volumes, snapshots or tunnels, the delete is refused with `409 CONFLICT`, which says what it holds and how to remove it. A team that pays for its Team plan can't be deleted yet.
-
-Every member loses access at once, its open invitations end, and its name is free for anyone to take. Whoever was working in it is moved to their own organization.
-
-An Owner can restore it for 30 days, from **Settings › Organizations**. It comes back with its members and their roles; if its name was taken meanwhile, it comes back as its old name and its id. After 30 days it's purged and can't be restored.
-
-A team still waiting for its checkout can be deleted too. Its checkout closes, so nobody pays for it, and there is nothing to restore.
-
-You can't delete your organization of one: it goes when you [delete your account](https://rigbox.dev/settings).
-
-With the API:
-
-```bash
-curl -X DELETE "https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa?confirm=acme" \
-  -H "Authorization: Bearer $RIGBOX_API_KEY"
-
-curl -X POST https://api.rigbox.dev/api/v1/organizations/org-k3m9q2xa/restore \
-  -H "Authorization: Bearer $RIGBOX_API_KEY"
-```
-
-`GET /v1/organizations?state=deleted` lists the ones you can restore. Without the exact name in `confirm`, the delete answers `400 CONFIRMATION_REQUIRED`.
-
-## Whose plan a team's work runs on
-
-| | Counts against |
-| --- | --- |
-| A workspace a member makes in the team | The plan and limits of the member who made it |
-| Its AI calls | The credits of the member who made it |
-| A sandbox a member runs in the team, and its AI calls | The plan, limits and credits of the member who runs it |
-| The hosts a team's sandboxes may reach | The team's allowed hosts |
-
-A workspace you make in a team belongs to the team, and its Owners and Admins see it. It still runs on your own plan: with no plan of your own, the create is refused with `402` and a link to Billing. A Member sees only their own workspaces in the team.
-
-When the member who made a workspace leaves, it can no longer start and its AI calls stop, with `403 CREATOR_LEFT_TEAM`. An Owner takes it over on the team's Members page, within 30 days of the member leaving.
-
-A team has no credits or AI usage of its own yet: the API answers `404` for them. It can have its own [AI settings](/api-reference/organizations/ai-get): until an Owner or Admin sets any, each workspace takes its maker's.
-
-## Sandboxes in a team
-
-`rig --org acme sandbox run` starts a sandbox that belongs to acme and is bound by acme's allowed hosts, wherever you start it from. `rig --org acme egress show --policy default` lists them. The hosts you allowed in your own organization don't apply to it.
-
-Owners and Admins see every member's sandboxes in `rig --org acme sandbox ls` and can end one with `rig --org acme sandbox rm`. A Member sees only their own. When someone leaves the team, their running sandboxes there lose their AI calls and an Owner or Admin can end them.
-
-## A team given by Rigbox
-
-Rigbox gives a team to some accounts. Such a team is active as soon as it is made, with no checkout, and nobody is billed for it or its seats. The organization and its invitations show `given_by: "Rigbox"`, and its Billing page is titled "Given by Rigbox" and says nobody is billed.
-
-Its name follows the rule for every organization: 1 to 63 lowercase letters, digits and `-`, starting with a letter, and unique across Rigbox.
+A team that Rigbox gave you says **Given by Rigbox** under Billing, and nobody is billed for it or its seats.

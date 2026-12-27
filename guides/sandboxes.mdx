@@ -1,21 +1,11 @@
 ---
 title: "Sandboxes"
-description: "Run one command in a fresh, short-lived micro-VM, then it goes."
+description: "Run one command in a fresh virtual machine that goes when the command ends."
 ---
-
-A **sandbox** runs one command in a fresh micro-VM of its own and is removed when the command ends. Use it for work you don't want near your workspaces: a test run, an untrusted script, an agent's task.
-
-<Note>
-Sandboxes are on for some accounts only. Anyone else gets `403 FEATURE_OFF`: "Sandboxes are off for your account. Write to support@rigbox.dev to turn them on." To run one in a team, name it: `rig --org acme sandbox run`. See [sandboxes in a team](/concepts/teams#sandboxes-in-a-team).
-</Note>
-
-## Run a command
 
 ```bash
 rig sandbox run --name tests -- sh -c 'git clone --depth 1 https://github.com/acme/app && cd app && ./test.sh'
 ```
-
-Everything after `--` is the command. It runs as given, without a shell, so wrap pipes, `&&` and `cd` in `sh -c '…'`. `rig` shows what the command prints until it exits:
 
 ```text
   ∴ starting tests · restore from a snapshot, about 1 s
@@ -26,29 +16,33 @@ Cloning into 'app'...
   ✗ exited 3 · 15 s
 ```
 
-The first line says how the sandbox starts and about how long that takes. A small sandbox on Pro and up (1 vCPU, 1 GiB) is restored from a snapshot of a freshly booted sandbox, which holds nothing of yours or anyone else's: each one gets its own random numbers, machine ID and clock before your command runs. Starter's 512 MiB sandboxes and `medium` ones boot cold, and so does any other when there is no snapshot to use. The line then says `cold boot`: the same sandbox, a few seconds later.
+Use one for a test run, a script you don't trust or an agent's task. Everything after `--` is the command, run without a shell: wrap pipes, `&&` and `cd` in `sh -c '…'`. Its output is `rig`'s stdout, and its exit status is `rig`'s. Ctrl-C stops `rig`, not the sandbox; `--detach` returns once it is ready.
 
-`rig sandbox run` exits with the command's own exit status, so a script or CI job can act on it. The command's stdout and stderr come as one stream, on `rig`'s stdout; everything `rig` says goes to stderr. Ctrl-C stops `rig`, not the sandbox: it goes on, and `rig` says how to follow it and how to end it.
+<Note>
+Sandboxes are on for some accounts only. Others get `403 FEATURE_OFF`: write to support@rigbox.dev.
+</Note>
 
-The [end of the output is kept](#read-its-output) for you after the sandbox has gone.
-
-| Flag | What it does |
+| | |
 | --- | --- |
-| `--repo <OWNER/REPO>` | Work on a GitHub repository. See [Work on a repository](#work-on-a-repository). |
-| `--branch <BRANCH>` | The branch to start from. The repository's default branch when left out. |
-| `-n, --name <NAME>` | A name to find it by: 1 to 63 lowercase letters, digits and `-`, starting with a letter. Generated when left out. |
-| `--env <KEY=VALUE>` | A value for the run (repeatable). |
-| `--env-file <FILE>` | Values from a `.env` file. `--env` wins over the file. |
-| `--no-keep-output` | Keep none of its output once it has gone. |
-| `--keep <DURATION>` | Keep its disk after the command exits, such as `7d` or `36h`, so that you can [resume it](#keep-a-sandboxs-disk-and-resume-it). |
-| `--detach` | Return once the sandbox is ready, after printing its id. |
-| `--dry-run` | Print what would start and what would be sent. Starts nothing. |
+| Size | 1 vCPU, 1 GiB of memory (512 MiB on Starter), a 2 GiB disk. On Developer and Pro, `medium` has 2 vCPUs, 4 GiB and 20 GiB: pick it in the console or send `size` to the API |
+| Tools | Claude Code, Codex, Pi, Node.js 22, Python 3, `git`, `gh`, `curl`. No compilers and no `rig` |
+| Network | GitHub, the package registries and AI on your credits, up to $5 a sandbox. Nothing else, until you [allow a host](/guides/network-access) |
+| Lifetime | 4 hours at most |
+| At once | 1 on Starter, 2 on Developer, 6 on Pro. Their memory comes out of your plan's |
 
-### Values
+512 MiB is too little to build or type-check a large TypeScript project.
 
-Each value reaches the command as an environment variable and as a file, `/run/rigbox/values/<KEY>`, readable only by the user the command runs as. Rigbox keeps values nowhere: the sandbox's record and its audit row name the keys, never the values.
+<span id="values" />
 
-A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbox's, and variables that change how the loader or the shell starts (such as `LD_PRELOAD` or `BASH_ENV`) are refused.
+## Pass values
+
+```bash
+rig sandbox run --env STAGE=ci --env-file .env.ci -- ./check.sh
+```
+
+The command gets each value as a variable and as the file `/run/rigbox/values/KEY`. Rigbox stores the names, never the values. The [audit log](/operate/audit) has a command as you typed it, so pass a secret here and not as an argument.
+
+`--auth claude`, `codex` or `pi` passes your own sign-in of that tool instead of using Rigbox credits. What runs in the sandbox can read it.
 
 ## Work on a repository
 
@@ -56,82 +50,21 @@ A run takes at most 64 values, 64 KiB in all. Names starting `RIGBOX_` are Rigbo
 rig sandbox run --repo acme/support-desk --name export-fix -- ./fix-and-push.sh
 ```
 
-The repository is cloned to `/work` on a new branch, `worker/export-fix`, and the command starts there. `git` and `gh` are already signed in, so it can push that branch and open a pull request with `gh pr create`.
+The repository is in `/work` on a new branch, `worker/export-fix`. `git` and `gh` are signed in, so the command can push and open a pull request. To go on later, start another sandbox with `--branch worker/export-fix`.
 
-```text
-  ∴ starting export-fix · cold boot, about 3 s
-    It can push to acme/support-desk, its main branch too, unless a
-    branch ruleset stops it: https://github.com/acme/support-desk/settings/rules
-  ✓ sbx-3n5r1xbe · export-fix · default policy · ready in 3.1 s
-    1 vCPU · 1 GiB · 2 GiB disk · ends in 4 h
-    acme/support-desk at 4c1e9a0 (main) · git and gh signed in
-```
-
-### Before the first run
-
-1. [Connect GitHub](/guides/github#connect-in-the-console) in **Settings → GitHub**, with the Rigbox app installed on the repository.
-2. Add a branch ruleset if a sandbox must not push to your main branch. On GitHub, open the repository's **Settings → Rules → Rulesets**, make a **New branch ruleset**, target the default branch and turn on **Require a pull request before merging** with at least one required approval. With none, a sandbox could merge its own pull request. Leave the Rigbox app out of the bypass list.
+Before the first run, [connect GitHub](/guides/github#connect-in-the-console) and install the Rigbox app on the repository. You need write access to it yourself.
 
 <Warning>
-GitHub limits a token to a repository, not to a branch. Without a ruleset that requires an approval, a sandbox can change `main`.
+GitHub limits a token to a repository, not to a branch: a sandbox can change `main`. To stop that, add a branch ruleset on GitHub that requires a pull request with at least one approval, and leave the Rigbox app out of its bypass list.
 </Warning>
 
-You need write access to the repository on GitHub yourself. A repository Rigbox can't reach for you is refused before anything starts, with `422 GITHUB_REPO_UNAVAILABLE` and what to do.
+Any program in the sandbox can read the token, `/run/rigbox/github-token`. It can write that repository's code and pull requests and read its issues, nothing else, and it can't change `.github/workflows`. It is revoked when the sandbox ends, or when you lose access.
 
-Start it from your own computer or the console: a sandbox started from inside a workspace can't name a repository, so code running there never gets push access to the repositories you connected.
+Commits are yours, and pull requests are the Rigbox app's. A run that an API key starts outside `rig` commits as the app. A sandbox started from inside a workspace can't name a repository.
 
-### What its token can do
+<span id="work-in-a-running-sandbox" />
 
-Each sandbox gets a GitHub token of its own:
-
-| | |
-| --- | --- |
-| Repository | The one you named. GitHub refuses it anywhere else. |
-| Permissions | Contents and pull requests: write. Issues and metadata: read. |
-| Lifetime | One hour, renewed while the sandbox runs and revoked when it ends |
-
-Any program in the sandbox can read the token, from `/run/rigbox/github-token`: that is how `git` and `gh` get it. So its scope is your protection. Anything a sandbox runs can change that repository's branches and pull requests, and nothing else on GitHub. It can't change workflow files in `.github/workflows`: GitHub refuses that push.
-
-Rigbox keeps no copy. Your audit log names the repository and the permissions, never the token.
-
-### Who shows up on GitHub
-
-| | Author |
-| --- | --- |
-| Commits | You, at your GitHub no-reply address. A run started with an API key outside `rig` commits as the Rigbox app. |
-| Pull requests and comments | The Rigbox app |
-
-### When access ends early
-
-If you lose write access, disconnect GitHub, leave the organization or uninstall the app, the token is revoked while the sandbox runs. The command goes on. `git push` then fails with the reason, and the sandbox's page and record show it. Rigbox checks your write access on GitHub each time it renews the token, so that can take up to 45 minutes; the others take seconds.
-
-A repository that is renamed keeps working. One moved to another account does not.
-
-### Continue a branch
-
-Pushed commits stay on GitHub when the sandbox goes. Start another from its branch to go on:
-
-```bash
-rig sandbox run --repo acme/support-desk --branch worker/export-fix --name export-fix-2 -- ./address-review.sh
-```
-
-## What a sandbox is
-
-| | |
-| --- | --- |
-| Size | 1 vCPU, 1 GiB of RAM (512 MiB on Starter) and a 2 GiB disk. On Developer and Pro, `medium` has 2 vCPUs, 4 GiB and a 20 GiB disk: pick it in the console, or send `size` to the API. |
-| Tools | Claude Code, Codex and Pi. Node.js 22 with npm, `pnpm` and `yarn`. `git`, `gh`, `curl` and Python 3. No compilers. `pnpm` and `yarn` download on first use; the rest is in the image. A workspace's own tools aren't in it: no `rig`, no Architecture Explorer, no Virtual Browser. |
-| User | `developer`, in `/home/developer` |
-| Lifetime | 4 hours at most, on every plan. `RIGBOX_SANDBOX_ENDS_AT` holds the time it ends. |
-| Access | No SSH. [Open a shell, run a command or copy files](#work-in-a-running-sandbox) with `rig` while it runs. |
-
-A Starter sandbox has 512 MiB of memory. That is enough for an agent to clone a repository, edit it and install its packages. To type-check or build a large TypeScript project, use Developer or Pro, whose sandboxes have 1 GiB.
-
-A sandbox isn't a workspace. It doesn't appear in `rig workspace ls`, and when it ends its VM and disk are deleted. Its record stays, and for a while the end of its output.
-
-## Work in a running sandbox
-
-A sandbox started with `--detach`, or from another terminal, can be worked in until its command ends:
+## Work in one that runs
 
 ```bash
 rig sandbox shell -s tests
@@ -141,142 +74,54 @@ rig sandbox cp -r -s tests:/home/developer/app/results ./results
 rig sandbox wait -s tests
 ```
 
-`-s` takes an id, a name or a unique prefix. Everything runs as `developer`, and only you can use a sandbox you started.
+`cp` copies from the first to the second. `exec` stops after 10 minutes unless `--timeout` says otherwise, and `-i` pipes your stdin to it. A shell lasts 30 minutes at most. Only you can use a sandbox you started, and there is no SSH.
 
-| Command | What it does |
-| --- | --- |
-| `rig sandbox shell` | Opens a terminal, for 30 minutes at most. `--reason` says why, for the audit log. The console's **Shell** opens the same one. |
-| `rig sandbox exec` | Runs one command, prints its output and exits with its status. `-i` pipes your stdin to it. `--timeout` ends it: 10 minutes unless you give one, exit `124`. |
-| `rig sandbox cp` | Copies a file in or out, checked against its SHA-256; `-r` copies a directory. The sandbox's side is `-s <SANDBOX>:<PATH>`. Links and devices are left out. |
-| `rig sandbox logs` | Shows [what its command prints](#read-its-output), live and after it ended. |
-| `rig sandbox wait` | Waits for the sandbox's own command to end, and exits with its status. It also answers after the sandbox has ended. |
+When its command ends, the sandbox and its files are gone: copy out what you need before that, or keep its disk.
 
-Each one but `wait` and reading a kept output is recorded in your audit log. A shell's row holds who, when and the reason given, never what is typed. A command's row holds the command **as given**, its arguments included, so pass a secret as a [value](#values) and not as an argument. A copy's row holds its paths. Following its output has a row too. No output or file content is recorded in the audit log.
-
-A process that `exec` leaves in the background keeps running until the sandbox goes, unless the command timed out or lost its connection: then it ends too.
-
-None of these make a sandbox last longer. Once it has ended, they are refused with `409 SANDBOX_EXITED`, except `wait` and `logs`, which treat a kept sandbox as ended too, so copy out what you need before its command exits.
-
-Inside a workspace, `rig sandbox` works the same way: a sandbox started there is yours and counts toward your limits, and the workspace sees only the ones it started.
+<span id="read-its-output" />
 
 ## Read its output
 
 ```bash
-rig sandbox logs -s tests       # what it has printed; once it has ended, the end that was kept
-rig sandbox logs -s tests -f    # what it prints from now on
+rig sandbox logs -s tests
+rig sandbox logs -s tests -f
 ```
 
-The command's stdout and stderr are one stream, on `rig`'s stdout. `rig` says what it has to say on stderr. With `--output json`, `logs -f` prints one JSON object for each line, as it comes.
+The last 256 KiB stay for 14 days, for your newest 50 sandboxes. Only who started it can read them. `--no-keep-output` keeps nothing.
 
-| | |
-| --- | --- |
-| While it runs | The last 8 MiB it printed can be read. `rig sandbox run` and `logs -f` show 64 MiB at most, then say so; `logs -f` again shows what it prints from then on. |
-| After it ended | The last 256 KiB, for 14 days, among your newest 50 sandboxes. |
-| Who | Only who started it, live or kept. An Owner or Admin of your organization gets a `403`. A workspace reads the sandboxes it started. |
-| Off | `rig sandbox run --no-keep-output` keeps nothing. |
+In what is kept, `[DATABASE_URL]` stands where a value you passed was printed. That misses values under 8 characters, values printed in another form such as base64, and secrets the command got elsewhere: use `--no-keep-output` for those.
 
-When a command prints faster than your connection takes it, what was lost is counted, never passed over: `40 lines dropped`. On the sandbox's page, the console's **Output** shows the kept end.
-
-### What is taken out of a kept output
-
-Before a kept output leaves the sandbox, each value you gave with `--env` or `--env-file`, and your sign-in with `--auth`, is replaced by its name in brackets, such as `[DATABASE_URL]`. Three things aren't caught:
-
-- A value shorter than 8 characters.
-- A value printed in another form: base64, URL-encoded, or cut into pieces.
-- A secret the command got any other way, such as one it read from a file it downloaded or was given by a service. It is kept if the command prints it.
-
-What you see live isn't changed. For a command that prints secrets, use `--no-keep-output`.
-
-## Keep a sandbox's disk, and resume it
+## Keep a sandbox's disk and resume it
 
 ```bash
 rig sandbox run --keep 7d --name checkout-fix -- ./fix.sh
-```
-
-`--keep` keeps the sandbox's disk after its command exits: your checkout, what you installed, and your tool's own files, such as `~/.claude`. It takes hours or days, `36h` or `7d`, up to the most your organization's policy allows (7 days). `rig` says until when:
-
-```text
-  ✗ exited 3 · 18 min
-  ∴ its disk is kept until Dec 31 · rig sandbox resume -s sbx-1
-```
-
-Start it again with `rig sandbox resume`. It boots that disk again. Add a command after `--` to run it, and `rig` shows what it prints and exits with its status, as `run` does:
-
-```bash
 rig sandbox resume -s checkout-fix -- ./fix.sh --again
 ```
 
-Without a command, the sandbox starts and runs nothing until you [open a shell or run a command](#work-in-a-running-sandbox) in it.
+`--keep` takes hours or days, up to what your organization allows (7 days). The disk boots again, without the values and sign-ins you had passed. Without a command, `resume` starts it for `shell` and `exec`.
 
-Only the disk is kept. Rigbox kept neither the values you passed with `--env` nor a tool's sign-in you passed with `--auth`, so they aren't there. `rig` says which are missing before it goes on:
-
-```text
-  ∴ resuming checkout-fix · its kept disk · cold boot, about 3 s
-  ∴ DATABASE_URL isn't set: Rigbox kept no copy of its value
-  ∴ it runs on Rigbox credits: your Claude sign-in isn't kept
-```
-
-Files your command wrote are kept as they are: if it wrote a password to disk, the password is on the kept disk.
-
-`--dry-run` says where it would boot and checks your limits, and starts nothing:
-
-```bash
-rig sandbox resume -s checkout-fix --dry-run
-```
-
-A kept disk counts toward your organization's disk until it goes: at its keep time, with `rig sandbox rm`, or if the server that holds it is lost. Rigbox has no second copy of it, so push what matters. A disk that is gone is refused with `error[SANDBOX_DISK_GONE]`, which says why and names the branch to start again from. See [`SANDBOX_DISK_GONE`](/reference/errors#SANDBOX_DISK_GONE). A kept sandbox appears in `rig sandbox ls` with the day its disk goes. Only the member who started a sandbox can resume it.
-
-## What it can reach
-
-A sandbox runs under the **default policy**. It reaches:
-
-- GitHub: `github.com`, `api.github.com`, `codeload.github.com`, `raw.githubusercontent.com`, `ghcr.io` and GitHub's download hosts
-- The package registries and installers: npm and Yarn, JSR, PyPI, crates.io and rustup, the Go proxy, Debian's mirrors, RubyGems, Maven and Gradle, NuGet, pub.dev, Hex, Node.js and Playwright's downloads
-- The [managed AI proxy](/guides/managed-proxy), paid from your credits and capped at $5 for the sandbox's life. A sandbox makes at most 4 model calls at a time; the next answers `429 RATE_LIMITED` with `Retry-After`
-
-Everything else is refused, including the rest of the internet and Rigbox's own API. A name outside the policy doesn't resolve; a connection to an address outside it is refused. It never reaches the cloud metadata address, private networks, the host's services, other workspaces or sandboxes, or SMTP on port 25, and it can't use a DNS resolver other than its own.
-
-To let it reach another host, add the host to your organization's policy with `rig egress allow`. See [network access](/guides/network-access).
-
-## How it ends
-
-| What happened | `ended_by` |
-| --- | --- |
-| The command exited | `exited` |
-| You removed it | `removed` |
-| It reached its lifetime | `lifetime` |
-| Rigbox stopped it: its VM died, its plan lapsed or its node was lost | `rigbox` |
-
-At its lifetime, or when you remove it, the command gets `SIGTERM` and 60 seconds to finish, then the sandbox goes. A command stopped that way exits `143`. A sandbox ends on time even if its node's agent restarts.
-
-A sandbox that fails to start stays, in state `failed`, until you remove it. It counts toward your running sandboxes until then.
+A kept disk counts toward your plan's disk. There is no second copy of it, and it can be lost (`SANDBOX_DISK_GONE`), so push what matters.
 
 ## List and remove
 
 ```bash
 rig sandbox ls
-rig sandbox ls --state failed
 rig sandbox rm -s tests
 ```
 
-`rig sandbox ls` shows running sandboxes and those that ended in the last day, each with its state, age and result (`exit 3`). It lists [kept sandboxes](#keep-a-sandboxs-disk-and-resume-it) beside them, with the day their disk goes (`exit 3 · kept until Dec 31`). `--state` takes `running`, `ended`, `failed`, `kept` or `all`; `--state kept` lists the kept ones alone. A resumed sandbox's age counts from its last start. The console's **Sandboxes** page lists them too.
+`ls` shows what runs, what is kept and what ended in the last day; `--state` picks one. `rm` gives the command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
 
-`rig sandbox rm -s` takes an id, a name or a unique prefix, and can be repeated. It asks first; pass `--force` to skip the question, or `--dry-run` to see what it would do. An ended sandbox has nothing left to remove: its record stays. Removing a kept sandbox deletes its disk, and `rig` says first that it can't be resumed after that.
+One that failed to start counts until you remove it.
 
-## Limits
+<span id="authentication" />
 
-| Plan | Running sandboxes |
+## From the API
+
+| Step | Call |
 | --- | --- |
-| Starter, or no paid plan | 1 |
-| Developer | 2 |
-| Pro | 6 |
+| Start it | [`POST /sandboxes`](/api-reference/sandboxes/create) with a `command` |
+| Wait until `state` is `ended`, `failed` or `kept` | [`GET /sandboxes/{id}`](/api-reference/sandboxes/get), which then has `exit_code` and `ended_by` |
+| Read what it printed | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) |
+| End it, or delete its kept disk | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |
 
-Starting, running and failed sandboxes count. Each also takes its RAM, 1 GiB or Starter's 512 MiB, from your account's, which your workspaces share. Past either, a run is refused with `429 LIMIT_REACHED`, and the error names the limit and what to remove:
-
-```text
-error[LIMIT_REACHED]: 6 of 6 running sandboxes, the Pro limit. Remove one (rig sandbox rm -s run-1) to start another.
-```
-
-A sandbox you remove holds its RAM until it is gone, up to a minute while its command ends. If a new one doesn't fit until then, the refusal names the sandbox being removed and has a `Retry-After`.
-
-When no node has room, a run is refused with `503 CAPACITY_UNAVAILABLE` and nothing starts; retry after the seconds it gives. `rig limits` shows your running sandboxes and the sandbox lifetime. See [resource limits](/concepts/limits).
+An [API key](/cli-reference/authentication#api-keys) made with `--policy default` does this and nothing else. [`exec`](/api-reference/sandboxes/exec), [`shell`](/api-reference/sandboxes/shell), [`copy`](/api-reference/sandboxes/copy) and [`follow`](/api-reference/sandboxes/follow) answer with a WebSocket to connect to within 30 seconds; the CLI does that for you.
