@@ -68,7 +68,7 @@ Organizations and their AI settings, members, invitations, limits, snapshots, sa
 
 Every error is `application/problem+json` ([RFC 9457](https://www.rfc-editor.org/rfc/rfc9457)). Act on `code`, whose meaning never changes: [all codes](/reference/errors). `details`, when there, has numbers such as the limit and its use. `errors` lists the bad fields of a body, each with `field`, `code` and `message`.
 
-Wait the seconds in `Retry-After` when an answer has it, and only then send the request again. A rate's `429` also has `RateLimit-Limit`, `RateLimit-Remaining` and `RateLimit-Reset`. A `LIMIT_REACHED` without `Retry-After` needs you to free something first.
+Wait the seconds in `Retry-After` when an answer has it, and only then send the request again. A rate's `429` also has `RateLimit-Policy`, the rate, and `RateLimit`, what is left and the seconds until the next call may come. A `LIMIT_REACHED` without `Retry-After` needs you to free something first.
 
 The [AI proxy](/guides/managed-proxy) answers in the shape AI clients expect instead: `{"error": {"message", "type", "code", …}}`.
 
