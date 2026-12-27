@@ -1,37 +1,16 @@
 ---
-title: "Core concepts"
-description: "Understand the resources you create when you deploy on Rigbox."
+title: "What Rigbox is made of"
+sidebarTitle: "Core concepts"
+description: "Projects, environments, workspaces and sandboxes."
 ---
 
-A **workspace** is a Linux micro-VM with its own kernel, filesystem, and resource allocation. An **app** is a service or CLI tool installed inside a workspace. Several apps can share a workspace. A **sandbox** is a micro-VM that runs one command, then goes. Everything you make belongs to an **organization**: your own, or a [team](/concepts/teams) you're in.
-
-## From source to a running app
-
-```mermaid
-flowchart LR
-    Source[Source and rig.yaml] --> Release[Prepare app release]
-    Release --> Health[Activate and check health]
-    Health --> App[App running in a workspace]
-    App --> Route[Private or public URL]
-    App --> Data[Persistent volume]
-```
-
-`rig.yaml` describes your app. A normal deployment prepares an **app release** in managed directories, then activates it. The workspace stays in place. An **image deployment** instead prepares a frozen workspace environment; use that path when you need to provision system packages or reproduce the entire runtime.
-
-## Choose the right resource
-
-| Resource | Use it for | Recovery boundary |
+| | What it is | Where its data is |
 | --- | --- | --- |
-| App release | Source code and application configuration | Rollback does not revert application data |
-| Workspace image | Installed runtime and root filesystem | Re-image replaces the workspace root disk |
-| Persistent volume | Databases, uploads, and other mutable data | Separate disk; needs its own backup |
-| Snapshot | A stopped workspace's root disk | Does not capture attached volumes or memory |
-| Recipe | A versioned, reusable application definition | Publishing is separate from deploying |
-| [Sandbox](/guides/sandboxes) | One command in a fresh VM, such as a test run or an untrusted script | Nothing is kept when it ends |
+| Project | The apps of one `rig.yaml` | |
+| [Environment](/deploy/environments) | Where a project's apps run for others: `staging`, `production`, `pr-142`. Each app has a virtual machine of its own | On the apps' [volumes](/guides/persistent-volumes) |
+| Release | One built version of the apps. The same release can run in several environments | |
+| [Workspace](/guides/workspaces) | A Linux virtual machine to develop in, over SSH or the terminal. The apps in it share it and are for development | On its disk and its volumes |
+| [Sandbox](/guides/sandboxes) | A virtual machine that runs one command, then goes | Gone, unless you keep its disk |
+| [Organization](/concepts/teams) | Who owns all of these: you alone, or a team | |
 
-## Choose your next step
-
-- [Deploy your first app](/quickstart) from a working project.
-- [Create a workspace](/guides/workspaces) for an interactive development environment.
-- [Compare deployment strategies](/reference/rig-yaml/deployment) before migrating an existing app.
-- [Build with the API](/build/overview) when another application will manage Rigbox resources.
+`rig deploy -e staging` runs the project in an environment. `rig deploy` runs it in a workspace.

@@ -28,8 +28,8 @@ An app release takes up to 32 MiB of source, 8 MiB for one file, and 10,000 file
 
 ## Order and addresses
 
-An app starts after the ones in its `dependsOn`, and gets `RIGBOX_<NAME>_URL` for each. Apps can't wait for each other in a circle. See [dependencies](/deploy/dependencies).
+An app starts after the ones in its `dependsOn`, and gets `RIGBOX_<NAME>_URL` for each. Apps can't wait for each other in a circle. See [dependencies](/deploy/multi-app).
 
 ## Dependency cache
 
-`dependencyOutputs` needs `install` and `dependencyInputs`. It takes up to 32 folders that don't overlap each other, your source or the input files. It can't go with `build`, and a workspace image refuses it. Both keys are for a workspace. See [build and dependency caching](/deploy/build-cache).
+`dependencyOutputs` needs `install` and `dependencyInputs`. It takes up to 32 folders that don't overlap each other, your source or the input files. It can't go with `build`, and a workspace image refuses it. Both keys are for a workspace. See [build and dependency caching](/configure/commands).

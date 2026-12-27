@@ -40,7 +40,7 @@ The first of these that has the variable:
 2. The place's `env`.
 3. The app's `env`.
 4. `env` at the top.
-5. The [answer](/configure/parameters#answer-it-for-an-environment) given for the environment.
+5. The [answer](/configure/environment#answer-it-for-an-environment) given for the environment.
 6. The variable's `default`.
 
 One pair is refused instead: an app and a place that both write a plain value for a variable, with different values. Write it on that app under the place.
@@ -78,7 +78,7 @@ env:
 
 `enum` can't go with `pattern`, `format`, `minimum` or `maximum`. A default is used without asking.
 
-See [variables someone picks](/configure/parameters) for how a value is given.
+See [variables someone picks](/configure/environment) for how a value is given.
 
 ## Secrets
 

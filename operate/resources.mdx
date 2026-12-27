@@ -23,4 +23,4 @@ Inspect workspace metrics and app logs. Exit signals or abrupt process terminati
 
 Check root-disk and volume usage separately over SSH. Managed release artifacts, runtime packages, caches, and user data consume different storage. Do not manually remove managed release metadata or current dependency caches to free space; this can break activation and rollback integrity checks.
 
-Grow a [persistent volume](/workspaces/volume-management) if the application data disk is full. Back up data before removal. For limits and supported allocations, use [resource limits](/concepts/limits) and the effective values returned for your account.
+Grow a [persistent volume](/guides/persistent-volumes) if the application data disk is full. Back up data before removal. For limits and supported allocations, use [resource limits](/concepts/limits) and the effective values returned for your account.

@@ -1,83 +1,56 @@
 ---
 title: "Deploy your first app"
-description: "Deploy the quickstart example as an incremental app release."
+description: "Install the CLI, deploy a small app to an environment, change it and remove it."
 ---
 
-<Note>[Install the CLI](/guides/install-cli) before you start.</Note>
-
-## Prerequisites
-
-Create a [Rigbox account](https://rigbox.dev/signup), [install the CLI](/guides/install-cli), and install Git locally. Run every command below on your local machine.
-
-<span id="step-0-authenticate" />
-
-## 1. Sign in
+You need a [Rigbox account](https://rigbox.dev/signup) on a [paid plan](/concepts/pricing-and-billing), and Git.
 
 ```bash
+curl -fsSL https://rigbox.dev/install.sh | bash
 rig login
-rig whoami
-rig --version
-```
-
-Browser sign-in stores credentials for subsequent commands.
-
-## 2. Get the example
-
-```bash
-git clone https://github.com/rigbox-dev/rigbox-examples.git
+git clone https://github.com/rigbox-dev/rigbox-examples
 cd rigbox-examples/quickstart
+rig deploy -e staging
 ```
 
-The example is one small HTTP service. This is its whole `rig.yaml`:
+The app is one small HTTP service, and this is its whole `rig.yaml`:
 
-```yaml
+```yaml rig.yaml
 name: quickstart
 port: 8080
 start: node server.js
 ```
 
-Add `visibility: public` at the top level if you want anyone to open the example URL; otherwise the route stays private.
+`staging` is a new [environment](/deploy/environments). The deploy prints the app's URL. Only you can open it until you add `visibility: public`.
 
-## 3. Deploy
-
-From the example directory:
-
-```bash
-rig deploy --name my-first-app
-```
-
-Rigbox creates a workspace, prepares the app in a managed release directory, starts it, and checks that it answers. Subsequent deploys reuse the workspace recorded in `.rig.lock`. Keep that file locally; do not copy a production binding into an unrelated project.
+<Note>
+Environments aren't open to every account yet. If the answer is `403 FEATURE_OFF`, run `rig deploy` instead: it makes a [workspace](/guides/workspaces) and runs the app there. Use `-w quickstart` where this page has `-e staging`.
+</Note>
 
 <span id="step-3-list-apps-and-validate-live-health" />
 
-## 4. Check the app
+## Look at it
 
 ```bash
-rig app ls --workspace my-first-app
-rig app health --app <APP_NAME> --output json
-rig app-release ls --workspace my-first-app
+rig environment show -e staging
+rig app logs -a quickstart -e staging
 ```
 
-Replace `<APP_NAME>` with the name returned by the list command. Verify `live` and `port_open` are true, then open the actual URL returned by Rigbox. A private route may require authentication.
+## Change it
 
-To look around inside the workspace, connect with `ssh my-first-app`. Signing in and creating the workspace set up [SSH access](/guides/ssh-access) for you.
+Edit `server.js`, commit and deploy again. An environment runs what you committed, at the same URL.
 
-## Deploy a change
+```bash
+git commit -am "Say hello differently"
+rig deploy -e staging
+```
 
-Edit the example and run `rig deploy` again from the same directory. Activation briefly restarts the affected service; it does not replace the workspace filesystem. See [the development loop](/deploy/development-loop) and [app rollback](/deploy/app-rollback).
+## Remove it
 
-## Troubleshooting
+```bash
+rig environment rm -e staging
+```
 
-If the deploy fails, find the release ID with `rig app-release ls --workspace my-first-app` and read `rig app-release logs --workspace my-first-app --release <RELEASE_ID>`. Confirm the process listens on `0.0.0.0` and port 8080 before retrying.
+This deletes the environment's apps and their data. For a workspace, it is `rig workspace rm -w quickstart`.
 
-## Cleanup
-
-When you're done, inspect its apps and data first, then remove the workspace with `rig workspace rm --workspace my-first-app`. This removes the workspace; export data you want to retain before cleanup.
-
-## Optional: Configure AI Settings
-
-Follow [AI coding tools](/guides/ai-coding-tools) and [Managed AI proxy](/guides/managed-proxy).
-
-## Next Steps
-
-Continue with [multi-app projects](/deploy/multi-app), [workspaces](/guides/workspaces), [catalog apps](/guides/catalog), [GitHub deployment](/guides/github), or the [manifest reference](/reference/rig-yaml).
+Next, deploy [your own project](/guides/deploying) or read [another example](/examples/overview).

@@ -1,104 +1,63 @@
 ---
 title: Deploy from GitHub
-description: Connect a repository in the Rigbox console or deploy through GitHub Actions.
+description: Connect a repository to a workspace so that each push deploys.
 ---
 
-Choose how you want GitHub to trigger a deployment:
+```bash
+rig ci connect --repo acme/shop --workspace shop --branch main
+rig ci status --repo acme/shop
+```
 
-| Workflow | Use it when |
-| --- | --- |
-| **Rigbox console connection** | You want Rigbox to deploy a connected branch without maintaining a workflow file. |
-| **GitHub Actions** | You want deployment to be a step in your own CI workflow. |
-| **Deploy button** | You want to fork and deploy an example from its README. |
+Each push to the branch then deploys the `rig.yaml` committed there. The first time, the browser opens for you to give the Rigbox GitHub App access to the repository.
 
-The same connection lets a sandbox work on a repository and open pull requests. See [Work on a repository](/guides/sandboxes#work-on-a-repository).
+A connection deploys to a workspace. To deploy an [environment](/deploy/environments) on a push, use a [workflow](/guides/github-actions#deploy-an-environment). Pull requests get no preview of their own.
 
-## Prerequisites
+<span id="connect-in-the-console" />
 
-- A Rigbox account with GitHub deployments enabled.
-- A repository you can access through the Rigbox GitHub App.
-- An app with installation and start commands, a listening port, and a health endpoint.
+## In the console
 
-## Connect in the console
+1. Connect your GitHub account under **Settings › GitHub** and give the app access to the repository.
+2. Choose the repository when you create a workspace, or in an existing workspace's **GitHub deployments** settings.
+3. Review the branch, the `rig.yaml`, its secrets and the strategy, then save. Rigbox commits its changes to the file to your branch, or opens a pull request where the branch is protected.
 
-1. Open **Settings → GitHub** in Rigbox and connect your GitHub account.
-2. Grant the Rigbox GitHub App access to the repository you want to deploy.
-3. Create a workspace and select its GitHub repository, or open an existing workspace's **GitHub deployments** settings.
-4. Select the correct GitHub account and repository. Review the branch, project subdirectory, manifest, and deployment strategy. New connections default to incremental; existing connections retain their reviewed choice.
-5. If the repository has a `rig.yaml`, review the imported app settings. Otherwise, enter the app name, port, install/build/start commands, and memory settings, then review the generated YAML.
-6. Choose automatic GitHub App deployments. If the manifest declares `secrets`, enter their values under **Runtime secrets**; see [Runtime secrets](#runtime-secrets).
-7. Save the configuration directly or through a pull request. Protected branches require a pull request.
-8. Follow build and deployment progress in the workspace. Open the resulting app URL after the deployment succeeds.
+App releases are the default strategy. A [workspace image](/deploy/workspace-images) replaces the workspace's filesystem, so choosing it asks for your consent.
 
-The repository, the branch and the strategy belong to the connection, not to `rig.yaml`. Changing the strategy needs a new review and your confirmation, because an image replaces the workspace's filesystem.
-
-The repository's manifest remains the source of truth. Changes made in Rigbox are saved back to Git; review configuration changes before saving them. See [deployment configuration](/guides/deploying#the-rig-yaml-contract) for the manifest fields.
-
-Once the connection deploys the workspace's apps, it owns them, and `rig deploy` from your machine no longer deploys them. See [release ownership](/deploy/release-ownership).
+Once a connection has deployed an app, [`rig deploy` no longer does](/deploy/app-releases#who-owns-an-app).
 
 ## Runtime secrets
 
-A push deploys in Rigbox, not on your machine, so it never reads your shell or `.env` files. It resolves the manifest's `secrets` from the connection's **runtime secrets**: values stored encrypted in Rigbox for this connection and never committed to Git.
-
-The rig.yaml at the pushed commit decides what each entry looks up:
-
-```yaml
-secrets:
-  - name: TMDB_API_KEY      # the variable the app sees
-    from: TMDB_READ_API     # the runtime secret that holds its value
-    required: true
-  - SENTRY_DSN
-```
-
-A value is stored under the entry's `from` name, or under its `name` when there is no `from`. A secret with `required: true` and no value fails the push, and the deployment's status names it. Any other secret without a value is left out: the app deploys without that variable, and the deployment's status names it.
-
-Set runtime secrets in either place:
-
-- **Console**: open the connection's configuration and enter `NAME=value` lines under **Runtime secrets**, using each secret's `from` name. Values you enter replace saved ones; leave the field blank to keep them. Saving redeploys the branch head, unless the save opens a pull request.
-- **CLI**: run `rig deploy` in the project directory. For apps the connection deploys, it deploys nothing. It stores the values it resolves from your environment and `.env` files, for the names that rig.yaml on the connected branch declares, lists the names it stored and any still missing, and exits with an error saying that pushes deploy the apps. The next push deploys with the stored values.
-
-`rig deploy` stores only secrets that rig.yaml on the connected branch declares. To add a secret, push the rig.yaml that declares it, then store its value. If it is required, that push fails until the value is stored; push again or retry the deployment afterwards. To avoid the failed push, leave out `required: true` until its value is stored, or add both in the console, where saving commits the manifest and stores the value together.
-
-Check which declared secrets have a value, without showing any values:
+A push never reads your shell or `.env` files. It takes the file's [secrets](/configure/secrets) from the connection, which keeps them encrypted:
 
 ```bash
-rig ci status --repo OWNER/REPO
+rig ci secrets set --name STRIPE_KEY --repo acme/shop < stripe.txt
 ```
 
-Each connection lists every secret declared in rig.yaml on its branch as `set`, `missing`, or `missing (optional)`. Stored values are encrypted; once deployed, each is an ordinary environment variable of the app inside the workspace.
+The name is the secret's `from`, or its `name` without one. The console has the same under **Runtime secrets**, as `NAME=value` lines. The next push deploys with the new value.
 
-## Deploy through your own CI workflow
+`rig ci status` lists each secret the branch's `rig.yaml` names as `set` or `missing`. A push fails on a missing secret with `required: true`, and leaves out any other.
 
-Follow [GitHub Actions](/guides/github-actions) to bind an existing workspace with `rig ci link`, and add the deploy Action. This flow uses short-lived OIDC credentials rather than a saved account API key.
-
-## Deploy an example
-
-A [Deploy to Rigbox button](/guides/deploy-button) opens a guided flow for choosing a fork, reviewing configuration, and selecting a workspace. That flow creates a deployment branch for its target; push changes to that branch to redeploy it.
+`rig deploy` in the project's folder also stores the values of your `.env` files in the connection, says which, and ends with an error because it deploys nothing.
 
 ## In a team
 
-In a [team](/concepts/teams), a repository stays connected to its workspace when the person who connected GitHub disconnects it or leaves. It then says **Not connected to GitHub**, and a push is recorded as **skipped** and deploys nothing.
+When the person who connected GitHub leaves the [team](/concepts/teams) or disconnects, the repository says **Not connected to GitHub** and a push is recorded as **skipped**. That person, or an Owner or Admin who can push to the repository, opens the workspace's **Settings** and clicks **Connect GitHub**. Then push again.
 
-To connect it again:
+A workspace with a new owner needs its runtime secrets set again.
 
-1. The person named there, or any Owner or Admin who can push to the repository, opens the workspace's **Settings** and clicks **Connect GitHub**.
-2. Push, or have the workspace's maker retry the deployment.
+## Disconnect
 
-A repository deploys a branch to one place. If whoever left connected it to a workspace of their own, it has to be removed there first.
+```bash
+rig ci disconnect --repo acme/shop --workspace shop
+```
 
-A workspace handed to a new owner needs its [runtime secrets](#runtime-secrets) set again.
+The apps keep running. Rigbox keeps the secrets, so connecting again has them.
 
-## Troubleshooting
+## When a push doesn't deploy
 
-| Problem | What to check |
+| What you see | Do |
 | --- | --- |
-| Repository is missing | Select the correct GitHub account, grant the GitHub App access, and refresh the repository list. |
-| Configuration cannot be saved | Review YAML validation errors and use a pull request for a protected branch. |
-| A push does not deploy | Confirm the connected branch and selected deployment method. |
-| A push is recorded as skipped | The repository says **Not connected to GitHub**: [connect it again](#in-a-team). |
-| Deployment fails | Inspect build and app logs in the workspace; verify the start command, port, and health path. |
-| Required secret has no value in this connection's runtime secrets | Store it as described in [Runtime secrets](#runtime-secrets), then retry the deployment. |
-| A secret was left out | The connection has no value for it. Store one, then push again. |
-| `rig deploy` says pushes deploy the apps | The connection owns them. Push to deploy; to deploy them with `rig deploy` again, see [release ownership](/deploy/release-ownership). |
-
-Automatic pull-request preview environments are not yet supported.
+| The repository isn't in the list | Pick the right GitHub account, and give the app access to the repository. |
+| Nothing happened | Check the branch with `rig ci status`. |
+| **Skipped** | [Connect GitHub again](#in-a-team). |
+| A secret has no value | Set it, then push again or retry the deployment. |
+| The deploy failed | Read its log in the workspace. See [troubleshooting](/operate/deployment). |

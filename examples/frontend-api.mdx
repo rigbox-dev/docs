@@ -31,7 +31,7 @@ apps:
       data: { path: /home/developer/data, size: 1GB }
 ```
 
-Open the URL of `todo-web` and add a to-do. Deploy again: it is still there. `dependsOn` starts the API first and gives `todo-web` its address as `RIGBOX_TODO_API_URL`. `todo-web` is public, so anyone with the URL can change the list. See [dependencies](/deploy/dependencies).
+Open the URL of `todo-web` and add a to-do. Deploy again: it is still there. `dependsOn` starts the API first and gives `todo-web` its address as `RIGBOX_TODO_API_URL`. `todo-web` is public, so anyone with the URL can change the list. See [dependencies](/deploy/multi-app).
 
 Remove it with `rig environment rm -e staging`.
 

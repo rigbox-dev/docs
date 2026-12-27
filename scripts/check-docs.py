@@ -34,17 +34,21 @@ walk(json.loads((ROOT/'docs.json').read_text())['navigation'])
 for route,n in Counter(nav).items():
  if route not in pages:errors.append(f'Navigation missing page: {route}')
  if n>1:errors.append(f'Duplicate navigation page: {route}')
-# Command lookup lives in the article directory rather than the sidebar.
-# Require every omitted command to remain reachable from that landing page.
-reachable=set()
-def visit(route):
- if route in reachable or route not in pages:return
- reachable.add(route)
- for target in re.findall(r'\]\(/(cli-reference/commands/[^\s)#]+)',pages[route]):visit(target)
-visit('cli-reference/cli')
+# A command's page is reached from the CLI page, and an optional feature's from
+# concepts/optional-features, not from the sidebar. Each must be linked there.
+def linked(start,wanted):
+ seen=set();todo=[start]
+ while todo:
+  route=todo.pop()
+  if route in seen or route not in pages:continue
+  seen.add(route)
+  todo+=[t for t in re.findall(r'\]\(/([^\s)#]+)',pages[route]) if wanted(t)]
+ return seen
+OPTIONAL={'guides/catalog','guides/firecrawl','guides/virtual-browser','guides/architecture-explorer','guides/setup-scripts','guides/service-specs','guides/local-tunnels'}
+reachable=linked('cli-reference/cli',lambda t:t.startswith('cli-reference/commands/'))|linked('concepts/optional-features',lambda t:t in OPTIONAL)
 for route in pages.keys()-set(nav):
- if not (route.startswith('cli-reference/commands/') and route in reachable):
-  errors.append(f'Page absent from navigation or command directory: {route}')
+ if route not in reachable:errors.append(f'Page absent from navigation, the CLI page and the optional features: {route}')
+for route in OPTIONAL&set(nav):errors.append(f'Optional feature in the navigation: {route}')
 documented=set()
 for route,text in pages.items():
  prose=clean(text)

@@ -73,7 +73,7 @@ See [commands](/configure/commands).
 | `health.command` | command | none | Must succeed. For an app with no port. |
 | `health.timeout` | time, up to 10m | `60s` | How long it has after it starts. |
 
-Write only a path when that is all: `health: /healthz`. See [health checks](/configure/health).
+Write only a path when that is all: `health: /healthz`. See [health checks](/configure/commands).
 
 ## Who may open it and what it calls
 
@@ -115,7 +115,7 @@ See [variables and secrets](/reference/rig-yaml/configuration).
 | `dependencyInputs` | list of files | all of its files | Only a change to these runs `install` again. Workspace only. |
 | `dependencyOutputs` | list of folders, up to 32 | none | What `install` leaves, kept between deploys. Needs the two above, and can't go with `build`. Workspace only. |
 
-See [build and dependency caching](/deploy/build-cache).
+See [build and dependency caching](/configure/commands).
 
 ## Volumes
 

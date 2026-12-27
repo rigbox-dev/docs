@@ -93,7 +93,7 @@
   },
   "app": {},
   "app-release": {
-    "note": "See [Roll back app code](/deploy/app-rollback)."
+    "note": "See [Roll back app code](/deploy/app-releases)."
   },
   "app-release/activate": {
     "note": "The workspace must be running: a stopped one isn't started for you.",
@@ -351,7 +351,7 @@
   },
   "build": {},
   "build/image": {
-    "note": "See [Workspace image builds](/deploy/reproducible-builds).",
+    "note": "See [Workspace image builds](/deploy/workspace-images).",
     "examples": [
       {
         "command": "rig build image -w ana-dev --base-image base --install 'pip install --break-system-packages flask'"

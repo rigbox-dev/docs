@@ -18,175 +18,106 @@
         "tab": "Docs",
         "groups": [
           {
-            "group": "Start here",
+            "group": "Start",
             "pages": [
               "introduction",
               "quickstart",
               "guides/install-cli",
-              "concepts/core",
-              "concepts/pricing-and-billing",
-              "concepts/teams",
-              "concepts/optional-features"
+              "concepts/core"
             ]
           },
           {
-            "group": "Deploy applications",
+            "group": "Deploy",
             "pages": [
-              "deploy/overview",
               "guides/deploying",
-              {
-                "group": "GitHub",
-                "pages": [
-                  "guides/github",
-                  "guides/github-actions",
-                  "guides/deploy-button"
-                ],
-                "expanded": false
-              },
-              {
-                "group": "Multi-app projects",
-                "pages": [
-                  "deploy/multi-app",
-                  "deploy/dependencies",
-                  "deploy/single-app"
-                ],
-                "expanded": false
-              },
               "deploy/environments",
-              "deploy/development-loop",
-              "deploy/stage-and-activate",
-              "deploy/app-rollback",
-              "deploy/release-ownership",
-              {
-                "group": "Reproducible builds",
-                "pages": [
-                  "deploy/reproducible-builds",
-                  "deploy/build-cache",
-                  "deploy/reimage",
-                  "guides/releases-and-rollback"
-                ],
-                "expanded": false
-              },
-              "guides/bluegreen"
-            ]
-          },
-          {
-            "group": "Configure applications",
-            "pages": [
-              "configure/overview",
               "configure/environment",
               "configure/secrets",
-              "configure/parameters",
+              "guides/persistent-volumes",
+              "deploy/multi-app",
               "configure/commands",
-              "configure/health",
+              "guides/custom-domains",
               "guides/visibility",
               "guides/expose-and-route",
-              "guides/local-tunnels",
-              "guides/custom-domains",
-              {
-                "group": "rig.yaml",
-                "pages": [
-                  "reference/rig-yaml",
-                  "reference/rig-yaml/application",
-                  "reference/rig-yaml/configuration",
-                  "reference/rig-yaml/workspace",
-                  "reference/rig-yaml/environments",
-                  "reference/rig-yaml/source",
-                  "reference/rig-yaml/deployment",
-                  "reference/rig-yaml/validate"
-                ],
-                "expanded": false
-              }
-            ]
-          },
-          {
-            "group": "Workspaces and storage",
-            "pages": [
-              "workspaces/overview",
-              "guides/workspaces",
-              "concepts/limits",
-              {
-                "group": "SSH",
-                "pages": [
-                  "guides/ssh-access",
-                  "workspaces/ssh-keys",
-                  "workspaces/file-transfer"
-                ],
-                "expanded": false
-              },
-              "guides/images-and-templates",
-              "guides/sandboxes",
               "guides/network-access",
-              {
-                "group": "Persistent volumes",
-                "pages": [
-                  "guides/persistent-volumes",
-                  "workspaces/volume-management"
-                ],
-                "expanded": false
-              },
-              {
-                "group": "Snapshots",
-                "pages": [
-                  "guides/snapshots",
-                  "workspaces/snapshot-restore",
-                  "workspaces/recovery-limits"
-                ],
-                "expanded": false
-              },
-              "guides/workspace-services",
-              "guides/setup-scripts",
-              "guides/service-specs"
+              "guides/github",
+              "guides/github-actions",
+              "guides/deploy-button"
             ]
           },
           {
-            "group": "AI and tools",
+            "group": "Sandboxes",
             "pages": [
+              "guides/sandboxes"
+            ]
+          },
+          {
+            "group": "Workspaces",
+            "pages": [
+              "guides/workspaces",
+              "workspaces/overview",
+              "guides/images-and-templates",
+              "guides/workspace-services",
+              "guides/ssh-access",
+              "workspaces/ssh-keys",
+              "workspaces/file-transfer",
+              "deploy/app-releases",
+              "deploy/workspace-images",
+              "guides/bluegreen",
+              "guides/snapshots",
+              "workspaces/snapshot-restore",
+              "workspaces/recovery-limits",
               "ai/overview",
               "guides/ai-coding-tools",
               "guides/managed-proxy",
-              "ai/managed-wallet",
-              "guides/catalog",
-              "ai/spawn",
-              "guides/virtual-browser",
-              "guides/firecrawl",
-              "guides/architecture-explorer"
+              "ai/spawn"
             ]
           },
           {
-            "group": "Operate and troubleshoot",
+            "group": "Operate",
             "pages": [
               "operate/overview",
               "operate/app-logs",
               "operate/build-logs",
               "operate/telemetry",
-              "operate/audit",
-              "operate/health",
               "operate/deployment",
-              "operate/github",
+              "operate/health",
               "operate/ssh",
               "operate/resources",
               "operate/storage"
             ]
           },
           {
-            "group": "Examples",
+            "group": "Your organization",
             "pages": [
-              "examples/overview",
-              "examples/first-app",
-              "examples/persistent-notes",
-              "examples/ai-chat",
-              "examples/frontend-api",
-              "examples/parameters",
-              "examples/staging-and-production",
-              "examples/workspace-to-production"
+              "concepts/teams",
+              "cli-reference/authentication",
+              "concepts/limits",
+              "concepts/pricing-and-billing",
+              "ai/managed-wallet",
+              "operate/audit",
+              "concepts/security",
+              "concepts/architecture",
+              "concepts/optional-features"
             ]
           },
           {
-            "group": "CLI reference",
+            "group": "rig.yaml",
+            "pages": [
+              "reference/rig-yaml",
+              "reference/rig-yaml/application",
+              "reference/rig-yaml/configuration",
+              "reference/rig-yaml/workspace",
+              "reference/rig-yaml/environments",
+              "reference/rig-yaml/source",
+              "reference/rig-yaml/deployment",
+              "reference/rig-yaml/validate"
+            ]
+          },
+          {
+            "group": "CLI",
             "pages": [
               "cli-reference/cli",
-              "cli-reference/authentication",
               "guides/using-cli",
               "cli-reference/configuration",
               "cli-reference/execution-modes"
@@ -197,15 +128,25 @@
             "pages": [
               "build/overview",
               "build/quickstart",
+              "build/api-conventions",
               "build/workspace-lifecycle",
               "build/deploy-monitor",
               "guides/build-hosting-platform",
-              "build/api-conventions",
-              "concepts/architecture",
-              "concepts/security",
               "sandbox-api-surface",
               "clawd-api-surface",
               "clawd-runtime-services"
+            ]
+          },
+          {
+            "group": "Examples",
+            "pages": [
+              "examples/overview",
+              "examples/persistent-notes",
+              "examples/ai-chat",
+              "examples/frontend-api",
+              "examples/parameters",
+              "examples/staging-and-production",
+              "examples/workspace-to-production"
             ]
           }
         ]
@@ -707,6 +648,74 @@
     "drilldown": false
   },
   "redirects": [
+    {
+      "source": "/examples/first-app",
+      "destination": "/quickstart"
+    },
+    {
+      "source": "/operate/github",
+      "destination": "/guides/github"
+    },
+    {
+      "source": "/workspaces/volume-management",
+      "destination": "/guides/persistent-volumes"
+    },
+    {
+      "source": "/configure/health",
+      "destination": "/configure/commands"
+    },
+    {
+      "source": "/configure/parameters",
+      "destination": "/configure/environment"
+    },
+    {
+      "source": "/configure/overview",
+      "destination": "/configure/environment"
+    },
+    {
+      "source": "/guides/releases-and-rollback",
+      "destination": "/deploy/workspace-images"
+    },
+    {
+      "source": "/deploy/reimage",
+      "destination": "/deploy/workspace-images"
+    },
+    {
+      "source": "/deploy/build-cache",
+      "destination": "/configure/commands"
+    },
+    {
+      "source": "/deploy/reproducible-builds",
+      "destination": "/deploy/workspace-images"
+    },
+    {
+      "source": "/deploy/release-ownership",
+      "destination": "/deploy/app-releases#who-owns-an-app"
+    },
+    {
+      "source": "/deploy/app-rollback",
+      "destination": "/deploy/app-releases"
+    },
+    {
+      "source": "/deploy/stage-and-activate",
+      "destination": "/deploy/app-releases"
+    },
+    {
+      "source": "/deploy/development-loop",
+      "destination": "/deploy/app-releases"
+    },
+    {
+      "source": "/deploy/single-app",
+      "destination": "/deploy/multi-app"
+    },
+    {
+      "source": "/deploy/dependencies",
+      "destination": "/deploy/multi-app"
+    },
+    {
+      "source": "/deploy/overview",
+      "destination": "/guides/deploying"
+    },
     {
       "source": "/examples/webhook",
       "destination": "/examples/staging-and-production"

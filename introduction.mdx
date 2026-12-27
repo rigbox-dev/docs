@@ -1,56 +1,36 @@
 ---
 title: Build and run on Rigbox
 sidebarTitle: Overview
-description: Deploy applications, run coding agents, and build with the Rigbox API.
+description: Deploy apps, develop in a workspace, run agents in sandboxes.
 mode: wide
 ---
 
 <div className="rigbox-home">
-  <span id="when-to-use-rigbox" />
   <div className="rigbox-hero">
     <div>
       <h1>Build and run<br />on Rigbox</h1>
-      <p className="rigbox-lead">Turn your project into a running app. Keep your workspace, update your code, and control how you deploy.</p>
+      <p className="rigbox-lead">Write a rig.yaml, deploy, and each app runs in a virtual machine of its own.</p>
       <div className="rigbox-actions">
         <a className="rigbox-button rigbox-button-primary" href="/quickstart">Deploy your first app</a>
-        <a className="rigbox-button" href="/ai/overview">Create an AI workspace</a>
-        <a className="rigbox-button" href="/build/quickstart">Build with the API</a>
+        <a className="rigbox-button" href="/examples/overview">See examples</a>
       </div>
     </div>
     <div className="rigbox-terminal">
-      <span id="quick-example" />
-```bash Local terminal
+```bash Terminal
 rig login
-# From a project with rig.yaml
-rig deploy --strategy incremental
+rig init
+rig deploy -e staging
 ```
-      <p className="rigbox-terminal-note">New to Rigbox? Start with the <a href="/quickstart">first-app walkthrough</a>.</p>
     </div>
   </div>
   <section className="rigbox-section">
-    <span id="core-capabilities" /><span id="get-started" />
-    <h2>Find your next step</h2>
-    <p>Choose an area to open its guides and reference pages.</p>
     <div className="rigbox-card-grid">
-      <a className="rigbox-feature-card" href="/quickstart"><span className="rigbox-card-title">Start here</span><p>A first deployment and the concepts behind it.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/deploy/overview"><span className="rigbox-card-title">Deploy applications</span><p>Ship local projects or GitHub commits, stage releases, and roll back.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/configure/overview"><span className="rigbox-card-title">Configure applications</span><p>Define commands, environment, health, and access.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/workspaces/overview"><span className="rigbox-card-title">Workspaces and storage</span><p>Manage Linux environments, SSH access, volumes, and recovery.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/ai/overview"><span className="rigbox-card-title">AI and tools</span><p>Set up coding agents and developer services.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/operate/overview"><span className="rigbox-card-title">Operate and troubleshoot</span><p>Find logs, diagnose failures, and recover deliberately.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/examples/overview"><span className="rigbox-card-title">Examples</span><p>Learn from complete applications you can run and adapt.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/cli-reference/cli"><span className="rigbox-card-title">CLI reference</span><p>Find exact syntax, flags, and examples for every command.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
-      <a className="rigbox-feature-card" href="/build/overview"><span className="rigbox-card-title">Build on Rigbox</span><p>Integrate workspace and app lifecycles into your backend.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/guides/deploying"><span className="rigbox-card-title">Deploy</span><p>Staging, production, variables, secrets, volumes and hostnames.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/guides/sandboxes"><span className="rigbox-card-title">Sandboxes</span><p>One command in a fresh machine, then it goes.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/guides/workspaces"><span className="rigbox-card-title">Workspaces</span><p>A Linux machine to develop in, over SSH.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/reference/rig-yaml"><span className="rigbox-card-title">rig.yaml</span><p>Every key and its default.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/cli-reference/cli"><span className="rigbox-card-title">CLI</span><p>Every command, with an example.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
+      <a className="rigbox-feature-card" href="/build/quickstart"><span className="rigbox-card-title">API</span><p>Do the same from your own code.</p><span className="rigbox-card-arrow" aria-hidden="true">→</span></a>
     </div>
   </section>
-  <section className="rigbox-section">
-    <h2>Start from a working example</h2>
-    <p>Explore the source, understand the manifest, and verify the result.</p>
-    <div className="rigbox-card-grid">
-      <a className="rigbox-feature-card" href="/examples/first-app"><span className="rigbox-card-title">Your first app</span><p>A small HTTP service with a health endpoint and a clear deployment workflow.</p></a>
-      <a className="rigbox-feature-card" href="/examples/frontend-api"><span className="rigbox-card-title">Frontend and API</span><p>Deploy related services and keep the backend private.</p></a>
-      <a className="rigbox-feature-card" href="/examples/persistent-notes"><span className="rigbox-card-title">Persistent notes</span><p>Keep application data on a volume across code updates.</p></a>
-    </div>
-  </section>
-  <span id="base-url" />
 </div>

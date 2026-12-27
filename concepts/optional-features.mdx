@@ -1,37 +1,31 @@
 ---
 title: "Optional features"
-description: "Turn the features few people use on or off for your organization."
+description: "Turn a feature on or off for your organization."
 ---
-
-Some features are optional. Each is on or off per organization. An off feature's pages leave the console and its commands and flags leave `rig --help`, each group's help and shell completions, and a group with none left goes too; its API answers `403 FEATURE_OFF`, which names the feature and how to turn it on. Its data is kept for when it is back on. A command you still type runs, and Rigbox's answer says how to turn its feature on.
-
-| Feature | What it turns on |
-| --- | --- |
-| `tunnels` | [Local tunnels](/guides/local-tunnels): `rig tunnel` |
-| `registry` | The community registry: `rig recipe` and `rig publish` |
-| `tools` | The tools launcher: `rig tools` |
-| `service_specs` | [Service specs](/guides/service-specs): `rig service-spec` |
-| `setup_scripts` | [Setup scripts](/guides/setup-scripts): `rig setup-script` |
-| `clawd` | The Clawd chat app |
-| `agents_app` | The Rigbox Agents app |
-| `roadmap` | Roadmap votes |
-| `workspace_apps` | Deploying apps into a workspace |
-| `bluegreen_previews` | [Bluegreen previews](/guides/bluegreen): a copy of a workspace to try a deploy in before it takes over |
-
-A feature you haven't chosen is off, unless Rigbox turned it on for your account. Your own choice wins. `workspace_apps` and `bluegreen_previews` are on for every account.
-
-## See and change them
-
-In the console, open **Settings › Optional features**. From the CLI:
 
 ```bash
 rig org features show
-rig org features set --tunnels --dry-run   # what would change, nothing written
-rig org features set --tunnels --no-tools
+rig org features set --tunnels
+rig org features set --no-tunnels
 ```
 
-`--<feature>` turns one on and `--no-<feature>` turns it off; a feature with `_` in its name takes `-`, such as `--service-specs`, `--workspace-apps` or `--bluegreen-previews`. When you're in more than one organization, name one with `--org <NAME>` or `RIG_ORG`.
+`--<feature>` turns one on and `--no-<feature>` off, with `-` for each `_`. The console has them under **Settings › Optional features**. In a team, only an Owner or Admin can.
 
-In a team, only Owners and Admins change features. Each change is a row in the [audit log](/operate/audit). Turning `tunnels` off stops a running `rig tunnel` at its next lease.
+| Feature | What it turns on |
+| --- | --- |
+| `tunnels` | [Local tunnels](/guides/local-tunnels): a public address for a service on your computer |
+| `registry` | [The catalog and recipes](/guides/catalog), such as VS Code, Jupyter or [Firecrawl](/guides/firecrawl) in a workspace |
+| `tools` | [Virtual Browser](/guides/virtual-browser) and [Architecture Explorer](/guides/architecture-explorer) |
+| `setup_scripts` | [Setup scripts](/guides/setup-scripts) that run when a workspace starts |
+| `service_specs` | [Service specs](/guides/service-specs): background services of a workspace |
+| `clawd` | The Clawd chat app |
+| `agents_app` | The Rigbox Agents app |
+| `roadmap` | Votes on the roadmap |
+| `workspace_apps` | Deploying apps into a workspace |
+| `bluegreen_previews` | [Blue-green previews](/guides/bluegreen) of a workspace |
 
-The API is `GET` and `PATCH /v1/organizations/{id}/features`. The `PATCH` is a JSON merge patch: `true` turns a feature on, `false` off, and `null` puts it back to Rigbox's default.
+The last two are on, unless your account has [environments](/deploy/environments) and no app in a workspace. The others are off until you turn them on.
+
+A feature that is off isn't in the console or in `rig --help`, and its API answers `403 FEATURE_OFF`. Its data is kept. Turning `tunnels` off ends a running tunnel.
+
+The API is [`GET`](/api-reference/organizations/features-get) and `PATCH /v1/organizations/{id}/features`; `null` puts a feature back to Rigbox's default.

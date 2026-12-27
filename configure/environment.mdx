@@ -1,48 +1,54 @@
 ---
-title: "Environment variables"
-description: "Give your apps the settings that aren't secret."
+title: "Variables"
+description: "Give an app its settings, change them in one place, and let someone else pick a value."
 ---
 
-## Write the values
-
-```yaml
+```yaml rig.yaml
 env:
   LOG_LEVEL: info
   MAX_ITEMS: "50"
-```
-
-Values are text, so a number, `true` or `yes` needs quotes. `env` at the top of `rig.yaml` reaches every app. `env` on an app reaches that app.
-
-Rigbox sets `PORT` for every app with a `port`, and names that start with `RIGBOX_`. [What an app is given](/reference/rig-yaml/configuration#what-an-app-is-given) lists them.
-
-## Change a value in one place
-
-The workspace and each [environment](/reference/rig-yaml/environments) can have values of their own, for every app there or for one:
-
-```yaml
-workspace:
-  env: { LOG_LEVEL: debug }
 environments:
   production:
     env: { LOG_LEVEL: warn }
+workspace:
+  env: { LOG_LEVEL: debug }
 ```
 
-The value for one app in one place wins, then the place's, then the app's, then the one at the top. See [which value wins](/reference/rig-yaml/configuration#which-value-wins).
+`env` at the top reaches every app, `env` on an app only that one. Values are text: put a number, `true` or `yes` in quotes. The [nearest value wins](/reference/rig-yaml/configuration#which-value-wins). Rigbox sets `PORT` and the names that start with `RIGBOX_`.
 
-When whoever runs the app should pick the value, [describe the variable](/configure/parameters) instead.
+Anyone who can read the repository or the app can read these. A password or a token is a [secret](/configure/secrets).
 
-## Load local values for deployment
+A deploy sets what the file says again, so a value changed with `rig app env set` lasts until the next deploy.
 
-The CLI reads `.env` files to fill the [secrets](/configure/secrets) that `rig.yaml` lists. From the project directory:
+## Let someone pick the value
+
+Describe the variable instead of writing its value:
+
+```yaml rig.yaml
+env:
+  APP_MODE:
+    title: Mode
+    enum: [fast, safe]
+    default: safe
+  SUPPORT_EMAIL:
+    title: Support address
+    format: email
+```
+
+The app reads both as ordinary variables, and a value that doesn't fit is refused. The [reference](/reference/rig-yaml/configuration#describe-a-variable) has every word.
+
+<span id="answer-it-for-an-environment" />
+
+The first deploy to an environment asks for each one that has no value or default, and Rigbox keeps the answers. Without a terminal, the deploy stops with `VALUES_MISSING` before it builds and prints the commands to run.
 
 ```bash
-rig deploy --workspace my-project --stage production
+rig variable ls -e staging
+rig variable set SUPPORT_EMAIL=help@example.com -e staging
+rig variable set APP_MODE=fast -a web -e staging
+rig variable set --not-used SUPPORT_EMAIL -e staging
+rig variable rm APP_MODE -e staging
 ```
 
-Your shell's environment comes first, then `.env.production.local`, `.env.local`, `.env.production` and `.env`. `RIG_ENV` names the stage when the flag is absent. With `rig deploy -e staging` the stage is the environment's name. Use `--no-env-file` to read no file.
+`set` restarts the apps that read the variable and builds nothing. `--not-used` says the environment does without it. After `rm`, the default counts again, or the next deploy asks. `-e preview` answers for every preview. A variable whose value is in `rig.yaml` is refused with `VARIABLE_IN_RIG_YAML`: change it there.
 
-A `.env` file fills secrets only. A name that isn't under `secrets` isn't sent to the app: write it under `env`.
-
-## Verify
-
-After deployment, check how the app behaves and list its variables with `rig app env ls --app <APP_NAME>`, or an environment's with `rig variable ls -e <ENVIRONMENT>`. A workspace's variables can be read by whoever may read its apps, so don't keep a secret in `env`.
+A workspace asks nothing. Give the variable a `default`, or a value under `workspace.env`.
