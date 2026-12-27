@@ -22,12 +22,13 @@ Audit kept                   —            90 days       90 days
 
 | Limit | What counts |
 | --- | --- |
-| RAM | What each workspace and app is given, stopped ones too, and each running sandbox |
+| RAM | What each workspace is given, stopped ones too, and each running app and sandbox |
+| Running vCPUs | What each running workspace and sandbox is given, and half a vCPU for each running app. An app may use a whole one while the machine has room |
 | Sustained CPU | What everything that runs shares. A machine's vCPUs don't add to it |
 | Disk | Workspaces, volumes, snapshots, images, running sandboxes and kept ones, stopped or not |
 | Requests a minute | Calls about workspaces. Apps have 240, API keys and sign-in 120 each, the rest 180 |
 
-A build takes RAM and disk too while it runs. Stopping a workspace frees CPU alone; deleting it frees the rest.
+A build takes RAM and disk too while it runs. Stopping a workspace frees CPU alone; deleting it frees the rest. Stopping an app frees its CPU and memory; its disk and volumes stay and count.
 
 ## When you reach one
 
