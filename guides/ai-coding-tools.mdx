@@ -1,267 +1,48 @@
 ---
-title: AI Coding Tools
-description: Use Rigbox credits to power Claude Code, Codex CLI, OpenCode, Kilo Code, Junie, Pi, and other AI coding agents.
+title: Coding agents
+description: Run Claude Code, Codex and others in a workspace, on your own subscription or on Rigbox credits.
 ---
 
-Rigbox workspaces come with a full Linux environment, SSH access, and a managed AI proxy — making them a natural home for AI coding agents. Tools like Claude Code, Codex CLI, OpenCode, Kilo Code, Junie, and Pi can use Rigbox credits without ever seeing a provider API key.
-
-## Before you begin
-
-[Install the CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
-
-Start the target workspace first and verify its identity with `rig workspace ls`. AI calls require managed credits or an appropriately configured provider account.
-
-## How It Works
-
-Managed workspaces export `RIGBOX_AI_PROXY_URL` and `RIGBOX_AI_MODE` to every login shell. The bridge-local proxy at `172.16.0.1:9090` fronts OpenRouter, which in turn routes to the appropriate upstream provider for whatever model you ask for. Your credits cover the usage; provider API keys stay outside the VM.
-
-The built-in coding agents — `claude`, `codex`, `opencode`, `kilocode`, `junie`, and `pi` — each come with a small `/etc/profile.d/` script. In managed mode, the scripts for Claude Code, OpenCode, Kilo Code and Junie point the agent at the proxy: Anthropic variables for Claude Code, a managed provider config for the other three. Install one of those and start it. Codex and Pi read OpenAI or OpenRouter variables, which a managed login shell doesn't set: run `eval "$(rig proxy on)"` before starting Codex, and give Pi an OpenRouter key of your own. Claude Code's script steps aside when you use your own Claude login or key.
-
-```mermaid
-flowchart LR
-    A[Coding agent] --> B[profile.d shim]
-    B --> C["Rigbox proxy
-(172.16.0.1:9090)"]
-    C --> D[OpenRouter]
-    D --> E[Provider API]
-    C --> F[Credits deducted]
-```
-
-## Supported Tools
-
-| Tool | Catalog ID | Provider | What it does |
-|------|------------|----------|-------------|
-| [Claude Code](https://claude.ai/code) | `claude` | Anthropic | Agentic coding assistant that edits files, runs commands, and manages git. Uses the `/v1/messages` Anthropic passthrough. |
-| [Codex CLI](https://github.com/openai/codex) | `codex` | OpenAI | Terminal-based AI agent for code generation and refactoring. |
-| [OpenCode](https://github.com/sst/opencode) | `opencode` | Any (via OpenRouter) | Open-source terminal coding agent. |
-| [Kilo Code](https://kilocode.ai) | `kilocode` | Any (via OpenRouter) | Terminal-first agent with planner / executor split. |
-| [Junie](https://www.jetbrains.com/junie/) | `junie` | Any (via OpenRouter) | JetBrains' coding agent for the terminal. |
-| Pi | `pi` | Any (via OpenRouter) | Terminal coding agent that reads OpenRouter settings natively. |
-| [Gemini CLI](https://github.com/google-gemini/gemini-cli) | — | Google | Google's terminal AI assistant. Install manually with `npm`. |
-| [Aider](https://aider.chat) | — | Any | AI pair programming in your terminal. Install manually with `pip`. |
-
-## Quick Setup
-
-### Recommended: install via the catalog
-
-Add an agent to a workspace that already exists by its catalog ID:
-
 ```bash
-rig recipe app install --ref claude --workspace <WORKSPACE_NAME>     # or: codex, opencode, kilocode, junie, pi
-```
-
-The command starts the install and returns; the agent is ready when the install finishes. It prints the app it created; to follow the install, run `rig app logs --app <APP_NAME> --install`. The full ref `@rigbox/claude@builtin` works too. Inside the workspace itself, pass the workspace's own name to `--workspace`.
-
-To create a workspace with agents already installed, name them when you create it:
-
-```bash
-rig workspace spawn --name <WORKSPACE_NAME> --template dev --catalog claude --catalog codex
-```
-
-Each agent installs its executable on `$PATH` and its routing script in `/etc/profile.d/`. There is no service to start: SSH into the workspace and run the agent. See [Catalog Apps → CLI-shape recipes](/guides/catalog#cli-shape-catalog-reference) for the routing details and equivalent API call.
-
-### Manual install (for tools without a catalog recipe)
-
-For Gemini CLI and Aider, install the package yourself:
-
-<CodeGroup>
-
-```bash Gemini CLI
-npm install -g @google/gemini-cli
-```
-
-```bash Aider
-pip install aider-chat
-```
-
-</CodeGroup>
-
-Managed workspaces export `RIGBOX_AI_PROXY_URL` at login, not provider variables. For OpenAI-compatible tools that read `OPENAI_BASE_URL` and `OPENAI_API_KEY`, run `eval "$(rig proxy on)"` to set them for your current shell. Anthropic clients take the proxy root, `http://172.16.0.1:9090`, as their base URL; see [base URLs](/guides/managed-proxy#base-urls-for-clients).
-
-### Start coding
-
-<CodeGroup>
-
-```bash Claude Code
+rig workspace spawn --name agent --template dev
+ssh agent
+npm install -g @anthropic-ai/claude-code
 claude
 ```
 
-```bash Codex CLI
-codex "refactor this function to use async/await"
-```
-
-```bash OpenCode
-opencode
-```
-
-```bash Kilo Code
-kilocode
-```
-
-```bash Junie
-junie
-```
-
-```bash Pi
-pi
-```
-
-```bash Gemini CLI
-gemini
-```
-
-```bash Aider
-aider
-```
-
-</CodeGroup>
-
-<Tip>
-Use the `dev` image for AI coding tools. `base` has no Node.js, compilers or `gh`, which coding agents often need. See [Which image](/guides/images-and-templates#which-image).
-</Tip>
-
-## Tool-Specific Setup
-
-### Claude Code
-
-`rig recipe app install --ref claude` installs Claude Code and a routing script, `/etc/profile.d/claude-routing.sh`. In a new login shell, the script points Claude Code at the workspace's OpenRouter settings: `ANTHROPIC_BASE_URL` becomes the proxy root, `http://172.16.0.1:9090` in managed mode (Claude Code adds `/v1/messages` itself), and `ANTHROPIC_AUTH_TOKEN` the workspace's key, which in managed mode is a placeholder the proxy replaces. After SSH-ing in, just run:
-
-```bash
-claude
-```
-
-The script routes Claude Code only while you have no Claude authentication of your own. Any of these takes precedence, starting with the next login shell:
-
-- signing in from Claude Code (`/login`), which saves `~/.claude/.credentials.json` (or the same file under `CLAUDE_CONFIG_DIR`);
-- an API key or `apiKeyHelper` saved in Claude Code's configuration;
-- `ANTHROPIC_API_KEY`, `ANTHROPIC_AUTH_TOKEN`, `CLAUDE_CODE_OAUTH_TOKEN`, or `ANTHROPIC_BASE_URL` already set in the environment, for example with `rig workspace env set`.
-
-A shell that was already routed keeps its settings, so open a new one after signing in. To keep Claude Code off the workspace route for good, create the opt-out file:
-
-```bash
-mkdir -p ~/.config/rigbox && touch ~/.config/rigbox/claude-own-auth
-```
-
-Installing the item leaves your Claude setup alone. It adds `hasCompletedOnboarding` to `~/.claude.json` only when that key is missing, so an existing login and project history stay as they are, and it doesn't write `~/.claude/settings.json`, so permission prompts stay at Claude Code's defaults.
-
-Claude Code can edit files, run shell commands, manage git, and run tests inside the workspace. The VM provides an isolation boundary, but the agent can access files and credentials available inside that workspace and can act on external services those credentials authorize. See [security boundaries](/concepts/security).
-
-<Note>
-Claude Code uses Claude Sonnet by default. To use Opus, pass `--model claude-opus-4-20250514`. Credit consumption is higher for Opus.
-</Note>
-
-### Codex CLI
-
-`rig recipe app install --ref codex` adds a routing shim that sets `OPENAI_BASE_URL` / `OPENAI_API_KEY` from `OPENROUTER_*`, which a managed login shell doesn't set. In managed mode, run `eval "$(rig proxy on)"` first:
-
-```bash
-codex "add error handling to the API routes in src/routes/"
-```
-
-### OpenCode
-
-OpenCode's catalog install adds a `profile.d` script that, in managed mode, points it at the proxy through `OPENCODE_CONFIG`, unless you have a provider of your own:
-
-```bash
-opencode
-```
-
-### Kilo Code
-
-`rig recipe app install --ref kilocode` writes a shim that, in managed mode, sets `KILO_CONFIG` to Rigbox's managed provider, unless you have a provider of your own:
-
-```bash
-kilocode
-```
-
-### Junie
-
-`rig recipe app install --ref junie` installs JetBrains' Junie CLI and a shim that, in managed mode, selects Rigbox's managed model profile (`JUNIE_MODEL=custom:rigbox`), unless you have Junie auth of your own. Its install downloads a larger bundle, so it takes longer than the others.
-
-```bash
-junie
-```
-
-### Pi
-
-`rig recipe app install --ref pi` installs Pi, which reads `OPENROUTER_API_KEY` directly. A managed login shell doesn't set it, so export an OpenRouter key of your own first:
-
-```bash
-pi
-```
-
-### Gemini CLI
-
-Gemini CLI doesn't have a catalog recipe yet — install with `npm install -g @google/gemini-cli`. Configure the authentication and provider endpoint supported by your installed Gemini CLI. Native Google requests are not automatically translated by the OpenAI-compatible gateway. With your own Google credentials configured, start the agent:
-
-```bash
-gemini
-```
-
-### Aider
-
-Aider supports multiple providers. The following examples use provider-native model identifiers and require that provider’s credentials and endpoint configuration. Choose a model available to your provider account; do not assume a native Google request is translated by the managed OpenAI-compatible gateway:
-
-```bash
-# Use with Anthropic
-aider --model claude-sonnet-5-6
-
-# Use with OpenAI
-aider --model gpt-4o
-
-# Use with Google
-aider --model gemini/gemini-4-hydrogen
-```
-
-## Automate with Setup Scripts
-
-To give new workspaces a coding agent from the start, name it with `--catalog` when you create them, as in [Quick Setup](#recommended-install-via-the-catalog). For tools without a catalog recipe, attach a [setup script](/guides/setup-scripts) that installs the package:
-
-```bash
-#!/bin/bash
-pip install aider-chat
-```
-
-## Monitor Credit Usage
-
-AI coding tools can consume credits quickly — especially agentic tools that make many API calls in a loop. Monitor your balance:
-
-```bash
-rig whoami
-```
-
-For programmatic access (e.g.&nbsp;polling from a CI job), see [Get Credits](/api-reference/ai/get-credits).
+Sign in to the tool as you do on your computer, and your own subscription pays. Any agent that runs on Linux works the same way. For one task in a machine that goes afterwards, use a [sandbox](/guides/sandboxes): it has Claude Code, Codex and Pi already.
 
 <Warning>
-Agentic tools like Claude Code and Codex can make many API calls per task. Consumption depends on the model, context size, output bounds, and retries. Monitor available and reserved credits when using managed AI. Paid compute plans include no AI credits; see [pricing and billing](/concepts/pricing-and-billing) and the [managed wallet](/ai/managed-wallet).
+An agent can read every file and credential in its workspace, and use what they give access to. Give it a workspace with nothing else in it.
 </Warning>
 
-## Use your own subscription
+## Pay with Rigbox credits
 
-A workspace's AI mode is `credits` (Rigbox credits, metered) or `tool` (the tool's own sign-in, not metered). To use your own subscription instead of Rigbox credits, set the workspace to `tool` with `rig workspace ai mode --workspace <workspace_id> tool` and sign in to the tool itself inside the workspace (for example `/login` in `claude`, or `codex login`). Usage then follows that provider's quotas and rate limits. Claude Code's routing script stops routing it once you are signed in; see [Claude Code](#claude-code).
+```bash
+rig workspace ai mode -w agent credits     # takes effect at its next start
+```
 
-## Why Rigbox for AI Coding
+Then, in the workspace, point the tool at the [AI proxy](/guides/managed-proxy):
 
-| Benefit | Detail |
-|---------|--------|
-| **Isolated environment** | Agents can run commands, install packages, and modify files without affecting your local machine |
-| **No key management** | Compatible managed recipes configure the gateway without your own upstream provider key |
-| **Full Linux VM** | Install the build tools and services required by your project |
-| **SSH access** | Work alongside the agent: SSH in to review changes, run tests, or pair-program |
-| **Snapshots** | [Snapshot](/guides/snapshots) before a big refactor, restore if the agent goes sideways |
+| Tool | Do |
+| --- | --- |
+| Claude Code | `export ANTHROPIC_BASE_URL=http://172.16.0.1:9090 ANTHROPIC_AUTH_TOKEN=managed-by-rigbox` |
+| Codex, and others that read `OPENAI_BASE_URL` | `eval "$(rig proxy on)"` |
 
-## Verify and troubleshoot
+An agent can spend a lot in a loop. `rig ai defaults --budget 50` stops your organization's metered calls at $50 a month, and `rig proxy status` shows what is left. `rig workspace ai mode -w agent tool` goes back to the tool's own sign-in.
 
-Inside the workspace, inspect `rig proxy status`, then make one small request with your chosen tool. Verify the configured endpoint and check the corresponding Rigbox or provider usage. After changing keys or mode, start a fresh shell and restart processes that retained their old configuration. Never print a provider key to verify it.
+## From the catalog
 
-If Claude Code uses the workspace route when you expected your own login, or the other way round, check the [list above](#claude-code) and open a new login shell. In a shell where the script routed Claude Code, `echo $RIGBOX_CLAUDE_ROUTED` prints `1`.
+With the [catalog](/guides/catalog) turned on, Rigbox installs an agent and sets it up for the proxy:
 
-For failures, start with [runtime logs](/operate/app-logs), [health checks](/operate/health), or [resource exhaustion](/operate/resources).
+```bash
+rig recipe app install --ref claude -w agent
+```
 
-## Next Steps
+<span id="claude-code" />
 
-- [Managed AI Proxy](/guides/managed-proxy) - how the OpenRouter-backed proxy and credit system work in detail
-- [App Catalog → CLI-shape recipes](/guides/catalog#cli-shape-catalog-reference) - what each built-in agent installs and how the routing shims translate env vars
-- [Rigbox CLI](/cli-reference/cli) - manage workspaces, apps, and recipes from the terminal
-- [Setup Scripts](/guides/setup-scripts) - automate tool installation across workspaces
-- [Images & Templates](/guides/images-and-templates) - choose the right base image for coding
+The agents are `claude`, `codex`, `opencode`, `kilocode`, `junie` and `pi`. Open a new shell after the install. Codex still needs `eval "$(rig proxy on)"`, and Pi an OpenRouter key of your own.
+
+Once you sign in to Claude Code or give it a key, the catalog's setup steps aside in the next shell. `touch ~/.config/rigbox/claude-own-auth` keeps it off for good.
+
+[Spawn](https://github.com/rigbox-dev/spawn) makes a workspace with an agent in it from one command, through your `rig`.

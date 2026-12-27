@@ -55,36 +55,21 @@
             "group": "Workspaces",
             "pages": [
               "guides/workspaces",
-              "workspaces/overview",
-              "guides/images-and-templates",
-              "guides/workspace-services",
               "guides/ssh-access",
-              "workspaces/ssh-keys",
-              "workspaces/file-transfer",
               "deploy/app-releases",
               "deploy/workspace-images",
               "guides/bluegreen",
               "guides/snapshots",
-              "workspaces/snapshot-restore",
-              "workspaces/recovery-limits",
-              "ai/overview",
               "guides/ai-coding-tools",
-              "guides/managed-proxy",
-              "ai/spawn"
+              "guides/managed-proxy"
             ]
           },
           {
             "group": "Operate",
             "pages": [
-              "operate/overview",
               "operate/app-logs",
-              "operate/build-logs",
               "operate/telemetry",
-              "operate/deployment",
-              "operate/health",
-              "operate/ssh",
-              "operate/resources",
-              "operate/storage"
+              "operate/deployment"
             ]
           },
           {
@@ -648,6 +633,66 @@
     "drilldown": false
   },
   "redirects": [
+    {
+      "source": "/guides/workspace-services",
+      "destination": "/guides/workspaces"
+    },
+    {
+      "source": "/guides/images-and-templates",
+      "destination": "/guides/workspaces"
+    },
+    {
+      "source": "/workspaces/recovery-limits",
+      "destination": "/guides/snapshots"
+    },
+    {
+      "source": "/workspaces/snapshot-restore",
+      "destination": "/guides/snapshots#go-back"
+    },
+    {
+      "source": "/workspaces/file-transfer",
+      "destination": "/guides/ssh-access#copy-files"
+    },
+    {
+      "source": "/workspaces/ssh-keys",
+      "destination": "/guides/ssh-access#keys"
+    },
+    {
+      "source": "/workspaces/overview",
+      "destination": "/guides/workspaces"
+    },
+    {
+      "source": "/ai/spawn",
+      "destination": "/guides/ai-coding-tools"
+    },
+    {
+      "source": "/ai/overview",
+      "destination": "/guides/ai-coding-tools"
+    },
+    {
+      "source": "/operate/ssh",
+      "destination": "/guides/ssh-access#when-it-doesnt-connect"
+    },
+    {
+      "source": "/operate/storage",
+      "destination": "/operate/deployment#data-is-missing"
+    },
+    {
+      "source": "/operate/resources",
+      "destination": "/operate/deployment#memory-and-disk"
+    },
+    {
+      "source": "/operate/health",
+      "destination": "/operate/deployment"
+    },
+    {
+      "source": "/operate/build-logs",
+      "destination": "/operate/app-logs#install-and-build"
+    },
+    {
+      "source": "/operate/overview",
+      "destination": "/operate/deployment"
+    },
     {
       "source": "/examples/first-app",
       "destination": "/quickstart"

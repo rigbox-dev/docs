@@ -1,197 +1,66 @@
 ---
 title: Workspaces
-description: Create, manage, and monitor isolated micro-VM workspaces.
+description: A Linux machine to develop in, over SSH or the console's terminal.
 ---
 
-A **workspace** is an isolated micro-VM running full Debian 12 Linux with systemd, SSH access, and its own private IP address. Each workspace has its own kernel and filesystem, with configured vCPU, RAM, and disk allocations. Physical host infrastructure is shared; a vCPU allocation does not promise a dedicated physical core.
-
-Workspaces are the core primitive in Rigbox. You create one, run code inside it, expose services to the internet, and tear it down when you're done.
-
-## Before you begin
-
-[Install the CLI](/guides/install-cli) and [authenticate](/cli-reference/authentication). Run workspace-management and recipe commands from your local terminal. Commands identified as running inside a workspace require its console terminal or SSH session. Replace example resource IDs with the values returned for your account.
-
-## Workspace Lifecycle
-
-A workspace moves through these main states. While it changes, it can also show `provisioning`, `starting`, `stopping`, `deleting` or `failed`:
-
-<div style={{textAlign: 'center'}}>
-
-```mermaid
-stateDiagram-v2
-    provisioned --> running : start
-    running --> stopped : stop
-    stopped --> running : start
-    stopped --> [*] : delete
-    provisioned --> [*] : delete
+```bash
+rig workspace spawn --name my-project --template dev
+ssh my-project
 ```
 
-</div>
+A workspace is a virtual machine of your own with Debian 12, `sudo` and a disk that stays. Develop in it, and try your apps there with [`rig deploy`](/deploy/app-releases). What others use belongs in an [environment](/deploy/environments).
 
-| Status | Description |
-|--------|-------------|
-| `provisioned` | VM is allocated but not yet booted |
-| `running` | VM is booted and accepting connections |
-| `stopped` | VM is shut down; disk state is preserved |
-| `deleting` | The VM, its disk and its volumes are being removed. Snapshots stay until you delete them |
+<span id="which-image" />
 
-<Note>
-A stopped workspace retains its disk contents. You can start it again later without losing files or installed packages.
-</Note>
+| Template | What is on it | At least |
+| --- | --- | --- |
+| `base`, the default | Python 3.11, git, tmux, `jq`, sqlite3 and `rig`. No Node.js, compilers or `gh` | 512 MB, 1 vCPU, 3 GB of disk |
+| `dev` | All of that, Node.js 22, uv, gcc, cmake, `gh`, Jupyter, the PostgreSQL client and the Docker client, without its daemon | 1 GB, 2 vCPUs, 4 GB of disk |
 
-## Creating a Workspace
+A workspace keeps its template. On `base`, `rigbox-ensure-tools node`, `uv` or `native` adds those tools. `--ram`, `--vcpu` and `--disk` ask for more, in MB.
 
-Use the [Rigbox CLI](/cli-reference/cli) to create a workspace. Replace `<WORKSPACE_NAME>` with a name of your choice (for example, `my-project`):
+In `rig.yaml`, [`workspace`](/reference/rig-yaml/workspace) says the same for the machine that a deploy makes.
+
+## Start and stop
 
 ```bash
-rig workspace new --name <WORKSPACE_NAME> --template base --ram 512 --vcpu 1 --disk 3072
+rig workspace ls
+rig workspace stop -w my-project
+rig workspace start -w my-project
 ```
 
-The resource and template flags are optional; `--name` is required. Omit the resource flags to use the selected template’s defaults. If requested resources are below the template or catalog floor, Rigbox raises them before creating the workspace. `rig workspace new` prints the new workspace's ID, size and status. It doesn't start the workspace.
+Stopping keeps the disk and ends the processes and the apps' URLs. A stopped workspace still counts toward your plan's memory and disk. `rig workspace show -w my-project` says why Rigbox stopped one.
 
-For the underlying HTTP shape, see [Create Workspace](/api-reference/workspaces/create) in the API reference.
-
-## Quick Deploy with a Template
-
-If you don't need custom sizing, deploy from a pre-configured template in one command:
+## Resize
 
 ```bash
-rig workspace spawn --name <WORKSPACE_NAME> --template dev
+rig workspace resize -w my-project --ram 4096 --vcpu 2 --disk 20480 --restart
 ```
 
-`rig workspace spawn` creates the workspace, starts it, and waits until it's ready - all in one call. See [Images & Templates](/guides/images-and-templates) for the list of templates, or [Quick Deploy](/api-reference/templates/quick-deploy) for the API.
+The disk can grow, never shrink. `--restart` stops a running workspace, resizes it and starts it again. If the start ends with `DISK_NOT_GROWN`, restart once more, then write to support@rigbox.dev.
 
-## Starting a Workspace
-
-Boot a previously-stopped workspace and wait for it to become `running`:
+## Variables, metrics and logs
 
 ```bash
-rig workspace start --workspace <WORKSPACE_NAME_OR_ID>
+rig workspace env set -w my-project DATABASE_URL=postgres://localhost/dev
+rig workspace metrics -w my-project
+rig workspace logs -w my-project --follow
 ```
 
-`rig workspace start` polls the workspace status internally and returns once the VM is up. Add `--wait-for-apps` to wait for workspace apps to report active before the command returns. For scripting, `rig workspace ls` prints the current state. See [Start Workspace](/api-reference/workspaces/start) for the API form.
+A process reads a new variable when it starts again. An app's own variables go in [`rig.yaml`](/configure/environment).
 
-`rig workspace restart` stops a running workspace, starts it again, and waits the same way.
+`rig workspace services -w my-project` lists the databases and queues that a template or a catalog app installed, and whether they answer. Rigbox starts and restarts those: leave their systemd units alone.
 
-### Workspace is ready
-
-Once `running`, you can SSH in, expose ports, install catalog apps, and more. `rig workspace spawn`, `start`, and `restart` set up [SSH access](/guides/ssh-access) from your machine when the workspace comes up and print the command, so `ssh <WORKSPACE_NAME>` connects.
-
-## Stopping a Workspace
-
-Stopping a workspace shuts down the VM but preserves the disk. You can restart it later.
+## Delete
 
 ```bash
-rig workspace stop --workspace <WORKSPACE_NAME_OR_ID>
-```
-
-<Tip>
-Stop workspaces you aren't actively using. Stopped workspaces use no CPU time, but their RAM, disk and slot still count toward your plan.
-</Tip>
-
-See [Stop Workspace](/api-reference/workspaces/stop) for the API form.
-
-## Resizing a Workspace
-
-You can change a workspace's RAM and vCPU count and grow its disk. A disk can't shrink. The workspace must be stopped first.
-
-```bash
-rig workspace resize --workspace $WORKSPACE_ID --ram 1024 --vcpu 2 --disk 5120
+rig workspace rm -w my-project
 ```
 
 <Warning>
-The workspace must be in a `stopped` state before resizing. Start it again after the resize completes.
+This deletes its files, its apps and its volumes for good. Its [snapshot](/guides/snapshots) stays.
 </Warning>
 
-See [Update Workspace Resources](/api-reference/workspaces/update-resources) for the full schema.
+It asks for the workspace's name; a script passes `--confirm my-project`.
 
-When you change to a larger plan, a running workspace gets its CPU at once, up to the number of vCPUs it started with. To use more, stop the workspace, raise its vCPUs and start it.
-
-If the disk couldn't be grown inside the workspace, the start's [operation](/build/api-conventions#operations) ends with `DISK_NOT_GROWN`. The workspace runs. Restart it to try again. If that ends the same way, write to support@rigbox.dev. The error's details have `filesystem_mb` and `disk_size_mb`.
-
-## Environment Variables
-
-Set workspace environment variables. The API saves them and updates guest configuration files for a running workspace; existing processes must reload their configuration or restart to use new values.
-
-```bash
-rig workspace env set --workspace $WORKSPACE_ID \
-  DATABASE_URL=postgres://localhost:5432/mydb \
-  API_SECRET=sk-abc123
-```
-
-<Tip>
-Environment variables persist across restarts. You don't need to set them again after stopping and starting a workspace.
-</Tip>
-
-See [Update Workspace Environment](/api-reference/workspaces/update-env) for details.
-
-## Live Metrics
-
-Read the latest CPU, RAM, and disk metrics. Repeat the command when you need a new sample.
-
-```bash
-rig workspace metrics --workspace $WORKSPACE_ID
-```
-
-For machine-readable output, add `--output json` and pipe to `jq`:
-
-```bash
-rig workspace metrics --workspace $WORKSPACE_ID --output json | jq
-```
-
-See [Get Metrics](/api-reference/workspaces/get-metrics) for the full response schema.
-
-## Logs
-
-Read workspace logs or follow the log stream:
-
-```bash
-rig workspace logs --workspace <WORKSPACE_NAME_OR_ID>          # recent logs
-rig workspace logs --workspace <WORKSPACE_NAME_OR_ID> --follow # live stream
-```
-
-For programmatic access (e.g.&nbsp;ingesting log lines into another system), see [Get Logs](/api-reference/workspaces/get-logs) and [Stream Logs](/api-reference/workspaces/stream-logs) — `/logs/stream` returns Server-Sent Events.
-
-## Deleting a Workspace
-
-<Warning>
-Deleting a workspace is **irreversible**. All files, installed packages, and configuration inside the VM are permanently destroyed. Make sure you've saved anything important before deleting.
-</Warning>
-
-```bash
-rig workspace rm --workspace <WORKSPACE_NAME_OR_ID>
-```
-
-See [Delete Workspace](/api-reference/workspaces/delete) for the API form.
-
-## Complete Example: Spawn a Workspace
-
-End-to-end with a single command - `rig workspace spawn` creates the workspace, boots it, and waits until it's ready:
-
-```bash
-rig workspace spawn --name demo-workspace --template base --ram 512 --vcpu 1 --disk 3072
-```
-
-When it returns, the workspace is running and the CLI has set up SSH access, so you can connect by name:
-
-```bash
-ssh demo-workspace
-```
-
-`rig workspace ssh-info --workspace demo-workspace` prints the full connection details.
-
-## Verify and troubleshoot
-
-Inspect `rig workspace ls` and `rig workspace services --workspace WORKSPACE_ID`. For installed apps, check their status and health before opening the returned URL. A created resource or running VM does not by itself prove the application is ready.
-
-For failures, start with [runtime logs](/operate/app-logs), [health checks](/operate/health), or [resource exhaustion](/operate/resources).
-
-### A workspace Rigbox stopped
-
-If Rigbox stopped a workspace after a report about it, its state is `stopped` and its `failure.code` is `TAKEN_DOWN`. Its disk is kept. Until the report is settled, a start, a delete or any change to the workspace, its apps, hostnames, snapshots or volumes answers `403 TAKEN_DOWN`. Answer our email about it, or write to support@rigbox.dev.
-
-## Next Steps
-
-- [Images & Templates](/guides/images-and-templates) - choose the right base image
-- [Expose Ports & Route Apps](/guides/expose-and-route) - make services accessible at `*.rigbox.dev`
-- [Catalog Apps](/guides/catalog) - install VS Code, Jupyter, and more in one call
+A workspace that Rigbox stopped after a report shows `TAKEN_DOWN`, keeps its disk and can't be changed. Answer our email about it.

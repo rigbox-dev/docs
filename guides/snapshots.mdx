@@ -1,130 +1,47 @@
 ---
-title: "Create a workspace snapshot"
-description: "Checkpoint the root disk of a stopped workspace."
+title: "Snapshots"
+description: "Copy a stopped workspace's disk, and go back to it or make another workspace from it."
 ---
 
-A snapshot captures the workspace's root filesystem. Use it before changing system packages or other files on that disk. It does not capture attached persistent volumes, memory, or running processes.
-
-<Warning>The current implementation retains one snapshot per workspace. Creating a new snapshot replaces the previous checkpoint. Back up application data separately.</Warning>
-
-## How Snapshots Work
-
-Stop the workspace, then snapshot its root disk. Restore is limited to the same workspace. Sparse copying avoids copying unallocated space, but the actual result size depends on filesystem usage; do not size backups using a fixed percentage.
-
-## Create a Snapshot
-
-Run on your local machine after authenticating. Choose the intended workspace before stopping it:
-
 ```bash
-rig workspace ls
-rig workspace stop --workspace WORKSPACE
-rig snapshot new --workspace WORKSPACE --name before-migration
-rig snapshot ls --workspace WORKSPACE
-rig workspace start --workspace WORKSPACE
+rig workspace stop -w my-project
+rig snapshot new -w my-project --name before-node-22
+rig workspace start -w my-project
 ```
 
-Record the snapshot ID returned by the platform. Listing it verifies the checkpoint exists; a healthy running app verifies the workspace restarted successfully.
+<Warning>
+A workspace has one snapshot: a new one replaces it. It holds the workspace's own disk, not its [volumes](/guides/persistent-volumes) or its memory, so it is no backup of a database.
+</Warning>
 
-## List Snapshots
-
-### For a Specific Workspace
+## Go back
 
 ```bash
-rig snapshot ls --workspace WORKSPACE
+rig workspace stop -w my-project
+rig snapshot restore -w my-project --snapshot before-node-22
+rig workspace start -w my-project
 ```
 
-### All Your Snapshots
+This replaces the disk: everything written to it since is lost. Volumes keep what they have.
+
+To undo only a deploy, [roll back the app](/deploy/app-releases#roll-back) instead.
+
+<span id="clone-a-snapshot-into-a-new-workspace" />
+
+## Make a workspace from it
 
 ```bash
-rig snapshot ls
-```
-
-Use the command's actual output envelope and size fields rather than assuming a bare JSON array or fixed unit. See [snapshot commands](/cli-reference/commands/snapshot).
-
-## Clone a snapshot into a new workspace
-
-```bash
-rig snapshot clone -s node-22-upgrade -n ana-dev-2
+rig snapshot clone -s before-node-22 -n ana-dev-2
 rig workspace start -w ana-dev-2
 ```
 
-`rig snapshot clone` makes a new, stopped workspace from a snapshot's disk. `--name` (`-n`) is required: Rigbox doesn't make a name up. The clone has the size of the workspace the snapshot is of and counts in your organization's RAM and disk like any workspace, so a clone that doesn't fit is refused before anything is copied.
+The new workspace has the same size and counts toward your plan. It has every file, sign-ins of your tools included: sign out first if it shouldn't. Apps, hostnames, variables, secrets and volumes aren't copied. The answer names the catalog apps to install again, because their passwords are taken out.
 
-```text
-  ✓ ana-dev-2 (ws-t6c2m8pb) made, as ana-dev was 3 days ago · stopped
-    without the credentials of firecrawl, n8n: install them there again
-    next: rig workspace start -w ana-dev-2
-```
-
-`rig` says which workspace the clone is of (`ana-dev` above) and how old the snapshot is, and which apps to install again. With `--output json` the answer is the operation's own: `workspace`, `name`, `cloned_from` and `credentials_removed`.
-
-`--dry-run` says what the clone would make, or why it can't, and changes nothing.
-
-What the clone has and hasn't:
-
-- It has every file the snapshot holds, including tools you signed in to in the old workspace. Sign out there first if the copy shouldn't have them.
-- It has its own id, name, host name, address, machine id and SSH host keys.
-- Catalog apps that made themselves a password or token when you installed them don't work there until you install them again. The answer lists them.
-- It doesn't have what Rigbox keeps beside the disk: apps, hostnames, variables, secrets and volumes. Set those again on the new workspace.
-
-A clone that fails leaves no workspace behind: clone the snapshot again.
-
-## Rename a snapshot or change its description
+## List, rename, delete
 
 ```bash
-rig snapshot set -s node-22-upgrade --name before-node-22
-rig snapshot set -s before-node-22 --description 'Node 22, before the migration'
+rig snapshot ls
+rig snapshot set -s before-node-22 --name node-20
+rig snapshot rm --snapshot node-20
 ```
 
-Its id and what it holds don't change. `--description ''` clears the description. `--dry-run` asks Rigbox and changes nothing.
-
-## Restore a Snapshot
-
-Follow [restore a workspace snapshot](/workspaces/snapshot-restore). Restoring overwrites the root disk but does not rewind volume-backed databases.
-
-## Delete a Snapshot
-
-```bash
-rig snapshot rm --workspace WORKSPACE --snapshot SNAPSHOT_ID
-```
-
-Deletion permanently removes that checkpoint. Confirm the ID before running the command.
-
-## Storage and Sizing
-
-Use the reported size from the snapshot list/API. Root-disk size and persistent-volume capacity are different measurements. See [recovery boundaries](/workspaces/recovery-limits).
-
-## Use Cases
-
-### Pre-Demo Checkpoint
-
-Capture a stopped workspace before changing its system environment. Test that the app and its current data remain compatible after restoration.
-
-### Experiment Branching
-
-Use a checkpoint to undo root-filesystem changes in the same workspace, or [clone it](#clone-a-snapshot-into-a-new-workspace) to try the change in a new one.
-
-### Disaster Recovery
-
-Keep application-consistent data backups outside the workspace. A single replaceable root-disk checkpoint is not a multi-version backup archive.
-
-### Reproducibility
-
-Use [workspace images](/deploy/workspace-images) to reproduce an installed runtime, and a snapshot to checkpoint this workspace's root disk.
-
-## Complete Workflow Example
-
-The create/list/start commands above checkpoint the root disk. For the restoration sequence and verification steps, follow [restore a snapshot](/workspaces/snapshot-restore).
-
-## Limitations
-
-- Stop the workspace before snapshot or restore.
-- Only the root filesystem is included, not attached volumes or memory.
-- Restore is scoped to the original workspace. To use a snapshot elsewhere, clone it.
-- A new snapshot replaces the prior checkpoint.
-
-## Next Steps
-
-- [Persistent volumes](/guides/persistent-volumes)
-- [Recovery boundaries](/workspaces/recovery-limits)
-- [Troubleshoot storage](/operate/storage)
+A deleted snapshot can't be brought back.

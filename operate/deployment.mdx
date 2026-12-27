@@ -1,34 +1,54 @@
 ---
-title: "Troubleshoot deployments"
-description: "Resolve target, manifest, and release errors without discarding workspace data."
+title: "Troubleshoot a deploy"
+sidebarTitle: "Troubleshooting"
+description: "Find what failed and fix that, without losing data."
 ---
 
-## Locate the failure
-
-Run locally:
-
 ```bash
-rig --version
-rig workspace ls
-rig app-release ls --workspace WORKSPACE
+rig validate
+rig environment show -e staging
+rig app logs -a web -e staging
 ```
 
-Check whether the failure happened before submission, during preparation, or during activation. Read the original command's error and [release logs](/operate/build-logs).
+A deploy that fails leaves the version that ran in place. Fix the cause and deploy again.
 
-## Common causes
-
-| Error category | Recovery |
+| What happens | Look at |
 | --- | --- |
-| Unknown field | Run `rig validate`, and compare with the [reference](/reference/rig-yaml) |
-| Existing app or port owned by another deployment | See [release ownership](/deploy/app-releases#who-owns-an-app): push when a GitHub connection deploys the app; otherwise choose another name or workspace |
-| App requires system packages | Provision the workspace image; incremental installers are unprivileged |
-| Invalid working directory | Use release-relative paths and move mutable data to a persistent volume |
-| Source exceeds upload limits | Remove generated output, caches, or large assets from deployment input |
-| Strategy not enabled | Verify that your account has access to it |
-| Re-image requested by an image deployment | Back up root-disk data and review the image strategy before opting in |
+| A key is refused | The line `rig validate` names, and the [reference](/reference/rig-yaml) |
+| `NOT_YET` | [What isn't available yet](/reference/rig-yaml#not-available-yet) |
+| `VALUES_MISSING` | [Variables](/configure/environment) and [secrets](/configure/secrets): the error has the commands |
+| `NOTHING_LISTENING`, or a health check times out | [Ports](/deploy/environments#ports): listen on `0.0.0.0` and `$PORT`, and answer the health path without a sign-in |
+| `install` or `build` fails | [Its output](/operate/app-logs#install-and-build), and [the rules in a workspace](/configure/commands#in-a-workspace) |
+| The app belongs to another deployment | [Who owns an app](/deploy/app-releases#who-owns-an-app) |
+| The source is too large | Leave files out with [`.rigignore`](/guides/deploying#what-the-release-uploads) |
+| A push deploys nothing | [GitHub](/guides/github#when-a-push-doesnt-deploy) |
+| The app runs and its URL doesn't open | [Who can open it](/guides/visibility) |
+| `LIMIT_REACHED` or `CAPACITY_UNAVAILABLE` | [Limits](/concepts/limits) |
 
-## Retry safely
+<span id="memory-and-disk" />
 
-Fix one identified cause, then repeat the same deployment against its intended target. Keep `.rig.lock` unless you deliberately intend to change the deployment identity. Check the latest release before attempting activation again.
+## Memory and disk
 
-Use [app rollback](/deploy/app-releases) for retained code and configuration. It isn't a substitute for a data restore.
+A process that ends without a word often ran out of memory. Raise `memory` in `rig.yaml` and deploy; for a build in a workspace, `buildMemory`. A workspace itself is [resized](/guides/workspaces#resize), and `rig workspace metrics -w my-project` shows what it uses.
+
+When a disk is full, grow the [volume](/guides/persistent-volumes) or the workspace's disk. Don't delete Rigbox's own release folders by hand: a rollback needs them.
+
+<span id="data-is-missing" />
+
+## Data is missing
+
+Look at where the app wrote it.
+
+| It was | Then |
+| --- | --- |
+| Beside the code | A deploy replaced it. Put it on a [volume](/guides/persistent-volumes) |
+| On a volume | It is still there. Check the path the app reads |
+| On the disk of a workspace that was re-imaged or restored | It is gone. Restore your own backup |
+
+Before you try anything, copy what is left. A new [snapshot](/guides/snapshots) replaces the one you may need.
+
+<span id="report-a-problem" />
+
+## Write to us
+
+Send support@rigbox.dev the command, its error with the `request_id`, and `rig --version`. Take secrets out first.
