@@ -17,7 +17,7 @@ health: { path: /healthz }
 
 `install` prepares dependencies. `build` is an optional command executed after installation. `start` runs the service. `build` is a command, or a map with `command` and `env` when the build needs variables of its own. It isn't a Dockerfile, and it reads no secret.
 
-Put environment assignments in `env`. The incremental runtime executes its start command through Bash, while legacy/image startup has different command handling. For portable manifests, avoid relying on inline shell assignments or implicit expansion; use `env` and a checked-in script for complex startup logic.
+Put environment assignments in `env`. An app release runs `start` through Bash; a workspace image may not. Use `env` and a checked-in script rather than inline assignments or shell expansion.
 
 ## Keep paths portable
 

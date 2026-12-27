@@ -90,8 +90,6 @@ apps:
     dependsOn: [uploads]
 ```
 
-An older `rig.yaml` could list several apps under `shared:` on a volume. That key is gone. The files they shared stay on the disk, in `<path>/.rigbox-shared`. Copy them into the folder of the app that keeps them before you rely on the new file.
-
 ## Manage volumes with the CLI
 
 You can also manage volumes independently of a deploy. Run locally, stop the workspace before create/resize/remove, then start it to attach the updated drive set:

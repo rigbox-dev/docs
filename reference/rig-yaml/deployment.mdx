@@ -21,8 +21,6 @@ rig deploy --strategy image
 
 An app release refuses `--reimage`, `--build-only`, `--bluegreen` and `--promote`. A workspace image refuses `dependencyOutputs`. `--watch` needs one app with a `path`.
 
-An older file that says `workspace.deployment.strategy` or `reproducible: true` is refused. Remove the key, and pass `--strategy image` if the file chose an image.
-
 ## In the console
 
 A repository connected in the console keeps the strategy you chose when you reviewed it. New connections use app releases. Changing it needs a new review: see [Deploy from GitHub](/guides/github).

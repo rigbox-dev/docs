@@ -54,10 +54,6 @@ environments:
     env: { LOG_LEVEL: debug }
 ```
 
-<Note>
-This is the structure of CLI 0.17.0. It refuses the older keys and says what to write instead: see [moving an older rig.yaml](#moving-an-older-rigyaml).
-</Note>
-
 | Page | What it has |
 | --- | --- |
 | [Application](/reference/rig-yaml/application) | An app: its commands, port, health, memory, volumes and sandboxes |
@@ -111,7 +107,7 @@ Only `rig publish` reads `publish:`. It is at the top of the file.
 
 ## Not available yet
 
-`rig validate` accepts everything in this table, because the file can say it already. A deploy to a place that runs such an app is refused before anything is built or changed, with a line such as `kind: worker in an environment is not available yet.`
+`rig validate` accepts everything in this table, so you can write it ahead. A deploy to a place that runs such an app is refused before anything is built or changed, with a line such as `kind: worker in an environment is not available yet.`
 
 | In the file | Not available in | Until then |
 | --- | --- | --- |
@@ -119,12 +115,12 @@ Only `rig publish` reads `publish:`. It is at the top of the file.
 | `kind: job` | A workspace or an environment | Leave the app out of that place's `apps:`, and run the step yourself |
 | `processes` | A workspace or an environment | Write one command as `start` |
 | `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
-| `image: postgres@VERSION` | An environment | Leave the app out of the environment's `apps:` |
+| `image: postgres@VERSION` | A workspace or an environment | Leave the app out of that place's `apps:`. For a workspace, run Postgres on the machine: `sudo apt-get install postgresql` |
 | `hostnames` | An environment | Remove it. The app has a generated URL |
 | `volumes` on an app | An environment | Leave the app out of the environment's `apps:` |
 | `buildMemory` | An environment | Remove it. A build has the plan's memory |
 | `health.command` | An environment | Write `health` with a path |
-| `generate: true` on a secret | A workspace | Set the value yourself, and remove `generate` |
+| `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |
 | A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |
 | `workspace.install` | A workspace | Run it yourself on the machine |
 | An app's volume with the name of one of `workspace.volumes` | A workspace | Give it another name |
@@ -132,70 +128,3 @@ Only `rig publish` reads `publish:`. It is at the top of the file.
 An app with `kind: cli` has no box, so no environment runs it.
 
 `replicas`, `region`, `schedule`, `cron`, `jobs`, `static`, `promoteFrom`, and `cpu` on an app aren't keys. `rig validate` refuses each by name.
-
-## Moving an older rig.yaml
-
-Nothing reads both spellings. `rig validate` names each older key with its line and what to write.
-
-| Older key | Now |
-| --- | --- |
-| `params` | Entries of `env` that [describe their value](/reference/rig-yaml/configuration#describe-a-variable). The app reads the entry's own name, not `PARAM_<KEY>` |
-| `key`, `envVar` in a param | Remove them. The entry's name is the variable's |
-| `label` | `title` |
-| `options` | `enum`, a list of values: `enum: [low, high]` |
-| `type: select` | Remove it, and write `enum` |
-| `type: email`, `type: url` | `format: email`, `format: uri` |
-| `validationPattern` | `pattern` |
-| `sensitive`, `secret` in a param | A name under `secrets` |
-| `helpUrl` | Say it in `description` |
-| `group`, `order` | Remove them. A form lists variables as the file does |
-| `credentials` | A secret with `generate: true`. In a workspace that [isn't available yet](#not-available-yet), so set the value yourself. The app reads the name you write: keep `CRED_<KEY>` if your code reads that |
-| `optional: true` on a secret | Remove it. A secret that must have a value says `required: true` |
-| `workspace.secrets` | `secrets` on each app that reads them |
-| `limits.memoryMaxMb: 1024` | `memory: 1GB` on the app |
-| `limits.buildMemoryMaxMb: 4096` | `buildMemory: 4GB` on the app |
-| `limits.cpuPercent`, `limits.tasksMax`, `requirements` | Remove them. They have no replacement |
-| `workspace.resources` | `cpu`, `memory` and `disk` under `workspace` |
-| `ramMb: 2048`, `vcpuCount: 2`, `diskSizeMb: 10240` | `memory: 2GB`, `cpu: 2`, `disk: 10GB` |
-| `ref` to an official image | `image: postgres@16` |
-| `ref` to another recipe | Remove the app, and install it from the [catalog](/guides/catalog) |
-| `timeoutSeconds: 60` | `timeout: 60s` |
-| `volumes` as a list, `mountPath`, `sizeMb` | A map on the app: `data: { path: /home/developer/data, size: 1GB }`. [Keep its data](#an-apps-data-on-a-workspace-volume) |
-| `shared` on a volume | Remove it. A volume belongs to one app, which [serves its files to the others](/guides/persistent-volumes#share-a-volume-between-apps) |
-| `hostnames` on an app, `customDomain` | `hostnames` on that app under `workspace.apps` |
-| `only`, `run`, `profiles` | `apps` under `workspace` or the environment, which lists what runs there |
-| `workspace.deployment.strategy: image` | Remove it, and pass [`rig deploy --strategy image`](/reference/rig-yaml/deployment) |
-| `reproducible: true` | Remove it. For a workspace image, pass `rig deploy --strategy image` |
-| `source` | Remove it. A push takes its connection's repository and branch, and `rig deploy` the folder it runs in |
-| `workingDirectory` | Remove it. Commands run in the app's `path` |
-| `lifecycle.configure`, `lifecycle.reconfigure` | Do it in `start`, which runs again when a setting changes |
-| `releaseCommand`, `preDeploy` | An app with `kind: job`, which [isn't available yet](#not-available-yet) |
-| `restartPolicy`, `stopTimeoutSeconds`, `protocol`, `logs`, `providers`, `examples` | Remove them |
-| `schemaVersion`, `version` at the top | Remove it. The file has no version |
-| `depends_on` and other names with `_` | `dependsOn`, and the names on these pages |
-
-An app can't set a variable that starts with `RIGBOX_` any more: Rigbox sets those. An app gets `RIGBOX_<NAME>_URL` for each app in its `dependsOn`, without a line of your own.
-
-### An app's data on a workspace volume
-
-An app that listed `volumes: [data]` had a private folder on that disk, which it saw at the disk's path. To keep its data, write the volume on the app, with the same name, path and size, and take it out of `workspace.volumes`:
-
-```yaml
-name: notes
-port: 8080
-start: npm start
-volumes:
-  data: { path: /home/developer/data, size: 1GB }
-```
-
-Don't only delete the app's `volumes` line. The app would then see the disk's top folder, and its files would seem to be gone.
-
-Two apps that listed the same volume can't be written that way, because a volume belongs to one app. Give each app a volume of its own, with its own name and path, and copy its files there. [Where each app's files are](/guides/persistent-volumes#where-an-apps-files-are) says where to find them.
-
-### Where a push gets its settings
-
-`source` and `workspace.deployment` have no key in the file. A push to GitHub takes the repository, the branch and the strategy from the [connection](/guides/github). `rig deploy` sends the folder it runs in.
-
-### Limits
-
-`limits.memoryMaxMb` is `memory`, and `limits.buildMemoryMaxMb` is `buildMemory`. `limits.cpuPercent` and `limits.tasksMax` have no replacement.

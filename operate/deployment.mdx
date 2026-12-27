@@ -19,16 +19,16 @@ Check whether the failure happened before submission, during preparation, or dur
 
 | Error category | Recovery |
 | --- | --- |
-| Unknown field or removed build shape | Run `rig validate`, and compare with the [reference](/reference/rig-yaml). An older file has [keys to move](/reference/rig-yaml#moving-an-older-rigyaml) |
-| Existing app or port owned by another deployment | See [release ownership](/deploy/release-ownership): push when a GitHub connection deploys the app; otherwise choose a new target or explicitly plan migration, and do not overwrite unrelated apps |
+| Unknown field | Run `rig validate`, and compare with the [reference](/reference/rig-yaml) |
+| Existing app or port owned by another deployment | See [release ownership](/deploy/release-ownership): push when a GitHub connection deploys the app; otherwise choose another name or workspace |
 | App requires system packages | Provision the workspace image; incremental installers are unprivileged |
 | Invalid working directory | Use release-relative paths and move mutable data to a persistent volume |
 | Source exceeds upload limits | Remove generated output, caches, or large assets from deployment input |
-| Strategy not enabled | Verify account access and deployed server compatibility |
+| Strategy not enabled | Verify that your account has access to it |
 | Re-image requested by an image deployment | Back up root-disk data and review the image strategy before opting in |
 
 ## Retry safely
 
 Fix one identified cause, then repeat the same deployment against its intended target. Keep `.rig.lock` unless you deliberately intend to change the deployment identity. Check the latest release before attempting activation again.
 
-Use [deployment strategies](/deploy/overview) for an older project and [app rollback](/deploy/app-rollback) for retained code/configuration. Neither is a substitute for a data restore.
+Use [app rollback](/deploy/app-rollback) for retained code and configuration. It isn't a substitute for a data restore.

@@ -49,7 +49,7 @@ production leaves out mock.
 
 `-w` checks the file as a deploy into a workspace would, and `-e NAME` as a deploy into that environment would.
 
-A file that is fine can still use a key that [isn't available yet](/reference/rig-yaml#not-available-yet). The deploy says so, before it builds or changes anything.
+A file that is fine can use a key that [isn't available yet](/reference/rig-yaml#not-available-yet). The deploy says so, before it builds or changes anything.
 
 `rig deploy` runs the same check before it does anything else, and refuses a file with problems. See [what a deploy checks](/guides/deploying#what-a-deploy-checks).
 
@@ -68,28 +68,6 @@ apps:
 ```
 
 ## Refusals and their fixes
-
-### A key from an older rig.yaml
-
-```yaml
-name: support-desk
-port: 3000
-start: npm start
-params:
-  - { key: mode }
-health: { path: /healthz, timeoutSeconds: 60 }
-workspace:
-  deployment: { strategy: image }
-```
-
-```text
-rig.yaml:4:1: A setting whoever runs the app gives is an env: entry that describes its value. Write MODE: { title: Mode, enum: [fast, safe], default: fast } under env:.
-rig.yaml:6:27: A time has its unit. Write timeout: 60s.
-rig.yaml:8:3: How a workspace is deployed to is said when you deploy. Remove it, and pass rig deploy --strategy.
-3 problems. Nothing was built or changed.
-```
-
-Write what each line says. [Moving an older rig.yaml](/reference/rig-yaml#moving-an-older-rigyaml) has every older key.
 
 ### A key that is spelled wrong
 
