@@ -60,7 +60,7 @@ rig variable ls -e staging
 | Take an answer away | `rig variable rm APP_MODE -e staging` |
 | Answer once for every preview | Pass `-e preview` |
 
-A variable with a default, or with `required: true`, can't be marked as not used. After `rm`, the variable has its default again, or the next deploy asks.
+A variable with a default, or with `required: true`, can't be marked as not used. After `rm`, the variable has its default again, or the next deploy asks. An answer to a variable that no running app was started with is used from the next deploy.
 
 A value written in `rig.yaml` wins over an answer. `rig variable set` refuses such a variable with `VARIABLE_IN_RIG_YAML` and its line: change it there, then deploy.
 
