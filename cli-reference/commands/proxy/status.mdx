@@ -4,64 +4,10 @@ sidebarTitle: "status"
 description: "Show proxy status, route, and credit balance"
 ---
 
-Available **workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command inside a workspace.
-
-## Examples
-
-Inside a workspace, inspect managed AI proxy configuration.
+It runs only inside a workspace.
 
 ```bash
 rig proxy status
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig proxy status --help
-```
-
-## Workspace syntax
-
-```text
-Usage: rigbox proxy status [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Show proxy status, route, and credit balance
-
-Usage: rigbox proxy status [OPTIONS]
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

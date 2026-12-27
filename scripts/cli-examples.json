@@ -1,14 +1,5 @@
 [
   {
-    "key": "account:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "account",
-      "--help"
-    ]
-  },
-  {
     "key": "account/delete:0",
     "mode": "local",
     "argv": [
@@ -26,26 +17,7 @@
       "account",
       "delete",
       "--confirm",
-      "EMAIL"
-    ]
-  },
-  {
-    "key": "account/delete:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "account",
-      "delete",
-      "--help"
-    ]
-  },
-  {
-    "key": "ai:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ai",
-      "--help"
+      "ana@example.com"
     ]
   },
   {
@@ -91,32 +63,14 @@
     ]
   },
   {
-    "key": "ai/defaults:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ai",
-      "defaults",
-      "--help"
-    ]
-  },
-  {
     "key": "ai/usage:0",
     "mode": "local",
     "argv": [
       "rig",
       "ai",
-      "usage"
-    ]
-  },
-  {
-    "key": "ai/usage:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ai",
       "usage",
-      "--help"
+      "--days",
+      "7"
     ]
   },
   {
@@ -136,27 +90,9 @@
       "rig",
       "api",
       "PATCH",
-      "/v1/apps/APP_ID",
+      "/v1/apps/app-1f8c2d7e",
       "--body",
       "{\"name\":\"web\"}"
-    ]
-  },
-  {
-    "key": "api:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api",
-      "--help"
-    ]
-  },
-  {
-    "key": "api-key:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "--help"
     ]
   },
   {
@@ -166,16 +102,6 @@
       "rig",
       "api-key",
       "ls"
-    ]
-  },
-  {
-    "key": "api-key/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "ls",
-      "--help"
     ]
   },
   {
@@ -209,36 +135,14 @@
     ]
   },
   {
-    "key": "api-key/new:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "new",
-      "--name",
-      "ci",
-      "--dry-run"
-    ]
-  },
-  {
     "key": "api-key/rm:0",
     "mode": "local",
     "argv": [
       "rig",
       "api-key",
       "rm",
-      "--id",
-      "ID"
-    ]
-  },
-  {
-    "key": "api-key/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "rm",
-      "--help"
+      "--name",
+      "ci"
     ]
   },
   {
@@ -255,58 +159,16 @@
     ]
   },
   {
-    "key": "api-key/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "api-key",
-      "set",
-      "--key",
-      "ci",
-      "--name",
-      "ci-old",
-      "--dry-run"
-    ]
-  },
-  {
-    "key": "app:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "--help"
-    ]
-  },
-  {
-    "key": "app-release:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "--help"
-    ]
-  },
-  {
     "key": "app-release/activate:0",
     "mode": "local",
     "argv": [
       "rig",
       "app-release",
       "activate",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--release",
-      "RELEASE_ID"
-    ]
-  },
-  {
-    "key": "app-release/activate:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "activate",
-      "--help"
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -316,20 +178,10 @@
       "rig",
       "app-release",
       "delete",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--release",
-      "RELEASE_ID"
-    ]
-  },
-  {
-    "key": "app-release/delete:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "delete",
-      "--help"
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -339,20 +191,10 @@
       "rig",
       "app-release",
       "logs",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--release",
-      "RELEASE_ID"
-    ]
-  },
-  {
-    "key": "app-release/logs:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "logs",
-      "--help"
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -362,18 +204,8 @@
       "rig",
       "app-release",
       "ls",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "app-release/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -383,30 +215,10 @@
       "rig",
       "app-release",
       "rollback",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--release",
-      "RELEASE_ID"
-    ]
-  },
-  {
-    "key": "app-release/rollback:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app-release",
-      "rollback",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/env:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "env",
-      "--help"
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -417,19 +229,8 @@
       "app",
       "env",
       "ls",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/env/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "env",
-      "ls",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -440,20 +241,9 @@
       "app",
       "env",
       "set",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "LOG_LEVEL=info"
-    ]
-  },
-  {
-    "key": "app/env/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "env",
-      "set",
-      "--help"
     ]
   },
   {
@@ -464,20 +254,9 @@
       "app",
       "env",
       "unset",
-      "--app",
-      "APP_ID",
-      "KEYS"
-    ]
-  },
-  {
-    "key": "app/env/unset:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "env",
-      "unset",
-      "--help"
+      "-a",
+      "web",
+      "LOG_LEVEL"
     ]
   },
   {
@@ -487,9 +266,9 @@
       "rig",
       "app",
       "expose-port",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--port",
+      "-w",
+      "ana-dev",
+      "-p",
       "3000"
     ]
   },
@@ -500,7 +279,13 @@
       "rig",
       "app",
       "expose-port",
-      "--help"
+      "-w",
+      "ana-dev",
+      "-p",
+      "3000",
+      "--wrap",
+      "--name",
+      "preview"
     ]
   },
   {
@@ -510,40 +295,8 @@
       "rig",
       "app",
       "health",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/health:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "health",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/hostname:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "hostname",
-      "ls",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/hostname:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "hostname",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -554,21 +307,10 @@
       "app",
       "hostname",
       "add",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "--hostname",
       "app.example.com"
-    ]
-  },
-  {
-    "key": "app/hostname/add:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "hostname",
-      "add",
-      "--help"
     ]
   },
   {
@@ -579,19 +321,8 @@
       "app",
       "hostname",
       "ls",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/hostname/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "hostname",
-      "ls",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -602,31 +333,10 @@
       "app",
       "hostname",
       "rm",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "--hostname",
       "app.example.com"
-    ]
-  },
-  {
-    "key": "app/hostname/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "hostname",
-      "rm",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/log-source:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "log-source",
-      "--help"
     ]
   },
   {
@@ -637,12 +347,12 @@
       "app",
       "log-source",
       "add",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "--type",
       "systemd_unit",
       "--ref",
-      "SOURCE_REF"
+      "nginx.service"
     ]
   },
   {
@@ -653,7 +363,12 @@
       "app",
       "log-source",
       "add",
-      "--help"
+      "-a",
+      "web",
+      "--type",
+      "file_path",
+      "--ref",
+      "/home/developer/web/app.log"
     ]
   },
   {
@@ -664,19 +379,8 @@
       "app",
       "log-source",
       "ls",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/log-source/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "log-source",
-      "ls",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -687,21 +391,10 @@
       "app",
       "log-source",
       "rm",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "--source",
-      "SOURCE"
-    ]
-  },
-  {
-    "key": "app/log-source/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "log-source",
-      "rm",
-      "--help"
+      "nginx"
     ]
   },
   {
@@ -712,21 +405,11 @@
       "app",
       "log-source",
       "update",
-      "--app",
-      "APP_ID",
+      "-a",
+      "web",
       "--source",
-      "SOURCE"
-    ]
-  },
-  {
-    "key": "app/log-source/update:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "log-source",
-      "update",
-      "--help"
+      "nginx",
+      "--primary"
     ]
   },
   {
@@ -736,8 +419,9 @@
       "rig",
       "app",
       "logs",
-      "--app",
-      "APP_ID"
+      "-a",
+      "web",
+      "-f"
     ]
   },
   {
@@ -747,7 +431,10 @@
       "rig",
       "app",
       "logs",
-      "--help"
+      "-a",
+      "web",
+      "-e",
+      "production"
     ]
   },
   {
@@ -756,7 +443,9 @@
     "argv": [
       "rig",
       "app",
-      "ls"
+      "ls",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -766,7 +455,8 @@
       "rig",
       "app",
       "ls",
-      "--help"
+      "-e",
+      "production"
     ]
   },
   {
@@ -776,28 +466,12 @@
       "rig",
       "app",
       "new",
-      "--name",
-      "my-project"
-    ]
-  },
-  {
-    "key": "app/new:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "new",
-      "--help"
-    ]
-  },
-  {
-    "key": "app/param:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "param",
-      "--help"
+      "-n",
+      "web",
+      "-p",
+      "3000",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -808,20 +482,9 @@
       "app",
       "param",
       "get",
-      "--app",
-      "APP_ID",
-      "KEY"
-    ]
-  },
-  {
-    "key": "app/param/get:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "param",
-      "get",
-      "--help"
+      "-a",
+      "jupyter",
+      "theme"
     ]
   },
   {
@@ -832,19 +495,8 @@
       "app",
       "param",
       "ls",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/param/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "param",
-      "ls",
-      "--help"
+      "-a",
+      "jupyter"
     ]
   },
   {
@@ -855,20 +507,9 @@
       "app",
       "param",
       "set",
-      "--app",
-      "APP_ID",
-      "KVS"
-    ]
-  },
-  {
-    "key": "app/param/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "param",
-      "set",
-      "--help"
+      "-a",
+      "jupyter",
+      "theme=dark"
     ]
   },
   {
@@ -879,20 +520,9 @@
       "app",
       "param",
       "unset",
-      "--app",
-      "APP_ID",
-      "KEYS"
-    ]
-  },
-  {
-    "key": "app/param/unset:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "param",
-      "unset",
-      "--help"
+      "-a",
+      "jupyter",
+      "theme"
     ]
   },
   {
@@ -902,18 +532,10 @@
       "rig",
       "app",
       "restart",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/restart:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "restart",
-      "--help"
+      "-a",
+      "web",
+      "-e",
+      "production"
     ]
   },
   {
@@ -923,8 +545,11 @@
       "rig",
       "app",
       "rm",
-      "--app",
-      "APP_ID"
+      "-a",
+      "web",
+      "-w",
+      "ana-dev",
+      "--dry-run"
     ]
   },
   {
@@ -934,7 +559,10 @@
       "rig",
       "app",
       "rm",
-      "--help"
+      "-a",
+      "web",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -944,8 +572,9 @@
       "rig",
       "app",
       "share",
-      "--app",
-      "APP_ID"
+      "-a",
+      "web",
+      "--public"
     ]
   },
   {
@@ -955,7 +584,10 @@
       "rig",
       "app",
       "share",
-      "--help"
+      "-a",
+      "web",
+      "--emails",
+      "ana@example.com,ben@example.com"
     ]
   },
   {
@@ -965,18 +597,8 @@
       "rig",
       "app",
       "start",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/start:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "start",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -986,18 +608,8 @@
       "rig",
       "app",
       "stop",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "app/stop:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "app",
-      "stop",
-      "--help"
+      "-a",
+      "web"
     ]
   },
   {
@@ -1023,44 +635,18 @@
     ]
   },
   {
-    "key": "audit:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "audit",
-      "--help"
-    ]
-  },
-  {
-    "key": "build:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "build",
-      "--help"
-    ]
-  },
-  {
     "key": "build/image:0",
     "mode": "local",
     "argv": [
       "rig",
       "build",
       "image",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--base-image",
-      "BASE_IMAGE"
-    ]
-  },
-  {
-    "key": "build/image:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "build",
-      "image",
-      "--help"
+      "base",
+      "--install",
+      "pip install --break-system-packages flask"
     ]
   },
   {
@@ -1070,17 +656,7 @@
       "rig",
       "build",
       "logs",
-      "BUILD_ID"
-    ]
-  },
-  {
-    "key": "build/logs:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "build",
-      "logs",
-      "--help"
+      "bld-8d2k1m5q"
     ]
   },
   {
@@ -1093,39 +669,11 @@
     ]
   },
   {
-    "key": "build/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "build",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "capacity:0",
     "mode": "local",
     "argv": [
       "rig",
       "capacity"
-    ]
-  },
-  {
-    "key": "capacity:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "capacity",
-      "--help"
-    ]
-  },
-  {
-    "key": "ci:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "--help"
     ]
   },
   {
@@ -1136,19 +684,9 @@
       "ci",
       "connect",
       "--repo",
-      "OWNER/REPO",
+      "owner/repo",
       "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "ci/connect:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "connect",
-      "--help"
+      "ana-dev"
     ]
   },
   {
@@ -1159,17 +697,7 @@
       "ci",
       "disconnect",
       "--repo",
-      "OWNER/REPO"
-    ]
-  },
-  {
-    "key": "ci/disconnect:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "disconnect",
-      "--help"
+      "owner/repo"
     ]
   },
   {
@@ -1180,43 +708,9 @@
       "ci",
       "link",
       "--repo",
-      "REPO",
+      "owner/repo",
       "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "ci/link:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "link",
-      "--help"
-    ]
-  },
-  {
-    "key": "ci/secrets:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "secrets",
-      "set",
-      "--repo",
-      "OWNER/REPO",
-      "--name",
-      "SECRET_NAME"
-    ]
-  },
-  {
-    "key": "ci/secrets:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "secrets",
-      "--help"
+      "ana-dev"
     ]
   },
   {
@@ -1228,20 +722,9 @@
       "secrets",
       "set",
       "--repo",
-      "OWNER/REPO",
+      "owner/repo",
       "--name",
-      "SECRET_NAME"
-    ]
-  },
-  {
-    "key": "ci/secrets/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "secrets",
-      "set",
-      "--help"
+      "API_TOKEN"
     ]
   },
   {
@@ -1254,16 +737,6 @@
     ]
   },
   {
-    "key": "ci/status:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "status",
-      "--help"
-    ]
-  },
-  {
     "key": "ci/unlink:0",
     "mode": "local",
     "argv": [
@@ -1271,17 +744,7 @@
       "ci",
       "unlink",
       "--repo",
-      "REPO"
-    ]
-  },
-  {
-    "key": "ci/unlink:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ci",
-      "unlink",
-      "--help"
+      "owner/repo"
     ]
   },
   {
@@ -1289,7 +752,9 @@
     "mode": "local",
     "argv": [
       "rig",
-      "completions"
+      "completions",
+      "zsh",
+      "--install"
     ]
   },
   {
@@ -1304,41 +769,13 @@
     ]
   },
   {
-    "key": "completions:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "completions",
-      "--help"
-    ]
-  },
-  {
-    "key": "config:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "config",
-      "--help"
-    ]
-  },
-  {
     "key": "config/get:0",
     "mode": "local",
     "argv": [
       "rig",
       "config",
       "get",
-      "KEY"
-    ]
-  },
-  {
-    "key": "config/get:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "config",
-      "get",
-      "--help"
+      "output"
     ]
   },
   {
@@ -1348,16 +785,6 @@
       "rig",
       "config",
       "list"
-    ]
-  },
-  {
-    "key": "config/list:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "config",
-      "list",
-      "--help"
     ]
   },
   {
@@ -1383,33 +810,13 @@
     ]
   },
   {
-    "key": "config/set:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "config",
-      "set",
-      "--help"
-    ]
-  },
-  {
     "key": "config/unset:0",
     "mode": "local",
     "argv": [
       "rig",
       "config",
       "unset",
-      "KEY"
-    ]
-  },
-  {
-    "key": "config/unset:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "config",
-      "unset",
-      "--help"
+      "output"
     ]
   },
   {
@@ -1417,7 +824,9 @@
     "mode": "local",
     "argv": [
       "rig",
-      "deploy"
+      "deploy",
+      "-e",
+      "staging"
     ]
   },
   {
@@ -1426,27 +835,19 @@
     "argv": [
       "rig",
       "deploy",
-      "--help"
+      "-e",
+      "production",
+      "--dry-run"
     ]
   },
   {
-    "key": "egress:0",
+    "key": "deploy:2",
     "mode": "local",
     "argv": [
       "rig",
-      "egress",
-      "show",
-      "--policy",
-      "default"
-    ]
-  },
-  {
-    "key": "egress:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "egress",
-      "--help"
+      "deploy",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -1463,37 +864,13 @@
     ]
   },
   {
-    "key": "egress/allow:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "egress",
-      "allow",
-      "--policy",
-      "default",
-      "--host",
-      "api.example.com",
-      "--dry-run"
-    ]
-  },
-  {
-    "key": "egress/allow:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "egress",
-      "allow",
-      "--help"
-    ]
-  },
-  {
     "key": "egress/enforce:0",
     "mode": "local",
     "argv": [
       "rig",
       "egress",
       "enforce",
-      "--environment",
+      "-e",
       "production",
       "--dry-run"
     ]
@@ -1505,7 +882,7 @@
       "rig",
       "egress",
       "enforce",
-      "--environment",
+      "-e",
       "production",
       "--yes"
     ]
@@ -1517,7 +894,7 @@
       "rig",
       "egress",
       "enforce",
-      "--environment",
+      "-e",
       "production",
       "--observe"
     ]
@@ -1541,28 +918,9 @@
       "egress",
       "show",
       "--sandbox",
-      "SANDBOX_NAME",
+      "tests",
       "--since",
       "1h"
-    ]
-  },
-  {
-    "key": "egress/show:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "egress",
-      "show",
-      "--help"
-    ]
-  },
-  {
-    "key": "environment:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "environment",
-      "--help"
     ]
   },
   {
@@ -1583,10 +941,8 @@
       "rig",
       "environment",
       "rm",
-      "--environment",
+      "-e",
       "pr-142",
-      "--project",
-      "support-desk",
       "--dry-run"
     ]
   },
@@ -1597,10 +953,8 @@
       "rig",
       "environment",
       "rm",
-      "--environment",
+      "-e",
       "pr-142",
-      "--project",
-      "support-desk",
       "--confirm",
       "pr-142"
     ]
@@ -1612,10 +966,8 @@
       "rig",
       "environment",
       "show",
-      "--environment",
-      "production",
-      "--project",
-      "support-desk"
+      "-e",
+      "production"
     ]
   },
   {
@@ -1633,18 +985,9 @@
       "rig",
       "init",
       "--name",
-      "My App",
+      "web",
       "--port",
       "8080"
-    ]
-  },
-  {
-    "key": "init:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "init",
-      "--help"
     ]
   },
   {
@@ -1653,15 +996,6 @@
     "argv": [
       "rig",
       "limits"
-    ]
-  },
-  {
-    "key": "limits:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "limits",
-      "--help"
     ]
   },
   {
@@ -1678,7 +1012,7 @@
     "argv": [
       "rig",
       "login",
-      "--help"
+      "--import-token"
     ]
   },
   {
@@ -1687,24 +1021,6 @@
     "argv": [
       "rig",
       "logout"
-    ]
-  },
-  {
-    "key": "logout:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "logout",
-      "--help"
-    ]
-  },
-  {
-    "key": "proxy:0",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "--help"
     ]
   },
   {
@@ -1717,16 +1033,6 @@
     ]
   },
   {
-    "key": "proxy/dotenv:1",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "dotenv",
-      "--help"
-    ]
-  },
-  {
     "key": "proxy/env:0",
     "mode": "workspace",
     "argv": [
@@ -1736,32 +1042,12 @@
     ]
   },
   {
-    "key": "proxy/env:1",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "env",
-      "--help"
-    ]
-  },
-  {
     "key": "proxy/off:0",
     "mode": "workspace",
     "argv": [
       "rig",
       "proxy",
       "off"
-    ]
-  },
-  {
-    "key": "proxy/off:1",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "off",
-      "--help"
     ]
   },
   {
@@ -1780,7 +1066,7 @@
       "rig",
       "proxy",
       "on",
-      "--help"
+      "openai"
     ]
   },
   {
@@ -1793,16 +1079,6 @@
     ]
   },
   {
-    "key": "proxy/path:1",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "path",
-      "--help"
-    ]
-  },
-  {
     "key": "proxy/status:0",
     "mode": "workspace",
     "argv": [
@@ -1812,21 +1088,12 @@
     ]
   },
   {
-    "key": "proxy/status:1",
-    "mode": "workspace",
-    "argv": [
-      "rig",
-      "proxy",
-      "status",
-      "--help"
-    ]
-  },
-  {
     "key": "publish:0",
     "mode": "local",
     "argv": [
       "rig",
-      "publish"
+      "publish",
+      "--dry-run"
     ]
   },
   {
@@ -1835,26 +1102,8 @@
     "argv": [
       "rig",
       "publish",
-      "--help"
-    ]
-  },
-  {
-    "key": "recipe:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "--help"
-    ]
-  },
-  {
-    "key": "recipe/app:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "--help"
+      "--version",
+      "1.2.0"
     ]
   },
   {
@@ -1866,18 +1115,7 @@
       "app",
       "delete",
       "--ref",
-      "DEPLOY_REF"
-    ]
-  },
-  {
-    "key": "recipe/app/delete:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "delete",
-      "--help"
+      "@acme/notes@1.2.3"
     ]
   },
   {
@@ -1889,18 +1127,7 @@
       "app",
       "deprecate",
       "--ref",
-      "DEPLOY_REF"
-    ]
-  },
-  {
-    "key": "recipe/app/deprecate:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "deprecate",
-      "--help"
+      "@acme/notes@1.2.3"
     ]
   },
   {
@@ -1914,35 +1141,14 @@
     ]
   },
   {
-    "key": "recipe/app/health:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "health",
-      "--help"
-    ]
-  },
-  {
     "key": "recipe/app/info:0",
     "mode": "local",
     "argv": [
       "rig",
       "recipe",
       "app",
-      "info"
-    ]
-  },
-  {
-    "key": "recipe/app/info:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
       "info",
-      "--help"
+      "@acme/notes@1.2.3"
     ]
   },
   {
@@ -1954,22 +1160,11 @@
       "app",
       "init",
       "--vendor",
-      "VENDOR",
+      "acme",
       "--slug",
-      "SLUG",
+      "notes",
       "--name",
-      "my-project"
-    ]
-  },
-  {
-    "key": "recipe/app/init:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "init",
-      "--help"
+      "Notes"
     ]
   },
   {
@@ -1982,33 +1177,8 @@
       "install",
       "--ref",
       "claude",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "recipe/app/install:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "install",
-      "--ref",
-      "DEPLOY_REF",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "recipe/app/install:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "install",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -2019,19 +1189,8 @@
       "recipe",
       "app",
       "install-record",
-      "--app",
-      "APP_ID"
-    ]
-  },
-  {
-    "key": "recipe/app/install-record:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "install-record",
-      "--help"
+      "-a",
+      "notes"
     ]
   },
   {
@@ -2041,18 +1200,8 @@
       "rig",
       "recipe",
       "app",
-      "lint"
-    ]
-  },
-  {
-    "key": "recipe/app/lint:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
       "lint",
-      "--help"
+      "rig.yaml"
     ]
   },
   {
@@ -2062,18 +1211,9 @@
       "rig",
       "recipe",
       "app",
-      "ls"
-    ]
-  },
-  {
-    "key": "recipe/app/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
       "ls",
-      "--help"
+      "--type",
+      "builtin"
     ]
   },
   {
@@ -2083,18 +1223,9 @@
       "rig",
       "recipe",
       "app",
-      "profile"
-    ]
-  },
-  {
-    "key": "recipe/app/profile:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
       "profile",
-      "--help"
+      "--username",
+      "acme"
     ]
   },
   {
@@ -2104,18 +1235,8 @@
       "rig",
       "recipe",
       "app",
-      "test"
-    ]
-  },
-  {
-    "key": "recipe/app/test:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
       "test",
-      "--help"
+      "rig.yaml"
     ]
   },
   {
@@ -2127,18 +1248,7 @@
       "app",
       "versions",
       "--ref",
-      "RECIPE_REF"
-    ]
-  },
-  {
-    "key": "recipe/app/versions:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "versions",
-      "--help"
+      "@acme/notes"
     ]
   },
   {
@@ -2150,27 +1260,7 @@
       "app",
       "yank",
       "--ref",
-      "DEPLOY_REF"
-    ]
-  },
-  {
-    "key": "recipe/app/yank:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "recipe",
-      "app",
-      "yank",
-      "--help"
-    ]
-  },
-  {
-    "key": "release:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "--help"
+      "@acme/notes@1.2.3"
     ]
   },
   {
@@ -2180,20 +1270,10 @@
       "rig",
       "release",
       "activate",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--release",
-      "RELEASE_ID"
-    ]
-  },
-  {
-    "key": "release/activate:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "activate",
-      "--help"
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -2203,20 +1283,10 @@
       "rig",
       "release",
       "create",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--image-digest",
-      "IMAGE_DIGEST"
-    ]
-  },
-  {
-    "key": "release/create:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "create",
-      "--help"
+      "sha256:7b1e\u2026"
     ]
   },
   {
@@ -2226,8 +1296,8 @@
       "rig",
       "release",
       "ls",
-      "--workspace",
-      "WORKSPACE_ID"
+      "-e",
+      "production"
     ]
   },
   {
@@ -2237,7 +1307,8 @@
       "rig",
       "release",
       "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -2246,35 +1317,8 @@
     "argv": [
       "rig",
       "rollback",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "rollback:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "rollback",
-      "--help"
-    ]
-  },
-  {
-    "key": "sandbox:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "ls"
-    ]
-  },
-  {
-    "key": "sandbox:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -2285,7 +1329,7 @@
       "sandbox",
       "cp",
       "-s",
-      "SANDBOX_NAME:/home/developer/report.json",
+      "tests:/home/developer/report.json",
       "report.json"
     ]
   },
@@ -2296,7 +1340,9 @@
       "rig",
       "sandbox",
       "cp",
-      "--help"
+      "fixtures.sql",
+      "-s",
+      "tests:/home/developer/fixtures.sql"
     ]
   },
   {
@@ -2307,20 +1353,10 @@
       "sandbox",
       "exec",
       "-s",
-      "SANDBOX_NAME",
+      "tests",
       "--",
       "git",
       "status"
-    ]
-  },
-  {
-    "key": "sandbox/exec:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "exec",
-      "--help"
     ]
   },
   {
@@ -2331,29 +1367,8 @@
       "sandbox",
       "logs",
       "-s",
-      "SANDBOX_NAME"
-    ]
-  },
-  {
-    "key": "sandbox/logs:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "logs",
-      "-s",
-      "SANDBOX_NAME",
+      "tests",
       "-f"
-    ]
-  },
-  {
-    "key": "sandbox/logs:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "logs",
-      "--help"
     ]
   },
   {
@@ -2368,36 +1383,17 @@
     ]
   },
   {
-    "key": "sandbox/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "sandbox/resume:0",
     "mode": "local",
     "argv": [
       "rig",
       "sandbox",
       "resume",
-      "--sandbox",
-      "SANDBOX",
+      "-s",
+      "tests",
       "--",
-      "COMMAND"
-    ]
-  },
-  {
-    "key": "sandbox/resume:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "resume",
-      "--help"
+      "make",
+      "test"
     ]
   },
   {
@@ -2408,18 +1404,7 @@
       "sandbox",
       "rm",
       "-s",
-      "SANDBOX_NAME",
-      "--dry-run"
-    ]
-  },
-  {
-    "key": "sandbox/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "rm",
-      "--help"
+      "tests"
     ]
   },
   {
@@ -2445,35 +1430,11 @@
       "sandbox",
       "run",
       "--repo",
-      "OWNER/REPO",
+      "owner/repo",
       "--name",
       "export-fix",
       "--",
       "./fix-and-push.sh"
-    ]
-  },
-  {
-    "key": "sandbox/run:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "run",
-      "--dry-run",
-      "--env",
-      "TOKEN=VALUE",
-      "--",
-      "./test.sh"
-    ]
-  },
-  {
-    "key": "sandbox/run:3",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "run",
-      "--help"
     ]
   },
   {
@@ -2484,17 +1445,7 @@
       "sandbox",
       "shell",
       "-s",
-      "SANDBOX_NAME"
-    ]
-  },
-  {
-    "key": "sandbox/shell:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "shell",
-      "--help"
+      "tests"
     ]
   },
   {
@@ -2505,26 +1456,9 @@
       "sandbox",
       "wait",
       "-s",
-      "SANDBOX_NAME"
-    ]
-  },
-  {
-    "key": "sandbox/wait:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "sandbox",
-      "wait",
-      "--help"
-    ]
-  },
-  {
-    "key": "secret:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "secret",
-      "--help"
+      "tests",
+      "--timeout",
+      "30m"
     ]
   },
   {
@@ -2536,16 +1470,6 @@
       "ls",
       "-e",
       "production"
-    ]
-  },
-  {
-    "key": "secret/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "secret",
-      "ls",
-      "--help"
     ]
   },
   {
@@ -2562,16 +1486,6 @@
     ]
   },
   {
-    "key": "secret/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "secret",
-      "rm",
-      "--help"
-    ]
-  },
-  {
     "key": "secret/set:0",
     "mode": "local",
     "argv": [
@@ -2581,9 +1495,7 @@
       "--name",
       "STRIPE_KEY",
       "-e",
-      "production",
-      "<",
-      "stripe-live.txt"
+      "production"
     ]
   },
   {
@@ -2601,43 +1513,14 @@
     ]
   },
   {
-    "key": "secret/set:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "secret",
-      "set",
-      "--help"
-    ]
-  },
-  {
-    "key": "service-spec:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "--help"
-    ]
-  },
-  {
     "key": "service-spec/create:0",
     "mode": "local",
     "argv": [
       "rig",
       "service-spec",
       "create",
-      "--file",
-      "./config.json"
-    ]
-  },
-  {
-    "key": "service-spec/create:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "create",
-      "--help"
+      "-f",
+      "worker.yaml"
     ]
   },
   {
@@ -2648,17 +1531,7 @@
       "service-spec",
       "get",
       "--id",
-      "SPEC_ID"
-    ]
-  },
-  {
-    "key": "service-spec/get:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "get",
-      "--help"
+      "worker"
     ]
   },
   {
@@ -2671,16 +1544,6 @@
     ]
   },
   {
-    "key": "service-spec/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "service-spec/rm:0",
     "mode": "local",
     "argv": [
@@ -2688,17 +1551,7 @@
       "service-spec",
       "rm",
       "--id",
-      "ID"
-    ]
-  },
-  {
-    "key": "service-spec/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "rm",
-      "--help"
+      "worker"
     ]
   },
   {
@@ -2709,28 +1562,9 @@
       "service-spec",
       "update",
       "--id",
-      "ID",
-      "--file",
-      "./config.json"
-    ]
-  },
-  {
-    "key": "service-spec/update:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "service-spec",
-      "update",
-      "--help"
-    ]
-  },
-  {
-    "key": "setup-script:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "--help"
+      "worker",
+      "-f",
+      "worker.yaml"
     ]
   },
   {
@@ -2740,20 +1574,10 @@
       "rig",
       "setup-script",
       "create",
-      "--name",
-      "my-project",
-      "--file",
-      "./config.json"
-    ]
-  },
-  {
-    "key": "setup-script/create:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "create",
-      "--help"
+      "-n",
+      "dotfiles",
+      "-f",
+      "dotfiles.sh"
     ]
   },
   {
@@ -2764,17 +1588,7 @@
       "setup-script",
       "get",
       "--id",
-      "SCRIPT_ID"
-    ]
-  },
-  {
-    "key": "setup-script/get:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "get",
-      "--help"
+      "dotfiles"
     ]
   },
   {
@@ -2787,16 +1601,6 @@
     ]
   },
   {
-    "key": "setup-script/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "setup-script/rm:0",
     "mode": "local",
     "argv": [
@@ -2804,17 +1608,7 @@
       "setup-script",
       "rm",
       "--id",
-      "ID"
-    ]
-  },
-  {
-    "key": "setup-script/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "rm",
-      "--help"
+      "dotfiles"
     ]
   },
   {
@@ -2825,26 +1619,9 @@
       "setup-script",
       "update",
       "--id",
-      "ID"
-    ]
-  },
-  {
-    "key": "setup-script/update:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "setup-script",
-      "update",
-      "--help"
-    ]
-  },
-  {
-    "key": "snapshot:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "--help"
+      "dotfiles",
+      "-f",
+      "dotfiles.sh"
     ]
   },
   {
@@ -2854,20 +1631,10 @@
       "rig",
       "snapshot",
       "clone",
-      "--snapshot",
-      "SNAPSHOT_ID",
-      "--name",
-      "NEW_NAME"
-    ]
-  },
-  {
-    "key": "snapshot/clone:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "clone",
-      "--help"
+      "-s",
+      "node-22-upgrade",
+      "-n",
+      "ana-dev-2"
     ]
   },
   {
@@ -2876,17 +1643,9 @@
     "argv": [
       "rig",
       "snapshot",
-      "ls"
-    ]
-  },
-  {
-    "key": "snapshot/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
       "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -2896,20 +1655,10 @@
       "rig",
       "snapshot",
       "new",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--name",
-      "before-migration"
-    ]
-  },
-  {
-    "key": "snapshot/new:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "new",
-      "--help"
+      "-w",
+      "ana-dev",
+      "-n",
+      "before-node-22"
     ]
   },
   {
@@ -2919,20 +1668,10 @@
       "rig",
       "snapshot",
       "restore",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--snapshot",
-      "SNAPSHOT"
-    ]
-  },
-  {
-    "key": "snapshot/restore:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "restore",
-      "--help"
+      "-s",
+      "before-node-22",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -2942,20 +1681,10 @@
       "rig",
       "snapshot",
       "rm",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--snapshot",
-      "SNAPSHOT"
-    ]
-  },
-  {
-    "key": "snapshot/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "rm",
-      "--help"
+      "-s",
+      "before-node-22",
+      "--confirm",
+      "before-node-22"
     ]
   },
   {
@@ -2965,29 +1694,10 @@
       "rig",
       "snapshot",
       "set",
-      "--snapshot",
-      "SNAPSHOT",
-      "--name",
-      "NEW_NAME"
-    ]
-  },
-  {
-    "key": "snapshot/set:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "snapshot",
-      "set",
-      "--help"
-    ]
-  },
-  {
-    "key": "ssh:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "--help"
+      "-s",
+      "before-node-22",
+      "--description",
+      "Before the migration"
     ]
   },
   {
@@ -3006,20 +1716,10 @@
       "rig",
       "ssh",
       "add",
-      "--name",
+      "-n",
       "work-laptop",
-      "--file",
+      "-f",
       "~/.ssh/work_ed25519.pub"
-    ]
-  },
-  {
-    "key": "ssh/add:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "add",
-      "--help"
     ]
   },
   {
@@ -3032,34 +1732,14 @@
     ]
   },
   {
-    "key": "ssh/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "ssh/rm:0",
     "mode": "local",
     "argv": [
       "rig",
       "ssh",
       "rm",
-      "--name",
-      "my-project"
-    ]
-  },
-  {
-    "key": "ssh/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "rm",
-      "--help"
+      "-n",
+      "work-laptop"
     ]
   },
   {
@@ -3082,18 +1762,8 @@
       "rig",
       "ssh",
       "sync",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "ssh/sync:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "sync",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3106,39 +1776,11 @@
     ]
   },
   {
-    "key": "ssh/trust:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "ssh",
-      "trust",
-      "--help"
-    ]
-  },
-  {
     "key": "status:0",
     "mode": "local",
     "argv": [
       "rig",
       "status"
-    ]
-  },
-  {
-    "key": "status:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "status",
-      "--help"
-    ]
-  },
-  {
-    "key": "tools:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "--help"
     ]
   },
   {
@@ -3148,20 +1790,10 @@
       "rig",
       "tools",
       "install",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--tool",
-      "architecture"
-    ]
-  },
-  {
-    "key": "tools/install:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "install",
-      "--help"
+      "-t",
+      "virtual-browser",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3171,22 +1803,12 @@
       "rig",
       "tools",
       "install-status",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--tool",
-      "TOOL",
+      "-t",
+      "virtual-browser",
+      "-w",
+      "ana-dev",
       "--job-id",
       "JOB_ID"
-    ]
-  },
-  {
-    "key": "tools/install-status:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "install-status",
-      "--help"
     ]
   },
   {
@@ -3196,20 +1818,10 @@
       "rig",
       "tools",
       "launch",
-      "--tool",
+      "-t",
       "virtual-browser",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "tools/launch:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "launch",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3219,18 +1831,8 @@
       "rig",
       "tools",
       "ls",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "tools/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3240,20 +1842,10 @@
       "rig",
       "tools",
       "stop",
-      "--tool",
-      "TOOL",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "tools/stop:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tools",
-      "stop",
-      "--help"
+      "-t",
+      "virtual-browser",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3262,17 +1854,8 @@
     "argv": [
       "rig",
       "tunnel",
-      "--port",
+      "-p",
       "3000"
-    ]
-  },
-  {
-    "key": "tunnel:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "--help"
     ]
   },
   {
@@ -3285,34 +1868,14 @@
     ]
   },
   {
-    "key": "tunnel/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "tunnel/run:0",
     "mode": "local",
     "argv": [
       "rig",
       "tunnel",
       "run",
-      "--port",
+      "-p",
       "3000"
-    ]
-  },
-  {
-    "key": "tunnel/run:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "run",
-      "--help"
     ]
   },
   {
@@ -3322,17 +1885,8 @@
       "rig",
       "tunnel",
       "share",
-      "--private"
-    ]
-  },
-  {
-    "key": "tunnel/share:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "share",
-      "--help"
+      "--emails",
+      "ana@example.com"
     ]
   },
   {
@@ -3345,16 +1899,6 @@
     ]
   },
   {
-    "key": "tunnel/status:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "status",
-      "--help"
-    ]
-  },
-  {
     "key": "tunnel/stop:0",
     "mode": "local",
     "argv": [
@@ -3364,30 +1908,11 @@
     ]
   },
   {
-    "key": "tunnel/stop:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "tunnel",
-      "stop",
-      "--help"
-    ]
-  },
-  {
     "key": "uninstall:0",
     "mode": "local",
     "argv": [
       "rig",
       "uninstall"
-    ]
-  },
-  {
-    "key": "uninstall:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "uninstall",
-      "--help"
     ]
   },
   {
@@ -3405,16 +1930,7 @@
       "rig",
       "update",
       "--version",
-      "VERSION"
-    ]
-  },
-  {
-    "key": "update:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "update",
-      "--help"
+      "v0.17.0"
     ]
   },
   {
@@ -3422,8 +1938,7 @@
     "mode": "local",
     "argv": [
       "rig",
-      "validate",
-      "rig.yaml"
+      "validate"
     ]
   },
   {
@@ -3432,16 +1947,8 @@
     "argv": [
       "rig",
       "validate",
-      "--help"
-    ]
-  },
-  {
-    "key": "variable:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "variable",
-      "--help"
+      "-e",
+      "production"
     ]
   },
   {
@@ -3456,16 +1963,6 @@
     ]
   },
   {
-    "key": "variable/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "variable",
-      "ls",
-      "--help"
-    ]
-  },
-  {
     "key": "variable/rm:0",
     "mode": "local",
     "argv": [
@@ -3475,16 +1972,6 @@
       "REPLY_TONE",
       "-e",
       "staging"
-    ]
-  },
-  {
-    "key": "variable/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "variable",
-      "rm",
-      "--help"
     ]
   },
   {
@@ -3514,49 +2001,20 @@
     ]
   },
   {
-    "key": "variable/set:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "variable",
-      "set",
-      "--help"
-    ]
-  },
-  {
-    "key": "volume:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "volume",
-      "--help"
-    ]
-  },
-  {
     "key": "volume/create:0",
     "mode": "local",
     "argv": [
       "rig",
       "volume",
       "create",
-      "--workspace",
-      "WORKSPACE_ID",
-      "--name",
-      "my-project",
+      "-w",
+      "ana-dev",
+      "-n",
+      "data",
       "--size-mb",
-      "10240",
+      "1024",
       "--mount-path",
-      "MOUNT_PATH"
-    ]
-  },
-  {
-    "key": "volume/create:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "volume",
-      "create",
-      "--help"
+      "/home/developer/data"
     ]
   },
   {
@@ -3566,18 +2024,8 @@
       "rig",
       "volume",
       "ls",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "volume/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "volume",
-      "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3587,22 +2035,12 @@
       "rig",
       "volume",
       "resize",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--volume",
-      "VOLUME",
+      "data",
       "--size-mb",
-      "10240"
-    ]
-  },
-  {
-    "key": "volume/resize:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "volume",
-      "resize",
-      "--help"
+      "5120"
     ]
   },
   {
@@ -3612,22 +2050,12 @@
       "rig",
       "volume",
       "rm",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--volume",
-      "VOLUME",
+      "data",
       "--confirm",
-      "VOLUME"
-    ]
-  },
-  {
-    "key": "volume/rm:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "volume",
-      "rm",
-      "--help"
+      "data"
     ]
   },
   {
@@ -3639,34 +2067,6 @@
     ]
   },
   {
-    "key": "whoami:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "whoami",
-      "--help"
-    ]
-  },
-  {
-    "key": "workspace:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "--help"
-    ]
-  },
-  {
-    "key": "workspace/ai:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "ai",
-      "--help"
-    ]
-  },
-  {
     "key": "workspace/ai/mode:0",
     "mode": "local",
     "argv": [
@@ -3675,19 +2075,8 @@
       "ai",
       "mode",
       "credits",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/ai/mode:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "ai",
-      "mode",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3698,19 +2087,8 @@
       "workspace",
       "ai",
       "show",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/ai/show:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "ai",
-      "show",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3720,28 +2098,8 @@
       "rig",
       "workspace",
       "cancel",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/cancel:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "cancel",
-      "--help"
-    ]
-  },
-  {
-    "key": "workspace/env:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "env",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3752,19 +2110,9 @@
       "workspace",
       "env",
       "get",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/env/get:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "env",
-      "get",
-      "--help"
+      "LOG_LEVEL",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3775,19 +2123,8 @@
       "workspace",
       "env",
       "ls",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/env/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "env",
-      "ls",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3798,9 +2135,9 @@
       "workspace",
       "env",
       "set",
-      "PAIRS",
-      "--workspace",
-      "WORKSPACE_ID"
+      "LOG_LEVEL=info",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3811,7 +2148,10 @@
       "workspace",
       "env",
       "set",
-      "--help"
+      "API_TOKEN=abc123",
+      "--secret",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3822,20 +2162,9 @@
       "workspace",
       "env",
       "unset",
-      "KEYS",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/env/unset:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "env",
-      "unset",
-      "--help"
+      "LOG_LEVEL",
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3845,18 +2174,9 @@
       "rig",
       "workspace",
       "logs",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/logs:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "logs",
-      "--help"
+      "-w",
+      "ana-dev",
+      "-f"
     ]
   },
   {
@@ -3865,17 +2185,9 @@
     "argv": [
       "rig",
       "workspace",
-      "ls"
-    ]
-  },
-  {
-    "key": "workspace/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
       "ls",
-      "--help"
+      "--state",
+      "running"
     ]
   },
   {
@@ -3885,18 +2197,8 @@
       "rig",
       "workspace",
       "metrics",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/metrics:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "metrics",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3906,18 +2208,10 @@
       "rig",
       "workspace",
       "new",
-      "--name",
-      "my-project"
-    ]
-  },
-  {
-    "key": "workspace/new:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "new",
-      "--help"
+      "-n",
+      "ana-dev",
+      "-t",
+      "dev"
     ]
   },
   {
@@ -3927,18 +2221,8 @@
       "rig",
       "workspace",
       "ports",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/ports:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "ports",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3948,18 +2232,8 @@
       "rig",
       "workspace",
       "reconcile",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/reconcile:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "reconcile",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -3969,18 +2243,11 @@
       "rig",
       "workspace",
       "resize",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/resize:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "resize",
-      "--help"
+      "-w",
+      "ana-dev",
+      "--ram",
+      "2048",
+      "--restart"
     ]
   },
   {
@@ -3990,18 +2257,8 @@
       "rig",
       "workspace",
       "restart",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/restart:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "restart",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4011,18 +2268,8 @@
       "rig",
       "workspace",
       "retry",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/retry:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "retry",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4032,8 +2279,9 @@
       "rig",
       "workspace",
       "rm",
-      "--workspace",
-      "WORKSPACE_ID"
+      "-w",
+      "ana-dev",
+      "--dry-run"
     ]
   },
   {
@@ -4043,7 +2291,10 @@
       "rig",
       "workspace",
       "rm",
-      "--help"
+      "-w",
+      "ana-dev",
+      "--confirm",
+      "ana-dev"
     ]
   },
   {
@@ -4053,18 +2304,8 @@
       "rig",
       "workspace",
       "services",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/services:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "services",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4074,8 +2315,8 @@
       "rig",
       "workspace",
       "show",
-      "--workspace",
-      "WORKSPACE"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4085,20 +2326,10 @@
       "rig",
       "workspace",
       "spawn",
-      "--name",
-      "my-project",
-      "--template",
+      "-n",
+      "ana-dev",
+      "-t",
       "dev"
-    ]
-  },
-  {
-    "key": "workspace/spawn:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "spawn",
-      "--help"
     ]
   },
   {
@@ -4108,8 +2339,8 @@
       "rig",
       "workspace",
       "ssh-info",
-      "--workspace",
-      "WORKSPACE_ID"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4119,20 +2350,10 @@
       "rig",
       "workspace",
       "ssh-info",
-      "--workspace",
-      "WORKSPACE_ID",
+      "-w",
+      "ana-dev",
       "--output",
       "json"
-    ]
-  },
-  {
-    "key": "workspace/ssh-info:2",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "ssh-info",
-      "--help"
     ]
   },
   {
@@ -4142,18 +2363,8 @@
       "rig",
       "workspace",
       "start",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/start:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "start",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   },
   {
@@ -4163,18 +2374,8 @@
       "rig",
       "workspace",
       "stop",
-      "--workspace",
-      "WORKSPACE_ID"
-    ]
-  },
-  {
-    "key": "workspace/stop:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "stop",
-      "--help"
+      "-w",
+      "ana-dev"
     ]
   }
 ]

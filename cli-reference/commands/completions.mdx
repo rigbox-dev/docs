@@ -4,160 +4,22 @@ sidebarTitle: "completions"
 description: "Generate or install a shell completion script"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Prints a completion script for your shell, or installs it with `--install`. `--no-rc` only works with `--install`: it installs the script and prints the lines to add to your shell configuration instead of editing it. Works in your local terminal and inside a workspace.
-
-## Examples
-
-Print the completion script for the shell you are using.
-
 ```bash
-rig completions
-```
-
-Install zsh completions without editing your shell configuration.
-
-```bash
+rig completions zsh --install
+# Leave your shell configuration alone
 rig completions zsh --install --no-rc
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig completions --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox completions [OPTIONS] [SHELL]
+rig completions [SHELL]
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `SHELL` | Shell to target (auto-detected from the invoking shell when omitted). One of `bash`, `elvish`, `fish`, `powershell`, `zsh`. |
+| `--install` | Install the script into your shell instead of printing it. |
+| `--no-rc` | With `--install`: don't edit your shell rc; print the lines to add. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `shell` | Shell to target (auto-detected from the invoking shell when omitted) | Value: SHELL; Choices: bash, elvish, fish, powershell, zsh |
-| `--install` | Install the script into your shell instead of printing it | Default: false |
-| `--no-rc` | With --install: don&#x27;t edit your shell rc; print the lines to add | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Generate or install a shell completion script
-
-Usage: rigbox completions [OPTIONS] [SHELL]
-
-Arguments:
-  [SHELL]
-          Shell to target (auto-detected from the invoking shell when omitted)
-          
-          [possible values: bash, elvish, fish, powershell, zsh]
-
-Options:
-      --install
-          Install the script into your shell instead of printing it
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --no-rc
-          With --install: don't edit your shell rc; print the lines to add
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox completions [OPTIONS] [SHELL]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `shell` | Shell to target (auto-detected from the invoking shell when omitted) | Value: SHELL; Choices: bash, elvish, fish, powershell, zsh |
-| `--install` | Install the script into your shell instead of printing it | Default: false |
-| `--no-rc` | With --install: don&#x27;t edit your shell rc; print the lines to add | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Generate or install a shell completion script
-
-Usage: rigbox completions [OPTIONS] [SHELL]
-
-Arguments:
-  [SHELL]
-          Shell to target (auto-detected from the invoking shell when omitted)
-          
-          [possible values: bash, elvish, fish, powershell, zsh]
-
-Options:
-      --install
-          Install the script into your shell instead of printing it
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --no-rc
-          With --install: don't edit your shell rc; print the lines to add
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

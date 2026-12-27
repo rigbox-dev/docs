@@ -4,108 +4,25 @@ sidebarTitle: "ls"
 description: "List a project's releases, newest first: status, who started each, where it runs"
 ---
 
-Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Run it on your machine: a workspace refuses it.
 
 ```bash
-rig release ls --workspace WORKSPACE_ID
+rig release ls -e production
+# A workspace's image releases
+rig release ls -w ana-dev
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+## Arguments
 
-```bash
-rig release ls --help
-```
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | List the image releases pinned to this workspace instead. Not with `--project`, `--environment`, `--status`, `--max-items`, `--starting-token`. |
+| `--project PROJECT` | Project [default: the rig.yaml here, else every project]. |
+| `-e, --environment ENVIRONMENT` | Only releases this environment has run. |
+| `--status STATUS` | building, failed or ready [default: all]. |
+| `--max-items MAX_ITEMS` | Stop after N releases and print the token to resume from. |
+| `--starting-token STARTING_TOKEN` | Resume from a token an earlier `--max-items` printed. |
 
-Aliases: [list](/cli-reference/commands/release/ls).
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
-## Local syntax
-
-```text
-Usage: rigbox release ls [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | List the image releases pinned to this workspace instead | Value: WORKSPACE; Conflicts: project, environment, status, max_items, starting_token |
-| `--project` | Project [default: the rig.yaml here, else every project] | Value: PROJECT |
-| `-e, --environment` | Only releases this environment has run | Value: ENVIRONMENT |
-| `--status` | building, failed or ready [default: all] | Value: STATUS; Choices: building, failed, ready |
-| `--max-items` | Stop after N releases and print the token to resume from | Value: MAX_ITEMS |
-| `--starting-token` | Resume from a token an earlier --max-items printed | Value: STARTING_TOKEN |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-List a project's releases, newest first: status, who started each, where it runs
-
-Usage: rigbox release ls [OPTIONS]
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          List the image releases pinned to this workspace instead
-
-      --project <PROJECT>
-          Project [default: the rig.yaml here, else every project]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-  -e, --environment <ENVIRONMENT>
-          Only releases this environment has run
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --status <STATUS>
-          building, failed or ready [default: all]
-          
-          [possible values: building, failed, ready]
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --max-items <MAX_ITEMS>
-          Stop after N releases and print the token to resume from
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --starting-token <STARTING_TOKEN>
-          Resume from a token an earlier --max-items printed
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+Also `rig release list`.

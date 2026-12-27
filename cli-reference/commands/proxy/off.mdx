@@ -4,69 +4,20 @@ sidebarTitle: "off"
 description: "Print unset statements to deactivate the proxy"
 ---
 
-Available **workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command inside a workspace. Prints `unset` statements for the variables `rig proxy on` sets, but only those that still point at the managed proxy or hold its placeholder key; your own provider keys and base URLs are left alone. Apply the output with eval, as for `rig proxy on`.
-
-## Examples
-
-Run inside a workspace. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Apply it with `eval "$(rig proxy off)"`. It unsets only what `rig proxy on` set. Your own keys and base URLs stay. It runs only inside a workspace.
 
 ```bash
 rig proxy off
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig proxy off --help
-```
-
-## Workspace syntax
+## Arguments
 
 ```text
-Usage: rigbox proxy off [OPTIONS] [PROVIDER]
+rig proxy off [PROVIDER]
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `PROVIDER` | Route alias: openrouter, openai, or v1. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `provider` | Route alias: openrouter, openai, or v1 | Value: PROVIDER |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Print unset statements to deactivate the proxy
-
-Usage: rigbox proxy off [OPTIONS] [PROVIDER]
-
-Arguments:
-  [PROVIDER]
-          Route alias: openrouter, openai, or v1
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

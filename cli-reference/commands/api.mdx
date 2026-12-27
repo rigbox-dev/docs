@@ -4,156 +4,23 @@ sidebarTitle: "api"
 description: "Send a raw authenticated request to the Rigbox API"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Sends an authenticated request to the Rigbox API and prints the JSON response. `--body` takes inline JSON, a path to a JSON file, or `-` for standard input; a body that is not valid JSON fails before anything is sent. When the server answers with an error, the response body is printed as it was sent and the command exits non-zero; with `--output json`, the error event carries `status` and `body`. Inside a workspace, requests go through the workspace bridge, which serves only that workspace's routes.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+It prints the response. A body that isn't valid JSON fails before anything is sent. An error's response is printed as it came and the command exits non-zero; with `--output json` the error event has `status` and `body`. Inside a workspace, only that workspace's routes answer.
 
 ```bash
 rig api GET /v1/workspaces
+rig api PATCH /v1/apps/app-1f8c2d7e --body '{"name":"web"}'
 ```
 
-Send an inline JSON body. Replace APP_ID with an app ID from `rig app ls`.
-
-```bash
-rig api PATCH /v1/apps/APP_ID --body '{"name":"web"}'
-```
-
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig api --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox api [OPTIONS] <METHOD> <PATH>
+rig api <METHOD> <PATH>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `METHOD` | HTTP method (GET, POST, PUT, PATCH, DELETE). Required. |
+| `PATH` | API path, e.g. /v1/workspaces. Required. |
+| `--body JSON|FILE` | Request body (non-GET): inline JSON such as '&#123;"name":"web"&#125;', a JSON file path, or '-' for stdin. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `method` | HTTP method (GET, POST, PUT, PATCH, DELETE) | Required; Value: METHOD |
-| `path` | API path, e.g. /v1/workspaces | Required; Value: PATH |
-| `--body` | Request body (non-GET): inline JSON such as &#x27;&#123;&quot;name&quot;:&quot;web&quot;&#125;&#x27;, a JSON file path, or &#x27;-&#x27; for stdin | Value: JSON&#124;FILE |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Send a raw authenticated request to the Rigbox API
-
-Usage: rigbox api [OPTIONS] <METHOD> <PATH>
-
-Arguments:
-  <METHOD>
-          HTTP method (GET, POST, PUT, PATCH, DELETE)
-
-  <PATH>
-          API path, e.g. /v1/workspaces
-
-Options:
-      --body <JSON|FILE>
-          Request body (non-GET): inline JSON such as '{"name":"web"}', a JSON file path, or '-' for stdin
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox api [OPTIONS] <METHOD> <PATH>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `method` | HTTP method (GET, POST, PUT, PATCH, DELETE) | Required; Value: METHOD |
-| `path` | API path, e.g. /v1/workspaces | Required; Value: PATH |
-| `--body` | Request body (non-GET): inline JSON such as &#x27;&#123;&quot;name&quot;:&quot;web&quot;&#125;&#x27;, a JSON file path, or &#x27;-&#x27; for stdin | Value: JSON&#124;FILE |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Send a raw request to the Rigbox API (through the workspace bridge)
-
-Usage: rigbox api [OPTIONS] <METHOD> <PATH>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-
-CLI:
-      --body <JSON|FILE>
-          Request body (non-GET): inline JSON such as '{"name":"web"}', a JSON file path, or '-' for stdin
-
-  <METHOD>
-          HTTP method (GET, POST, PUT, PATCH, DELETE)
-
-  <PATH>
-          API path, e.g. /v1/workspaces
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

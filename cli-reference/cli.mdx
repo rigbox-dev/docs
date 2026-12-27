@@ -1,72 +1,56 @@
 ---
 title: CLI reference
-sidebarTitle: Overview
-description: Find Rigbox commands, flags, execution modes, and examples for Rigbox.
+sidebarTitle: Commands and flags
+description: Every rig command, and the flags they all take.
 ---
 
-The `rig` and `rigbox` commands run the same CLI.
+`rig` and `rigbox` are the same CLI. [Install it](/guides/install-cli), then sign in with `rig login`. `--help` on any command works offline.
 
-Start with [installation](/guides/install-cli) and [authentication](/cli-reference/authentication). For a working application, follow the [quickstart](/quickstart).
+## Commands
 
-## Find a command
+**Develop and deploy**
 
-Choose a command below, then follow its subcommand links. Each page includes its execution mode, example invocations, arguments, flags, and complete help.
+- [`init`](/cli-reference/commands/init), [`validate`](/cli-reference/commands/validate), [`deploy`](/cli-reference/commands/deploy)
+- [`environment`](/cli-reference/commands/environment), [`variable`](/cli-reference/commands/variable), [`secret`](/cli-reference/commands/secret)
+- [`app`](/cli-reference/commands/app), [`volume`](/cli-reference/commands/volume), [`build`](/cli-reference/commands/build)
+- [`release`](/cli-reference/commands/release), [`app-release`](/cli-reference/commands/app-release), [`rollback`](/cli-reference/commands/rollback)
+- [`ci`](/cli-reference/commands/ci)
 
-- [`rig account`](/cli-reference/commands/account)
-- [`rig ai`](/cli-reference/commands/ai)
-- [`rig api`](/cli-reference/commands/api)
-- [`rig api-key`](/cli-reference/commands/api-key)
-- [`rig app`](/cli-reference/commands/app)
-- [`rig app-release`](/cli-reference/commands/app-release)
-- [`rig audit`](/cli-reference/commands/audit)
-- [`rig build`](/cli-reference/commands/build)
-- [`rig capacity`](/cli-reference/commands/capacity)
-- [`rig ci`](/cli-reference/commands/ci)
-- [`rig completions`](/cli-reference/commands/completions)
-- [`rig config`](/cli-reference/commands/config)
-- [`rig deploy`](/cli-reference/commands/deploy)
-- [`rig egress`](/cli-reference/commands/egress)
-- [`rig environment`](/cli-reference/commands/environment)
-- [`rig init`](/cli-reference/commands/init)
-- [`rig limits`](/cli-reference/commands/limits)
-- [`rig login`](/cli-reference/commands/login)
-- [`rig logout`](/cli-reference/commands/logout)
-- [`rig proxy`](/cli-reference/commands/proxy)
-- [`rig publish`](/cli-reference/commands/publish)
-- [`rig recipe`](/cli-reference/commands/recipe)
-- [`rig release`](/cli-reference/commands/release)
-- [`rig rollback`](/cli-reference/commands/rollback)
-- [`rig sandbox`](/cli-reference/commands/sandbox)
-- [`rig secret`](/cli-reference/commands/secret)
-- [`rig service-spec`](/cli-reference/commands/service-spec)
-- [`rig setup-script`](/cli-reference/commands/setup-script)
-- [`rig snapshot`](/cli-reference/commands/snapshot)
-- [`rig ssh`](/cli-reference/commands/ssh)
-- [`rig status`](/cli-reference/commands/status)
-- [`rig tools`](/cli-reference/commands/tools)
-- [`rig tunnel`](/cli-reference/commands/tunnel)
-- [`rig uninstall`](/cli-reference/commands/uninstall)
-- [`rig update`](/cli-reference/commands/update)
-- [`rig validate`](/cli-reference/commands/validate)
-- [`rig variable`](/cli-reference/commands/variable)
-- [`rig volume`](/cli-reference/commands/volume)
-- [`rig whoami`](/cli-reference/commands/whoami)
-- [`rig workspace`](/cli-reference/commands/workspace)
+**Workspaces and sandboxes**
 
-`rig org features` and `rig operation` are built from the API spec the CLI carries, so they have no generated page: see [optional features](/concepts/optional-features) and [operations](/build/api-conventions#operations). Commands of an [optional feature](/concepts/optional-features) that is off for you are left out of `rig --help` but still run.
+- [`workspace`](/cli-reference/commands/workspace), [`snapshot`](/cli-reference/commands/snapshot), [`ssh`](/cli-reference/commands/ssh)
+- [`sandbox`](/cli-reference/commands/sandbox), [`egress`](/cli-reference/commands/egress)
+- [`proxy`](/cli-reference/commands/proxy), inside a workspace
 
-[Configuration and output](/cli-reference/configuration) explains scripting options. [Local versus workspace CLI](/cli-reference/execution-modes) explains which command surface to use.
+**Account**
 
-## Local tunnels
+- [`login`](/cli-reference/commands/login), [`logout`](/cli-reference/commands/logout), [`whoami`](/cli-reference/commands/whoami), [`status`](/cli-reference/commands/status), [`account`](/cli-reference/commands/account)
+- [`api-key`](/cli-reference/commands/api-key), [`limits`](/cli-reference/commands/limits), [`capacity`](/cli-reference/commands/capacity), [`ai`](/cli-reference/commands/ai), [`audit`](/cli-reference/commands/audit)
+- `rig org`, for [teams](/concepts/teams) and [optional features](/concepts/optional-features), and `rig operation`, for [operations](/build/api-conventions#operations): see their `--help`
 
-[`rig tunnel`](/guides/local-tunnels) needs the `tunnels` [optional feature](/concepts/optional-features). It gives a fixed loopback service an HTTPS
-URL under `rigbox.link`. Start privately and review the whole-app exposure and
-[shared-browser-site limitation](/guides/local-tunnels#shared-browser-site)
-before sharing. Rigbox protects its own access cookies; another tunnel can still
-set parent-domain cookies that interfere with your app's cookies.
+**The CLI itself**
 
-## Source and coverage
+- [`api`](/cli-reference/commands/api), [`config`](/cli-reference/commands/config), [`completions`](/cli-reference/commands/completions), [`update`](/cli-reference/commands/update), [`uninstall`](/cli-reference/commands/uninstall)
 
-The command pages are generated from the CLI, in both local and workspace modes. Inside a workspace, some commands parse but refuse with a one-line message saying where they work; their pages say so. Hidden internal commands and Clap's automatically generated `help` routing aliases are excluded; every documented command supports `--help`.
+**[Optional features](/concepts/optional-features)**, which leave `rig --help` while they are off
 
-Syntax and flags are generated independently of maintained examples. Examples containing uppercase placeholders require your values. Commands that create, change, or delete resources perform those operations when run; `--help` is always offline.
+- [`tunnel`](/cli-reference/commands/tunnel), [`tools`](/cli-reference/commands/tools), [`recipe`](/cli-reference/commands/recipe), [`publish`](/cli-reference/commands/publish), [`setup-script`](/cli-reference/commands/setup-script), [`service-spec`](/cli-reference/commands/service-spec)
+
+The command pages are made from rig 0.17's own help.
+
+## Flags every command takes
+
+| Flag | What it does |
+| --- | --- |
+| `--output FORMAT` | `human`, `json`, `yaml`, `text` or `table`. `rig config set output` changes the default. |
+| `--query JMESPATH` | Filters the output, such as `--query 'items[].id'` |
+| `--org ORG` | The organization to act in. Without it: `RIG_ORG`, then the project's or resource's own, then your organization of one. |
+| `--cli-input-json FILE`, `--cli-input-yaml FILE` | Reads the command's arguments from a file, or from standard input with `-` |
+| `--generate-cli-skeleton` | Prints a template for that file and exits |
+| `-v`, `--verbose` | Prints diagnostics on standard error, such as the phases of a deploy |
+| `--no-pager` | Doesn't pipe help through a pager |
+| `-h`, `--help` | Prints the command's help |
+
+Inside a workspace there is no `--org`, `--cli-input-json`, `--cli-input-yaml` or `--generate-cli-skeleton`.
+
+Commands that change something also take `--dry-run`: see [Scripting](/cli-reference/configuration#see-a-change-before-you-make-it).

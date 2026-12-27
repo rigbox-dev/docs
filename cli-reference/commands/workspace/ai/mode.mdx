@@ -4,158 +4,23 @@ sidebarTitle: "mode"
 description: "Set the workspace's AI mode or model, over the organization's"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+Inside a workspace it acts on that workspace and takes no `--workspace`.
 
 ```bash
-rig workspace ai mode credits --workspace WORKSPACE_ID
+rig workspace ai mode credits -w ana-dev
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig workspace ai mode --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE|--model <MODEL>>
+rig workspace ai mode --workspace <WORKSPACE> <MODE|--model <MODEL>>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `MODE` | credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered). |
+| `-m, --model MODEL` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id. |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
-| `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Set the workspace's AI mode or model, over the organization's
-
-Usage: rigbox workspace ai mode [OPTIONS] --workspace <WORKSPACE> <MODE|--model <MODEL>>
-
-Arguments:
-  [MODE]
-          credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
-          
-          [possible values: credits, tool]
-
-Options:
-  -m, --model <MODEL>
-          The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox workspace ai mode [OPTIONS] <MODE|--model <MODEL>>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `mode` | credits (Rigbox credits, metered) or tool (the tool&#x27;s own sign-in, not metered) | Value: MODE; Choices: credits, tool |
-| `-m, --model` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id | Value: MODEL |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Set this workspace's AI mode or model, over the organization's
-
-Usage: rigbox workspace ai mode [OPTIONS] <MODE|--model <MODEL>>
-
-Arguments:
-  [MODE]
-          credits (Rigbox credits, metered) or tool (the tool's own sign-in, not metered)
-          
-          [possible values: credits, tool]
-
-Options:
-  -m, --model <MODEL>
-          The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

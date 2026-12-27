@@ -4,94 +4,15 @@ sidebarTitle: "ci"
 description: "Deploy from GitHub: connections and Actions bindings"
 ---
 
-Available **local**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Run this command on your local machine. Inside a workspace, `rig ci` refuses with a one-line message; run it from your laptop.
-
-## Examples
-
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig ci --help
-```
-
-## Local syntax
-
-```text
-Usage: rigbox ci [OPTIONS] <COMMAND>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help (see a summary with &#x27;-h&#x27;) |  |
-
-<Accordion title="Complete command help">
-
-```text
-Deploy from GitHub: connections and Actions bindings
-
 A connection deploys each push to its branch through the Rigbox GitHub App (`connect`, `disconnect`, `secrets`). An Actions binding deploys from a GitHub Actions workflow (`link`, `unlink`). `status` lists both.
 
-Usage: rigbox ci [OPTIONS] <COMMAND>
+See [Deploy from GitHub](/guides/github) and [GitHub Actions](/guides/github-actions). Run it on your machine: a workspace refuses it.
 
-Commands:
-  connect     Connect a GitHub repository to a workspace so a push to its branch deploys
-  disconnect  Remove a GitHub connection; pushes stop deploying
-  secrets     Manage the runtime secrets a GitHub connection deploys with
-  link        Bind a GitHub repository to a workspace for GitHub Actions deploys
-  status      Show repository bindings, and GitHub connections with each declared secret's state
-  unlink      Remove a GitHub Actions binding and revoke its deploy credentials
-  help        Print this message or the help of the given subcommand(s)
+## Commands
 
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help (see a summary with '-h')
-```
-
-</Accordion>
-
-## Subcommands
-
-- [connect](/cli-reference/commands/ci/connect)
-- [disconnect](/cli-reference/commands/ci/disconnect)
-- [link](/cli-reference/commands/ci/link)
-- [secrets](/cli-reference/commands/ci/secrets)
-- [status](/cli-reference/commands/ci/status)
-- [unlink](/cli-reference/commands/ci/unlink)
+- [`rig ci connect`](/cli-reference/commands/ci/connect): Connect a GitHub repository to a workspace so a push to its branch deploys
+- [`rig ci disconnect`](/cli-reference/commands/ci/disconnect): Remove a GitHub connection; pushes stop deploying
+- [`rig ci link`](/cli-reference/commands/ci/link): Bind a GitHub repository to a workspace for GitHub Actions deploys
+- [`rig ci secrets`](/cli-reference/commands/ci/secrets): Manage the runtime secrets a GitHub connection deploys with
+- [`rig ci status`](/cli-reference/commands/ci/status): Show repository bindings, and GitHub connections with each declared secret's state
+- [`rig ci unlink`](/cli-reference/commands/ci/unlink): Remove a GitHub Actions binding and revoke its deploy credentials

@@ -4,150 +4,20 @@ sidebarTitle: "get"
 description: "Read a single parameter value"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
-
 ```bash
-rig app param get --app APP_ID KEY
+rig app param get -a jupyter theme
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig app param get --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox app param get [OPTIONS] --app <APP> <KEY>
+rig app param get --app <APP> <KEY>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `KEY` | Parameter key. Required. |
+| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `key` | Parameter key | Required; Value: KEY |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Read a single parameter value
-
-Usage: rigbox app param get [OPTIONS] --app <APP> <KEY>
-
-Arguments:
-  <KEY>
-          Parameter key
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox app param get [OPTIONS] --app <APP> <KEY>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-a, --app` | App name, id, or subdomain | Required; Value: APP |
-| `-w, --workspace` | Workspace to narrow app name matches | Value: WORKSPACE |
-| `key` | Parameter key | Required; Value: KEY |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Read a single parameter value
-
-Usage: rigbox app param get [OPTIONS] --app <APP> <KEY>
-
-Arguments:
-  <KEY>
-          Parameter key
-
-Options:
-  -a, --app <APP>
-          App name, id, or subdomain
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          Workspace to narrow app name matches
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

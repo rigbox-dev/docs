@@ -4,162 +4,27 @@ sidebarTitle: "rm"
 description: "Delete a snapshot (type its name to confirm)"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
 <Warning>
-This command deletes a resource. Confirm the identifier and preserve any data you need before running the example.
+A deleted snapshot can't be brought back.
 </Warning>
 
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
-
 ```bash
-rig snapshot rm --workspace WORKSPACE_ID --snapshot SNAPSHOT
+rig snapshot rm -s before-node-22 --confirm before-node-22
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig snapshot rm --help
-```
-
-Aliases: [remove](/cli-reference/commands/snapshot/rm).
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
+rig snapshot rm --snapshot <SNAPSHOT>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-s, --snapshot SNAPSHOT` | Snapshot id, name or unique prefix (from `rig snapshot ls`). Required. |
+| `-w, --workspace WORKSPACE` | The workspace it was taken of; refused when the snapshot is another's. |
+| `--confirm SNAPSHOT` | The snapshot's name, typed ahead instead of at the prompt (for scripts). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
-| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
-| `--confirm` | The snapshot&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: SNAPSHOT |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
-<Accordion title="Complete command help">
-
-```text
-Delete a snapshot (type its name to confirm)
-
-Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id, name or unique prefix (from `rig snapshot ls`)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          The workspace it was taken of; refused when the snapshot is another's
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --confirm <SNAPSHOT>
-          The snapshot's name, typed ahead instead of at the prompt (for scripts)
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-s, --snapshot` | Snapshot id, name or unique prefix (from `rig snapshot ls`) | Required; Value: SNAPSHOT |
-| `-w, --workspace` | The workspace it was taken of; refused when the snapshot is another&#x27;s | Value: WORKSPACE |
-| `--confirm` | The snapshot&#x27;s name, typed ahead instead of at the prompt (for scripts) | Value: SNAPSHOT |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Delete a snapshot (type its name to confirm)
-
-Usage: rigbox snapshot rm [OPTIONS] --snapshot <SNAPSHOT>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -s, --snapshot <SNAPSHOT>
-          Snapshot id, name or unique prefix (from `rig snapshot ls`)
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-  -w, --workspace <WORKSPACE>
-          The workspace it was taken of; refused when the snapshot is another's
-
-      --confirm <SNAPSHOT>
-          The snapshot's name, typed ahead instead of at the prompt (for scripts)
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+Also `rig snapshot remove`.

@@ -4,172 +4,25 @@ sidebarTitle: "image"
 description: "Build an image for a workspace"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+See [Workspace image builds](/deploy/reproducible-builds).
 
 ```bash
-rig build image --workspace WORKSPACE_ID --base-image BASE_IMAGE
+rig build image -w ana-dev --base-image base --install 'pip install --break-system-packages flask'
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
-
-```bash
-rig build image --help
-```
-
-## Local syntax
+## Arguments
 
 ```text
-Usage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>
+rig build image --workspace <WORKSPACE> --base-image <BASE_IMAGE>
 ```
 
-### Arguments and flags
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `--base-image BASE_IMAGE` | Base image reference to build on top of. Required. |
+| `--install INSTALL` | Install script to bake into the image. |
+| `--source-repo SOURCE_REPO` | Source repository URL to record in the build recipe. |
+| `--source-commit SOURCE_COMMIT` | Source commit SHA to record in the build recipe. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--base-image` | Base image reference to build on top of | Required; Value: BASE_IMAGE |
-| `--install` | Install script to bake into the image | Value: INSTALL |
-| `--source-repo` | Source repository URL to record in the build recipe | Value: SOURCE_REPO |
-| `--source-commit` | Source commit SHA to record in the build recipe | Value: SOURCE_COMMIT |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Build an image for a workspace
-
-Usage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --base-image <BASE_IMAGE>
-          Base image reference to build on top of
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --install <INSTALL>
-          Install script to bake into the image
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --source-repo <SOURCE_REPO>
-          Source repository URL to record in the build recipe
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --source-commit <SOURCE_COMMIT>
-          Source commit SHA to record in the build recipe
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `-w, --workspace` | Workspace name or id | Required; Value: WORKSPACE |
-| `--base-image` | Base image reference to build on top of | Required; Value: BASE_IMAGE |
-| `--install` | Install script to bake into the image | Value: INSTALL |
-| `--source-repo` | Source repository URL to record in the build recipe | Value: SOURCE_REPO |
-| `--source-commit` | Source commit SHA to record in the build recipe | Value: SOURCE_COMMIT |
-| `--dry-run` | Print the request and Rigbox&#x27;s answer, and change nothing | Default: false |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Build an image for a workspace
-
-Usage: rigbox build image [OPTIONS] --workspace <WORKSPACE> --base-image <BASE_IMAGE>
-
-Options:
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-  -w, --workspace <WORKSPACE>
-          Workspace name or id
-
-      --base-image <BASE_IMAGE>
-          Base image reference to build on top of
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --install <INSTALL>
-          Install script to bake into the image
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --source-repo <SOURCE_REPO>
-          Source repository URL to record in the build recipe
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --source-commit <SOURCE_COMMIT>
-          Source commit SHA to record in the build recipe
-
-      --dry-run
-          Print the request and Rigbox's answer, and change nothing
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

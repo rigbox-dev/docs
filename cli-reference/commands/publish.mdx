@@ -4,188 +4,24 @@ sidebarTitle: "publish"
 description: "Publish the project to the community registry"
 ---
 
-Available **local and workspace**. Reference source: CLI `0.17.0` (`7daffb4ae9c1`).
-
-Use this command from your local terminal. Workspace-mode syntax, when available, is listed separately below.
-
-## Examples
-
-Run from your local terminal. Replace uppercase placeholders with your own values. This invocation performs the operation described above.
+An [optional feature](/concepts/optional-features).
 
 ```bash
-rig publish
+rig publish --dry-run
+rig publish --version 1.2.0
 ```
 
-Inspect the supported arguments before running this command. Help is offline and does not modify resources.
+## Arguments
 
-```bash
-rig publish --help
-```
+| Argument | What it is |
+| --- | --- |
+| `--from-dir FROM_DIR` | Project directory containing rig.yaml. Defaults to cwd. |
+| `--vendor VENDOR` | Vendor namespace (your community username). Overrides the `publish:` block. |
+| `--slug SLUG` | Recipe/definition slug. Overrides the `publish:` block. |
+| `--version VERSION` | Version to publish. Required unless the `publish:` block sets one. |
+| `--app APP` | Publish only the named child app (multi-app projects); skips the workspace definition. |
+| `--from-manifest FROM_MANIFEST` | Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind`. |
+| `-n, --dry-run` | Print the rendered manifest(s) without calling the API. |
+| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only. Not with `--app`, `--from-manifest`. |
 
-## Local syntax
-
-```text
-Usage: rigbox publish [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--from-dir` | Project directory containing rig.yaml. Defaults to cwd | Value: FROM_DIR; Aliases: from |
-| `--vendor` | Vendor namespace (your community username). Overrides the `publish:` block | Value: VENDOR |
-| `--slug` | Recipe/definition slug. Overrides the `publish:` block | Value: SLUG |
-| `--version` | Version to publish. Required unless the `publish:` block sets one | Value: VERSION |
-| `--app` | Publish only the named child app (multi-app projects); skips the workspace definition | Value: APP |
-| `--from-manifest` | Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind` | Value: FROM_MANIFEST |
-| `-n, --dry-run` | Print the rendered manifest(s) without calling the API | Default: false |
-| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition&#x27;s visibility. Multi-app projects only | Default: false; Conflicts: app, from_manifest |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--cli-input-json` | Read inputs from a JSON file or &#x27;-&#x27; (stdin) | Global; Value: FILE |
-| `--cli-input-yaml` | Read inputs from a YAML file or &#x27;-&#x27; (stdin) | Global; Value: FILE; Conflicts: cli_input_json |
-| `--generate-cli-skeleton` | Print a fillable input template, then exit | Global; Default: false |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `--org` | Organization for this command [default: $RIG_ORG, then the project&#x27;s or resource&#x27;s own, then your organization of one] | Global; Value: ORG |
-| `-v, --verbose` | Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy` | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Publish the project to the community registry
-
-Usage: rigbox publish [OPTIONS]
-
-Options:
-      --from-dir <FROM_DIR>
-          Project directory containing rig.yaml. Defaults to cwd
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --vendor <VENDOR>
-          Vendor namespace (your community username). Overrides the `publish:` block
-
-      --cli-input-json <FILE>
-          Read inputs from a JSON file or '-' (stdin)
-
-      --slug <SLUG>
-          Recipe/definition slug. Overrides the `publish:` block
-
-      --cli-input-yaml <FILE>
-          Read inputs from a YAML file or '-' (stdin)
-
-      --version <VERSION>
-          Version to publish. Required unless the `publish:` block sets one
-
-      --app <APP>
-          Publish only the named child app (multi-app projects); skips the workspace definition
-
-      --generate-cli-skeleton
-          Print a fillable input template, then exit
-
-      --from-manifest <FROM_MANIFEST>
-          Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind`
-
-      --no-pager
-          Do not pipe help output through a pager
-
-  -n, --dry-run
-          Print the rendered manifest(s) without calling the API
-
-      --org <ORG>
-          Organization for this command [default: $RIG_ORG, then the project's or resource's own, then your organization of one]
-
-      --inline
-          Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only
-
-  -v, --verbose
-          Verbose diagnostics on stderr: per-phase deploy tracing, job-poll status, and transport commands. Useful for debugging a slow or stuck `rig deploy`
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
-
-## Workspace syntax
-
-```text
-Usage: rigbox publish [OPTIONS]
-```
-
-### Arguments and flags
-
-| Argument | Description | Details |
-| --- | --- | --- |
-| `--from-dir` | Project directory containing rig.yaml. Defaults to cwd | Value: FROM_DIR; Aliases: from |
-| `--vendor` | Vendor namespace (your community username). Overrides the `publish:` block | Value: VENDOR |
-| `--slug` | Recipe/definition slug. Overrides the `publish:` block | Value: SLUG |
-| `--version` | Version to publish. Required unless the `publish:` block sets one | Value: VERSION |
-| `--app` | Publish only the named child app (multi-app projects); skips the workspace definition | Value: APP |
-| `--from-manifest` | Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind` | Value: FROM_MANIFEST |
-| `-n, --dry-run` | Print the rendered manifest(s) without calling the API | Default: false |
-| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition&#x27;s visibility. Multi-app projects only | Default: false; Conflicts: app, from_manifest |
-| `--output` | Output format [default: human, or `rig config set output …`] | Global; Value: OUTPUT; Choices: human, json, yaml, text, table |
-| `--query` | Filter output with a JMESPath expression | Global; Value: JMESPATH |
-| `--no-pager` | Do not pipe help output through a pager | Global; Default: false |
-| `-v, --verbose` | Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status) | Global; Default: false |
-| `-h, --help` | Print help |  |
-
-<Accordion title="Complete command help">
-
-```text
-Publish the project to the community registry
-
-Usage: rigbox publish [OPTIONS]
-
-Options:
-      --from-dir <FROM_DIR>
-          Project directory containing rig.yaml. Defaults to cwd
-
-      --output <OUTPUT>
-          Output format [default: human, or `rig config set output …`]
-          
-          [possible values: human, json, yaml, text, table]
-
-      --query <JMESPATH>
-          Filter output with a JMESPath expression
-
-      --vendor <VENDOR>
-          Vendor namespace (your community username). Overrides the `publish:` block
-
-      --no-pager
-          Do not pipe help output through a pager
-
-      --slug <SLUG>
-          Recipe/definition slug. Overrides the `publish:` block
-
-  -v, --verbose
-          Verbose diagnostics on stderr (per-phase deploy tracing, job-poll status)
-
-      --version <VERSION>
-          Version to publish. Required unless the `publish:` block sets one
-
-      --app <APP>
-          Publish only the named child app (multi-app projects); skips the workspace definition
-
-      --from-manifest <FROM_MANIFEST>
-          Publish a pre-rendered canonical manifest verbatim (`-` reads stdin); endpoint inferred from its `kind`
-
-  -n, --dry-run
-          Print the rendered manifest(s) without calling the API
-
-      --inline
-          Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only
-
-  -h, --help
-          Print help
-```
-
-</Accordion>
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
