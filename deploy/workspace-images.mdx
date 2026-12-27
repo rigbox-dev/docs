@@ -15,7 +15,7 @@ The same inputs reuse the image that is there. `--build-only` builds it and stop
 In a workspace that doesn't run from an image yet, this replaces the filesystem and needs `--reimage`. Everything on it is lost except [volumes](/guides/persistent-volumes). Copy out what you need first.
 </Warning>
 
-`.gitignore` and `.rigignore` count here too, but credential files such as `.env` are copied into the workspace unless one of them lists them. `dependencyOutputs` is refused.
+`.gitignore` and `.rigignore` count here too, but credential files such as `.env` are copied into the workspace unless one of them lists them. `dependencyOutputs`, `egress`, `executables` and `health.command` are refused.
 
 ## Roll back
 

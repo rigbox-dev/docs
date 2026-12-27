@@ -63,6 +63,6 @@ docs/
 
 A `!pattern` undoes one from a `.rigignore` further up, and nothing else. `rig deploy -v` lists what a workspace deploy left out and why.
 
-An upload that fails changes nothing. Run `rig deploy` again: it sends only what is missing.
+A workspace deploy takes up to 32 MiB of source, 8 MiB for one file and 10,000 files, over all the apps. An upload that fails changes nothing. Run `rig deploy` again: it sends only what is missing.
 
 When a deploy fails, see [troubleshooting](/operate/deployment).

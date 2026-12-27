@@ -1,30 +1,14 @@
 ---
 title: "Check a rig.yaml"
 sidebarTitle: "Validate"
-description: "rig validate checks a rig.yaml without signing in or sending anything, and says the line, what is wrong and what to write."
+description: "rig validate says the line, what is wrong and what to write instead."
 ---
 
-`rig validate` reads a `rig.yaml` and checks it. It needs no sign-in, sends nothing and builds nothing, so you can run it before you commit, or in a job that has no key.
-
 ```bash
-rig validate
-```
-
-With no argument it reads `rig.yaml` in the current directory. Name another file to check that one:
-
-```bash
+rig validate                  # rig.yaml here
 rig validate deploy/rig.yaml
+rig validate -e production    # as a deploy into production checks it; -w for a workspace
 ```
-
-A file that is fine says so and exits 0:
-
-```text
-rig.yaml is fine.
-```
-
-## What it prints
-
-Every problem is one line: the file, the line and the column, what is wrong, and what to write instead. All of them come at once, so you fix the file in one pass.
 
 ```text
 rig.yaml:3:3: web has no files. Write path: ./web, its folder in this repository, or image: postgres@16, an official image.
@@ -32,32 +16,21 @@ rig.yaml:3:3: Nothing says how web starts. Write start:, or processes: for sever
 2 problems. Nothing was built or changed.
 ```
 
-A file that is fine can still have a note, such as an app that a place leaves out:
-
-```text
-rig.yaml is fine.
-production leaves out mock.
-```
+It needs no sign-in and sends nothing. A file that is fine can still get a note, such as `production leaves out mock.`, or have a key that [can't be deployed yet](/reference/rig-yaml#not-available-yet). `rig deploy` [checks the same first](/guides/deploying#what-a-deploy-checks).
 
 | Exit status | Meaning |
 | --- | --- |
-| `0` | The file is fine. |
-| `1` | The file has problems. |
-| `2` | The file can't be read: it isn't there, or it can't be opened. |
+| `0` | The file is fine |
+| `1` | It has problems |
+| `2` | It can't be read |
 
-`rig validate --output json` lists the problems instead, as `problems`. Each has `line`, `column`, `key` (the key it is about, such as `apps.web.port`), `code`, `wrong` and `fix`. `more` says whether there are others that weren't named.
+`--output json` lists `problems`, each with `line`, `column`, `key`, `code`, `wrong` and `fix`. `more` says whether others weren't named.
 
-`-w` checks the file as a deploy into a workspace would, and `-e NAME` as a deploy into that environment would.
+A name under `secrets` that looks like a key itself (`sk_live_…`, `ghp_…`) is never printed, only its line and column. Write the name of the variable there.
 
-A file that is fine can use a key that [isn't available yet](/reference/rig-yaml#not-available-yet). The deploy says so, before it builds or changes anything.
+## Your own keys
 
-`rig deploy` runs the same check before it does anything else, and refuses a file with problems. See [what a deploy checks](/guides/deploying#what-a-deploy-checks).
-
-## A key Rigbox doesn't know is refused
-
-A key that Rigbox doesn't know is an error, so that a misspelled `visibility` can't leave an app with a visibility you didn't write. The key is named with its line and, where Rigbox can tell, the key you meant.
-
-Keys at the top of the file that begin with `x-` are yours, and Rigbox never reads them. Use them for YAML anchors:
+A key Rigbox doesn't know is refused. Keys at the top that begin with `x-` are yours:
 
 ```yaml
 x-env: &shared { MODE: fast, REGION: eu }
@@ -67,9 +40,7 @@ apps:
   api: { path: ./api, port: 4000, start: python api.py, env: *shared }
 ```
 
-## Refusals and their fixes
-
-### A key that is spelled wrong
+## A key that is spelled wrong
 
 ```yaml
 name: support-desk
@@ -88,9 +59,7 @@ rig.yaml:8:5: depends-on is no key here. Did you mean dependsOn?
 2 problems. Nothing was built or changed.
 ```
 
-Write the key the line says. A key with no near match gets a link to the keys that go there: remove it, or look up the one you meant.
-
-### An app with an empty value
+## An app with an empty value
 
 ```yaml
 name: support-desk
@@ -109,9 +78,7 @@ rig.yaml:8:12: apps.api.start is blank. Write text.
 2 problems. Nothing was built or changed.
 ```
 
-Fill in each value. When both are there, the next run says that `web` has no `path` and no `start` either.
-
-### An app that waits for one that isn't there
+## An app that waits for one that isn't there
 
 ```yaml
 name: support-desk
@@ -127,9 +94,3 @@ rig.yaml:3:83: web depends on itself. Remove it.
 rig.yaml:4:69: api → db → web → api: nothing could start first. Remove one of them.
 3 problems. Nothing was built or changed.
 ```
-
-Name only apps that are in the file, and break any loop: one of the apps has to start without the others.
-
-## Secrets are never printed
-
-A name under `secrets:` is a name, never a value. If what you wrote there looks like a key itself (`sk_live_…`, `ghp_…`, or 20 characters or more with lowercase letters and digits mixed), `rig validate` says only its line and column, so that the value doesn't reach your terminal or a CI log. Put the name of the variable there, such as `STRIPE_KEY`, and give its value when you deploy. See [secrets](/configure/secrets).

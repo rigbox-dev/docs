@@ -19,8 +19,6 @@ secrets:
   - { name: SMTP_PASSWORD, from: MAIL_PASSWORD, required: true }
 ```
 
-A variable's value can be read by anyone who can read the repository. What nobody may read is a secret, and its value never goes in the file.
-
 ## Variables
 
 `env` is a map. Its values are text, so a number, `true` or `yes` needs quotes. It can be in four places:
@@ -47,7 +45,7 @@ One pair is refused instead: an app and a place that both write a plain value fo
 
 ### Describe a variable
 
-When whoever runs the app picks the value, describe it instead of writing it. The words are JSON Schema's:
+For a value that [someone picks](/configure/environment#let-someone-pick-the-value). The words are JSON Schema's:
 
 ```yaml
 env:
@@ -78,8 +76,6 @@ env:
 
 `enum` can't go with `pattern`, `format`, `minimum` or `maximum`. A default is used without asking.
 
-See [variables someone picks](/configure/environment) for how a value is given.
-
 ## Secrets
 
 `secrets` lists the names an app reads. Write a name, or a map to say more:
@@ -95,7 +91,7 @@ See [variables someone picks](/configure/environment) for how a value is given.
 | `pattern` | regular expression | none | Checked when the value is set. The answer never repeats the value. |
 | `required` | `true`, `false` | `false` | Takes away the answer "not used here". |
 
-A name can't be both a variable and a secret of one app. See [secrets](/configure/secrets) for how a value is given.
+A name can't be both a variable and a secret of one app. See [secrets](/configure/secrets).
 
 ## What an app is given
 
@@ -111,10 +107,4 @@ An app may not set a name that starts with `RIGBOX_`, `LD_` or `DYLD_`, nor `ENV
 
 ## Managed AI
 
-| Key | Takes | Default | What it does |
-| --- | --- | --- | --- |
-| `ai` | map | no AI | Rigbox's AI gateway. |
-| `ai.managed` | `true`, `false` | `false` | Gives it the gateway's address. It never holds a real key. |
-| `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most it spends in a month, per environment. **A place may change it.** |
-
-See [managed AI](/guides/managed-proxy).
+`ai.managed` and `ai.budgetUsd` are [on the app](/reference/rig-yaml/application#variables-secrets-and-ai). See [managed AI](/guides/managed-proxy).

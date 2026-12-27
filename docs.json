@@ -93,8 +93,6 @@
               "reference/rig-yaml/configuration",
               "reference/rig-yaml/workspace",
               "reference/rig-yaml/environments",
-              "reference/rig-yaml/source",
-              "reference/rig-yaml/deployment",
               "reference/rig-yaml/validate"
             ]
           },
@@ -624,6 +622,14 @@
     "drilldown": false
   },
   "redirects": [
+    {
+      "source": "/reference/rig-yaml/source",
+      "destination": "/guides/deploying#what-the-release-uploads"
+    },
+    {
+      "source": "/reference/rig-yaml/deployment",
+      "destination": "/deploy/workspace-images"
+    },
     {
       "source": "/concepts/architecture",
       "destination": "/concepts/security"

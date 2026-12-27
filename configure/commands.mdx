@@ -33,4 +33,4 @@ dependencyInputs: [package.json, package-lock.json]
 dependencyOutputs: [node_modules]
 ```
 
-`install` runs again only when an input changes, and the outputs are kept between deploys. They need each other and `install`, can't go with `build`, and are for a workspace alone. Never name a folder with data in it as an output.
+`install` runs again only when an input changes, and the outputs are kept between deploys. `dependencyOutputs` needs the other two and can't go with `build`. Both are for a workspace alone. Never name a folder with data in it as an output.

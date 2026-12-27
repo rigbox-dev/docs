@@ -23,7 +23,7 @@ group('Sandboxes',['guides/sandboxes']),
 group('Workspaces',['guides/workspaces','guides/ssh-access','deploy/app-releases','deploy/workspace-images','guides/bluegreen','guides/snapshots','guides/ai-coding-tools','guides/managed-proxy',]),
 group('Operate',['operate/app-logs','operate/telemetry','operate/deployment',]),
 group('Your organization',['concepts/teams','cli-reference/authentication','concepts/limits','concepts/pricing-and-billing','ai/managed-wallet','operate/audit','concepts/security','concepts/optional-features']),
-group('rig.yaml',['reference/rig-yaml','reference/rig-yaml/application','reference/rig-yaml/configuration','reference/rig-yaml/workspace','reference/rig-yaml/environments','reference/rig-yaml/source','reference/rig-yaml/deployment','reference/rig-yaml/validate']),
+group('rig.yaml',['reference/rig-yaml','reference/rig-yaml/application','reference/rig-yaml/configuration','reference/rig-yaml/workspace','reference/rig-yaml/environments','reference/rig-yaml/validate']),
 group('CLI',['cli-reference/cli','cli-reference/configuration','cli-reference/execution-modes']),
 group('Build on Rigbox',['build/quickstart','build/api-conventions',]),
 group('Examples',['examples/overview','examples/persistent-notes','examples/ai-chat','examples/frontend-api','examples/parameters','examples/staging-and-production','examples/workspace-to-production'])]
