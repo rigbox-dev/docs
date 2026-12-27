@@ -4,11 +4,11 @@ description: A Linux machine to develop in, over SSH or the console's terminal.
 ---
 
 ```bash
-rig workspace spawn --name my-project --template dev
+rig workspace new --name my-project --template dev
 ssh my-project
 ```
 
-A workspace is a virtual machine of your own with Debian 12, `sudo` and a disk that stays. Develop in it, and try your apps there with [`rig deploy`](/deploy/app-releases). What others use belongs in an [environment](/deploy/environments).
+A workspace is a virtual machine of your own with Debian 12, `sudo` and a disk that stays. Develop in it, and try your apps there with [`rig deploy`](/deploy/app-releases). What others use belongs in an [environment](/deploy/environments). `rig workspace new --no-start` leaves it stopped.
 
 <span id="which-image" />
 

@@ -18,7 +18,7 @@ else:
 api={g['group']:g for g in original}
 areas=[
 group('Start',['introduction','quickstart','guides/install-cli','concepts/core']),
-group('Deploy',['guides/deploying','deploy/environments','configure/environment','configure/secrets','guides/persistent-volumes','deploy/multi-app','configure/commands','guides/custom-domains','guides/visibility','guides/expose-and-route','guides/network-access','guides/github','guides/github-actions','guides/deploy-button']),
+group('Deploy',['guides/deploying','deploy/environments','configure/environment','configure/secrets','guides/persistent-volumes','deploy/databases','deploy/multi-app','configure/commands','guides/custom-domains','guides/visibility','guides/expose-and-route','guides/network-access','guides/github','guides/github-actions','guides/deploy-button']),
 group('Sandboxes',['guides/sandboxes']),
 group('Workspaces',['guides/workspaces','guides/ssh-access','deploy/app-releases','deploy/workspace-images','guides/bluegreen','guides/snapshots','guides/ai-coding-tools','guides/managed-proxy',]),
 group('Operate',['operate/app-logs','operate/app-shell','operate/telemetry','operate/deployment',]),

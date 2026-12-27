@@ -18,6 +18,8 @@ rig sandbox resume --sandbox <SANDBOX> [-- <COMMAND>...]
 | --- | --- |
 | `COMMAND` | What to run in it [optional: without one it runs nothing until rig sandbox exec or shell]. |
 | `-s, --sandbox SANDBOX` | A kept sandbox: id, name or unique prefix. Required. |
+| `--stay` | Leave it running after its command exits, for rig sandbox exec, shell and cp [without a command: always]. |
+| `--timeout DURATION` | End it this long after its command starts, 1s to 24h, such as 30s or 10m; this then exits 124 [default: its lifetime]. |
 | `--dry-run` | Print where it would boot and the limit check, and start nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

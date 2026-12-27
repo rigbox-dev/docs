@@ -16,7 +16,7 @@ Cloning into 'app'...
   ✗ exited 3 · 15 s
 ```
 
-Use one for a test run, a script you don't trust or an agent's task. Everything after `--` is the command, run without a shell: wrap pipes, `&&` and `cd` in `sh -c '…'`. Its output is `rig`'s stdout, and its exit status is `rig`'s. Ctrl-C stops `rig`, not the sandbox; `--detach` returns once it is ready.
+Use one for a test run, a script [you don't trust](#run-code-you-dont-trust) or an agent's task. Everything after `--` is the command, run without a shell: wrap pipes, `&&` and `cd` in `sh -c '…'`. Its output is `rig`'s stdout, and its exit status is `rig`'s. Ctrl-C stops `rig`, not the sandbox; `--detach` returns once it is ready.
 
 Sandboxes are on for some accounts only. Others get `403 FEATURE_OFF`: write to support@rigbox.dev.
 
@@ -25,11 +25,31 @@ Sandboxes are on for some accounts only. Others get `403 FEATURE_OFF`: write to 
 | Size | 1 vCPU, 1 GiB of memory (512 MiB on Starter), a 2 GiB disk. On Developer and Pro, `medium` has 2 vCPUs, 4 GiB and 20 GiB: pick it in the console or send `size` to the API |
 | Tools | Claude Code, Codex, Pi, Node.js 22, Python 3, `git`, `gh`, `curl`. No compilers and no `rig` |
 | Network | GitHub, the package registries and AI on your credits, up to $5 a sandbox. Nothing else, until you [allow a host](/guides/network-access) |
-| AI budget | $5. The console and the API's `ai_budget_usd` take less, and 0 for no AI |
+| AI budget | $5. `--ai-budget` gives less, and 0 no AI |
 | Lifetime | 4 hours at most |
 | At once | 1 on Starter, 2 on Developer, 6 on Pro. Their memory comes out of your plan's |
 
 512 MiB is too little to build or type-check a large TypeScript project.
+
+## Run code you don't trust
+
+```bash
+echo '3 4' | rig sandbox run --no-network --ai-budget 0 --timeout 30s -i -- \
+  python3 -c 'print(sum(map(int, input().split())))'
+```
+
+The sandbox keeps the code away from your computer and your other machines, and gives it no more memory or disk than its size has. The flags take away more:
+
+| Flag | What it does | What it doesn't stop |
+| --- | --- | --- |
+| `--no-network` | No connection to anything: no host, no repository, no AI. It stays so after a resume | You: `exec`, `shell` and `cp` still work |
+| `--timeout 30s` | Ends the sandbox, whatever runs in it, that long after the command starts. `rig` exits 124 | The first seconds after that: code that ignores `SIGTERM` is gone 10 to 20 seconds later |
+| `--ai-budget 0` | No AI on your credits. `--no-network` alone does that too | A sign-in you pass with `--auth`: don't pass one |
+| `-i` | Sends what you pipe in as the command's input, up to 128 KiB of text. Rigbox keeps no copy | The code from reading it, as it can every value you pass |
+
+Without `--no-network`, the code reaches GitHub and the package registries, which take uploads. For a larger input, or one that isn't text, start a sandbox with `--stay` and use `cp`. `exec`'s own `--timeout` is kept inside the sandbox, so don't rely on it against such code.
+
+What the code prints is its own choice too: check it before you use it.
 
 <span id="values" />
 
@@ -66,16 +86,16 @@ Commits are yours, and pull requests are the Rigbox app's. A run that an API key
 ## Work in one that runs
 
 ```bash
+rig sandbox run --stay --name tests -- sh -c 'git clone --depth 1 https://github.com/acme/app'
 rig sandbox shell -s tests
 rig sandbox exec -s tests -- git -C app status
 rig sandbox cp report.json -s tests:/home/developer/report.json
 rig sandbox cp -r -s tests:/home/developer/app/results ./results
-rig sandbox wait -s tests
 ```
 
-`cp` copies from the first to the second. `exec` stops after 10 minutes unless `--timeout` says otherwise, and `-i` pipes your stdin to it. A shell lasts 30 minutes at most. Only you can use a sandbox you started, and there is no SSH.
+With `--stay`, or without a command, the sandbox runs on until its lifetime ends or you remove it, and counts as running all that time. Otherwise it and its files go when its command ends: copy out what you need before that, or keep its disk. `rig sandbox wait -s tests` waits for the command.
 
-When its command ends, the sandbox and its files are gone: copy out what you need before that, or keep its disk.
+`cp` copies from the first to the second. `exec` stops after 10 minutes unless `--timeout` says otherwise, and `-i` pipes your stdin to it. A shell lasts 30 minutes at most. Only you can use a sandbox you started, and there is no SSH.
 
 <span id="read-its-output" />
 
@@ -95,9 +115,12 @@ In what is kept, `[DATABASE_URL]` stands where a value you passed was printed. T
 ```bash
 rig sandbox run --keep 7d --name checkout-fix -- ./fix.sh
 rig sandbox resume -s checkout-fix -- ./fix.sh --again
+rig sandbox exec -s checkout-fix -- git -C app diff
 ```
 
-`--keep` takes hours or days, up to what your organization allows (7 days). The disk boots again, without the values and sign-ins you had passed. Without a command, `resume` starts it for `shell` and `exec`.
+`--keep` takes hours or days, up to what your organization allows (7 days). The disk boots again, without the values and sign-ins you had passed, and is kept again when that run ends.
+
+`exec`, `shell` and `cp` start a kept sandbox by themselves. It then runs until its lifetime ends, and the disk is kept again. Removing it deletes the disk. `--no-resume` refuses instead of starting it.
 
 A kept disk counts toward your plan's disk. There is no second copy of it, and it can be lost (`SANDBOX_DISK_GONE`), so push what matters.
 
@@ -105,12 +128,14 @@ A kept disk counts toward your plan's disk. There is no second copy of it, and i
 
 ```bash
 rig sandbox ls
+rig sandbox show -s tests
 rig sandbox rm -s tests
+rig sandbox rm --ended --older-than 7d
 ```
 
-`ls` shows what runs, what is kept and what ended in the last day; `--state` picks one. `rm` gives the command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
+`ls` shows what runs, what is kept and what ended in the last day; `--state` picks one. `rm` gives a running command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
 
-The record of one that ended stays for 90 days: what ran, when and how it ended. To clear it sooner, call [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete), or [`POST /sandboxes/clear`](/api-reference/sandboxes/clear) for all that ended. Your usage and the audit log stay as they are.
+The record of one that ended goes after 90 days: what ran, when and how it ended. `rm` takes it off your lists sooner, with its output, and `rm --ended` takes all of them but those whose disk is kept. In the console, that is **Clear ended** on the Sandboxes page. Your usage and the audit log stay as they are.
 
 One that failed to start counts until you remove it.
 
@@ -123,6 +148,9 @@ One that failed to start counts until you remove it.
 | Start it | [`POST /sandboxes`](/api-reference/sandboxes/create) with a `command` |
 | Wait until `state` is `ended`, `failed` or `kept` | [`GET /sandboxes/{id}`](/api-reference/sandboxes/get), which then has `exit_code` and `ended_by` |
 | Read what it printed | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) |
-| End it, or delete its kept disk | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |
+| End it, delete its kept disk, or clear its record | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |
+| Clear the records of all that ended | [`POST /sandboxes/clear`](/api-reference/sandboxes/clear) |
 
-An [API key](/cli-reference/authentication#api-keys) made with `--policy default` does this and nothing else. Its sandboxes have no AI unless the key was made with an `ai_budget_usd`. [`exec`](/api-reference/sandboxes/exec), [`shell`](/api-reference/sandboxes/shell), [`copy`](/api-reference/sandboxes/copy) and [`follow`](/api-reference/sandboxes/follow) answer with a WebSocket to connect to within 30 seconds; the CLI does that for you.
+For code you don't trust, send `egress: "none"`, `timeout_seconds` and the input as `stdin`. With `stay: true` the sandbox is still `running` when its command has ended: wait for `exited_at` instead.
+
+An [API key](/cli-reference/authentication#api-keys) made with `--policy default` does this and nothing else. Its sandboxes have no AI unless the key was made with `--ai-budget`. [`exec`](/api-reference/sandboxes/exec), [`shell`](/api-reference/sandboxes/shell), [`copy`](/api-reference/sandboxes/copy) and [`follow`](/api-reference/sandboxes/follow) answer with a WebSocket to connect to within 30 seconds; the CLI does that for you.

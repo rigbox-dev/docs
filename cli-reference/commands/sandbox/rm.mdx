@@ -4,23 +4,25 @@ sidebarTitle: "rm"
 description: "Delete sandboxes, kept disks too; a running task gets SIGTERM and 60 s to finish first"
 ---
 
+One that has ended goes from your lists, with its output. `--ended` clears every ended one, and leaves those whose disk is kept.
+
 <Warning>
 A kept disk goes too, and can't be brought back.
 </Warning>
 
 ```bash
 rig sandbox rm -s tests
+# Clear those that ended over a week ago
+rig sandbox rm --ended --older-than 7d
 ```
 
 ## Arguments
 
-```text
-rig sandbox rm --sandbox <SANDBOX>
-```
-
 | Argument | What it is |
 | --- | --- |
-| `-s, --sandbox SANDBOX` | Sandbox id, name or unique prefix (repeatable). Required. |
+| `-s, --sandbox SANDBOX` | Sandbox id, name or unique prefix (repeatable). Not with `--ended`. |
+| `--ended` | Every sandbox that has ended, instead of naming them. |
+| `--older-than DURATION` | With `--ended`, only those that ended longer ago than this, such as 12h or 7d. Not with `--sandbox`. |
 | `-f, --force` | Skip the confirmation. |
 | `--dry-run` | Print the requests, and change nothing. |
 

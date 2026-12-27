@@ -25,7 +25,7 @@ With one app and no `apps:`, these keys are at the top of the file. They are the
 | --- | --- | --- | --- |
 | `kind` | `service`, `worker`, `job`, `cli` | `service` | `service` answers on a port. `worker` runs with no port. `job` runs once per deploy, then ends. `cli` installs commands on the dev machine, and has no box. |
 | `path` | folder in the repository | required, or image; the file's own folder with no `apps:` | Your code. Commands run in it. |
-| `image` | `postgres@VERSION` | none | An official image instead of `path`. It is always a service, and needs no `port` or `start`. |
+| `image` | `postgres@17`, `postgres@16` | none | A [PostgreSQL database](/deploy/databases) instead of `path`. It needs a volume, and takes no `port` or `start`. |
 | `port` | 1 to 65535 | required for a service | Where it listens. Given to it as `PORT`. |
 | `install` | command | none | Installs what it needs. Runs again when its files change. |
 | `build` | command, or map | none | Builds it, after `install`. Reads no secret. |
@@ -95,7 +95,7 @@ Each process is started again when it stops. With no `health`, the deploy goes l
 | --- | --- | --- | --- |
 | `visibility` | `private`, `public`, or map | `private` | Who may open it. **A place may change it.** |
 | `visibility.emails` | list of addresses | none | Only these people. |
-| `dependsOn` | list of apps | none | The apps it calls, started first. Gives it `RIGBOX_<NAME>_URL` for each. |
+| `dependsOn` | list of apps | none | The apps it calls, started first. Gives it `RIGBOX_<NAME>_URL` for each, and a database's `DATABASE_URL`. |
 | `dependsOn.name` | app | required in the map | The app, when it is optional. |
 | `dependsOn.optional` | `true`, `false` | `false` | Lets a place leave that app out. |
 | `egress` | list of host, `*.host` or `host:port` | every host | The hosts outside Rigbox it calls. Others are blocked once the environment enforces it. |

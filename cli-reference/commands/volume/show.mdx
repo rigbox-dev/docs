@@ -1,0 +1,25 @@
+---
+title: "rig volume show"
+sidebarTitle: "show"
+description: "Show one volume: what it belongs to, its size and where it is mounted"
+---
+
+```bash
+rig volume show --volume pgdata -e production
+```
+
+## Arguments
+
+```text
+rig volume show --volume <VOLUME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name or id. Not with `--environment`, `--app`, `--project`. |
+| `-e, --environment ENVIRONMENT` | Environment name or id; an id such as vol-8d2k1m5q needs none. |
+| `--app APP` | The app whose volume it is, where two apps have one of that name. |
+| `--project PROJECT` | Project name or id (default: the rig.yaml here). |
+| `--volume VOLUME` | Volume id, name or unique prefix (from `rig volume ls`). Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -72,14 +72,23 @@
       {
         "description": "Sandboxes only",
         "command": "rig api-key new --name reviewer --policy default --expires 12h"
+      },
+      {
+        "description": "Sandboxes that may each spend $0.50 on AI",
+        "command": "rig api-key new --name grader --policy default --ai-budget 0.50"
       }
     ]
   },
   "api-key/rm": {
+    "note": "It asks first; a script passes `--force`.",
     "warning": "What uses the key gets `401` from then on.",
     "examples": [
       {
         "command": "rig api-key rm --name ci"
+      },
+      {
+        "description": "In a script",
+        "command": "rig api-key rm --name ci --force"
       }
     ]
   },
@@ -88,6 +97,13 @@
     "examples": [
       {
         "command": "rig api-key set --key ci --name ci-old"
+      }
+    ]
+  },
+  "api-key/show": {
+    "examples": [
+      {
+        "command": "rig api-key show --key ci"
       }
     ]
   },
@@ -199,6 +215,9 @@
     "examples": [
       {
         "command": "rig app health -a web"
+      },
+      {
+        "command": "rig app health -a web -e production"
       }
     ]
   },
@@ -316,6 +335,13 @@
       }
     ]
   },
+  "app/rename": {
+    "examples": [
+      {
+        "command": "rig app rename -a web --name site -e staging"
+      }
+    ]
+  },
   "app/restart": {
     "examples": [
       {
@@ -324,7 +350,7 @@
     ]
   },
   "app/rm": {
-    "note": "In an environment, the next `rig deploy -e` brings the app back unless you take it out of `rig.yaml` first.",
+    "note": "In an environment, the next `rig deploy -e` brings the app back unless you take it out of `rig.yaml` first. It asks first; a script passes `--force`.",
     "warning": "`--force-delete` deletes files that you or your users may have changed. Copy them out first.",
     "examples": [
       {
@@ -332,6 +358,10 @@
       },
       {
         "command": "rig app rm -a web -w ana-dev"
+      },
+      {
+        "description": "In a script",
+        "command": "rig app rm -a web -e staging --force"
       }
     ]
   },
@@ -356,6 +386,13 @@
       {
         "description": "In a protected environment",
         "command": "rig app shell -a web -e production --reason 'inspect a stuck job'"
+      }
+    ]
+  },
+  "app/show": {
+    "examples": [
+      {
+        "command": "rig app show -a web -e production"
       }
     ]
   },
@@ -406,14 +443,9 @@
     "examples": [
       {
         "command": "rig build ls"
-      }
-    ]
-  },
-  "capacity": {
-    "note": "A rough count of the moment. Creating or starting a workspace is the real check.",
-    "examples": [
+      },
       {
-        "command": "rig capacity"
+        "command": "rig build ls --max-items 10"
       }
     ]
   },
@@ -937,11 +969,15 @@
     "examples": [
       {
         "command": "rig sandbox rm -s tests"
+      },
+      {
+        "description": "Clear those that ended over a week ago",
+        "command": "rig sandbox rm --ended --older-than 7d"
       }
     ]
   },
   "sandbox/run": {
-    "note": "It exits with the command's own status.",
+    "note": "The sandbox goes when its command exits. With `--stay`, or without a command, it stays and counts as running until its lifetime ends or you remove it. The command's output comes as one stream on stdout, and what `rig` says on stderr. It exits with the command's own status, or 124 when `--timeout` ended it. See [Sandboxes](/guides/sandboxes).",
     "examples": [
       {
         "command": "rig sandbox run --name tests -- sh -c './test.sh'"
@@ -949,14 +985,30 @@
       {
         "description": "On a repository, on a new branch",
         "command": "rig sandbox run --repo owner/repo --name export-fix -- ./fix-and-push.sh"
+      },
+      {
+        "description": "Leave it running afterwards",
+        "command": "rig sandbox run --name tests --stay -- ./test.sh"
+      },
+      {
+        "description": "Code you don't trust",
+        "command": "rig sandbox run --no-network --ai-budget 0 --timeout 30s -i -- python3 -c \"print(sum(map(int, input().split())))\" < numbers.txt"
       }
-    ]
+    ],
+    "long": false
   },
   "sandbox/shell": {
     "note": "For 30 minutes at most. What is typed isn't recorded.",
     "examples": [
       {
         "command": "rig sandbox shell -s tests"
+      }
+    ]
+  },
+  "sandbox/show": {
+    "examples": [
+      {
+        "command": "rig sandbox show -s tests"
       }
     ]
   },
@@ -1128,6 +1180,13 @@
       }
     ]
   },
+  "snapshot/show": {
+    "examples": [
+      {
+        "command": "rig snapshot show -s before-upgrade"
+      }
+    ]
+  },
   "ssh": {
     "note": "See [SSH access](/guides/ssh-access)."
   },
@@ -1161,6 +1220,13 @@
     "examples": [
       {
         "command": "rig ssh set --key laptop --name old-laptop"
+      }
+    ]
+  },
+  "ssh/show": {
+    "examples": [
+      {
+        "command": "rig ssh show --key laptop"
       }
     ]
   },
@@ -1362,6 +1428,13 @@
       }
     ]
   },
+  "volume/show": {
+    "examples": [
+      {
+        "command": "rig volume show --volume pgdata -e production"
+      }
+    ]
+  },
   "whoami": {
     "note": "It also shows your plan, subscription and AI credits, under `billing` with `--output json`.",
     "examples": [
@@ -1451,6 +1524,7 @@
     ]
   },
   "workspace/new": {
+    "note": "It also sets up [SSH access](/guides/ssh-access) and prints the `ssh` command.",
     "inside": "Run it on your machine: a workspace refuses it.",
     "examples": [
       {
@@ -1533,15 +1607,6 @@
     "examples": [
       {
         "command": "rig workspace show -w ana-dev"
-      }
-    ]
-  },
-  "workspace/spawn": {
-    "note": "It also sets up [SSH access](/guides/ssh-access) and prints the `ssh` command.",
-    "inside": "Run it on your machine: a workspace refuses it.",
-    "examples": [
-      {
-        "command": "rig workspace spawn -n ana-dev -t dev"
       }
     ]
   },

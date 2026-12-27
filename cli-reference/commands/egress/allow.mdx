@@ -21,6 +21,7 @@ rig egress allow --host <HOST> <--policy <POLICY>|--app <APP>>
 | `--policy POLICY` | The policy to add it to: default. |
 | `-a, --app APP` | Refused, with where to write it: an app's hosts live in rig.yaml. |
 | `-e, --environment ENVIRONMENT` | The app's environment. |
+| `--project PROJECT` | The environment's project [default: the rig.yaml here]. |
 | `--host HOST` | Host to allow (repeatable); *.example.com allows its subdomains, example.com:5432 one port. Required. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 

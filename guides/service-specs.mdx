@@ -18,7 +18,7 @@ auto_enable: true          # start it with the workspace; false when left out
 
 ```bash
 rig service-spec create --file api-server.yaml
-rig workspace spawn --name my-project --template dev --service-spec-id <ID>
+rig workspace new --name my-project --template dev --service-spec-id <ID>
 ```
 
 It becomes the systemd unit `rigbox-svc-api-server`, run as `developer`, and starts after the [setup scripts](/guides/setup-scripts). In the workspace:

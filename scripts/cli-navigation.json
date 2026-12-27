@@ -23,7 +23,8 @@
       "cli-reference/commands/api-key/ls",
       "cli-reference/commands/api-key/new",
       "cli-reference/commands/api-key/rm",
-      "cli-reference/commands/api-key/set"
+      "cli-reference/commands/api-key/set",
+      "cli-reference/commands/api-key/show"
     ]
   },
   {
@@ -75,10 +76,12 @@
           "cli-reference/commands/app/param/unset"
         ]
       },
+      "cli-reference/commands/app/rename",
       "cli-reference/commands/app/restart",
       "cli-reference/commands/app/rm",
       "cli-reference/commands/app/share",
       "cli-reference/commands/app/shell",
+      "cli-reference/commands/app/show",
       "cli-reference/commands/app/start",
       "cli-reference/commands/app/stop"
     ]
@@ -104,7 +107,6 @@
       "cli-reference/commands/build/ls"
     ]
   },
-  "cli-reference/commands/capacity",
   {
     "group": "ci",
     "root": "cli-reference/commands/ci",
@@ -230,6 +232,7 @@
       "cli-reference/commands/sandbox/rm",
       "cli-reference/commands/sandbox/run",
       "cli-reference/commands/sandbox/shell",
+      "cli-reference/commands/sandbox/show",
       "cli-reference/commands/sandbox/wait"
     ]
   },
@@ -273,7 +276,8 @@
       "cli-reference/commands/snapshot/new",
       "cli-reference/commands/snapshot/restore",
       "cli-reference/commands/snapshot/rm",
-      "cli-reference/commands/snapshot/set"
+      "cli-reference/commands/snapshot/set",
+      "cli-reference/commands/snapshot/show"
     ]
   },
   {
@@ -284,6 +288,7 @@
       "cli-reference/commands/ssh/ls",
       "cli-reference/commands/ssh/rm",
       "cli-reference/commands/ssh/set",
+      "cli-reference/commands/ssh/show",
       "cli-reference/commands/ssh/sync",
       "cli-reference/commands/ssh/trust"
     ]
@@ -330,7 +335,8 @@
       "cli-reference/commands/volume/create",
       "cli-reference/commands/volume/ls",
       "cli-reference/commands/volume/resize",
-      "cli-reference/commands/volume/rm"
+      "cli-reference/commands/volume/rm",
+      "cli-reference/commands/volume/show"
     ]
   },
   "cli-reference/commands/whoami",
@@ -370,7 +376,6 @@
       "cli-reference/commands/workspace/services",
       "cli-reference/commands/workspace/set",
       "cli-reference/commands/workspace/show",
-      "cli-reference/commands/workspace/spawn",
       "cli-reference/commands/workspace/ssh-info",
       "cli-reference/commands/workspace/start",
       "cli-reference/commands/workspace/stop"

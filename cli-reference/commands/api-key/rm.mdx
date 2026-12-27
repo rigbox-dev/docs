@@ -4,7 +4,7 @@ sidebarTitle: "rm"
 description: "Revoke an API key"
 ---
 
-Run it on your machine: a workspace refuses it.
+It asks first; a script passes `--force`. Run it on your machine: a workspace refuses it.
 
 <Warning>
 What uses the key gets `401` from then on.
@@ -12,6 +12,8 @@ What uses the key gets `401` from then on.
 
 ```bash
 rig api-key rm --name ci
+# In a script
+rig api-key rm --name ci --force
 ```
 
 ## Arguments
@@ -24,6 +26,7 @@ rig api-key rm <--id <ID>|--name <NAME>>
 | --- | --- |
 | `--id ID` | API key id, name or unique prefix (from `rig api-key ls`). |
 | `-n, --name NAME` | API key name (from `rig api-key ls`). |
+| `-f, --force` | Skip the confirmation. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

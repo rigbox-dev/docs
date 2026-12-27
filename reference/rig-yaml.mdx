@@ -111,7 +111,7 @@ Only `rig publish` reads `publish:`.
 | `kind: job` | A workspace or an environment | Leave the app out of that place's `apps:`, and run the step yourself |
 | `processes` | A workspace | Write one command as `start` |
 | `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
-| `image: postgres@VERSION` | A workspace or an environment | Leave the app out of that place's `apps:`. For a workspace, run Postgres on the machine: `sudo apt-get install postgresql` |
+| `image: postgres@17` | A workspace | Leave the app out of that place's `apps:`, and run Postgres on the machine: `sudo apt-get install postgresql` |
 | `buildMemory` | An environment | Remove it. A build has the plan's memory |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |
 | A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |

@@ -1,0 +1,88 @@
+---
+title: "PostgreSQL"
+description: "Give a project a database: its volume, its address, its nightly dump and how to restore one."
+---
+
+```yaml rig.yaml
+name: support-desk
+apps:
+  db:
+    image: postgres@17
+    volumes: { pgdata: { path: /var/lib/postgresql/data, size: 10GB } }
+  api:
+    path: ./api
+    port: 4000
+    install: npm ci
+    start: node server.js
+    dependsOn: [db]
+```
+
+```bash
+rig deploy -e production
+rig app exec -a db -e production -- psql -U app -d app -c 'SELECT version()'
+```
+
+This runs PostgreSQL in an [environment](/deploy/environments), with a database `app`. The image is `postgres@17` or `postgres@16`. The [volume](/guides/persistent-volumes) is required, at least 1 GB, and keeps the data across deploys. To grow it, raise `size` and deploy.
+
+## Connect
+
+`api` reads the address from `DATABASE_URL`. An app that depends on several databases, or sets its own `DATABASE_URL`, reads `RIGBOX_<NAME>_URL` instead: `RIGBOX_DB_URL` here.
+
+The database is private. Only the apps that name it in `dependsOn` reach it, and it has no address on the internet. Rigbox makes its password, a secret that no command shows.
+
+`app` owns the database and can create schemas, tables, roles, and the extensions `vector` (pgvector) and `pgmq`. It is no superuser.
+
+A deploy that changes the database itself, such as a larger volume, restarts it: apps lose their connections for a moment and must reconnect.
+
+## Backups
+
+The database is dumped, with its roles, a few minutes after it is made and then every night at 01:30 UTC. The last 7 dumps are kept on its volume.
+
+```bash
+rig app exec -a db -e production -- rigbox-postgres dumps
+rig app exec -a db -e production --timeout 2h -- rigbox-postgres dump     # one now
+```
+
+<Warning>
+The dumps are on the same disk as the database, and no copy leaves the machine. They help after a mistake, not when the disk, the volume or the environment is gone. Copy one elsewhere yourself.
+</Warning>
+
+```bash
+rig app cp -a db:/var/lib/postgresql/data/backups/20261227T013000Z ./20261227T013000Z -e production -r
+```
+
+No dump is made when the volume lacks the room for it, so look at the list now and then. A protected environment also needs a [`--reason`](/operate/app-shell#who-can-and-what-is-recorded) for each of these commands.
+
+## Restore a dump
+
+Restore into a second database, look at it, then move your apps to it.
+
+1. Add the second one under `apps:`, with a volume of another name, and deploy:
+
+   ```yaml
+   db2:
+     image: postgres@17
+     volumes: { pgdata2: { path: /var/lib/postgresql/data, size: 10GB } }
+   ```
+
+2. Copy the dump into it from your computer, and restore it:
+
+   ```bash
+   rig app cp ./20261227T013000Z -a db2:/var/lib/postgresql/data/ -e production -r
+   rig app exec -a db2 -e production --timeout 2h -- \
+     rigbox-postgres restore /var/lib/postgresql/data/20261227T013000Z
+   ```
+
+   It loads all of the data or none.
+
+3. Look at it:
+
+   ```bash
+   rig app exec -a db2 -e production -- psql -U app -d app -c '\dt'
+   ```
+
+4. Write `dependsOn: [db2]` on `api` and deploy. `DATABASE_URL` is now `db2`'s; code that reads `RIGBOX_DB_URL` needs `RIGBOX_DB2_URL`.
+
+What was written to `db` after the dump isn't in `db2`. Stop the apps that write before you dump, if you need those rows.
+
+Move from version 16 to 17 the same way: a database that has data keeps its version.

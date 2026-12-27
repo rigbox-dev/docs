@@ -34,6 +34,7 @@
               "configure/environment",
               "configure/secrets",
               "guides/persistent-volumes",
+              "deploy/databases",
               "deploy/multi-app",
               "configure/commands",
               "guides/custom-domains",
@@ -845,6 +846,14 @@
     {
       "source": "/api-reference/access-control/:slug*",
       "destination": "/concepts/teams"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/spawn",
+      "destination": "/cli-reference/commands/workspace/new"
+    },
+    {
+      "source": "/cli-reference/commands/capacity",
+      "destination": "/concepts/limits"
     },
     {
       "source": "/cli-reference/commands/snapshot/create",

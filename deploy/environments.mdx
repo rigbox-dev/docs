@@ -10,7 +10,7 @@ rig environment show -e staging
 
 A deploy to a new name makes the environment. Each app runs there in a virtual machine of its own, at `https://<app>-<id>.rigbox.dev`, an address that stays the same from one deploy to the next.
 
-Environments aren't open to every account yet. While yours isn't, the answer is `403 FEATURE_OFF` and nothing changes.
+Environments, and the [databases](/deploy/databases) in them, aren't open to every account yet. While yours isn't, the answer is `403 FEATURE_OFF` and nothing changes.
 
 The project is `name:` in `rig.yaml`; `--project` names another. An environment's name has up to 20 lowercase letters, digits and `-`, and starts with a letter.
 

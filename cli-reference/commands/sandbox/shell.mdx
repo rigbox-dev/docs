@@ -1,8 +1,10 @@
 ---
 title: "rig sandbox shell"
 sidebarTitle: "shell"
-description: "Open a shell in a running sandbox; opening one is recorded in the audit log"
+description: "Open a shell in a sandbox; opening one is recorded in the audit log"
 ---
+
+A sandbox whose disk is kept is resumed first, and stays until its lifetime ends or rig sandbox rm.
 
 For 30 minutes at most. What is typed isn't recorded.
 
@@ -19,6 +21,7 @@ rig sandbox shell --sandbox <SANDBOX>
 | Argument | What it is |
 | --- | --- |
 | `-s, --sandbox SANDBOX` | Sandbox id, name or unique prefix. Required. |
+| `--no-resume` | Refuse a sandbox that isn't running instead of resuming its kept disk. |
 | `--reason TEXT` | Why, kept in the audit log. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

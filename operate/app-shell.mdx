@@ -9,6 +9,8 @@ rig app shell -a web -e production
 
 You are the app's own user, in its directory, with its variables and secrets, and can do there what the app can. A shell ends after 30 minutes. Type `exit` to leave sooner.
 
+In the console, it is the app's **Shell** tab, there while the app runs.
+
 ## Run one command
 
 You get its output and its exit code.
@@ -33,7 +35,7 @@ rig app cp -a web:/data/site.db ./site.db -e production
 Only what is on a [volume](/guides/persistent-volumes) stays. A deploy or a restart starts the app from its image again.
 </Warning>
 
-An app that fails its health check can still be entered. One that is stopped can't: start it with `rig app restart -a web -e production`. When a deploy or a restart replaces the app, open sessions end.
+An app that fails its health check can still be entered. One that is stopped can't: start it with `rig app start -a web -e production`. When a deploy or a restart replaces the app, open sessions end.
 
 ## Who can, and what is recorded
 

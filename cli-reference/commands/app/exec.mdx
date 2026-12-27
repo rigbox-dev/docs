@@ -25,6 +25,7 @@ rig app exec --app <APP> --environment <ENVIRONMENT> -- <COMMAND>...
 | `COMMAND` | What to run, such as node scripts/check.js. Required. |
 | `-a, --app APP` | App name or id. Required. |
 | `-e, --environment ENVIRONMENT` | The environment it runs in. Required. |
+| `--project PROJECT` | Project name or id, when several have that environment. |
 | `--reason TEXT` | Why. Required in a protected environment; kept in the audit log. |
 | `-i, --interactive` | Pipe this terminal's stdin to the command. |
 | `--timeout DURATION` | Stop the command after this long, such as 90s, 10m or 2h. Default: `10m`. |

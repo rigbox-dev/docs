@@ -135,6 +135,21 @@
     ]
   },
   {
+    "key": "api-key/new:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "new",
+      "--name",
+      "grader",
+      "--policy",
+      "default",
+      "--ai-budget",
+      "0.50"
+    ]
+  },
+  {
     "key": "api-key/rm:0",
     "mode": "local",
     "argv": [
@@ -143,6 +158,18 @@
       "rm",
       "--name",
       "ci"
+    ]
+  },
+  {
+    "key": "api-key/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "rm",
+      "--name",
+      "ci",
+      "--force"
     ]
   },
   {
@@ -156,6 +183,17 @@
       "ci",
       "--name",
       "ci-old"
+    ]
+  },
+  {
+    "key": "api-key/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "api-key",
+      "show",
+      "--key",
+      "ci"
     ]
   },
   {
@@ -361,6 +399,19 @@
       "health",
       "-a",
       "web"
+    ]
+  },
+  {
+    "key": "app/health:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "health",
+      "-a",
+      "web",
+      "-e",
+      "production"
     ]
   },
   {
@@ -590,6 +641,21 @@
     ]
   },
   {
+    "key": "app/rename:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "rename",
+      "-a",
+      "web",
+      "--name",
+      "site",
+      "-e",
+      "staging"
+    ]
+  },
+  {
     "key": "app/restart:0",
     "mode": "local",
     "argv": [
@@ -627,6 +693,20 @@
       "web",
       "-w",
       "ana-dev"
+    ]
+  },
+  {
+    "key": "app/rm:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "rm",
+      "-a",
+      "web",
+      "-e",
+      "staging",
+      "--force"
     ]
   },
   {
@@ -680,6 +760,19 @@
       "production",
       "--reason",
       "inspect a stuck job"
+    ]
+  },
+  {
+    "key": "app/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "app",
+      "show",
+      "-a",
+      "web",
+      "-e",
+      "production"
     ]
   },
   {
@@ -761,11 +854,14 @@
     ]
   },
   {
-    "key": "capacity:0",
+    "key": "build/ls:1",
     "mode": "local",
     "argv": [
       "rig",
-      "capacity"
+      "build",
+      "ls",
+      "--max-items",
+      "10"
     ]
   },
   {
@@ -1610,6 +1706,18 @@
     ]
   },
   {
+    "key": "sandbox/rm:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "rm",
+      "--ended",
+      "--older-than",
+      "7d"
+    ]
+  },
+  {
     "key": "sandbox/run:0",
     "mode": "local",
     "argv": [
@@ -1640,12 +1748,56 @@
     ]
   },
   {
+    "key": "sandbox/run:2",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
+      "--name",
+      "tests",
+      "--stay",
+      "--",
+      "./test.sh"
+    ]
+  },
+  {
+    "key": "sandbox/run:3",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "run",
+      "--no-network",
+      "--ai-budget",
+      "0",
+      "--timeout",
+      "30s",
+      "-i",
+      "--",
+      "python3",
+      "-c",
+      "print(sum(map(int, input().split())))"
+    ]
+  },
+  {
     "key": "sandbox/shell:0",
     "mode": "local",
     "argv": [
       "rig",
       "sandbox",
       "shell",
+      "-s",
+      "tests"
+    ]
+  },
+  {
+    "key": "sandbox/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "sandbox",
+      "show",
       "-s",
       "tests"
     ]
@@ -1903,6 +2055,17 @@
     ]
   },
   {
+    "key": "snapshot/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "snapshot",
+      "show",
+      "-s",
+      "before-upgrade"
+    ]
+  },
+  {
     "key": "ssh/add:0",
     "mode": "local",
     "argv": [
@@ -1955,6 +2118,17 @@
       "laptop",
       "--name",
       "old-laptop"
+    ]
+  },
+  {
+    "key": "ssh/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ssh",
+      "show",
+      "--key",
+      "laptop"
     ]
   },
   {
@@ -2261,6 +2435,19 @@
     ]
   },
   {
+    "key": "volume/show:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "volume",
+      "show",
+      "--volume",
+      "pgdata",
+      "-e",
+      "production"
+    ]
+  },
+  {
     "key": "whoami:0",
     "mode": "local",
     "argv": [
@@ -2547,19 +2734,6 @@
       "show",
       "-w",
       "ana-dev"
-    ]
-  },
-  {
-    "key": "workspace/spawn:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "workspace",
-      "spawn",
-      "-n",
-      "ana-dev",
-      "-t",
-      "dev"
     ]
   },
   {

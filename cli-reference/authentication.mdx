@@ -30,10 +30,10 @@ A key without `--project` or `--policy` can do whatever you can, in your whole a
 | Option | The key |
 | --- | --- |
 | `--project NAME` | Acts in that project alone: it deploys there, reads its apps, logs and audit log, and runs sandboxes in it |
-| `--policy default` | Runs [sandboxes](/guides/sandboxes) and does nothing else |
+| `--policy default` | Runs [sandboxes](/guides/sandboxes) and does nothing else. They make no AI calls, unless you add `--ai-budget 0.50`: the most each may spend, in dollars |
 | `--expires 90d` | Answers `401 API_KEY_EXPIRED` after that. It can't make something that outlives it, such as another key |
 
-These can't be changed later. `rig api-key set --key OLD --name NEW` renames a key. To replace one, make the new key, use it, then remove the old one. Sandboxes a removed key started run on until they end.
+These can't be changed later. `rig api-key set --key OLD --name NEW` renames a key. To replace one, make the new key, use it, then remove the old one; `rm` asks first, and a script passes `--force`. Sandboxes a removed key started run on until they end.
 
 A refusal has `details.reason`: `key_scope` when the key isn't for this, `key_expires` when it can't make what would outlive it.
 

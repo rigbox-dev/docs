@@ -6,13 +6,16 @@ description: "List your recent image builds (including failed ones)"
 
 ```bash
 rig build ls
+rig build ls --max-items 10
 ```
 
 ## Arguments
 
 | Argument | What it is |
 | --- | --- |
-| `--limit LIMIT` | Max builds to show. Default: `50`. |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 
