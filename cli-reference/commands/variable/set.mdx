@@ -6,8 +6,6 @@ description: "Answer a variable that rig.yaml describes: rig variable set REPLY_
 
 The apps that read it start again with the new value; nothing is built.
 
-Run it on your machine: a workspace refuses it.
-
 ```bash
 rig variable set REPLY_TONE=formal -e production
 # One app's own
@@ -24,7 +22,7 @@ rig variable set [NAME=VALUE]...
 | --- | --- |
 | `NAME=VALUE` | NAME=VALUE pairs; with `--not-used`, names alone. Not with `--missing`. |
 | `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
-| `--project PROJECT` | Project name or id, from `rig project ls` (default: the rig.yaml here). |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
 | `-a, --app APP` | Only this app's own, when several describe the same name. |
 | `--not-used` | Say the environment does without them, so no deploy asks. |
 | `--missing` | With `--not-used`: every variable that has no value there. |

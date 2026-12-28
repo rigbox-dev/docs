@@ -4,7 +4,7 @@ sidebarTitle: "deploy"
 description: "Deploy the project from its rig.yaml"
 ---
 
-See [Deploy](/guides/deploying). `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`. Inside a workspace it deploys into that workspace: `-w` with another one and `--add-volumes` are refused there.
+See [Deploy](/guides/deploying). `rig deploy` puts a workspace's apps in as an app release and runs it. To try a change before it is live, deploy it to an environment: `rig deploy -e staging`, then `rig promote -e production`. `--build-only` builds an environment's release and stops; it needs `-e`. `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`. Inside a workspace it deploys into that workspace: `-w` with another one and `--add-volumes` are refused there.
 
 <Warning>
 With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.
@@ -24,7 +24,7 @@ rig deploy -w ana-dev
 | Argument | What it is |
 | --- | --- |
 | `--from-dir FROM_DIR` | Project directory containing rig.yaml. Defaults to cwd. |
-| `-w, --workspace WORKSPACE` | Target workspace (name or id). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one. |
+| `-w, --workspace WORKSPACE` | Target workspace (name, id or unique prefix). When unset, reuses the single workspace bound in .rig.lock, or spawns a fresh one. |
 | `-n, --name NAME` | Workspace name when spawning a new workspace. |
 | `--app APP` | Deploy only the named app (multi-app projects). With `-e`, repeat it for more than one; the environment's other apps stay as they are. |
 | `--watch` | Re-deploy on source changes (single-app projects only). |
@@ -32,16 +32,12 @@ rig deploy -w ana-dev
 | `-e, --environment ENVIRONMENT` | Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT. Not with `--workspace`, `--stage`. |
 | `--stage STAGE` | Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV. |
 | `--no-env-file` | Skip auto-loading `.env` / `.env.<stage>` files. |
-| `--reimage` | Allow re-imaging a pre-existing workspace from a frozen image, discarding its current filesystem. An image deploy needs it for a workspace this deploy didn't make and that runs no image yet. Alone it means `--strategy` image. |
 | `--rebuild` | With `-e`: build again even if this commit already has a release, for a build that went wrong. The older release stays for rollback. Not with `--workspace`, `--prune-stale`. |
 | `--confirm APP` | With `-e`: delete this app, which the environment runs and rig.yaml no longer names. Repeat it for each. Without it, a terminal asks. Not with `--workspace`, `--prune-stale`. |
 | `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps. |
-| `--build-only` | Build the image of each app and stop: no workspace is made or changed. A later `rig deploy --strategy image` reuses it. With `-e`: build the release and stop. |
-| `--sync-only` | Sync every app's files but skip the restart pass — stage code without interrupting the running services. An app whose update needs a relaunch (first deploy, reinstall or new image) is refused. |
-| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything (incremental deploys, and deploys with `-e`, which say app by app what would be created, updated, replaced and deleted). Not with `--build-only`, `--prune-stale`, `--watch`, `--reimage`, `--add-volumes`. |
-| `--strategy STRATEGY` | Deploy managed app releases or explicitly build a workspace image. One of `incremental`, `image`. |
-| `--deployment-id DEPLOYMENT_ID` | Stable deployment attempt ID for retries (incremental releases only). |
-| `--bluegreen BLUEGREEN` | Stage a change before swinging production traffic at it; pair with `--promote` to swap atomically (zero-downtime). `<suffix>` stages an sibling app at `<base>-<suffix>` on its own subdomain. The special value `preview` instead clones the WHOLE workspace into a hidden preview (every app), overlays your new code, and serves it at `<app>-pv-<id>.rigbox.dev` — `--promote` then re-homes prod onto it.  Pick by what the workspace IS: `preview` is for production SERVICE hosts (it swaps to a new workspace, so the old one is retired — open SSH sessions in it don't follow the swap). For a workspace people actively work IN (SSH, shells, dev processes), deploy in place or use `<suffix>` (same workspace, ~1s app restart) so sessions and workspace state survive. |
-| `--promote` | After staging via `--bluegreen <suffix>`, swap the production subdomain to the staged sibling in one atomic DB transaction (zero-downtime). The previous production app is retained as a rollback target until you delete it.  Requires `--bluegreen`. |
+| `--build-only` | With `-e`: build the release and stop, without deploying it. |
+| `--sync-only` | Stage a release of the workspace's apps and don't activate it, so what runs isn't interrupted. `rig app-release activate` runs it. |
+| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything. With `-e` it says app by app what would be created, updated, replaced and deleted. Not with `--build-only`, `--prune-stale`, `--watch`, `--add-volumes`. |
+| `--deployment-id DEPLOYMENT_ID` | Stable deployment attempt ID for retries (deploys into a workspace only). |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

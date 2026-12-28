@@ -4,7 +4,7 @@ sidebarTitle: "logs"
 description: "View app logs"
 ---
 
-A CLI agent's install output is under `--install`. Inside a workspace it acts on that workspace and takes no `--workspace`, `--environment`, `--project` or `--install`.
+A CLI agent's install output is under `--install`.
 
 ```bash
 rig app logs -a web -f
@@ -19,10 +19,10 @@ rig app logs --app <APP>
 
 | Argument | What it is |
 | --- | --- |
-| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-a, --app APP` | App name, id, unique prefix or subdomain. Required. |
 | `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
 | `-e, --environment ENVIRONMENT` | The environment the app is in. Not with `--workspace`. |
-| `--project PROJECT` | Project name or id, with `-e`. |
+| `--project PROJECT` | Project name, id or unique prefix, with `-e`. |
 | `-f, --follow` | Follow logs in real time. |
 | `--install` | Show the app's install logs (the rigbox-install-&lt;svc&gt; unit) instead of runtime logs. Works for CLI agents and failed/stopped apps. |
 

@@ -1,23 +1,28 @@
 ---
 title: "rig rollback"
 sidebarTitle: "rollback"
-description: "Reverse a preview promotion, or activate a specific release"
+description: "Put an environment back on its previous release, or a named one"
 ---
 
-Without `-w` it rolls back the workspace `rig deploy` here goes to.
+Nothing is rebuilt, and the values set now are used. Data in volumes isn't rolled back: restore a snapshot for that. An app of a workspace goes back with `rig app-release rollback`.
 
-Run it on your machine: a workspace refuses it.
+See [Promote and roll back](/deploy/promote-and-rollback). In a workspace: `rig app-release ls`, then `rig app-release rollback -w <WORKSPACE> --release <RELEASE>`.
 
 ```bash
-rig rollback -w ana-dev
+# Put an environment back on the release it ran before
+rig rollback -e production
+# Go to a given release
+rig rollback -e production --release rel-3f9a2c1d
 ```
 
 ## Arguments
 
 | Argument | What it is |
 | --- | --- |
-| `-w, --workspace WORKSPACE` | Workspace name or id; without it, the one this folder's .rig.lock names. |
-| `--release RELEASE` | Activate this release instead of reversing the last preview promotion. |
-| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+| `-e, --environment ENVIRONMENT` | Environment to roll back, by name, id or unique prefix [default: $RIG_ENVIRONMENT]. |
+| `--release RELEASE` | Go to this release instead of the previous one, by id or unique prefix (from `rig release ls`). |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+| `--yes` | Skip the confirmation, for scripts. |
+| `--dry-run` | Print the plan and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -4,7 +4,7 @@ sidebarTitle: "new"
 description: "Make an API key; it is shown once, alone on stdout"
 ---
 
-Without `--project` and `--policy` the key does whatever you may, on your whole account. Give one only what it needs. A key that expires is announced by email seven days before.
+Without `--project` and `--policy` the key acts on your whole account. Give one only what it needs. Its `--role` is the most it does: a member's unless you say more, and never more than you may yourself. A key that expires is announced by email seven days before.
 
 See [API keys](/cli-reference/authentication#api-keys). Run it on your machine: a workspace refuses it.
 
@@ -26,10 +26,11 @@ rig api-key new --name <NAME>
 | Argument | What it is |
 | --- | --- |
 | `-n, --name NAME` | Key name, unique among your keys; 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
-| `--project PROJECT` | The one project it acts in, by name or id (default: your whole account). |
+| `--project PROJECT` | The one project it acts in, by name, id or unique prefix (default: your whole account). |
 | `--policy POLICY` | Only run sandboxes, under this policy: `default` is the only one. |
 | `--ai-budget USD` | The most each sandbox it starts may spend on AI, in dollars [default: 0, so they make no AI calls]. |
 | `--expires DURATION` | When it stops working: a number of hours, days or weeks from now, such as 12h, 90d or 2w (default: never). |
+| `--role ROLE` | member or admin; with `--project`, developer or maintainer [default: member, or developer with `--project`]. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
