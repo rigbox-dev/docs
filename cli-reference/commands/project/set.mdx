@@ -6,7 +6,7 @@ description: "Rename a project; its rig.yaml's name: has to follow"
 
 Its environments, apps and URLs stay. Until rig.yaml has the new name, a deploy from it is refused.
 
-Run it on your machine: a workspace refuses it.
+Inside a workspace it acts on that workspace and takes no `--project`, `--name` or `--dry-run`.
 
 ```bash
 rig project set --project shop --name store

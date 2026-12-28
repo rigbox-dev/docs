@@ -1,8 +1,14 @@
 ---
 title: "rig snapshot restore"
 sidebarTitle: "restore"
-description: "Copy a snapshot back over the stopped workspace it was taken from"
+description: "Put a stopped workspace, or a volume, back to a snapshot of it"
 ---
+
+A volume's app stops for it, and what the volume has now is kept in a snapshot for 7 days. A protected environment asks for its name.
+
+For example: rig snapshot restore `-s` before-17
+
+Inside a workspace it acts on that workspace and takes no `--snapshot`, `--workspace`, `--volume`, `--environment`, `--app`, `--project`, `--confirm` or `--dry-run`.
 
 <Warning>
 What changed on the workspace's root disk since the snapshot is lost. Volumes stay as they are.
@@ -22,6 +28,11 @@ rig snapshot restore --snapshot <SNAPSHOT>
 | --- | --- |
 | `-s, --snapshot SNAPSHOT` | Snapshot id, name or unique prefix (from `rig snapshot ls`). Required. |
 | `-w, --workspace WORKSPACE` | The workspace it was taken of; refused when the snapshot is another's. |
+| `--volume VOLUME` | The volume: its name with `-e`, or its id. Not with `--workspace`. |
+| `-e, --environment ENVIRONMENT` | The volume's environment. Not with `--workspace`. |
+| `--app APP` | The app whose volume it is, where two apps have one of that name. Not with `--workspace`. |
+| `--project PROJECT` | Project name, id or unique prefix (default: the rig.yaml here). Not with `--workspace`. |
+| `--confirm ENVIRONMENT` | The environment's name, typed ahead instead of confirmed at the prompt (for scripts). |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

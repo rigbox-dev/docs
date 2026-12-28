@@ -4,6 +4,8 @@ sidebarTitle: "set"
 description: "Rename a snapshot, or change its description"
 ---
 
+Inside a workspace it acts on that workspace and takes no `--snapshot`, `--name`, `--description` or `--dry-run`.
+
 ```bash
 rig snapshot set -s before-node-22 --description 'Before the migration'
 ```

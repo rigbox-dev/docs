@@ -1,0 +1,30 @@
+---
+title: "rig promote"
+sidebarTitle: "promote"
+description: "Run a release that's already built in another environment, without rebuilding"
+---
+
+The images are the ones that ran there. Variables, secrets, hostnames, volumes and sizes are the environment's own.
+
+See [Promote and roll back](/deploy/promote-and-rollback).
+
+```bash
+# Run what staging runs
+rig promote -e production --from-environment staging
+# See what would change
+rig promote -e production --dry-run
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `-e, --environment ENVIRONMENT` | Environment the release moves into, by name, id or unique prefix. Required: $RIG_ENVIRONMENT isn't used. |
+| `--from-environment ENVIRONMENT` | Take the release this environment runs now [default: the newest one healthy in another environment, a pull request's last]. Not with `--release`. |
+| `--release RELEASE` | Or this release, by id or unique prefix (from `rig release ls`). |
+| `--app APP` | Only this app of the release (repeatable; default: all of them). |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+| `--yes` | Skip the confirmation, for scripts. |
+| `--dry-run` | Print the plan and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

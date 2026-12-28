@@ -69,7 +69,7 @@ rig sandbox run --env STAGE=ci --env-file .env.ci -- ./check.sh
 
 The command gets each value as a variable and as the file `/run/rigbox/values/KEY`. Rigbox stores the names, never the values. The [audit log](/operate/audit) has a command as you typed it, so pass a secret here and not as an argument.
 
-Through the API, `secrets: [{"name": "DATABASE_URL", "environment": "staging"}]` hands the run an environment's secret the same way. Whoever sees the environment's project may; a protected environment gives none (`409 ENVIRONMENT_PROTECTED`). The command can print it: only values of 8 characters or more are hidden in kept output. A resume reads the value again, and `secrets: []` gives none.
+`rig sandbox run --secret DATABASE_URL -e staging -- ./check.sh` gives the run a secret stored in an environment, as it is then, under its own name; repeat `--secret` for more. One `-e` holds for every `--secret`, and the name can't also be in `--env`. `rig sandbox show` names the secrets of a run. `rig sandbox resume` reads the same ones again; `--secret … -e …` gives it others and `--no-secrets` none. Through the API, `secrets: [{"name": "DATABASE_URL", "environment": "staging"}]` hands the run an environment's secret the same way. Whoever sees the environment's project may; a protected environment gives none (`409 ENVIRONMENT_PROTECTED`). The command can print it: only values of 8 characters or more are hidden in kept output. A resume reads the value again, and `secrets: []` gives none.
 
 `--auth claude`, `codex` or `pi` passes your own sign-in of that tool instead of using Rigbox credits. What runs in the sandbox can read it.
 
@@ -143,7 +143,7 @@ rig sandbox rm -s tests
 rig sandbox rm --ended --older-than 7d
 ```
 
-`ls` shows what runs, what is kept and what ended in the last day; `--state` picks one. `rm` gives a running command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
+`ls` shows what runs, what failed and what ended in the last day, kept ones too; `--state kept` lists the ones kept longer ago, and `--state` picks any other. `rm` gives a running command `SIGTERM` and 60 seconds. It asks first, unless you pass `--force`. Removing a kept sandbox deletes its disk.
 
 The record of one that ended goes after 90 days: what ran, when and how it ended. `rm` takes it off your lists sooner, with its output, and `rm --ended` takes all of them but those whose disk is kept. In the console, that is **Clear ended** on the Sandboxes page. Your usage and the audit log stay as they are.
 

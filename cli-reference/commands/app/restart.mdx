@@ -6,8 +6,6 @@ description: "Restart an app"
 
 With `-e` it starts again from the image it runs, with the variables and secrets its environment has now.
 
-Inside a workspace it acts on that workspace and takes no `--environment`, `--project` or `--workspace`.
-
 ```bash
 rig app restart -a web -e production
 ```
@@ -20,9 +18,9 @@ rig app restart --app <APP>
 
 | Argument | What it is |
 | --- | --- |
-| `-a, --app APP` | App name, id, or subdomain (repeatable with `-e`). Required. |
+| `-a, --app APP` | App name, id, unique prefix or subdomain (repeatable with `-e`). Required. |
 | `-e, --environment ENVIRONMENT` | The environment it runs in. Not with `--workspace`. |
-| `--project PROJECT` | Project name or id, with `-e` (default: the rig.yaml here). |
+| `--project PROJECT` | Project name, id or unique prefix, with `-e` (default: the rig.yaml here). |
 | `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 

@@ -21,11 +21,9 @@ rig ci connect --repo <REPO> --workspace <WORKSPACE>
 | Argument | What it is |
 | --- | --- |
 | `--repo REPO` | GitHub owner/repository. Required. |
-| `--workspace WORKSPACE` | Workspace name or id. Required. |
+| `--workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
 | `--branch BRANCH` | Branch whose pushes deploy (default: the repository's default branch). |
 | `--path PATH` | rig.yaml path in the repository, when it has more than one. |
-| `--strategy STRATEGY` | How a push deploys: incremental (sync the source) or image (rebuild). |
-| `--allow-reimage` | Allow image deploys to replace the workspace's root disk. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

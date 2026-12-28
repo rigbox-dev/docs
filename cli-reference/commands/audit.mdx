@@ -17,9 +17,9 @@ rig audit --actor ana@example.com --action workspaces.create
 | --- | --- |
 | `--since DURATION` | How far back [default: 24h; with `--follow`, from now]. |
 | `--max-items N` | The most entries to print. |
-| `--actor WHO` | Only this actor: a member's email or user id, an API key's name or id, or rigbox  A revoked key keeps its rows under its id, so `--actor <key id>` reads what a leaked key did after it is gone. |
+| `--actor WHO` | Only this actor: a member's email or user id, an API key's name, id or unique prefix, or rigbox  A revoked key keeps its rows under its id, so `--actor <key id>` reads what a leaked key did after it is gone. |
 | `--action ACTION` | Only these actions, comma-separated, spelled as their permissions (environments.promote, apps.shell, secrets.update). |
-| `--project PROJECT` | Only this project's: its releases, environments, apps and hostnames, by name or id (`rig project ls`). |
+| `--project PROJECT` | Only this project's: its releases, environments, apps and hostnames, by name, id or unique prefix (`rig project ls`). |
 | `-f, --follow` | Stream entries as they're written (after `--since`'s, when given). |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

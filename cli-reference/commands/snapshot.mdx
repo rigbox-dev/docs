@@ -1,17 +1,17 @@
 ---
 title: "rig snapshot"
 sidebarTitle: "snapshot"
-description: "Manage workspace snapshots"
+description: "Snapshots of workspaces, and of apps' volumes"
 ---
 
 See [Snapshots](/guides/snapshots).
 
 ## Commands
 
-- [`rig snapshot clone`](/cli-reference/commands/snapshot/clone): Make a new stopped workspace from a snapshot
-- [`rig snapshot ls`](/cli-reference/commands/snapshot/ls): List snapshots, newest first (all, or one workspace's)
-- [`rig snapshot new`](/cli-reference/commands/snapshot/new): Copy a stopped workspace's disk into a snapshot
-- [`rig snapshot restore`](/cli-reference/commands/snapshot/restore): Copy a snapshot back over the stopped workspace it was taken from
+- [`rig snapshot clone`](/cli-reference/commands/snapshot/clone): Make a new stopped workspace from a snapshot, or copy a volume's into another environment
+- [`rig snapshot ls`](/cli-reference/commands/snapshot/ls): List snapshots of workspaces and volumes, newest first
+- [`rig snapshot new`](/cli-reference/commands/snapshot/new): Snapshot a stopped workspace, or an app's volume in an environment while the app runs
+- [`rig snapshot restore`](/cli-reference/commands/snapshot/restore): Put a stopped workspace, or a volume, back to a snapshot of it
 - [`rig snapshot rm`](/cli-reference/commands/snapshot/rm): Delete a snapshot (type its name to confirm)
 - [`rig snapshot set`](/cli-reference/commands/snapshot/set): Rename a snapshot, or change its description
-- [`rig snapshot show`](/cli-reference/commands/snapshot/show): Show one snapshot: the workspace it was taken of, its size and when it was taken
+- [`rig snapshot show`](/cli-reference/commands/snapshot/show): Show one snapshot: what it was taken of, its size, when it was taken and when it expires

@@ -1,8 +1,12 @@
 ---
 title: "rig snapshot clone"
 sidebarTitle: "clone"
-description: "Make a new stopped workspace from a snapshot"
+description: "Make a new stopped workspace from a snapshot, or copy a volume's into another environment"
 ---
+
+For example: rig snapshot clone `-s` before-17 `--to-environment` staging
+
+Inside a workspace it acts on that workspace and takes no `--snapshot`, `--name`, `--to-environment`, `--app`, `--volume`, `--yes` or `--dry-run`.
 
 ```bash
 rig snapshot clone -s node-22-upgrade -n ana-dev-2
@@ -11,14 +15,17 @@ rig snapshot clone -s node-22-upgrade -n ana-dev-2
 ## Arguments
 
 ```text
-rig snapshot clone --snapshot <SNAPSHOT> --name <NAME>
+rig snapshot clone --snapshot <SNAPSHOT>
 ```
 
 | Argument | What it is |
 | --- | --- |
 | `-s, --snapshot SNAPSHOT` | Snapshot id, name or unique prefix (from `rig snapshot ls`). Required. |
-| `-n, --name NAME` | The new workspace's name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
-| `--yes` | Skip the confirmation (none is asked: a clone replaces nothing). |
+| `-n, --name NAME` | A workspace's: the new workspace's name, 1 to 63 characters: lowercase letters, digits and -, starting with a letter. |
+| `--to-environment ENVIRONMENT` | A volume's: the environment that gets it, by name, id or unique prefix. What the volume had there is kept in a snapshot for 7 days. Not with `--name`. |
+| `--app APP` | The app that gets it (default: the app it was of). |
+| `--volume VOLUME` | The volume's name there (default: the name it had). |
+| `--yes` | Skip the confirmation. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

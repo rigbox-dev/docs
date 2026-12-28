@@ -820,21 +820,6 @@
     ]
   },
   {
-    "key": "build/image:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "build",
-      "image",
-      "-w",
-      "ana-dev",
-      "--base-image",
-      "base",
-      "--install",
-      "pip install --break-system-packages flask"
-    ]
-  },
-  {
     "key": "build/logs:0",
     "mode": "local",
     "argv": [
@@ -902,6 +887,28 @@
     ]
   },
   {
+    "key": "ci/link:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "link",
+      "-e",
+      "production",
+      "--ref",
+      "refs/heads/main"
+    ]
+  },
+  {
+    "key": "ci/ls:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "ls"
+    ]
+  },
+  {
     "key": "ci/secrets/set:0",
     "mode": "local",
     "argv": [
@@ -933,6 +940,17 @@
       "unlink",
       "--repo",
       "owner/repo"
+    ]
+  },
+  {
+    "key": "ci/unlink:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "ci",
+      "unlink",
+      "-e",
+      "production"
     ]
   },
   {
@@ -1148,6 +1166,18 @@
     ]
   },
   {
+    "key": "environment/set:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "environment",
+      "set",
+      "-e",
+      "production",
+      "--protected"
+    ]
+  },
+  {
     "key": "environment/show:0",
     "mode": "local",
     "argv": [
@@ -1285,6 +1315,29 @@
       "show",
       "--project",
       "shop"
+    ]
+  },
+  {
+    "key": "promote:0",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "promote",
+      "-e",
+      "production",
+      "--from-environment",
+      "staging"
+    ]
+  },
+  {
+    "key": "promote:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "promote",
+      "-e",
+      "production",
+      "--dry-run"
     ]
   },
   {
@@ -1528,32 +1581,6 @@
     ]
   },
   {
-    "key": "release/activate:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "activate",
-      "-w",
-      "ana-dev",
-      "--release",
-      "rel-3f9a2c1d"
-    ]
-  },
-  {
-    "key": "release/create:0",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "create",
-      "-w",
-      "ana-dev",
-      "--image-digest",
-      "sha256:7b1e\u2026"
-    ]
-  },
-  {
     "key": "release/ls:0",
     "mode": "local",
     "argv": [
@@ -1562,17 +1589,6 @@
       "ls",
       "-e",
       "production"
-    ]
-  },
-  {
-    "key": "release/ls:1",
-    "mode": "local",
-    "argv": [
-      "rig",
-      "release",
-      "ls",
-      "-w",
-      "ana-dev"
     ]
   },
   {
@@ -1604,8 +1620,20 @@
     "argv": [
       "rig",
       "rollback",
-      "-w",
-      "ana-dev"
+      "-e",
+      "production"
+    ]
+  },
+  {
+    "key": "rollback:1",
+    "mode": "local",
+    "argv": [
+      "rig",
+      "rollback",
+      "-e",
+      "production",
+      "--release",
+      "rel-3f9a2c1d"
     ]
   },
   {
@@ -2306,7 +2334,7 @@
       "rig",
       "update",
       "--version",
-      "v0.17.2"
+      "v0.18.0"
     ]
   },
   {

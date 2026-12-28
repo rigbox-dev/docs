@@ -4,7 +4,7 @@ sidebarTitle: "enforce"
 description: "Block what an environment's apps call outside their rig.yaml, or go back to observing"
 ---
 
-It first shows what enforcing would have blocked in the last 7 days, then asks. Run it on your machine: a workspace refuses it.
+It first shows what enforcing would have blocked in the last 7 days, then asks. Inside a workspace it acts on that workspace and takes no `--environment`, `--project`, `--observe`, `--yes` or `--dry-run`.
 
 ```bash
 # See what it would block
