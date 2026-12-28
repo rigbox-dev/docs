@@ -52,7 +52,7 @@ The apps keep running. Rigbox keeps the secrets, so connecting again has them.
 
 ## When a push deploys nothing
 
-The commit gets a failed status named *Rigbox deploy (branch)* that says why, for example "rig.yaml doesn't validate: 18 problems. Line 3: …". Its link opens the deployment with the first problems and their lines. The workspace's page shows the same, with the commit and when it was pushed, until a later push deploys. `rig validate` lists every problem before you push.
+The commit gets a failed status named *Rigbox deploy (branch)* that says why, for example "rig.yaml doesn't validate: 18 problems. Line 3: …". Its link opens the deployment with the first problems and their lines. The workspace's page shows the same, with the commit and when it was pushed, until a later push deploys. `rig ci status` shows the same: which commit, when, why, and the first problems with their lines in rig.yaml. `rig validate` lists every problem before you push.
 
 A status can be read by everyone who can read the repository. It never has a secret's value; it can name a secret that your `rig.yaml` asks for.
 

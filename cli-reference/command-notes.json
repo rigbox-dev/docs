@@ -394,7 +394,8 @@
       {
         "command": "rig app show -a web -e production"
       }
-    ]
+    ],
+    "note": "Says what the app takes of your running vCPUs, and its `cpu:` limit."
   },
   "app/start": {
     "examples": [
@@ -424,13 +425,6 @@
     ]
   },
   "build": {},
-  "build/image": {
-    "examples": [
-      {
-        "command": "rig build image -w ana-dev --base-image base --install 'pip install --break-system-packages flask'"
-      }
-    ]
-  },
   "build/logs": {
     "examples": [
       {
@@ -469,6 +463,10 @@
     "examples": [
       {
         "command": "rig ci link --repo owner/repo --workspace ana-dev"
+      },
+      {
+        "description": "Let a GitHub Actions run deploy to an environment",
+        "command": "rig ci link -e production --ref refs/heads/main"
       }
     ]
   },
@@ -485,13 +483,18 @@
       {
         "command": "rig ci status"
       }
-    ]
+    ],
+    "note": "When the last push deployed nothing, it says which commit, when, why, and the first problems with their lines in rig.yaml."
   },
   "ci/unlink": {
     "warning": "Deploys from the repository's workflow are refused from then on.",
     "examples": [
       {
         "command": "rig ci unlink --repo owner/repo"
+      },
+      {
+        "description": "Remove an environment's deploy rule",
+        "command": "rig ci unlink -e production"
       }
     ]
   },
@@ -541,7 +544,7 @@
     ]
   },
   "deploy": {
-    "note": "See [Deploy](/guides/deploying). `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`.",
+    "note": "See [Deploy](/guides/deploying). `rig deploy` puts a workspace's apps in as an app release and runs it. To try a change before it is live, deploy it to an environment: `rig deploy -e staging`, then `rig promote -e production`. `--build-only` builds an environment's release and stops; it needs `-e`. `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`.",
     "warning": "With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.",
     "inside": "Inside a workspace it deploys into that workspace: `-w` with another one and `--add-volumes` are refused there.",
     "long": false,
@@ -625,7 +628,8 @@
       {
         "command": "rig environment show -e production"
       }
-    ]
+    ],
+    "note": "Says what each app takes of your running vCPUs, and its `cpu:` limit."
   },
   "init": {
     "note": "A `rig.yaml` that is there stays unless you pass `--force`.",
@@ -868,28 +872,10 @@
     ]
   },
   "release": {},
-  "release/activate": {
-    "examples": [
-      {
-        "command": "rig release activate -w ana-dev --release rel-3f9a2c1d"
-      }
-    ]
-  },
-  "release/create": {
-    "examples": [
-      {
-        "command": "rig release create -w ana-dev --image-digest sha256:7b1e…"
-      }
-    ]
-  },
   "release/ls": {
     "examples": [
       {
         "command": "rig release ls -e production"
-      },
-      {
-        "description": "A workspace's image releases",
-        "command": "rig release ls -w ana-dev"
       }
     ]
   },
@@ -907,9 +893,15 @@
   "rollback": {
     "examples": [
       {
-        "command": "rig rollback -w ana-dev"
+        "description": "Put an environment back on the release it ran before",
+        "command": "rig rollback -e production"
+      },
+      {
+        "description": "Go to a given release",
+        "command": "rig rollback -e production --release rel-3f9a2c1d"
       }
-    ]
+    ],
+    "note": "See [Promote and roll back](/deploy/promote-and-rollback). In a workspace: `rig app-release ls`, then `rig app-release rollback -w <WORKSPACE> --release <RELEASE>`."
   },
   "sandbox": {
     "note": "See [Sandboxes](/guides/sandboxes)."
@@ -1346,7 +1338,7 @@
         "command": "rig update"
       },
       {
-        "command": "rig update --version v0.17.2"
+        "command": "rig update --version v0.18.0"
       }
     ]
   },
@@ -1631,6 +1623,33 @@
     "examples": [
       {
         "command": "rig workspace stop -w ana-dev"
+      }
+    ]
+  },
+  "promote": {
+    "note": "See [Promote and roll back](/deploy/promote-and-rollback).",
+    "examples": [
+      {
+        "description": "Run what staging runs",
+        "command": "rig promote -e production --from-environment staging"
+      },
+      {
+        "description": "See what would change",
+        "command": "rig promote -e production --dry-run"
+      }
+    ]
+  },
+  "ci/ls": {
+    "examples": [
+      {
+        "command": "rig ci ls"
+      }
+    ]
+  },
+  "environment/set": {
+    "examples": [
+      {
+        "command": "rig environment set -e production --protected"
       }
     ]
   }

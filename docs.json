@@ -916,6 +916,18 @@
       "destination": "/guides/catalog"
     },
     {
+      "source": "/cli-reference/commands/build/image",
+      "destination": "/cli-reference/commands/build"
+    },
+    {
+      "source": "/cli-reference/commands/release/create",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/release/activate",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",
       "destination": "/reference/errors#ACCOUNT_LINK_REQUIRED"
     },

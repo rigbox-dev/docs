@@ -16,6 +16,8 @@ A deploy prepares the release in folders of its own, starts it in place of the o
 rig app-release logs -w my-project --release <RELEASE_ID>
 ```
 
+`rig deploy` puts a workspace's apps in as an app release and runs it. To try a change before it is live, deploy it to an environment: `rig deploy -e staging`, then `rig promote -e production`. `--build-only` builds an environment's release and stops; it needs `-e`.
+
 The workspace must be running. A deploy, an activation and a rollback stop with a warning when it isn't: `rig workspace start -w my-project`.
 
 ## Prepare now, start later
@@ -30,6 +32,7 @@ A prepared release waits 24 hours.
 ## Roll back
 
 ```bash
+rig app-release ls -w my-project
 rig app-release rollback -w my-project --release <RELEASE_ID>
 ```
 
