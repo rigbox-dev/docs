@@ -58,8 +58,6 @@
               "guides/workspaces",
               "guides/ssh-access",
               "deploy/app-releases",
-              "deploy/workspace-images",
-              "guides/bluegreen",
               "guides/snapshots",
               "guides/ai-coding-tools",
               "guides/managed-proxy"
@@ -312,8 +310,12 @@
                   "api-reference/apps/add-hostname",
                   "api-reference/apps/remove-hostname",
                   "api-reference/apps/check-hostname",
+                  "api-reference/apps/get-hostname",
                   "api-reference/apps/get-env",
                   "api-reference/apps/update-env",
+                  "api-reference/apps/patch-env",
+                  "api-reference/apps/list-services",
+                  "api-reference/apps/service-logs",
                   "api-reference/apps/metrics-series",
                   "api-reference/apps/metrics-summary",
                   "api-reference/apps/refresh-source",
@@ -329,6 +331,9 @@
                   "api-reference/environments/list",
                   "api-reference/environments/get",
                   "api-reference/environments/delete",
+                  "api-reference/environments/update",
+                  "api-reference/environments/promote",
+                  "api-reference/environments/rollback",
                   "api-reference/environments/create",
                   "api-reference/environments/restart",
                   "api-reference/environments/get-env",
@@ -347,6 +352,7 @@
                   "api-reference/app-logs/get-logs",
                   "api-reference/app-logs/stream-logs",
                   "api-reference/app-logs/list-sources",
+                  "api-reference/app-logs/get-source",
                   "api-reference/app-logs/create-source",
                   "api-reference/app-logs/update-source",
                   "api-reference/app-logs/delete-source"
@@ -424,8 +430,6 @@
                   "api-reference/ai/get-usage",
                   "api-reference/ai/get-defaults",
                   "api-reference/ai/update-defaults",
-                  "api-reference/ai/get-workspace-ai-config",
-                  "api-reference/ai/update-workspace-ai-config",
                   "api-reference/ai/providers-list",
                   "api-reference/ai/providers-get",
                   "api-reference/ai/providers-update",
@@ -464,8 +468,7 @@
                   "api-reference/app-catalog/refs",
                   "api-reference/app-catalog/ref",
                   "api-reference/deploy/preview",
-                  "api-reference/deploy/launch",
-                  "api-reference/deploy/launch-manifest"
+                  "api-reference/deploy/launch"
                 ]
               },
               {
@@ -645,7 +648,7 @@
     },
     {
       "source": "/reference/rig-yaml/deployment",
-      "destination": "/deploy/workspace-images"
+      "destination": "/deploy/app-releases"
     },
     {
       "source": "/concepts/architecture",
@@ -769,11 +772,11 @@
     },
     {
       "source": "/guides/releases-and-rollback",
-      "destination": "/deploy/workspace-images"
+      "destination": "/deploy/app-releases"
     },
     {
       "source": "/deploy/reimage",
-      "destination": "/deploy/workspace-images"
+      "destination": "/deploy/app-releases"
     },
     {
       "source": "/deploy/build-cache",
@@ -781,7 +784,7 @@
     },
     {
       "source": "/deploy/reproducible-builds",
-      "destination": "/deploy/workspace-images"
+      "destination": "/deploy/app-releases"
     },
     {
       "source": "/deploy/release-ownership",
@@ -821,7 +824,7 @@
     },
     {
       "source": "/examples/bluegreen",
-      "destination": "/guides/bluegreen"
+      "destination": "/deploy/environments"
     },
     {
       "source": "/examples/self-hosted",
@@ -900,6 +903,18 @@
       "destination": "/concepts/pricing-and-billing"
     },
     {
+      "source": "/guides/bluegreen",
+      "destination": "/deploy/environments"
+    },
+    {
+      "source": "/deploy/workspace-images",
+      "destination": "/deploy/app-releases"
+    },
+    {
+      "source": "/guides/firecrawl",
+      "destination": "/guides/catalog"
+    },
+    {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",
       "destination": "/reference/errors#ACCOUNT_LINK_REQUIRED"
     },
@@ -948,6 +963,14 @@
       "destination": "/reference/errors#CREATOR_LEFT_TEAM"
     },
     {
+      "source": "/errors/DEPLOY_RULE_MISMATCH",
+      "destination": "/reference/errors#DEPLOY_RULE_MISMATCH"
+    },
+    {
+      "source": "/errors/DEPLOY_RULE_REQUIRED",
+      "destination": "/reference/errors#DEPLOY_RULE_REQUIRED"
+    },
+    {
       "source": "/errors/EMAIL_UNVERIFIED",
       "destination": "/reference/errors#EMAIL_UNVERIFIED"
     },
@@ -970,6 +993,10 @@
     {
       "source": "/errors/GITHUB_REPO_UNAVAILABLE",
       "destination": "/reference/errors#GITHUB_REPO_UNAVAILABLE"
+    },
+    {
+      "source": "/errors/GITHUB_TOKEN_REFUSED",
+      "destination": "/reference/errors#GITHUB_TOKEN_REFUSED"
     },
     {
       "source": "/errors/GITHUB_UNAVAILABLE",
@@ -1022,6 +1049,10 @@
     {
       "source": "/errors/NOT_UPDATABLE",
       "destination": "/reference/errors#NOT_UPDATABLE"
+    },
+    {
+      "source": "/errors/NO_PREVIOUS_RELEASE",
+      "destination": "/reference/errors#NO_PREVIOUS_RELEASE"
     },
     {
       "source": "/errors/OPERATION_NOT_CANCELLABLE",
@@ -1092,8 +1123,16 @@
       "destination": "/reference/errors#SANDBOX_EXITED"
     },
     {
+      "source": "/errors/SNAPSHOT_ON_ANOTHER_NODE",
+      "destination": "/reference/errors#SNAPSHOT_ON_ANOTHER_NODE"
+    },
+    {
       "source": "/errors/SOURCE_NOT_UPLOADED",
       "destination": "/reference/errors#SOURCE_NOT_UPLOADED"
+    },
+    {
+      "source": "/errors/STRATEGY_REMOVED",
+      "destination": "/reference/errors#STRATEGY_REMOVED"
     },
     {
       "source": "/errors/TAKEN_DOWN",
@@ -1130,6 +1169,10 @@
     {
       "source": "/errors/VALIDATE_ONLY_UNSUPPORTED",
       "destination": "/reference/errors#VALIDATE_ONLY_UNSUPPORTED"
+    },
+    {
+      "source": "/errors/VALUES_MISSING",
+      "destination": "/reference/errors#VALUES_MISSING"
     },
     {
       "source": "/errors/VARIABLE_IN_RIG_YAML",

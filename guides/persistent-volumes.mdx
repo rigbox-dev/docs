@@ -18,7 +18,7 @@ What the app writes under `path` stays across deploys and restarts. The rest of 
 A volume belongs to one app, which can have up to 8, each from 16 MiB to 1 TiB within your plan's disk. `size` can grow, never shrink. For two apps to use the same files, one has the volume and serves them to the other, which names it in [`dependsOn`](/deploy/multi-app).
 
 <Warning>
-Back up a volume yourself: a [snapshot](/guides/snapshots) leaves it out. Copy the data elsewhere, and try restoring it. A [PostgreSQL database](/deploy/databases) dumps itself every night, onto its own volume.
+A workspace's [snapshot](/guides/snapshots) leaves its volumes out: back them up yourself, and try restoring. An environment's volume has [snapshots](/guides/snapshots#a-volume-of-an-environments-app) of its own. A [PostgreSQL database](/deploy/databases) dumps itself every night, onto its own volume.
 </Warning>
 
 ## In an environment

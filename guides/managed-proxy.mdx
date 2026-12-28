@@ -14,7 +14,7 @@ Pick the model by its name, whoever makes it: `anthropic/claude-sonnet-5.6`, `op
 ## In a workspace
 
 ```bash
-rig workspace ai mode -w my-project credits   # from your computer; counts from the next start
+rig workspace ai mode -w my-project credits   # from your computer; a new shell has it at once, apps at their next restart
 eval "$(rig proxy on)"                        # in the workspace, for this shell
 curl "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \

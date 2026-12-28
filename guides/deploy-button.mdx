@@ -19,6 +19,6 @@ Whoever presses the button signs in, picks or makes a fork, and chooses a new wo
 
 Rigbox makes a branch `rigbox/deploy/<workspace-id>` in the fork. A push to it deploys that workspace; a push to another branch doesn't. To update, merge into it.
 
-A workspace that deploys from another connection asks before it is replaced. An image deploy into an existing workspace [replaces its filesystem](/deploy/workspace-images) and asks for consent.
+A workspace that deploys from another connection asks before it is replaced.
 
 An unfinished attempt is kept for 24 hours, without the secrets: enter those again. A workspace that was made stays when a later step fails.

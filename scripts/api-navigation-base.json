@@ -59,8 +59,12 @@
       "api-reference/apps/add-hostname",
       "api-reference/apps/remove-hostname",
       "api-reference/apps/check-hostname",
+      "api-reference/apps/get-hostname",
       "api-reference/apps/get-env",
       "api-reference/apps/update-env",
+      "api-reference/apps/patch-env",
+      "api-reference/apps/list-services",
+      "api-reference/apps/service-logs",
       "api-reference/apps/metrics-series",
       "api-reference/apps/metrics-summary",
       "api-reference/apps/refresh-source",
@@ -87,6 +91,7 @@
       "api-reference/app-logs/get-logs",
       "api-reference/app-logs/stream-logs",
       "api-reference/app-logs/list-sources",
+      "api-reference/app-logs/get-source",
       "api-reference/app-logs/create-source",
       "api-reference/app-logs/update-source",
       "api-reference/app-logs/delete-source"
@@ -101,8 +106,7 @@
       "api-reference/app-catalog/refs",
       "api-reference/app-catalog/ref",
       "api-reference/deploy/preview",
-      "api-reference/deploy/launch",
-      "api-reference/deploy/launch-manifest"
+      "api-reference/deploy/launch"
     ]
   },
   {
@@ -146,8 +150,6 @@
       "api-reference/ai/get-usage",
       "api-reference/ai/get-defaults",
       "api-reference/ai/update-defaults",
-      "api-reference/ai/get-workspace-ai-config",
-      "api-reference/ai/update-workspace-ai-config",
       "api-reference/ai/providers-list",
       "api-reference/ai/providers-get",
       "api-reference/ai/providers-update",
@@ -366,6 +368,9 @@
       "api-reference/environments/list",
       "api-reference/environments/get",
       "api-reference/environments/delete",
+      "api-reference/environments/update",
+      "api-reference/environments/promote",
+      "api-reference/environments/rollback",
       "api-reference/environments/create",
       "api-reference/environments/restart",
       "api-reference/environments/get-env",

@@ -109,6 +109,14 @@ An event is a [CloudEvents 1.0](https://cloudevents.io) envelope. It names what 
 | --- | --- | --- |
 | <a id="dev.rigbox.limit.updated"></a>`dev.rigbox.limit.updated` | Rigbox changed one of the organization's limits. | Every member |
 
+## log_source
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.log_source.created"></a>`dev.rigbox.log_source.created` | A log source was added to an app. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.log_source.updated"></a>`dev.rigbox.log_source.updated` | A log source of an app changed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.log_source.deleted"></a>`dev.rigbox.log_source.deleted` | A log source was removed from an app. | Who made it, Owners and Admins |
+
 ## member
 
 | Type | What happened | Who sees it |

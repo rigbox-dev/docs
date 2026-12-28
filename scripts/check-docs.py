@@ -44,7 +44,7 @@ def linked(start,wanted):
   seen.add(route)
   todo+=[t for t in re.findall(r'\]\(/([^\s)#]+)',pages[route]) if wanted(t)]
  return seen
-OPTIONAL={'guides/catalog','guides/firecrawl','guides/virtual-browser','guides/architecture-explorer','guides/setup-scripts','guides/service-specs','guides/local-tunnels'}
+OPTIONAL={'guides/catalog','guides/virtual-browser','guides/architecture-explorer','guides/setup-scripts','guides/service-specs','guides/local-tunnels'}
 reachable=linked('cli-reference/cli',lambda t:t.startswith('cli-reference/commands/'))|linked('concepts/optional-features',lambda t:t in OPTIONAL)
 for route in pages.keys()-set(nav):
  if route not in reachable:errors.append(f'Page absent from navigation, the CLI page and the optional features: {route}')

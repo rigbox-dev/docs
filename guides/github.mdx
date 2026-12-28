@@ -18,9 +18,7 @@ A connection deploys to a workspace. To deploy an [environment](/deploy/environm
 
 1. Connect your GitHub account under **Settings › GitHub** and give the app access to the repository.
 2. Choose the repository when you create a workspace, or in an existing workspace's **GitHub deployments** settings.
-3. Review the branch, the `rig.yaml`, its secrets and the strategy, then save. Rigbox commits its changes to the file to your branch, or opens a pull request where the branch is protected.
-
-App releases are the default strategy. A [workspace image](/deploy/workspace-images) replaces the workspace's filesystem, so choosing it asks for your consent.
+3. Review the branch, the `rig.yaml`, and its secrets, then save. Rigbox commits its changes to the file to your branch, or opens a pull request where the branch is protected.
 
 Once a connection has deployed an app, [`rig deploy` no longer does](/deploy/app-releases#who-owns-an-app).
 
@@ -51,6 +49,14 @@ rig ci disconnect --repo acme/shop --workspace shop
 ```
 
 The apps keep running. Rigbox keeps the secrets, so connecting again has them.
+
+## When a push deploys nothing
+
+The commit gets a failed status named *Rigbox deploy (branch)* that says why, for example "rig.yaml doesn't validate: 18 problems. Line 3: …". Its link opens the deployment with the first problems and their lines. The workspace's page shows the same, with the commit and when it was pushed, until a later push deploys. `rig validate` lists every problem before you push.
+
+A status can be read by everyone who can read the repository. It never has a secret's value; it can name a secret that your `rig.yaml` asks for.
+
+No status on GitHub? The Rigbox app needs the *Commit statuses* permission. The owner of the installation accepts it in GitHub's settings, under Installed GitHub Apps, Rigbox, Review request.
 
 ## When a push doesn't deploy
 

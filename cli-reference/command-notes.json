@@ -425,7 +425,6 @@
   },
   "build": {},
   "build/image": {
-    "note": "See [Workspace image builds](/deploy/workspace-images).",
     "examples": [
       {
         "command": "rig build image -w ana-dev --base-image base --install 'pip install --break-system-packages flask'"
@@ -453,7 +452,6 @@
     "note": "See [Deploy from GitHub](/guides/github) and [GitHub Actions](/guides/github-actions)."
   },
   "ci/connect": {
-    "warning": "`--allow-reimage` lets a push replace the workspace's root disk.",
     "examples": [
       {
         "command": "rig ci connect --repo owner/repo --workspace ana-dev"
@@ -544,8 +542,8 @@
   },
   "deploy": {
     "note": "See [Deploy](/guides/deploying). `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`.",
-    "warning": "`--reimage` discards the workspace's root disk: copy out what you need first. With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.",
-    "inside": "Inside a workspace it deploys into that workspace: `-w` with another one, `--bluegreen`, `--promote`, `--reimage`, `--add-volumes` and `--strategy image` are refused there.",
+    "warning": "With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.",
+    "inside": "Inside a workspace it deploys into that workspace: `-w` with another one and `--add-volumes` are refused there.",
     "long": false,
     "examples": [
       {
@@ -871,7 +869,6 @@
   },
   "release": {},
   "release/activate": {
-    "warning": "The workspace boots from the release's image: files on its root disk are replaced. Volumes stay.",
     "examples": [
       {
         "command": "rig release activate -w ana-dev --release rel-3f9a2c1d"
@@ -908,8 +905,6 @@
     ]
   },
   "rollback": {
-    "note": "See [Blue-green](/guides/bluegreen).",
-    "warning": "It replaces the workspace and merges no data: what was written since the promotion stays in the one it replaces.",
     "examples": [
       {
         "command": "rig rollback -w ana-dev"

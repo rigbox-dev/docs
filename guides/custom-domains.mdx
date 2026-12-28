@@ -15,6 +15,8 @@ The first command prints the records to add with your DNS provider:
 | A subdomain, `shop.example.com` | One CNAME to a target that is this app's alone |
 | A bare domain, `example.com` | One A record, and a TXT record at `_rigbox-verify.example.com` that proves the domain is yours |
 
+The TXT record's value belongs to your organization and the domain. It stays the same when you delete the app and make it again, or move the domain to another of your apps, so leave the record in place: the next `rig app hostname add` finds it and has nothing for you to add. Another organization that adds the same domain gets another value, and can't use yours. A domain leads to one app at a time: to move it, remove it from the first app with `rig app hostname rm`.
+
 Set them to **DNS only** if your provider proxies traffic, as Cloudflare's orange cloud does. Rigbox looks about every minute, then gets the certificate. The app's `*.rigbox.dev` URL goes on working.
 
 An app has 1 hostname on Starter, 10 on Developer and 100 on Pro. An account can add 50 an hour.
