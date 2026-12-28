@@ -9,7 +9,8 @@ curl "https://api.rigbox.dev/api/v1/snapshots?max_results=20" \
 ```
 
 - **Organization**: a call acts in your own unless `Rig-Organization` names a [team](/concepts/teams), by id or name.
-- **Ids** are opaque. Where a path takes an API key or an SSH key, it takes its id, its name or a unique start of the id. Never put the key itself in a URL.
+- **Ids** are opaque. Never put an API key itself in a URL.
+- **Names and ids**: wherever the API or `rig` takes an id, it takes the name too, or the start of the id if only one resource you can see has it. To read something, the start of its name is enough as well. To change or remove it, or to open a shell in it, type the whole name. A hostname is always whole there. A start that several share answers `400 AMBIGUOUS_REFERENCE` and names them in `details.candidates`. Scripts should use whole ids: a start that is unique today may not be tomorrow.
 - **Pages**: a paged list answers `items` and `next_cursor`. Send that as `cursor` for the next page, until there is none.
 
 ## Operations

@@ -31,7 +31,7 @@ With one app and no `apps:`, these keys are at the top of the file. They are the
 | `build` | command, or map | none | Builds it, after `install`. Reads no secret. |
 | `build.command` | command | required in the map | The command, when the build needs variables. |
 | `build.env` | map of name to text | none | Variables of the build alone. |
-| `buildMemory` | size, 512MB or more | in an environment 2GB, in a workspace the app's `memory` | The memory of `install` and `build`, inside the plan's. In an environment the build has a box of its own, with 1.5 GB of disk for each GB. |
+| `buildMemory` | size, 512MB to 64GB | in an environment 2GB, in a workspace the app's `memory` | The memory of `install` and `build`, inside the plan's. In an environment the build has a box of its own, with 1.5 GB of disk for each GB. |
 | `cpu` | 0.25 to 32 | all the plan has | The most vCPUs the app may use, such as `0.5` or `1.5`. Its guarantee, half a vCPU or this when lower, counts toward your [running vCPUs](/concepts/limits#an-apps-cpu). In an environment only. **A place may change it.** |
 | `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
 | `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
@@ -90,6 +90,41 @@ apps:
 
 Each process is started again when it stops. With no `health`, the deploy goes live once the worker has run for 10 seconds without stopping.
 
+## A job
+
+A job runs its `start` once per deploy, in a box of its own, and ends. Use one for a database's migrations.
+
+```yaml
+apps:
+  db:
+    image: postgres@17
+    volumes: { pgdata: { path: /var/lib/postgresql/data, size: 1GB } }
+  migrate:
+    path: ./api
+    kind: job
+    start: npm run migrate
+    dependsOn: [db]
+  api:
+    path: ./api
+    port: 3000
+    start: npm start
+    dependsOn: [db, migrate]
+```
+
+- The job starts once every app in its `dependsOn` answers. An app that names the job in its `dependsOn` starts once the job has ended with 0.
+- A job has its variables and secrets like any app. It has no `port`, `visibility`, `processes`, `volumes`, `health` or `sandboxes`, and no hostnames.
+- If it ends with anything else, the deploy fails with `JOB_FAILED` and nothing is switched. The release that serves goes on.
+- It may run 15 minutes. That limit is fixed.
+- It takes half a vCPU and its `memory` while its deploy goes on, and nothing after it has ended.
+- It runs in every deploy and every promote that has it, also when nothing else changed, so its command must be safe to run again. It doesn't run on a rollback or a restart: a rollback doesn't undo a migration.
+- `rig app logs` prints the last 1000 lines of its last run, after its box is gone too. `rig app shell`, `rig app exec` and `rig app cp` reach it only while a deploy runs it. `rig app start`, `stop` and `restart` are refused with `APP_IS_A_JOB`.
+
+The version that serves goes on serving while the job runs, on the same database, and keeps serving if the deploy fails after it. Write a migration that suits the old version and the new one: add a column in one deploy, and drop the old one in a later deploy, once nothing reads it.
+
+If the job's `dependsOn` names an app and not only the database, and the same deploy replaces both, the database moves to its new box before the job runs, and the apps that serve are without it until the deploy is live. Have a migration depend on the database alone.
+
+An app that runs in an environment can't change into a job or from one. Give the new one another name.
+
 ## Who may open it and what it calls
 
 | Key | Takes | Default | What it does |
@@ -146,15 +181,24 @@ Two apps can't name the same volume, and in one workspace they can't mount at th
 
 ## Sandbox kinds
 
-An entry of an app's `sandboxes`, by its name. It takes no secrets and no variables: the app passes what one run needs.
+An entry of an app's `sandboxes`, by its name: up to 32 kinds in a file, over all its apps. A deploy prepares each kind and starts no sandbox. See [let an app start sandboxes](/guides/sandboxes#let-an-app-start-sandboxes).
+
+```yaml
+sandboxes:
+  cpp:
+    install: sudo apt-get update -qq && sudo apt-get install -y -qq g++
+    timeout: 10m
+    egress: []
+    max: 1
+```
 
 | Key | Takes | Default | What it does |
 | --- | --- | --- | --- |
-| `install` | command | none | Run once when you deploy. Every sandbox of the kind starts with the result. |
-| `size` | `small`, `medium` | `small` | `small`: 1 CPU, 1 GB of memory (512 MB on Starter), 2 GB of disk. `medium`: 2 CPUs, 4 GB, 20 GB. |
+| `install` | command | none | Run once when you deploy, in the app's folder, for 10 minutes at most. Every sandbox of the kind starts with the result. It gets none of the app's variables or secrets. |
+| `size` | `small`, `medium` | `small` | `small`: 1 CPU, 1 GB of memory (512 MB on Starter), 2 GB of disk. `medium`: 2 CPUs, 4 GB, 20 GB. In an environment only `small`. |
 | `timeout` | time | `10m` | Stopped after this long. The organization's limit is the most: 4h unless changed. |
-| `max` | 1 or more | the plan's count | How many at once. **A place may change it.** |
-| `egress` | list of host or `*.host` | no host | What it may reach, among the hosts the organization allows. |
-| `ai` | map | no AI | Rigbox's AI gateway, for each sandbox. |
+| `max` | 1 or more | the plan's count | How many run at once, for this app in this environment. **A place may change it.** |
+| `egress` | list of host or `*.host` | no host | What it may reach, among the hosts the organization allows. `[]` is none. |
+| `ai` | map | no AI | Rigbox's AI gateway, for each sandbox. Not in an environment. |
 | `ai.managed` | `true`, `false` | `false` | As for an app. |
 | `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most one sandbox spends in its life. |

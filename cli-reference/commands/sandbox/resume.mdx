@@ -4,7 +4,7 @@ sidebarTitle: "resume"
 description: "Boot a kept sandbox's disk again, on its node, and run a command in it"
 ---
 
-Inside a workspace it acts on that workspace and takes no `--sandbox`, `--stay`, `--timeout`, `--secret`, `--environment`, `--no-secrets`, `--dry-run` or `COMMAND`.
+Inside a workspace it acts on that workspace and takes no `--sandbox`, `--stay`, `--timeout`, `--secret`, `--environment`, `--project`, `--no-secrets`, `--dry-run` or `COMMAND`.
 
 ```bash
 rig sandbox resume -s tests -- make test
@@ -24,6 +24,7 @@ rig sandbox resume --sandbox <SANDBOX> [-- <COMMAND>...]
 | `--timeout DURATION` | End it this long after its command starts, 1s to 24h, such as 30s or 10m; this then exits 124 [default: its lifetime]. |
 | `--secret NAME` | One of an environment's secrets for it, with `-e` (repeatable), instead of those its last run had [default: the same ones, as they are stored now]. |
 | `-e, --environment ENVIRONMENT` | The environment `--secret` reads from, by name, id or unique prefix. |
+| `--project PROJECT` | Project name, id or unique prefix, with `-e`. |
 | `--no-secrets` | Give it none of the secrets its last run had. Not with `--secret`, `--environment`. |
 | `--dry-run` | Print where it would boot and the limit check, and start nothing. |
 
