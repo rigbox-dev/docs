@@ -29,7 +29,7 @@ workspace:
 | `install` | commands | none | Shell commands that install the tools you want on the machine. See [install](#install). |
 | `volumes` | map of name to volume | none | Disks of the machine itself. An app's own disk goes on the app. |
 
-A deploy reads `image`, `cpu`, `memory` and `disk` when it makes the workspace. It doesn't change one that exists: [resize it](/guides/workspaces#resize).
+`rig deploy` reads `image` only when it makes the workspace. Change `cpu`, `memory` or `disk`, and the next `rig deploy` gives the workspace its new size and restarts it. A size you [set yourself](/guides/workspaces#resize) is kept.
 
 ## Install
 
