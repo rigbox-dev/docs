@@ -55,14 +55,13 @@ An Owner or Admin gives a Member a role in a project: **Maintainer** or **Develo
 Owners and Admins can do all of it in every project, and read every row. An app in a workspace of a team is public only by an Owner or Admin. A refusal is `403 ROLE_REQUIRED` and names who can.
 
 ```bash
-curl -X PATCH https://api.rigbox.dev/api/v1/members/$MEMBER_ID \
-  -H "Authorization: Bearer $RIG_API_KEY" -H "Rig-Organization: acme" \
-  -d '{"project_roles": {"desk": "developer"}}'      # null takes the role away
+rig --org acme org member set --member ben@example.com --project desk --role developer
+rig --org acme org member set --member ben@example.com --project desk --remove-role
+rig --org acme org invite new --email cy@example.com --project desk --role developer
+rig --org acme org member ls     # MEMBER, ROLE, PROJECTS, JOINED
 ```
 
-An invitation takes the same `project_roles`.
-
-An API key made with a `role` acts as that role: it never has more than its maker, and it makes no key with more than itself.
+An API key acts as the role it was made with: `rig api-key new --role admin`, or `developer` or `maintainer` with `--project`. Without one it is a Member's, or a Developer's with `--project`. It never has more than its maker, and it makes no key with more than itself. `rig api-key ls` shows each key's ROLE.
 
 ## Invite
 

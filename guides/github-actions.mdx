@@ -6,11 +6,13 @@ description: Deploy an environment or a workspace as a step of your workflow.
 
 ## Deploy an environment
 
-Deploy once from your computer, which makes the project. Then make a key that acts in it alone, and save it as the repository secret `RIG_API_KEY`:
+Deploy once from your computer, which makes the project. Then say which runs may deploy there. An Owner or Admin does that once:
 
 ```bash
-rig api-key new --name github-shop --project shop --expires 90d
+rig ci link -e production --ref refs/heads/main
 ```
+
+A run that GitHub signs for that repository and ref is let in, with no key stored anywhere. `--ref` is a whole ref, such as `refs/heads/main`; `--github-environment NAME` takes the jobs of a GitHub environment instead, after its own protection rules, and `--workflow .github/workflows/deploy.yml` limits it to one workflow. `--repo` defaults to your `origin`.
 
 ```yaml .github/workflows/deploy.yml
 name: Deploy
@@ -19,6 +21,7 @@ on:
     branches: [main]
 permissions:
   contents: read
+  id-token: write
 concurrency:
   group: production
 jobs:
@@ -28,10 +31,24 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.17.2 bash
+      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.18.0 bash
       - run: ~/.local/bin/rig deploy -e production
-        env:
-          RIG_API_KEY: ${{ secrets.RIG_API_KEY }}
+```
+
+`rig promote -e production` works in a run the same way. The run can deploy and promote and nothing else: it sets no secret and changes no setting. A run no rule lets in gets `403 DEPLOY_RULE_MISMATCH`, and its `details.reason` says which claim it missed.
+
+```bash
+rig ci ls                      # each environment and the runs that deploy there
+rig ci unlink -e production    # remove the rule
+rig ci link -e preview         # pull requests deploy previews: number 142 is pr-142
+```
+
+`rig environment set -e production --protected` keeps production to these runs and its [Maintainers](/concepts/teams#roles-in-a-project), and from being deleted. A run may make an app public only with `rig ci link … --allow-public`.
+
+To use a key instead, make one that acts in the project alone and save it as the repository secret `RIG_API_KEY`, then pass it as `env: RIG_API_KEY: ${{ secrets.RIG_API_KEY }}` of the deploy step:
+
+```bash
+rig api-key new --name github-shop --project shop --expires 90d
 ```
 
 Set the environment's [secrets](/configure/secrets) and [variables](/configure/environment) before the first run: a job can't be asked, so the deploy stops with `VALUES_MISSING`.
@@ -67,7 +84,7 @@ jobs:
           persist-credentials: false
       - uses: rigbox-dev/deploy-action@v1
         with:
-          cli-version: v0.17.2
+          cli-version: v0.18.0
         env:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
 ```
