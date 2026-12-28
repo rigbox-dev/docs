@@ -14,15 +14,14 @@ rig org features set --no-tunnels
 | Feature | What it turns on |
 | --- | --- |
 | `tunnels` | [Local tunnels](/guides/local-tunnels): a public address for a service on your computer |
-| `registry` | [The catalog and recipes](/guides/catalog), such as VS Code, Jupyter or [Firecrawl](/guides/firecrawl) in a workspace |
+| `registry` | [The catalog and recipes](/guides/catalog), such as VS Code or Jupyter in a workspace |
 | `tools` | [Virtual Browser](/guides/virtual-browser) and [Architecture Explorer](/guides/architecture-explorer) |
 | `setup_scripts` | [Setup scripts](/guides/setup-scripts) that run when a workspace starts |
 | `service_specs` | [Service specs](/guides/service-specs): background services of a workspace |
 | `roadmap` | Votes on the roadmap |
 | `workspace_apps` | Deploying apps into a workspace |
-| `bluegreen_previews` | [Blue-green previews](/guides/bluegreen) of a workspace |
 
-The last two are on, unless your account has [environments](/deploy/environments) and no app in a workspace. The others are off until you turn them on.
+The last is on, unless your account has [environments](/deploy/environments) and no app in a workspace. The others are off until you turn them on.
 
 A feature that is off isn't in the console or in `rig --help`, and its API answers `403 FEATURE_OFF`. Its data is kept. Turning `tunnels` off ends a running tunnel.
 

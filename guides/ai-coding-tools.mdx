@@ -19,7 +19,7 @@ An agent can read every file and credential in its workspace, and use what they 
 ## Pay with Rigbox credits
 
 ```bash
-rig workspace ai mode -w agent credits     # takes effect at its next start
+rig workspace ai mode -w agent credits     # new shells have it at once, apps at their next restart
 ```
 
 Then, in the workspace, point the tool at the [AI proxy](/guides/managed-proxy):
@@ -41,7 +41,7 @@ rig recipe app install --ref claude -w agent
 
 <span id="claude-code" />
 
-The agents are `claude`, `codex`, `opencode`, `kilocode`, `junie` and `pi`. Open a new shell after the install. Codex still needs `eval "$(rig proxy on)"`, and Pi an OpenRouter key of your own.
+The agents are `claude`, `codex` and `pi`. Open a new shell after the install. Codex still needs `eval "$(rig proxy on)"`, and Pi an OpenRouter key of your own.
 
 Once you sign in to Claude Code or give it a key, the catalog's setup steps aside in the next shell. `touch ~/.config/rigbox/claude-own-auth` keeps it off for good.
 

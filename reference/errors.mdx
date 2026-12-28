@@ -35,11 +35,11 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 ### ALREADY_EXISTS
 
-`409` The name is another resource's of its kind in the organization (an organization's, a subdomain's or a community username's, across Rigbox), or the person is a member or invited already.
+`409` The name is another resource's of its kind in the organization (an organization's, a subdomain's or a community username's, across Rigbox), the person is a member or invited already, or the app has the log source.
 
 **What to do:** Pick another name and send the request again.
 
-**Answered by:** 37 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 39 of the API's 286 calls. The API reference names it on each.
 
 <a id="ALWAYS_BLOCKED"></a>
 
@@ -59,7 +59,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Use more of the id, or the whole id, of one of details.candidates.
 
-**Answered by:** 127 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 161 of the API's 286 calls. The API reference names it on each.
 
 <a id="API_KEY_EXPIRED"></a>
 
@@ -69,7 +69,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Make a new key (rig api-key new) and use it instead.
 
-**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
 
 <a id="APP_HOSTS_IN_RIG_YAML"></a>
 
@@ -89,7 +89,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Run the command the detail names to use managed AI, then retry.
 
-**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`.
 
 <a id="CAPACITY_UNAVAILABLE"></a>
 
@@ -99,17 +99,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait the seconds in Retry-After, then send the request again. If there is none, give support the request_id.
 
-**Answered by:** 19 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 21 of the API's 286 calls. The API reference names it on each.
 
 <a id="CONFIRMATION_REQUIRED"></a>
 
 ### CONFIRMATION_REQUIRED
 
-`400` A typed-tier delete without confirm equal to the resource's name.
+`400` A typed-tier delete without confirm equal to the resource's name, or a deploy that deletes an app or takes a hostname confirm doesn't name.
 
-**What to do:** Send confirm with the resource's exact name to delete it.
+**What to do:** Send confirm with the exact name the detail asks for.
 
-**Answered by:** `DELETE /v1/environments/{id}`, `DELETE /v1/members/{id}`, `DELETE /v1/organizations/{id}`, `DELETE /v1/projects/{id}`, `DELETE /v1/snapshots/{id}`, `DELETE /v1/volumes/{id}`, `DELETE /v1/workspaces/{id}`.
+**Answered by:** `DELETE /v1/environments/{id}`, `POST /v1/environments/{id}/promote`, `POST /v1/environments/{id}/rollback`, `DELETE /v1/members/{id}`, `DELETE /v1/organizations/{id}`, `DELETE /v1/projects/{id}`, `DELETE /v1/snapshots/{id}`, `DELETE /v1/volumes/{id}`, `DELETE /v1/workspaces/{id}`.
 
 <a id="CONFLICT"></a>
 
@@ -119,7 +119,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then retry against its current state.
 
-**Answered by:** 118 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 120 of the API's 286 calls. The API reference names it on each.
 
 <a id="CREATOR_LEFT_TEAM"></a>
 
@@ -130,6 +130,26 @@ Work that goes on after its call was answered fails with a code too: see [operat
 **What to do:** Have an Owner take the workspace over on the team's Members page, within 30 days of the member leaving.
 
 **Answered by:** `PATCH /v1/workspaces/{id}`, `POST /v1/workspaces/{id}/restart`, `POST /v1/workspaces/{id}/retry`, `POST /v1/workspaces/{id}/start`.
+
+<a id="DEPLOY_RULE_MISMATCH"></a>
+
+### DEPLOY_RULE_MISMATCH
+
+`403` No deploy rule lets this GitHub Actions run deploy there; the problem names the claim it missed.
+
+**What to do:** Run the workflow the rule names, or have the rule changed: rig ci link.
+
+**Answered by:** `rig deploy` in GitHub Actions.
+
+<a id="DEPLOY_RULE_REQUIRED"></a>
+
+### DEPLOY_RULE_REQUIRED
+
+`409` A protected environment needs a deploy rule that names a ref or a GitHub environment, and keeps one while it is protected.
+
+**What to do:** Write the rule with the command the detail gives, then send the request again.
+
+**Answered by:** `PATCH /v1/environments/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`.
 
 <a id="EMAIL_UNVERIFIED"></a>
 
@@ -145,11 +165,11 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 ### ENVIRONMENT_PROTECTED
 
-`409` The environment is protected, so it can't be deleted; its protection can't be changed yet.
+`409` The environment is protected.
 
-**What to do:** Leave it: a protected environment's protection can't be changed yet.
+**What to do:** Do what the detail says: it names who deploys there, or the command that stops protecting it.
 
-**Answered by:** `DELETE /v1/environments/{id}`.
+**Answered by:** `DELETE /v1/environments/{id}`, `POST /v1/environments/{id}/promote`, `POST /v1/environments/{id}/rollback`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/resume`, `POST /v1/snapshots/{id}/clone`.
 
 <a id="FEATURE_OFF"></a>
 
@@ -159,7 +179,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** 92 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 93 of the API's 286 calls. The API reference names it on each.
 
 <a id="FORBIDDEN"></a>
 
@@ -169,7 +189,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask an owner of the organization for the permission the detail or details.permission names.
 
-**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
 
 <a id="GENERATED_SECRET"></a>
 
@@ -189,7 +209,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** `PATCH /v1/environments/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/projects/{id}`, `PATCH /v1/projects/{id}/env`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
+
+<a id="GITHUB_TOKEN_REFUSED"></a>
+
+### GITHUB_TOKEN_REFUSED
+
+`401` The token isn't one GitHub signed for Rigbox a moment ago, or it was used before.
+
+**What to do:** Ask GitHub for a new token in the same job, with the audience Rigbox names, and send that one once.
+
+**Answered by:** `rig deploy` in GitHub Actions.
 
 <a id="GITHUB_UNAVAILABLE"></a>
 
@@ -199,7 +229,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send the request again in a few minutes.
 
-**Answered by:** `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** `PATCH /v1/environments/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/projects/{id}`, `PATCH /v1/projects/{id}/env`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
 
 <a id="IDEMPOTENCY_IN_FLIGHT"></a>
 
@@ -209,7 +239,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait for the first call with this Idempotency-Key to finish, then retry it once.
 
-**Answered by:** 111 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 112 of the API's 286 calls. The API reference names it on each.
 
 <a id="IDEMPOTENCY_MISMATCH"></a>
 
@@ -219,7 +249,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send this body with a new Idempotency-Key, or repeat the first body.
 
-**Answered by:** 111 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 112 of the API's 286 calls. The API reference names it on each.
 
 <a id="INTERNAL_ERROR"></a>
 
@@ -239,7 +269,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Fix the field the detail names and send the request again.
 
-**Answered by:** 264 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 269 of the API's 286 calls. The API reference names it on each.
 
 <a id="INVITATION_EXPIRED"></a>
 
@@ -269,7 +299,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Free what the detail names, or change plan under Billing.
 
-**Answered by:** 24 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 25 of the API's 286 calls. The API reference names it on each.
 
 <a id="METHOD_NOT_ALLOWED"></a>
 
@@ -309,7 +339,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Check the id or name with the resource's list command; it may belong to another organization.
 
-**Answered by:** 194 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 199 of the API's 286 calls. The API reference names it on each.
 
 <a id="NOT_UPDATABLE"></a>
 
@@ -319,7 +349,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave the field out, or make a new resource with the value you want.
 
-**Answered by:** `PATCH /v1/api-keys/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/snapshots/{id}`, `PATCH /v1/ssh-keys/{id}`, `PATCH /v1/workspaces/{id}`, `PATCH /v1/workspaces/{id}/ai`, `PATCH /v1/workspaces/{id}/env`, `PUT /v1/workspaces/{id}/env`.
+**Answered by:** 13 of the API's 286 calls. The API reference names it on each.
+
+<a id="NO_PREVIOUS_RELEASE"></a>
+
+### NO_PREVIOUS_RELEASE
+
+`409` The environment ran no other release, so there is none to roll back to.
+
+**What to do:** Promote a release instead: rig release ls lists them.
+
+**Answered by:** `POST /v1/environments/{id}/rollback`.
 
 <a id="OPERATION_NOT_CANCELLABLE"></a>
 
@@ -359,7 +399,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Add credit or change plan under Billing, then retry.
 
-**Answered by:** 28 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 27 of the API's 286 calls. The API reference names it on each.
 
 <a id="POLICY_DENIED"></a>
 
@@ -379,7 +419,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then send the change with its new ETag in If-Match.
 
-**Answered by:** 31 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 39 of the API's 286 calls. The API reference names it on each.
 
 <a id="PROJECT_NOT_EMPTY"></a>
 
@@ -409,7 +449,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send the request again in a few minutes.
 
-**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`.
 
 <a id="PROVIDER_NOT_SET"></a>
 
@@ -419,7 +459,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Set the provider's key, or use credits mode.
 
-**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`, `PUT /v1/workspaces/{id}/mode`.
+**Answered by:** `PATCH /v1/organizations/{id}/ai`, `PUT /v1/users/me/ai-defaults`, `PATCH /v1/workspaces/{id}/ai`.
 
 <a id="PROVIDER_REJECTED"></a>
 
@@ -469,7 +509,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask whom the detail names to do it, or an Owner to change your role.
 
-**Answered by:** 114 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 125 of the API's 286 calls. The API reference names it on each.
 
 <a id="SANDBOX_DISK_GONE"></a>
 
@@ -491,6 +531,16 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **Answered by:** `POST /v1/sandboxes/{id}/copy`, `POST /v1/sandboxes/{id}/exec`, `POST /v1/sandboxes/{id}/follow`, `POST /v1/sandboxes/{id}/shell`.
 
+<a id="SNAPSHOT_ON_ANOTHER_NODE"></a>
+
+### SNAPSHOT_ON_ANOTHER_NODE
+
+`409` The snapshot's file is on another node than the volume or environment it would go to, and Rigbox can't copy one between nodes yet.
+
+**What to do:** Clone it into an environment on the snapshot's own node, or dump the data and load it there.
+
+**Answered by:** `POST /v1/snapshots/{id}/clone`, `POST /v1/snapshots/{id}/restore`.
+
 <a id="SOURCE_NOT_UPLOADED"></a>
 
 ### SOURCE_NOT_UPLOADED
@@ -501,6 +551,16 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **Answered by:** `POST /v1/releases`.
 
+<a id="STRATEGY_REMOVED"></a>
+
+### STRATEGY_REMOVED
+
+`410` The call is from a rig before 0.18.0 that chose how to deploy into a workspace (an image, a bluegreen preview, a promotion).
+
+**What to do:** Deploy with rig deploy, or to an environment with rig deploy -e.
+
+**Answered by:** `PATCH /v1/apps/{id}`.
+
 <a id="TAKEN_DOWN"></a>
 
 ### TAKEN_DOWN
@@ -509,7 +569,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Answer our email about it, or write to support@rigbox.dev.
 
-**Answered by:** 32 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 32 of the API's 286 calls. The API reference names it on each.
 
 <a id="TEAMS_NOT_OPEN"></a>
 
@@ -549,7 +609,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.
 
-**Answered by:** 270 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
 
 <a id="UNAVAILABLE"></a>
 
@@ -589,7 +649,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave validate_only out to make the change.
 
-**Answered by:** 64 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 63 of the API's 286 calls. The API reference names it on each.
+
+<a id="VALUES_MISSING"></a>
+
+### VALUES_MISSING
+
+`400` An app reads a variable or a secret the environment has no value for; details.values names each.
+
+**What to do:** Answer each value details.values names, as its command does, then send the request again.
+
+**Answered by:** `POST /v1/environments/{id}/promote`, `POST /v1/environments/{id}/rollback`.
 
 <a id="VARIABLE_IN_RIG_YAML"></a>
 
@@ -639,7 +709,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait until the workspace has stopped, then send the request again if you still need it.
 
-**Answered by:** 42 of the API's 281 calls. The API reference names it on each.
+**Answered by:** 42 of the API's 286 calls. The API reference names it on each.
 
 <a id="ai-gateway"></a>
 

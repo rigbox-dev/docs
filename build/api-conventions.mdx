@@ -32,7 +32,7 @@ Send an `Idempotency-Key`, 1 to 255 visible ASCII characters, with a `POST` or `
 - `422 IDEMPOTENCY_MISMATCH`: the key was used for another request.
 - A `4xx` frees the key. A `500` or `504` is kept and answered again.
 
-The CLI does this on every call.
+The CLI sends a new key with each `POST` and `DELETE`.
 
 ## Dry runs
 

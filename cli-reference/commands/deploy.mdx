@@ -4,10 +4,10 @@ sidebarTitle: "deploy"
 description: "Deploy the project from its rig.yaml"
 ---
 
-See [Deploy](/guides/deploying). `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`. Inside a workspace it deploys into that workspace: `-w` with another one, `--bluegreen`, `--promote`, `--reimage`, `--add-volumes` and `--strategy image` are refused there.
+See [Deploy](/guides/deploying). `-e` is for accounts that have environments; another gets `403 FEATURE_OFF`. Inside a workspace it deploys into that workspace: `-w` with another one and `--add-volumes` are refused there.
 
 <Warning>
-`--reimage` discards the workspace's root disk: copy out what you need first. With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.
+With `-e`, a credential file you have committed goes into the image unless `.rigignore` lists it.
 </Warning>
 
 ```bash

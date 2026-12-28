@@ -61,6 +61,8 @@ rig sandbox run --env STAGE=ci --env-file .env.ci -- ./check.sh
 
 The command gets each value as a variable and as the file `/run/rigbox/values/KEY`. Rigbox stores the names, never the values. The [audit log](/operate/audit) has a command as you typed it, so pass a secret here and not as an argument.
 
+Through the API, `secrets: [{"name": "DATABASE_URL", "environment": "staging"}]` hands the run an environment's secret the same way. Whoever sees the environment's project may; a protected environment gives none (`409 ENVIRONMENT_PROTECTED`). The command can print it: only values of 8 characters or more are hidden in kept output. A resume reads the value again, and `secrets: []` gives none.
+
 `--auth claude`, `codex` or `pi` passes your own sign-in of that tool instead of using Rigbox credits. What runs in the sandbox can read it.
 
 ## Work on a repository
@@ -95,7 +97,7 @@ rig sandbox cp -r -s tests:/home/developer/app/results ./results
 
 With `--stay`, or without a command, the sandbox runs on until its lifetime ends or you remove it, and counts as running all that time. Otherwise it and its files go when its command ends: copy out what you need before that, or keep its disk. `rig sandbox wait -s tests` waits for the command.
 
-`cp` copies from the first to the second. `exec` stops after 10 minutes unless `--timeout` says otherwise, and `-i` pipes your stdin to it. A shell lasts 30 minutes at most. Only you can use a sandbox you started, and there is no SSH.
+`cp` copies from the first to the second. `exec` stops after 10 minutes unless `--timeout` says otherwise, and `-i` pipes your stdin to it. A shell lasts 30 minutes at most. Its prompt shows the sandbox's name, `developer@csv-export`; a name a host can't have is changed to fit, or the sandbox's id is shown. Only you can use a sandbox you started, and there is no SSH.
 
 <span id="read-its-output" />
 
@@ -146,6 +148,7 @@ One that failed to start counts until you remove it.
 | Step | Call |
 | --- | --- |
 | Start it | [`POST /sandboxes`](/api-reference/sandboxes/create) with a `command` |
+| List what ran lately | [`GET /sandboxes`](/api-reference/sandboxes/list) with `state` and `ended_after`, an RFC 3339 time: only sandboxes whose last run ended after it, `ended` and `kept` ones. `?ended_after=2026-12-23T09:00:00Z` |
 | Wait until `state` is `ended`, `failed` or `kept` | [`GET /sandboxes/{id}`](/api-reference/sandboxes/get), which then has `exit_code` and `ended_by` |
 | Read what it printed | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) |
 | End it, delete its kept disk, or clear its record | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |

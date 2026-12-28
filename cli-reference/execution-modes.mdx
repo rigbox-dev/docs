@@ -12,7 +12,7 @@ rig app logs -a web --follow
 
 There is no `rig login`: it acts as the workspace, and only on that workspace. Leave `-w` out, or give the workspace's own name where a command asks for one.
 
-`rig deploy` deploys into this workspace, whatever `.rig.lock` says. It refuses what would replace the machine it runs on: another `-w`, `--reimage`, `--bluegreen`, `--promote`, `--add-volumes` and `--strategy image`. `rig deploy -e NAME` works as on your computer.
+`rig deploy` deploys into this workspace, whatever `.rig.lock` says. It refuses what would replace the machine it runs on: another `-w` and `--add-volumes`. `rig deploy -e NAME` works as on your computer.
 
 [`rig proxy`](/cli-reference/commands/proxy) is there only.
 

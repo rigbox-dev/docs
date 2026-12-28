@@ -30,6 +30,12 @@ Audit kept                   —            90 days       90 days
 
 A build takes RAM and disk too while it runs. Stopping a workspace frees CPU alone; deleting it frees the rest. Stopping an app frees its CPU and memory; its disk and volumes stay and count.
 
+## An app's CPU
+
+Your running boxes share one pool of CPU: the **Sustained CPU** above. A running app takes half a vCPU of it and may use all of the pool while the others leave it idle. A stopped app takes nothing.
+
+An app that sees more CPUs than it can use sizes itself by them: a server that starts one worker for each can run out of memory. Limit it with `cpu:` in its [`rig.yaml`](/reference/rig-yaml/application), from 0.25 to 32.
+
 ## When you reach one
 
 | Answer | What to do |

@@ -36,6 +36,22 @@ rig workspace start -w ana-dev-2
 
 The new workspace has the same size and counts toward your plan. It has every file, sign-ins of your tools included: sign out first if it shouldn't. Apps, hostnames, variables, secrets and volumes aren't copied. The answer names the catalog apps to install again, because their passwords are taken out.
 
+## A volume of an environment's app
+
+A volume's snapshot is made through the API: your app keeps running, and the snapshot holds what the disk would have if its power went off at one moment, which databases recover from.
+
+```bash
+curl -X POST https://api.rigbox.dev/api/v1/snapshots \
+  -H "Authorization: Bearer $RIG_API_KEY" \
+  -d '{"source": "rig:volume:vol-8d2k1m5q", "name": "db-before-17"}'
+```
+
+[`POST /v1/snapshots/{id}/restore`](/api-reference/snapshots/restore-by-id) puts the volume back and restarts its app. What the volume holds now is kept in a snapshot named `before-restore-…` for 7 days. In a protected environment, send `{"confirm": "production"}`, the environment's name.
+
+[`POST /v1/snapshots/{id}/clone`](/api-reference/snapshots/clone) with `{"to_environment": "env-2k9d4m1x"}` copies it into another environment of the same project that isn't protected, over the volume the app has there or as a new one. Only a Maintainer clones one out of a protected environment. A snapshot has no download.
+
+When the volume or its environment is deleted, its snapshots stay for 30 days.
+
 ## List, rename, delete
 
 ```bash

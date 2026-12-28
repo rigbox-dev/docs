@@ -19,7 +19,7 @@ A deploy waits until the app answers, 60 seconds unless `timeout` says otherwise
 
 ## In a workspace
 
-- **No `sudo`.** Install system packages yourself over [SSH](/guides/ssh-access), or freeze them in a [workspace image](/deploy/workspace-images).
+- **No `sudo`.** Install system packages yourself over [SSH](/guides/ssh-access).
 - **Each app is its own Linux user**, not `developer`. Postgres peer authentication over the local socket doesn't match it: use a password or a URL.
 - **Memory.** `install` and `build` have the app's `memory`. `buildMemory` gives them a limit of their own, for a build such as `next build`. A step that runs out says its peak and its limit.
 - **30 minutes** at most for each command.

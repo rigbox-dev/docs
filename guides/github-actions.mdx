@@ -78,7 +78,6 @@ It deploys the commit of the run. `env` gives values to the names under `secrets
 | --- | --- | --- |
 | `cli-version` | `latest` | The CLI release to use |
 | `working-directory` | `.` | Where `rig.yaml` is |
-| `reimage` | `false` | Lets an [image deploy](/deploy/workspace-images) replace the workspace's filesystem. Everything on it is lost except volumes, so take it out after that run |
 
 It gives back `workspace-id`, `url`, `apps`, `success`, `failures`, `duration-ms`, `result` and `exit-code`. One app that fails fails the job. It runs on Linux x64 and macOS runners.
 
@@ -94,4 +93,3 @@ rig ci unlink --repo acme/shop --workspace shop   # its credentials stop working
 | The OIDC variables are missing | Add `id-token: write` under `permissions`. |
 | No permitted binding | Check `rig ci status`. Link again if 24 hours went by. |
 | The repository was transferred or made again | Unlink it and link it again. |
-| Re-image consent required | Read about [workspace images](/deploy/workspace-images) before you set `reimage`. |

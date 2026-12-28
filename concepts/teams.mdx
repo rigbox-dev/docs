@@ -5,7 +5,7 @@ description: "Work in a team: who can do what, how to invite, and whose plan pay
 
 ```bash
 rig whoami                          # your organizations
-rig --org acme sandbox run -- make test
+rig --org acme workspace ls
 export RIG_ORG=acme                 # for a shell or a CI job
 ```
 
@@ -41,6 +41,28 @@ Without the header, a call acts in your own organization. `GET /v1/organizations
 | Make an Owner, delete or restore the team | Yes | No | No |
 
 A shell, a command or SSH in a workspace or a sandbox is for the member who made it, and for nobody else. What your role doesn't allow answers `403 ROLE_REQUIRED` and names who can. The last Owner makes another one before leaving.
+
+## Roles in a project
+
+An Owner or Admin gives a Member a role in a project: **Maintainer** or **Developer**. Whoever makes a project is its Maintainer. A Member with no role in a project doesn't see it: for them it isn't there (`404`), and nor are its rows in the audit log.
+
+| | Developer | Maintainer |
+| --- | --- | --- |
+| Deploy into an environment that isn't protected, set variables and make an app private or shared | Yes | Yes |
+| Deploy into a protected environment, make an app public, set a secret, make an environment, open a shell there | No | Yes |
+| Read the audit log | Their own rows | Their own, and every row of their projects |
+
+Owners and Admins can do all of it in every project, and read every row. An app in a workspace of a team is public only by an Owner or Admin. A refusal is `403 ROLE_REQUIRED` and names who can.
+
+```bash
+curl -X PATCH https://api.rigbox.dev/api/v1/members/$MEMBER_ID \
+  -H "Authorization: Bearer $RIG_API_KEY" -H "Rig-Organization: acme" \
+  -d '{"project_roles": {"desk": "developer"}}'      # null takes the role away
+```
+
+An invitation takes the same `project_roles`.
+
+An API key made with a `role` acts as that role: it never has more than its maker, and it makes no key with more than itself.
 
 ## Invite
 
