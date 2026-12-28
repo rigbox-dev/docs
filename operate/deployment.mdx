@@ -29,7 +29,7 @@ A deploy that fails leaves the version that ran in place. Fix the cause and depl
 
 ## Memory and disk
 
-A process that ends without a word often ran out of memory. Raise `memory` in `rig.yaml` and deploy; for a build in a workspace, `buildMemory`. A workspace itself is [resized](/guides/workspaces#resize), and `rig workspace metrics -w my-project` shows what it uses.
+A process that ends without a word often ran out of memory. Raise `memory` in `rig.yaml` and deploy; for a build, `buildMemory`. A workspace itself is [resized](/guides/workspaces#resize), and `rig workspace metrics -w my-project` shows what it uses.
 
 When a disk is full, grow the [volume](/guides/persistent-volumes) or the workspace's disk. Don't delete Rigbox's own release folders by hand: a rollback needs them.
 

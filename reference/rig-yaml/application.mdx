@@ -31,7 +31,7 @@ With one app and no `apps:`, these keys are at the top of the file. They are the
 | `build` | command, or map | none | Builds it, after `install`. Reads no secret. |
 | `build.command` | command | required in the map | The command, when the build needs variables. |
 | `build.env` | map of name to text | none | Variables of the build alone. |
-| `buildMemory` | size, 512MB or more | the app's `memory` | The memory of `install` and `build` in a workspace, inside the plan's. |
+| `buildMemory` | size, 512MB or more | in an environment 2GB, in a workspace the app's `memory` | The memory of `install` and `build`, inside the plan's. In an environment the build has a box of its own, with 1.5 GB of disk for each GB. |
 | `cpu` | 0.25 to 32 | all the plan has | The most vCPUs the app may use, such as `0.5` or `1.5`. Its guarantee, half a vCPU or this when lower, counts toward your [running vCPUs](/concepts/limits#an-apps-cpu). In an environment only. **A place may change it.** |
 | `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
 | `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
