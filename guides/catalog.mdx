@@ -25,4 +25,38 @@ An agent has no URL: run it over [SSH](/guides/ssh-access). `rig workspace new -
 
 `rig recipe app info vscode` shows what an app needs and sets. `rig app stop`, `start`, `restart` and `rm` work as for your own apps.
 
-Others publish recipes too, as `@vendor/name@1.2.3`: read what one does before you install it. To publish yours, start with [`rig recipe app init`](/cli-reference/commands/recipe/app/init).
+Others publish recipes too, as `@vendor/name@1.2.3`: read what one does before you install it.
+
+## Publish a recipe
+
+A recipe is a `rig.yaml` with a `publish:` block and an `install:` script. It is one app, a service or a command-line tool. What `env:` describes and what `secrets:` lists is what an install asks for:
+
+```yaml
+name: desk
+port: 3000
+install: npm install -g @example/desk
+start: desk --listen 0.0.0.0:3000
+memory: 1GB
+env:
+  TONE: { title: Tone, enum: [warm, plain], default: warm }
+secrets:
+  - { name: MODEL_KEY, title: Model key, required: true }
+  - { name: ADMIN_PASSWORD, title: Password, generate: true, show: once }
+publish: { vendor: ana, slug: desk, version: 1.0.0, summary: A help desk }
+```
+
+```bash
+rig publish --dry-run
+rig publish
+```
+
+The install script and the app get each value as an environment variable of its name. A generated secret is made at the install and shown once. A volume is a folder on the workspace's disk, and its size isn't reserved. `buildMemory` has no effect in a workspace. A recipe has no `image`, `build`, `processes`, `sandboxes` or `ai`: the check says what to write instead. The [keys](/reference/rig-yaml/configuration) are those of any `rig.yaml`. To start one, use [`rig recipe app init`](/cli-reference/commands/recipe/app/init).
+
+## Change an installed app's settings
+
+On the app's page, under **Settings**, or with `rig app param`. The app restarts with the new value. A secret shows only that it is set.
+
+```bash
+rig app param ls -a desk -w my-project
+rig app param set -a desk -w my-project TONE=plain
+```

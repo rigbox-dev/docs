@@ -26,10 +26,25 @@ workspace:
 | `cpu` | whole number | `1` | vCPUs, inside the plan's. |
 | `memory` | size | `1GB` | Its memory. |
 | `disk` | size | `3GB` | Its disk. |
-| `install` | command | none | Runs once when the machine is made: the tools you want on it. |
+| `install` | commands | none | Shell commands that install the tools you want on the machine. See [install](#install). |
 | `volumes` | map of name to volume | none | Disks of the machine itself. An app's own disk goes on the app. |
 
-A deploy reads `image`, `cpu`, `memory` and `disk` when it makes the workspace. It doesn't change one that exists: [resize it](/guides/workspaces#resize). `install` [can't be deployed yet](/reference/rig-yaml#not-available-yet).
+A deploy reads `image`, `cpu`, `memory` and `disk` when it makes the workspace. It doesn't change one that exists: [resize it](/guides/workspaces#resize).
+
+## Install
+
+```yaml
+workspace:
+  image: dev
+  install: npm install -g pnpm
+```
+
+The commands run in the workspace, as its user, with the variables and secrets of the workspace. They run when the workspace is made and again when you change them.
+
+- The first command that fails stops them. The workspace stays up. `rig deploy` shows which line failed, its exit code and what it printed last, and the next `rig deploy` runs them again, so write commands that may run twice.
+- A command they install is found in a new shell, over SSH and by the workspace's apps, and is still there after a restart.
+- They may take 30 minutes and 64 KiB.
+- The API shows how they went as `install_status`. What the commands printed is shown only to whoever made the workspace, and only that person may send `install`.
 
 ## What runs on it
 

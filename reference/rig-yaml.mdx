@@ -54,9 +54,9 @@ environments:
 
 | Page | What it has |
 | --- | --- |
-| [Application](/reference/rig-yaml/application) | An app: its commands, port, health, memory, volumes and sandboxes |
+| [Application](/reference/rig-yaml/application) | An app: its kind, commands, port, health, memory, volumes and sandboxes |
 | [Variables and secrets](/reference/rig-yaml/configuration) | Values, described variables, secrets, what an app is given, and which value wins |
-| [Workspace](/reference/rig-yaml/workspace) | The dev machine and what runs on it |
+| [Workspace](/reference/rig-yaml/workspace) | The dev machine, the tools installed on it and what runs on it |
 | [Environments](/reference/rig-yaml/environments) | What differs in staging, production and previews |
 | [Check a rig.yaml](/reference/rig-yaml/validate) | `rig validate`, and what it refuses |
 
@@ -81,7 +81,7 @@ A key Rigbox doesn't know is an error. Keys at the top that start with `x-` are 
 | --- | --- |
 | Size | A whole number and `MB` or `GB`: `512MB`, `2GB` |
 | Time | A whole number and `s`, `m` or `h`: `60s`, `5m`, `4h` |
-| Name | Lowercase letters, digits and `-`, starting with a letter. A project's has up to 63 characters, an app's up to 30, an environment's up to 20. No environment can be named `workspace` |
+| Name | Lowercase letters, digits and `-`, starting with a letter. A project's has up to 63 characters, an app's up to 30, an environment's up to 20. A process, a volume and a sandbox kind have up to 63. No environment can be named `workspace` |
 | Variable name | Letters, digits and `_`, not starting with a digit |
 | Variable value | Text. A number, `true` or `yes` needs quotes: `PORT: "3000"` |
 | Command | One line for the shell. `$NAME` reads a variable when the command runs. The file itself has no `${...}` |
@@ -108,13 +108,13 @@ Only `rig publish` reads `publish:`.
 | In the file | Not available in | Until then |
 | --- | --- | --- |
 | `kind: worker` | A workspace | Leave the app out of that place's `apps:` |
-| `kind: job` | A workspace or an environment | Leave the app out of that place's `apps:`, and run the step yourself |
+| `kind: job` | A workspace | Leave the app out of the workspace's `apps:`, and run the step yourself |
 | `processes` | A workspace | Write one command as `start` |
-| `sandboxes` on an app | A workspace or an environment | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
+| `sandboxes` on an app | A workspace | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
+| `ai` on a sandbox kind, and `size: medium` | An environment | Remove `ai`, and write `size: small` |
 | `image: postgres@17` | A workspace | Leave the app out of that place's `apps:`, and run Postgres on the machine: `sudo apt-get install postgresql` |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |
 | A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |
-| `workspace.install` | A workspace | Run it yourself on the machine |
 | An app's volume with the name of one of `workspace.volumes` | A workspace | Give it another name |
 
 An app with `kind: cli` has no box, so no environment runs it.

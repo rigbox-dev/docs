@@ -149,6 +149,75 @@ The record of one that ended goes after 90 days: what ran, when and how it ended
 
 One that failed to start counts until you remove it.
 
+## Let an app start sandboxes
+
+An app that runs other people's code can give each visitor a sandbox. List the kinds it may start in `rig.yaml`:
+
+```yaml
+name: practice
+apps:
+  web:
+    path: .
+    port: 3000
+    start: npm start
+    sandboxes:
+      cpp:
+        install: sudo apt-get update -qq && sudo apt-get install -y -qq g++
+        timeout: 10m
+        egress: []
+        max: 1
+environments:
+  staging:
+  production:
+    apps:
+      web:
+        sandboxes: { cpp: { max: 4 } }
+```
+
+`rig deploy -e staging` runs `install:` once, keeps the result and goes live when it is ready. It starts no sandbox. If an install fails, the deploy fails and what was live goes on. The [keys of a kind](/reference/rig-yaml/application#sandbox-kinds) are in the reference.
+
+- `install:` runs in the app's folder, for at most 10 minutes. It may leave up to 3 GiB under `/etc`, `/home`, `/opt`, `/usr`, `/var/lib` and `/work`. It gets none of the app's variables or secrets.
+- `timeout` is the longest one runs. Your organization's policy sets the most.
+- `egress` lists the hosts it reaches. Each must be one your organization allows: `rig egress allow --policy default --host api.example.com`.
+- `max` is how many run at once, for this app in this environment. They count toward your plan's running sandboxes.
+
+To give each sandbox a file of your app, copy it to `/work`, where its commands run:
+
+```yaml
+    sandboxes:
+      cpp:
+        install: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq g++
+          cp data/problems.json /work/
+```
+
+Each sandbox starts with `/work/problems.json` as it was in the commit you deployed. What one writes to it, no other sees. The rest of your app's files are there only while `install:` runs.
+
+A kind stays as it was prepared until its `install:`, or a file that it reads, changes. A step that runs scripts of your app, `npm ci` included, counts every file of the app. `npm ci --ignore-scripts` counts only what npm reads, patches included. To prepare it again, for newer packages say, run `rig deploy -e staging --rebuild`.
+
+### Start one from the app
+
+The app calls Rigbox at `http://172.16.0.1:9090/rig/v1`. It needs no key:
+
+```bash
+curl -X POST http://172.16.0.1:9090/rig/v1/sandboxes \
+  -H 'content-type: application/json' \
+  -d '{"sandbox_kind": "cpp", "env": {"VISITOR": "v-17"}}'
+```
+
+The answer is an operation. The sandbox's id is the end of its `metadata.target`. `GET /sandboxes/{id}` says when its `status` is `running`. It runs no command and stays up until you remove it or its timeout ends it. A value of `env` is the file `/run/rigbox/values/VISITOR` in it.
+
+`POST /sandboxes/{id}/exec` with `{"command": ["sh", "-c", "g++ -x c++ -o a - && ./a"], "stdin": true, "timeout_seconds": 10}` answers `attach`, `protocol` and `ticket`. `attach` is a path that begins with `/v1`: open a WebSocket at `ws://172.16.0.1:9090/rig` followed by it, with two subprotocols, `protocol` and `rigbox.ticket.` followed by the ticket. After `{"type": "ready"}`, send the input as binary messages and then `{"type": "end"}`. Output comes as binary messages whose first byte is 1 for stdout and 2 for stderr, and `{"type": "exit", "code": 0}` ends it.
+
+`GET /sandboxes` lists the ones this app started in this environment, and `DELETE /sandboxes/{id}` removes one. The app sees and reaches no other sandbox. A sandbox an app starts has no name of its own: keep its id.
+
+The sandbox holds none of the app's variables or secrets. The Sandboxes page and the [audit log](/operate/audit) name the app and environment that started each one.
+
+| Answer | What to do |
+| --- | --- |
+| `404 SANDBOX_KIND_UNKNOWN` | Name a kind the app lists, or add it and deploy. |
+| `429 LIMIT_REACHED` | Remove one that is idle, or try again when one ends. |
+
 <span id="authentication" />
 
 ## From the API

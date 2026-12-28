@@ -34,6 +34,26 @@ The database is private. Only the apps that name it in `dependsOn` reach it, and
 
 A deploy that changes the database itself, such as a larger volume, restarts it: apps lose their connections for a moment and must reconnect.
 
+## Migrate
+
+An app with `kind: job` runs a command once per deploy, such as your migrations. It starts when the database answers, and the apps that name it in `dependsOn` start after it ends with 0.
+
+```yaml
+apps:
+  migrate:
+    path: ./api
+    kind: job
+    start: npm run migrate
+    dependsOn: [db]
+  api:
+    path: ./api
+    port: 4000
+    start: node server.js
+    dependsOn: [db, migrate]
+```
+
+The old version still serves while it runs, so write migrations that suit both versions. [A job](/reference/rig-yaml/application#a-job) has the rest, and what happens when one fails.
+
 ## Backups
 
 The database is dumped, with its roles, a few minutes after it is made and then every night at 01:30 UTC. The last 7 dumps are kept on its volume.

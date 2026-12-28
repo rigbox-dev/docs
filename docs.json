@@ -23,7 +23,8 @@
               "introduction",
               "quickstart",
               "guides/install-cli",
-              "concepts/core"
+              "concepts/core",
+              "guides/console"
             ]
           },
           {
