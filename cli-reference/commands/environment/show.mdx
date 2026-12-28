@@ -4,6 +4,8 @@ sidebarTitle: "show"
 description: "Show one environment: its release, who deployed it, its apps' URLs and volumes"
 ---
 
+Says what each app takes of your running vCPUs, and its `cpu:` limit.
+
 ```bash
 rig environment show -e production
 ```
@@ -16,8 +18,8 @@ rig environment show --environment <ENVIRONMENT>
 
 | Argument | What it is |
 | --- | --- |
-| `-e, --environment ENVIRONMENT` | Environment name or id (from `rig environment ls`). Required. |
-| `--project PROJECT` | Project name or id, from `rig project ls` (default: the rig.yaml here). |
+| `-e, --environment ENVIRONMENT` | Environment name, id or unique prefix (from `rig environment ls`). Required. |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 

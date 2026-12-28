@@ -1,25 +1,42 @@
 ---
 title: "rig ci link"
 sidebarTitle: "link"
-description: "Bind a GitHub repository to a workspace for GitHub Actions deploys"
+description: "Say which GitHub Actions runs deploy to an environment, with no stored key"
 ---
+
+Writes the environment's deploy rule: a run is let in by the token GitHub signs for it, and then rig deploy `-e` in the workflow deploys. A flag you leave out keeps what the rule says. With `-e` preview, the repository's pull requests deploy previews: number 142 its pr-142.
+
+For example: rig ci link `-e` production `--ref` refs/heads/main
+
+With `--workspace` it binds a repository to a workspace instead.
 
 Run it on your machine: a workspace refuses it.
 
 ```bash
 rig ci link --repo owner/repo --workspace ana-dev
+# Let a GitHub Actions run deploy to an environment
+rig ci link -e production --ref refs/heads/main
 ```
 
 ## Arguments
 
 ```text
-rig ci link --repo <REPO> --workspace <WORKSPACE>
+rig ci link <--environment <ENVIRONMENT>|--workspace <WORKSPACE>>
 ```
 
 | Argument | What it is |
 | --- | --- |
-| `--repo REPO` | GitHub owner/repository. Required. |
-| `--workspace WORKSPACE` | Workspace name or id. Required. |
+| `--repo OWNER/REPO` | GitHub owner/repository [default: the rule's own, else the origin remote here]. |
+| `-e, --environment ENVIRONMENT` | The environment its runs deploy to, made when there is none; preview for pull requests. |
+| `--ref REF` | Only runs on this ref deploy or promote, such as refs/heads/main. Not with `--workspace`, `--github-environment`. |
+| `--github-environment NAME` | Or only jobs in this GitHub environment, after its own protection rules. Not with `--workspace`. |
+| `--workflow PATH` | Only runs of this workflow file, such as .github/workflows/deploy.yml. Not with `--workspace`. |
+| `--maintainers` | While the environment is protected, its project's Maintainers deploy by hand too (the default). Not with `--workspace`, `--no-maintainers`. |
+| `--no-maintainers` | While the environment is protected, nobody deploys by hand. Not with `--workspace`. |
+| `--allow-public` | A deploy from CI may make an app public. Not with `--workspace`, `--no-allow-public`. |
+| `--no-allow-public` | A deploy from CI makes no app public (the default). Not with `--workspace`. |
+| `--project PROJECT` | Project name or id, from `rig project ls` (default: the rig.yaml here). |
+| `-w, --workspace WORKSPACE` | Or a workspace, by name, id or unique prefix. |
 | `--from FROM_DIR` | Project directory containing rig.yaml. Default: `.`. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 

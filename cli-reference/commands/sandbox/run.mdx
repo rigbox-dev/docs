@@ -30,6 +30,8 @@ rig sandbox run [-- <COMMAND>...]
 | `--auth TOOL` | Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it. One of `claude`, `codex`, `pi`. |
 | `--env KEY=VALUE` | A value for the run, as env and a 0600 file for the worker user (repeatable). Rigbox stores it nowhere; the audit row names the key. |
 | `--env-file FILE` | Values for the run from a .env file, the same way. |
+| `--secret NAME` | One of an environment's secrets for the run, with `-e`, as env and a 0600 file (repeatable). It gets the value stored there as it starts; the record names it, never its value. |
+| `-e, --environment ENVIRONMENT` | The environment `--secret` reads from, by name, id or unique prefix. |
 | `-n, --name NAME` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter. |
 | `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days. |
 | `--keep DURATION` | Keep its disk after it exits, for rig sandbox resume, up to your policy's keep days [default: not kept]. |

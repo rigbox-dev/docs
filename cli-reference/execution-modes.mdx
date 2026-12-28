@@ -14,15 +14,18 @@ There is no `rig login`: it acts as the workspace, and only on that workspace. L
 
 `rig deploy` deploys into this workspace, whatever `.rig.lock` says. It refuses what would replace the machine it runs on: another `-w` and `--add-volumes`. `rig deploy -e NAME` works as on your computer.
 
+## Your environments
+
+`rig project`, `variable`, `secret`, `release`, `egress`, `volume`, `snapshot`, `promote` and `rollback` work there as on your computer, and so do `rig app` and `rig environment` with `-e` and `--project`. What deletes data, opens a shell in an app, or says who may do what stays on your computer and in the console: `rig secret rm`, `variable rm`, `app shell`, `exec` and `cp`, `app rm` and `app hostname add` for an environment's app, `environment set` and `rm`, `project new`, `set` and `rm`, `volume rm`, and a snapshot's `restore`, `clone`, `set`, `rm` and `download`. Running one says why and what to run instead. Names go by id for an environment, a project or a volume: the CLI looks them up for you.
+
 [`rig proxy`](/cli-reference/commands/proxy) is there only.
 
 ## What it refuses
 
 These answer `UNSUPPORTED_IN_WORKSPACE`, so that code in a workspace, an agent's included, can't reach your other workspaces or your account:
 
-- `rig login`, `logout`, `account`, `api-key`, `ssh`, `audit`, `ci` and `uninstall`
+- `rig login`, `logout`, `account`, `api-key`, `ssh`, `audit`, `ci`, `tunnel` and `uninstall`
 - `rig workspace new`, `start`, `stop`, `restart`, `cancel`, `retry` and `rm`
-- `rig release`, `rollback`, `tunnel` and `environment rm`
 - Changes to setup scripts, service specs and `rig ai defaults`; reading them works
 
 `--dry-run` works there for `rig deploy` and `rig publish` only.

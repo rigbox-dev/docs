@@ -1,8 +1,10 @@
 ---
 title: "rig snapshot new"
 sidebarTitle: "new"
-description: "Copy a stopped workspace's disk into a snapshot"
+description: "Snapshot a stopped workspace, or an app's volume in an environment while the app runs"
 ---
+
+For example: rig snapshot new `--volume` data `-e` production `-n` before-17
 
 <Warning>
 A workspace keeps one snapshot: a new one replaces the one it has. Volumes aren't in it.
@@ -14,13 +16,13 @@ rig snapshot new -w ana-dev -n before-node-22
 
 ## Arguments
 
-```text
-rig snapshot new --workspace <WORKSPACE>
-```
-
 | Argument | What it is |
 | --- | --- |
-| `-w, --workspace WORKSPACE` | Workspace name or id. Required. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix: its disk, once it is stopped. |
+| `--volume VOLUME` | The volume: its name with `-e`, or its id. Not with `--workspace`. |
+| `-e, --environment ENVIRONMENT` | The volume's environment. Not with `--workspace`. |
+| `--app APP` | The app whose volume it is, where two apps have one of that name. Not with `--workspace`. |
+| `--project PROJECT` | Project name, id or unique prefix (default: the rig.yaml here). Not with `--workspace`. |
 | `-n, --name NAME` | Snapshot name: lowercase letters, digits and -, starting with a letter (default: snapshot- and the time). |
 | `--description DESCRIPTION` | What it was taken for (at most 256 characters). |
 | `--no-wait` | Return once the copy has started instead of waiting for it. |

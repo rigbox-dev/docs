@@ -6,7 +6,7 @@ description: "Run one command in a running app and return its output and exit co
 
 It runs as the app's own user, in the app's directory and with its variables, and can do there what the app can. The audit log shows a command while it runs and keeps that it ran, its exit code and how long it took, never the command.
 
-Neither the command's text nor its output is recorded. Run it on your machine: a workspace refuses it.
+Neither the command's text nor its output is recorded. Inside a workspace it acts on that workspace and takes no `--app`, `--environment`, `--project`, `--reason`, `--interactive`, `--timeout`, `--dry-run` or `COMMAND`.
 
 ```bash
 rig app exec -a web -e production -- python manage.py check
@@ -23,9 +23,9 @@ rig app exec --app <APP> --environment <ENVIRONMENT> -- <COMMAND>...
 | Argument | What it is |
 | --- | --- |
 | `COMMAND` | What to run, such as node scripts/check.js. Required. |
-| `-a, --app APP` | App name or id. Required. |
+| `-a, --app APP` | App name, id or unique prefix. Required. |
 | `-e, --environment ENVIRONMENT` | The environment it runs in. Required. |
-| `--project PROJECT` | Project name or id, when several have that environment. |
+| `--project PROJECT` | Project name, id or unique prefix, when several have that environment. |
 | `--reason TEXT` | Why. Required in a protected environment; kept in the audit log. |
 | `-i, --interactive` | Pipe this terminal's stdin to the command. |
 | `--timeout DURATION` | Stop the command after this long, such as 90s, 10m or 2h. Default: `10m`. |

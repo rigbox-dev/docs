@@ -1,8 +1,10 @@
 ---
 title: "rig ci unlink"
 sidebarTitle: "unlink"
-description: "Remove a GitHub Actions binding and revoke its deploy credentials"
+description: "Remove an environment's deploy rule, or a workspace's GitHub Actions binding"
 ---
+
+The keys its runs were given end at once.
 
 Run it on your machine: a workspace refuses it.
 
@@ -12,18 +14,20 @@ Deploys from the repository's workflow are refused from then on.
 
 ```bash
 rig ci unlink --repo owner/repo
+# Remove an environment's deploy rule
+rig ci unlink -e production
 ```
 
 ## Arguments
 
-```text
-rig ci unlink --repo <REPO>
-```
-
 | Argument | What it is |
 | --- | --- |
-| `--repo REPO` | GitHub owner/repository. Required. |
-| `--workspace WORKSPACE` | Target workspace name or id; required when a repository has multiple bindings. |
+| `-e, --environment ENVIRONMENT` | The environment whose rule goes; preview for pull requests. Not with `--repo`, `--workspace`. |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+| `--repo OWNER/REPO` | A workspace's GitHub owner/repository. |
+| `-w, --workspace WORKSPACE` | Its workspace, by name, id or unique prefix; required when a repository has multiple bindings. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig ci rm`.

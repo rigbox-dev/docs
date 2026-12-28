@@ -102,7 +102,6 @@
     "group": "build",
     "root": "cli-reference/commands/build",
     "pages": [
-      "cli-reference/commands/build/image",
       "cli-reference/commands/build/logs",
       "cli-reference/commands/build/ls"
     ]
@@ -114,6 +113,7 @@
       "cli-reference/commands/ci/connect",
       "cli-reference/commands/ci/disconnect",
       "cli-reference/commands/ci/link",
+      "cli-reference/commands/ci/ls",
       {
         "group": "secrets",
         "root": "cli-reference/commands/ci/secrets",
@@ -152,6 +152,7 @@
     "pages": [
       "cli-reference/commands/environment/ls",
       "cli-reference/commands/environment/rm",
+      "cli-reference/commands/environment/set",
       "cli-reference/commands/environment/show"
     ]
   },
@@ -170,6 +171,7 @@
       "cli-reference/commands/project/show"
     ]
   },
+  "cli-reference/commands/promote",
   {
     "group": "proxy",
     "root": "cli-reference/commands/proxy",
@@ -212,8 +214,6 @@
     "group": "release",
     "root": "cli-reference/commands/release",
     "pages": [
-      "cli-reference/commands/release/activate",
-      "cli-reference/commands/release/create",
       "cli-reference/commands/release/ls",
       "cli-reference/commands/release/show"
     ]

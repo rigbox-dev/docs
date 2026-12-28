@@ -31,6 +31,7 @@
             "pages": [
               "guides/deploying",
               "deploy/environments",
+              "deploy/promote-and-rollback",
               "configure/environment",
               "configure/secrets",
               "guides/persistent-volumes",
@@ -913,6 +914,18 @@
     {
       "source": "/guides/firecrawl",
       "destination": "/guides/catalog"
+    },
+    {
+      "source": "/cli-reference/commands/build/image",
+      "destination": "/cli-reference/commands/build"
+    },
+    {
+      "source": "/cli-reference/commands/release/create",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/release/activate",
+      "destination": "/cli-reference/commands/release"
     },
     {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",

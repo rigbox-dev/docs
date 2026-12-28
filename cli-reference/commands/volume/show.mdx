@@ -16,10 +16,10 @@ rig volume show --volume <VOLUME>
 
 | Argument | What it is |
 | --- | --- |
-| `-w, --workspace WORKSPACE` | Workspace name or id. Not with `--environment`, `--app`, `--project`. |
-| `-e, --environment ENVIRONMENT` | Environment name or id; an id such as vol-8d2k1m5q needs none. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Not with `--environment`, `--app`, `--project`. |
+| `-e, --environment ENVIRONMENT` | Environment name, id or unique prefix; an id such as vol-8d2k1m5q needs none. |
 | `--app APP` | The app whose volume it is, where two apps have one of that name. |
-| `--project PROJECT` | Project name or id (default: the rig.yaml here). |
+| `--project PROJECT` | Project name, id or unique prefix (default: the rig.yaml here). |
 | `--volume VOLUME` | Volume id, name or unique prefix (from `rig volume ls`). Required. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

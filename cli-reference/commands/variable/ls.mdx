@@ -6,8 +6,6 @@ description: "List an environment's variables, with their values and where each 
 
 FROM is the line of rig.yaml, who answered, or the description's default. A value rig.yaml gives can't be set outside it.
 
-Run it on your machine: a workspace refuses it.
-
 ```bash
 rig variable ls -e production
 ```
@@ -17,7 +15,7 @@ rig variable ls -e production
 | Argument | What it is |
 | --- | --- |
 | `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
-| `--project PROJECT` | Project name or id, from `rig project ls` (default: the rig.yaml here). |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
 | `-a, --app APP` | Only this app's. |
 | `--max-items N` | Stop after N items and print the token to resume from. |
 | `--starting-token TOKEN` | Resume from the token an earlier list ended with. |

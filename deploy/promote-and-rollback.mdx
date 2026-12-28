@@ -1,0 +1,49 @@
+---
+title: "Promote and roll back"
+description: "Run what staging ran in production, and put an environment back on its previous release."
+---
+
+```bash
+rig deploy -e staging
+rig promote -e production
+rig rollback -e production
+```
+
+## Promote
+
+`rig promote -e production` runs a release you have already built in another environment: the newest one that is healthy elsewhere, `--from-environment staging` for the one that runs there, or `--release <RELEASE_ID>`. `--app web` takes only that app of it. A pull request's release is taken only when no other environment has a healthy one.
+
+The images are the ones that ran in staging. Variables, secrets, hostnames, volumes and sizes are production's own. Nothing is rebuilt.
+
+```text
+$ rig promote -e production
+Runs release 3f9a2c1d (healthy in staging for 2 h) in production, replacing 8e1b07c4. web and api restart; db and its volume are kept. Promote? [y/N] y
+✓ production runs 3f9a2c1d · 11 s
+rollback: rig rollback -e production
+```
+
+`--dry-run` shows what would change and changes nothing. `--yes` skips the question, for a script. A promote that would delete an app, or take a hostname from another app, asks for it by name.
+
+## Roll back
+
+`rig rollback -e production` puts an environment back on the release it ran before, or on `--release <RELEASE_ID>`. It uses the values set now. The release you leave stays in `rig release ls`.
+
+<Warning>
+Data in volumes isn't rolled back. [Restore a snapshot](/guides/snapshots#a-volume-of-an-environments-app) for that.
+</Warning>
+
+A new environment, or one that ran one release only, has none to go back to: `409 NO_PREVIOUS_RELEASE`.
+
+## Volumes
+
+A promote and a rollback leave every volume as it is. An app with a volume stops before its new version starts, because one disk can't be in two places. The plan says which apps do.
+
+## No downtime
+
+Requests keep being answered while an app is replaced, and open ones finish on the old version, for up to 5 minutes.
+
+## Who may
+
+In a [protected environment](/concepts/teams#roles-in-a-project) only its Maintainers and the CI runs its [deploy rule](/guides/github-actions#deploy-an-environment) names may promote or roll back: others get `403 ENVIRONMENT_PROTECTED`. `rig promote` works in a GitHub Actions run that the rule lets in, and both commands work inside a [workspace](/cli-reference/execution-modes).
+
+A workspace has no promote: it deploys one way, as an [app release](/deploy/app-releases).

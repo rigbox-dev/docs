@@ -6,7 +6,7 @@ description: "Copy files into a running app, or out of one"
 
 Only what is on one of the app's volumes outlives a deploy or a restart: each starts the app from its image again.
 
-Paths in the app are whole ones, such as `/data/site.db`. Run it on your machine: a workspace refuses it.
+Paths in the app are whole ones, such as `/data/site.db`. Inside a workspace it acts on that workspace and takes no `--app`, `LOCAL`, `--recursive`, `--dry-run`, `--environment`, `--project` or `--reason`.
 
 ```bash
 # Files into a volume
@@ -24,11 +24,11 @@ Usage: rig app cp --environment <ENVIRONMENT> <SRC> <DST>  (one side is -a <APP>
 | Argument | What it is |
 | --- | --- |
 | `LOCAL` | The other side: a file or directory here. Required. |
-| `-a, --app APP:PATH` | The app's side: its name or id, and a path in it. Written first it is the source, last the destination. Required. |
+| `-a, --app APP:PATH` | The app's side: its name, id or unique prefix, and a path in it. Written first it is the source, last the destination. Required. |
 | `-r, --recursive` | Copy a directory and what it holds. |
 | `--dry-run` | Print what would be copied where, and copy nothing. |
 | `-e, --environment ENVIRONMENT` | The environment it runs in. Required. |
-| `--project PROJECT` | Project name or id, when several have that environment. |
+| `--project PROJECT` | Project name, id or unique prefix, when several have that environment. |
 | `--reason TEXT` | Why. Required in a protected environment; kept in the audit log. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

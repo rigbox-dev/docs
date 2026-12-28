@@ -4,7 +4,7 @@ sidebarTitle: "share"
 description: "Set app visibility (public, private, or shared with emails)"
 ---
 
-See [Visibility](/guides/visibility). Inside a workspace it acts on that workspace and takes no `--workspace`, `--environment` or `--project`.
+See [Visibility](/guides/visibility).
 
 ```bash
 rig app share -a web --public
@@ -19,10 +19,10 @@ rig app share --app <APP>
 
 | Argument | What it is |
 | --- | --- |
-| `-a, --app APP` | App name, id, or subdomain. Required. |
+| `-a, --app APP` | App name, id, unique prefix or subdomain. Required. |
 | `-w, --workspace WORKSPACE` | Workspace to narrow app name matches. |
 | `-e, --environment ENVIRONMENT` | The environment the app is in. Not with `--workspace`. |
-| `--project PROJECT` | Project name or id, with `-e`. |
+| `--project PROJECT` | Project name, id or unique prefix, with `-e`. |
 | `--public` | Make the app public (visible to everyone). Not with `--private`, `--emails`. |
 | `--private` | Make the app private (visible only to you). Not with `--public`, `--emails`. |
 | `--emails EMAILS` | Share with these emails (comma-separated). Sets the app to shared visibility. Not with `--public`, `--private`. |

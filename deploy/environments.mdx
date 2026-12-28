@@ -53,7 +53,7 @@ pr-142       r4k8w1zc  —             deploying  —          —
 
 ## An app's own address
 
-`RIGBOX_URL` holds the app's public address: the first of its `hostnames:` for that environment in `rig.yaml` once it answers, else its generated `rigbox.dev` address. If the file lists none, a hostname you added with `rig app hostname add` is used once it answers. It never changes while the app runs: restart the app or deploy, and it reads the new one. Set `RIGBOX_URL` under the app's `env:` to use a value of your own.
+`RIGBOX_URL` holds the app's public address: the first of its `hostnames:` for that environment in `rig.yaml` once it answers, else its generated `rigbox.dev` address. If the file lists none, a hostname you added with `rig app hostname add` is used once it answers. It never changes while the app runs: restart the app or deploy, and it reads the new one. Set `RIGBOX_URL` under the app's `env:` to use a value of your own. `rig variable ls -e production` lists it, and the others Rigbox gives each app, with `Rigbox` under FROM.
 
 ## Ports
 

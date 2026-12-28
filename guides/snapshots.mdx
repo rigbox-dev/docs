@@ -38,19 +38,20 @@ The new workspace has the same size and counts toward your plan. It has every fi
 
 ## A volume of an environment's app
 
-A volume's snapshot is made through the API: your app keeps running, and the snapshot holds what the disk would have if its power went off at one moment, which databases recover from.
-
 ```bash
-curl -X POST https://api.rigbox.dev/api/v1/snapshots \
-  -H "Authorization: Bearer $RIG_API_KEY" \
-  -d '{"source": "rig:volume:vol-8d2k1m5q", "name": "db-before-17"}'
+rig snapshot new -e production --app db --volume data -n db-before-17
+rig snapshot ls -e production
+rig snapshot restore -s db-before-17
+rig snapshot clone -s db-before-17 --to-environment staging
 ```
 
-[`POST /v1/snapshots/{id}/restore`](/api-reference/snapshots/restore-by-id) puts the volume back and restarts its app. What the volume holds now is kept in a snapshot named `before-restore-…` for 7 days. In a protected environment, send `{"confirm": "production"}`, the environment's name.
+The app keeps running while it is taken. The snapshot is what the disk would hold had its power gone at one moment, which databases recover from.
 
-[`POST /v1/snapshots/{id}/clone`](/api-reference/snapshots/clone) with `{"to_environment": "env-2k9d4m1x"}` copies it into another environment of the same project that isn't protected, over the volume the app has there or as a new one. Only a Maintainer clones one out of a protected environment. A snapshot has no download.
+`restore` stops the app, puts the volume back and starts the app. What the volume held is kept in a snapshot named `before-restore-…` for 7 days. In a protected environment it asks you to type the environment's name; in a script, `--confirm production`.
 
-When the volume or its environment is deleted, its snapshots stay for 30 days.
+`clone` copies it into another environment of the same project that isn't protected, over the volume the app has there or as a new one. Only a Maintainer clones one out of a protected environment. A volume's snapshot has no download.
+
+`rig snapshot ls` has the columns NAME, SOURCE, SIZE, CREATED, EXPIRES and ID. When a volume or its environment is deleted, its snapshots stay for 30 days.
 
 ## List, rename, delete
 

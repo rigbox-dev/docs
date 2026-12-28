@@ -24,12 +24,13 @@ rig api-key rm -n deploy-billing
 The key (`rb_…`) is printed once, alone on stdout, so `KEY=$(rig api-key new …)` works. The console has them under **Settings › API Keys**.
 
 <Warning>
-A key without `--project` or `--policy` can do whatever you can, in your whole account. Keep keys out of Git, browsers and workspaces.
+A key can do what its `--role` allows, in your whole account unless you give `--project` or `--policy`. Keep keys out of Git, browsers and workspaces.
 </Warning>
 
 | Option | The key |
 | --- | --- |
 | `--project NAME` | Acts in that project alone: it deploys there, reads its apps, logs and audit log, and runs sandboxes in it |
+| `--role ROLE` | The most it does: `member` (the default) or `admin`; with `--project`, `developer` (the default) or `maintainer`. Never more than you may yourself. See [roles](/concepts/teams#roles-in-a-project) |
 | `--policy default` | Runs [sandboxes](/guides/sandboxes) and does nothing else. They make no AI calls, unless you add `--ai-budget 0.50`: the most each may spend, in dollars |
 | `--expires 90d` | Answers `401 API_KEY_EXPIRED` after that. It can't make something that outlives it, such as another key |
 

@@ -4,19 +4,14 @@ sidebarTitle: "ls"
 description: "List a project's releases, newest first: status, who started each, where it runs"
 ---
 
-Run it on your machine: a workspace refuses it.
-
 ```bash
 rig release ls -e production
-# A workspace's image releases
-rig release ls -w ana-dev
 ```
 
 ## Arguments
 
 | Argument | What it is |
 | --- | --- |
-| `-w, --workspace WORKSPACE` | List the image releases pinned to this workspace instead. Not with `--project`, `--environment`, `--status`. |
 | `--project PROJECT` | Project [default: the rig.yaml here, else every project]. |
 | `-e, --environment ENVIRONMENT` | Only releases this environment has run. |
 | `--status STATUS` | building, failed or ready [default: all]. |

@@ -4,7 +4,7 @@ sidebarTitle: "allow"
 description: "Add a host to the organization's default policy, live in running sandboxes at once"
 ---
 
-It works at once in running sandboxes too. In a team, only an Owner or Admin can. Run it on your machine: a workspace refuses it.
+It works at once in running sandboxes too. In a team, only an Owner or Admin can. Inside a workspace it acts on that workspace and takes no `--policy`, `--app`, `--environment`, `--project`, `--host` or `--dry-run`.
 
 ```bash
 rig egress allow --policy default --host api.example.com

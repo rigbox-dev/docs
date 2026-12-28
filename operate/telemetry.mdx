@@ -14,4 +14,6 @@ rig config set trace-bodies false   # no request bodies
 rig config set telemetry false      # no traces
 ```
 
+Every request a command makes names the trace of that command, so support can follow a slow command into the server. No other host gets it, and with telemetry off (`RIGBOX_NO_TELEMETRY=1`) nothing is sent. A redirect to another host isn't followed.
+
 `RIGBOX_TRACE_BODIES=false` does the first for one command. Traces already sent stay.

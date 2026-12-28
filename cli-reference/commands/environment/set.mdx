@@ -1,0 +1,30 @@
+---
+title: "rig environment set"
+sidebarTitle: "set"
+description: "Protect an environment, or stop protecting it"
+---
+
+A protected environment is deployed by the CI runs its deploy rule names (rig ci link) and by its project's Maintainers, and can't be deleted. An Owner or an Admin says so.
+
+Inside a workspace it acts on that workspace and takes no `--environment`, `--protected`, `--no-protected`, `--project`, `--yes` or `--dry-run`.
+
+```bash
+rig environment set -e production --protected
+```
+
+## Arguments
+
+```text
+rig environment set --environment <ENVIRONMENT> <--protected|--no-protected>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-e, --environment ENVIRONMENT` | Environment name, id or unique prefix (from `rig environment ls`). Required. |
+| `--protected` | Deploys and promotes only from CI matching its rule and from its Maintainers; it can't be deleted. |
+| `--no-protected` | Its project's Developers can deploy, promote and roll back there, and it can be deleted. |
+| `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+| `--yes` | Skip the confirmation of `--no-protected`. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
