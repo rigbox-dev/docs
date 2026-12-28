@@ -193,6 +193,8 @@ To give each sandbox a file of your app, copy it to `/work`, where its commands 
 
 Each sandbox starts with `/work/problems.json` as it was in the commit you deployed. What one writes to it, no other sees. The rest of your app's files are there only while `install:` runs.
 
+Do the slow part in `install:`. A C++ program that includes `<bits/stdc++.h>` compiles several times faster when `install:` has precompiled that header, for example.
+
 A kind stays as it was prepared until its `install:`, or a file that it reads, changes. A step that runs scripts of your app, `npm ci` included, counts every file of the app. `npm ci --ignore-scripts` counts only what npm reads, patches included. To prepare it again, for newer packages say, run `rig deploy -e staging --rebuild`.
 
 ### Start one from the app
@@ -205,7 +207,7 @@ curl -X POST http://172.16.0.1:9090/rig/v1/sandboxes \
   -d '{"sandbox_kind": "cpp", "env": {"VISITOR": "v-17"}}'
 ```
 
-The answer is an operation. The sandbox's id is the end of its `metadata.target`. `GET /sandboxes/{id}` says when its `status` is `running`. It runs no command and stays up until you remove it or its timeout ends it. A value of `env` is the file `/run/rigbox/values/VISITOR` in it.
+The answer is an operation. The sandbox's id is the end of its `metadata.target`. `GET /sandboxes/{id}` says when its `state` is `running`. It runs no command and stays up until you remove it or its timeout ends it. A value of `env` is the file `/run/rigbox/values/VISITOR` in it.
 
 `POST /sandboxes/{id}/exec` with `{"command": ["sh", "-c", "g++ -x c++ -o a - && ./a"], "stdin": true, "timeout_seconds": 10}` answers `attach`, `protocol` and `ticket`. `attach` is a path that begins with `/v1`: open a WebSocket at `ws://172.16.0.1:9090/rig` followed by it, with two subprotocols, `protocol` and `rigbox.ticket.` followed by the ticket. After `{"type": "ready"}`, send the input as binary messages and then `{"type": "end"}`. Output comes as binary messages whose first byte is 1 for stdout and 2 for stderr, and `{"type": "exit", "code": 0}` ends it.
 
