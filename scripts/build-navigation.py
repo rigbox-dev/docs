@@ -17,7 +17,7 @@ else:
  original=old['groups'];Path('scripts/api-navigation-base.json').write_text(json.dumps(original,indent=2)+'\n')
 api={g['group']:g for g in original}
 areas=[
-group('Start',['introduction','quickstart','guides/install-cli','concepts/core']),
+group('Start',['introduction','quickstart','guides/install-cli','concepts/core','guides/console']),
 group('Deploy',['guides/deploying','deploy/environments','deploy/promote-and-rollback','configure/environment','configure/secrets','guides/persistent-volumes','deploy/databases','deploy/multi-app','configure/commands','guides/custom-domains','guides/visibility','guides/expose-and-route','guides/network-access','guides/github','guides/github-actions','guides/deploy-button']),
 group('Sandboxes',['guides/sandboxes']),
 group('Workspaces',['guides/workspaces','guides/ssh-access','deploy/app-releases','guides/snapshots','guides/ai-coding-tools','guides/managed-proxy',]),
