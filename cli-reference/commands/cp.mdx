@@ -6,6 +6,8 @@ description: "Copy files into a running app, a sandbox or your workspace, or out
 
 The side written first is the source. Of an app, only what is on one of its volumes outlives a deploy or a restart: each starts the app from its image again.
 
+Out of a workspace, a link is followed: what it points to there is what lands here.
+
 Paths in an app are whole ones, such as `/data/site.db`.
 
 ```bash

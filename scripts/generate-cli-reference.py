@@ -55,7 +55,9 @@ def row(argument, arguments):
         label = f"-{argument['short']}, {label}"
     if (argument['long'] or argument['short']) and argument['num_args']['max']:
         label += ' ' + ' '.join(argument['value_names']).replace('>:<', ':')
-    says = [text((argument['help'] or '').replace('\n', ' ')).rstrip('.')]
+    # An indented list in the help is one sentence in a table's cell.
+    listed = re.sub(r'\n +', '; ', re.sub(r':\n+ +', ': ', argument['help'] or ''))
+    says = [text(listed.replace('\n', ' ')).rstrip('.')]
     if argument['required']:
         says.append('Required')
     defaults = [d for d in argument['defaults'] if d != 'false']
