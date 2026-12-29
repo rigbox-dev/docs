@@ -1,44 +1,39 @@
 {
   "account": {},
-  "account/delete": {
+  "account/rm": {
     "warning": "Your account and everything it owns are deleted for good. Copy out what you need first.",
     "examples": [
       {
         "description": "List what would go",
-        "command": "rig account delete --dry-run"
+        "command": "rig account rm --dry-run"
       },
       {
-        "command": "rig account delete --confirm ana@example.com"
+        "command": "rig account rm --confirm ana@example.com"
       }
     ]
   },
   "ai": {},
-  "ai/credits": {
+  "ai/set": {
     "examples": [
       {
-        "command": "rig ai credits"
+        "command": "rig ai set --provider anthropic --model claude-sonnet-4-20250514"
+      },
+      {
+        "command": "rig ai set --mode credits"
+      },
+      {
+        "command": "rig ai set --budget 50"
+      }
+    ]
+  },
+  "ai/show": {
+    "examples": [
+      {
+        "command": "rig ai show"
       },
       {
         "description": "A team's",
-        "command": "rig ai credits --org acme"
-      }
-    ]
-  },
-  "ai/defaults": {
-    "inside": "Inside a workspace the defaults can be read, not changed.",
-    "examples": [
-      {
-        "command": "rig ai defaults"
-      },
-      {
-        "command": "rig ai defaults --provider anthropic --model claude-sonnet-4-20250514"
-      }
-    ]
-  },
-  "ai/usage": {
-    "examples": [
-      {
-        "command": "rig ai usage --days 7"
+        "command": "rig ai show --org acme"
       }
     ]
   },
@@ -108,119 +103,6 @@
     ]
   },
   "app": {},
-  "app-release": {
-    "note": "See [Roll back app code](/deploy/app-releases)."
-  },
-  "app-release/activate": {
-    "note": "The workspace must be running: a stopped one isn't started for you.",
-    "warning": "The apps it changes restart.",
-    "examples": [
-      {
-        "command": "rig app-release activate -w ana-dev --release rel-3f9a2c1d"
-      }
-    ]
-  },
-  "app-release/delete": {
-    "warning": "You can't roll back to a deleted release.",
-    "examples": [
-      {
-        "command": "rig app-release delete -w ana-dev --release rel-3f9a2c1d"
-      }
-    ]
-  },
-  "app-release/logs": {
-    "examples": [
-      {
-        "command": "rig app-release logs -w ana-dev --release rel-3f9a2c1d"
-      }
-    ]
-  },
-  "app-release/ls": {
-    "examples": [
-      {
-        "command": "rig app-release ls -w ana-dev"
-      }
-    ]
-  },
-  "app-release/rollback": {
-    "note": "The workspace must be running: a stopped one isn't started for you.",
-    "warning": "Data isn't rolled back: check that the older code can read it.",
-    "examples": [
-      {
-        "command": "rig app-release rollback -w ana-dev --release rel-3f9a2c1d"
-      }
-    ]
-  },
-  "app/cp": {
-    "note": "Paths in the app are whole ones, such as `/data/site.db`.",
-    "examples": [
-      {
-        "description": "Files into a volume",
-        "command": "rig app cp ./uploads -a web:/data/ -e production -r"
-      },
-      {
-        "description": "A file out of it",
-        "command": "rig app cp -a web:/data/site.db ./site.db -e production"
-      }
-    ]
-  },
-  "app/env": {},
-  "app/env/ls": {
-    "examples": [
-      {
-        "command": "rig app env ls -a web"
-      }
-    ]
-  },
-  "app/env/set": {
-    "examples": [
-      {
-        "command": "rig app env set -a web LOG_LEVEL=info"
-      }
-    ]
-  },
-  "app/env/unset": {
-    "examples": [
-      {
-        "command": "rig app env unset -a web LOG_LEVEL"
-      }
-    ]
-  },
-  "app/exec": {
-    "note": "Neither the command's text nor its output is recorded.",
-    "examples": [
-      {
-        "command": "rig app exec -a web -e production -- python manage.py check"
-      },
-      {
-        "description": "Send it what you pipe in",
-        "command": "rig app exec -a web -e production -i -- python manage.py shell"
-      }
-    ]
-  },
-  "app/expose-port": {
-    "note": "`--name` without `--wrap` asks first, and is refused where it can't ask.",
-    "examples": [
-      {
-        "description": "Say what listens there",
-        "command": "rig app expose-port -w ana-dev -p 3000"
-      },
-      {
-        "description": "Give it a URL",
-        "command": "rig app expose-port -w ana-dev -p 3000 --wrap --name preview"
-      }
-    ]
-  },
-  "app/health": {
-    "examples": [
-      {
-        "command": "rig app health -a web"
-      },
-      {
-        "command": "rig app health -a web -e production"
-      }
-    ]
-  },
   "app/hostname": {
     "note": "See [Custom domains](/guides/custom-domains)."
   },
@@ -245,49 +127,6 @@
       }
     ]
   },
-  "app/log-source": {},
-  "app/log-source/add": {
-    "examples": [
-      {
-        "command": "rig app log-source add -a web --type systemd_unit --ref nginx.service"
-      },
-      {
-        "command": "rig app log-source add -a web --type file_path --ref /home/developer/web/app.log"
-      }
-    ]
-  },
-  "app/log-source/ls": {
-    "examples": [
-      {
-        "command": "rig app log-source ls -a web"
-      }
-    ]
-  },
-  "app/log-source/rm": {
-    "examples": [
-      {
-        "command": "rig app log-source rm -a web --source nginx"
-      }
-    ]
-  },
-  "app/log-source/update": {
-    "examples": [
-      {
-        "command": "rig app log-source update -a web --source nginx --primary"
-      }
-    ]
-  },
-  "app/logs": {
-    "note": "A CLI agent's install output is under `--install`.",
-    "examples": [
-      {
-        "command": "rig app logs -a web -f"
-      },
-      {
-        "command": "rig app logs -a web -e production"
-      }
-    ]
-  },
   "app/ls": {
     "examples": [
       {
@@ -298,47 +137,16 @@
       }
     ]
   },
-  "app/new": {
-    "note": "It registers an app for a port. [`rig deploy`](/cli-reference/commands/deploy) puts code on it. Without `--workspace` it uses the workspace bound in `.rig.lock`.",
+  "app/register": {
+    "note": "An app in `rig.yaml` needs none of this: [`rig deploy`](/cli-reference/commands/deploy) makes it.",
     "examples": [
       {
-        "command": "rig app new -n web -p 3000 -w ana-dev"
-      }
-    ]
-  },
-  "app/param": {},
-  "app/param/get": {
-    "examples": [
+        "description": "Give a server on port 3000 a name and a URL",
+        "command": "rig app register -n web -p 3000 -w ana-dev"
+      },
       {
-        "command": "rig app param get -a jupyter theme"
-      }
-    ]
-  },
-  "app/param/ls": {
-    "examples": [
-      {
-        "command": "rig app param ls -a jupyter"
-      }
-    ]
-  },
-  "app/param/set": {
-    "examples": [
-      {
-        "command": "rig app param set -a jupyter theme=dark"
-      }
-    ]
-  },
-  "app/param/unset": {
-    "examples": [
-      {
-        "command": "rig app param unset -a jupyter theme"
-      }
-    ]
-  },
-  "app/rename": {
-    "examples": [
-      {
-        "command": "rig app rename -a web --name site -e staging"
+        "description": "Make a service of the process that listens there",
+        "command": "rig app register -n web -p 3000 -w ana-dev --service"
       }
     ]
   },
@@ -365,6 +173,13 @@
       }
     ]
   },
+  "app/set": {
+    "examples": [
+      {
+        "command": "rig app set -a web --name site -e staging"
+      }
+    ]
+  },
   "app/share": {
     "note": "See [Visibility](/guides/visibility).",
     "long": false,
@@ -377,25 +192,13 @@
       }
     ]
   },
-  "app/shell": {
-    "note": "What is typed isn't recorded.",
-    "examples": [
-      {
-        "command": "rig app shell -a web -e production"
-      },
-      {
-        "description": "In a protected environment",
-        "command": "rig app shell -a web -e production --reason 'inspect a stuck job'"
-      }
-    ]
-  },
   "app/show": {
     "examples": [
       {
         "command": "rig app show -a web -e production"
       }
     ],
-    "note": "Says what the app takes of your running vCPUs, and its `cpu:` limit."
+    "note": "Says whether the app answers at its URL, what it takes of your running vCPUs, and its `cpu:` limit."
   },
   "app/start": {
     "examples": [
@@ -424,77 +227,54 @@
       }
     ]
   },
-  "build": {},
-  "build/logs": {
-    "examples": [
-      {
-        "command": "rig build logs bld-8d2k1m5q"
-      }
-    ]
-  },
-  "build/ls": {
-    "examples": [
-      {
-        "command": "rig build ls"
-      },
-      {
-        "command": "rig build ls --max-items 10"
-      }
-    ]
-  },
   "ci": {
-    "note": "See [Deploy from GitHub](/guides/github) and [GitHub Actions](/guides/github-actions)."
+    "about": "Deploy from GitHub Actions, with no stored key",
+    "note": "See [GitHub Actions](/guides/github-actions)."
   },
   "ci/connect": {
-    "examples": [
-      {
-        "command": "rig ci connect --repo owner/repo --workspace ana-dev"
-      }
-    ]
+    "omit": true
   },
   "ci/disconnect": {
-    "examples": [
-      {
-        "command": "rig ci disconnect --repo owner/repo"
-      }
-    ]
+    "omit": true
   },
   "ci/link": {
+    "note": "With `-e preview`, the repository's pull requests deploy previews.",
     "examples": [
-      {
-        "command": "rig ci link --repo owner/repo --workspace ana-dev"
-      },
       {
         "description": "Let a GitHub Actions run deploy to an environment",
         "command": "rig ci link -e production --ref refs/heads/main"
+      },
+      {
+        "description": "To your workspace",
+        "command": "rig ci link --repo owner/repo --workspace ana-dev"
       }
     ]
   },
-  "ci/secrets": {},
-  "ci/secrets/set": {
+  "ci/ls": {
+    "about": "List what GitHub Actions runs may deploy to a project's environments, or to a workspace",
+    "long": false,
     "examples": [
       {
-        "command": "rig ci secrets set --repo owner/repo --name API_TOKEN < token.txt"
+        "command": "rig ci ls"
+      },
+      {
+        "command": "rig ci ls --project support-desk"
       }
     ]
   },
   "ci/status": {
-    "examples": [
-      {
-        "command": "rig ci status"
-      }
-    ],
-    "note": "When the last push deployed nothing, it says which commit, when, why, and the first problems with their lines in rig.yaml."
+    "omit": true
   },
   "ci/unlink": {
     "warning": "Deploys from the repository's workflow are refused from then on.",
     "examples": [
       {
-        "command": "rig ci unlink --repo owner/repo"
-      },
-      {
         "description": "Remove an environment's deploy rule",
         "command": "rig ci unlink -e production"
+      },
+      {
+        "description": "A workspace's",
+        "command": "rig ci unlink --repo owner/repo --workspace ana-dev"
       }
     ]
   },
@@ -512,17 +292,17 @@
   "config": {
     "note": "The settings are `output`, `pager`, `verbose`, `telemetry`, `trace-bodies` and `ssh-setup`: see [Scripting](/cli-reference/configuration)."
   },
-  "config/get": {
+  "config/ls": {
     "examples": [
       {
-        "command": "rig config get output"
+        "command": "rig config ls"
       }
     ]
   },
-  "config/list": {
+  "config/rm": {
     "examples": [
       {
-        "command": "rig config list"
+        "command": "rig config rm output"
       }
     ]
   },
@@ -536,10 +316,24 @@
       }
     ]
   },
-  "config/unset": {
+  "cp": {
+    "note": "Paths in an app are whole ones, such as `/data/site.db`.",
     "examples": [
       {
-        "command": "rig config unset output"
+        "description": "Files into an app's volume",
+        "command": "rig cp ./uploads -a web:/data/ -e production -r"
+      },
+      {
+        "description": "A file out of it",
+        "command": "rig cp -a web:/data/site.db ./site.db -e production"
+      },
+      {
+        "description": "A file out of a sandbox",
+        "command": "rig cp -s tests:/home/developer/report.json report.json"
+      },
+      {
+        "description": "A file into a sandbox",
+        "command": "rig cp fixtures.sql -s tests:/home/developer/fixtures.sql"
       }
     ]
   },
@@ -560,44 +354,6 @@
       {
         "description": "Into a workspace, for development",
         "command": "rig deploy -w ana-dev"
-      }
-    ]
-  },
-  "egress": {
-    "note": "See [Network access](/guides/network-access)."
-  },
-  "egress/allow": {
-    "note": "It works at once in running sandboxes too. In a team, only an Owner or Admin can.",
-    "examples": [
-      {
-        "command": "rig egress allow --policy default --host api.example.com"
-      }
-    ]
-  },
-  "egress/enforce": {
-    "note": "It first shows what enforcing would have blocked in the last 7 days, then asks.",
-    "examples": [
-      {
-        "description": "See what it would block",
-        "command": "rig egress enforce -e production --dry-run"
-      },
-      {
-        "command": "rig egress enforce -e production --yes"
-      },
-      {
-        "description": "Go back to observing",
-        "command": "rig egress enforce -e production --observe"
-      }
-    ]
-  },
-  "egress/show": {
-    "examples": [
-      {
-        "command": "rig egress show --policy default"
-      },
-      {
-        "description": "One sandbox",
-        "command": "rig egress show --sandbox tests --since 1h"
       }
     ]
   },
@@ -623,6 +379,13 @@
       }
     ]
   },
+  "environment/set": {
+    "examples": [
+      {
+        "command": "rig environment set -e production --protected"
+      }
+    ]
+  },
   "environment/show": {
     "examples": [
       {
@@ -630,6 +393,26 @@
       }
     ],
     "note": "Says what each app takes of your running vCPUs, and its `cpu:` limit."
+  },
+  "exec": {
+    "examples": [
+      {
+        "description": "In an app",
+        "command": "rig exec -a web -e production -- python manage.py check"
+      },
+      {
+        "description": "Send it what you pipe in",
+        "command": "rig exec -a web -e production -i -- python manage.py shell"
+      },
+      {
+        "description": "In a sandbox",
+        "command": "rig exec -s tests -- git status"
+      },
+      {
+        "description": "In your workspace",
+        "command": "rig exec -w ana-dev -- uptime"
+      }
+    ]
   },
   "init": {
     "note": "A `rig.yaml` that is there stays unless you pass `--force`.",
@@ -667,6 +450,282 @@
     "examples": [
       {
         "command": "rig logout"
+      }
+    ]
+  },
+  "logs": {
+    "examples": [
+      {
+        "description": "An app in an environment",
+        "command": "rig logs -a web -e production"
+      },
+      {
+        "description": "Follow it",
+        "command": "rig logs -a web -e production -f"
+      },
+      {
+        "description": "A workspace",
+        "command": "rig logs -w ana-dev"
+      },
+      {
+        "description": "A sandbox",
+        "command": "rig logs -s tests -f"
+      },
+      {
+        "description": "What a release's builds printed",
+        "command": "rig logs --release rel-3f9a2c1d"
+      },
+      {
+        "description": "A build that has no release",
+        "command": "rig logs --build bld-8d2k1m5q"
+      },
+      {
+        "description": "What the install of an app in a workspace printed",
+        "command": "rig logs -a jupyter -w ana-dev --install"
+      }
+    ]
+  },
+  "network": {
+    "note": "See [Network access](/guides/network-access)."
+  },
+  "network/allow": {
+    "note": "It works at once in running sandboxes too. In a team, only an Owner or Admin can.",
+    "examples": [
+      {
+        "command": "rig network allow --policy default --host api.example.com"
+      }
+    ]
+  },
+  "network/enforce": {
+    "note": "It first shows what enforcing would have blocked in the last 7 days, then asks.",
+    "examples": [
+      {
+        "description": "See what it would block",
+        "command": "rig network enforce -e production --dry-run"
+      },
+      {
+        "command": "rig network enforce -e production --yes"
+      },
+      {
+        "description": "Go back to observing",
+        "command": "rig network enforce -e production --observe"
+      }
+    ]
+  },
+  "network/show": {
+    "examples": [
+      {
+        "description": "The default policy",
+        "command": "rig network show --policy default"
+      },
+      {
+        "description": "One sandbox",
+        "command": "rig network show --sandbox tests --since 1h"
+      },
+      {
+        "description": "An app of an environment",
+        "command": "rig network show -a web -e production"
+      }
+    ]
+  },
+  "operations": {
+    "examples": [
+      {
+        "command": "rig operations"
+      },
+      {
+        "description": "What runs on one thing",
+        "command": "rig operations --target ws-k3m9q2xa"
+      },
+      {
+        "description": "Wait for one",
+        "command": "rig operations --id 0194c6f2 -f"
+      }
+    ]
+  },
+  "org": {
+    "note": "See [Teams](/concepts/teams)."
+  },
+  "org/billing": {
+    "examples": [
+      {
+        "command": "rig org billing"
+      }
+    ]
+  },
+  "org/features": {
+    "note": "See [Optional features](/concepts/optional-features)."
+  },
+  "org/features/set": {
+    "examples": [
+      {
+        "command": "rig org features set --tunnels"
+      },
+      {
+        "description": "Turn one off",
+        "command": "rig org features set --no-tunnels"
+      }
+    ]
+  },
+  "org/features/show": {
+    "examples": [
+      {
+        "command": "rig org features show"
+      }
+    ]
+  },
+  "org/invite": {
+    "note": "See [Teams](/concepts/teams)."
+  },
+  "org/invite/accept": {
+    "examples": [
+      {
+        "command": "rig org invite accept inv-3f9a2c1d"
+      }
+    ]
+  },
+  "org/invite/ls": {
+    "examples": [
+      {
+        "command": "rig org invite ls"
+      }
+    ]
+  },
+  "org/invite/new": {
+    "examples": [
+      {
+        "command": "rig org invite new --email ana@example.com --role member"
+      },
+      {
+        "description": "To one project",
+        "command": "rig org invite new --email ana@example.com --project support-desk --role developer"
+      }
+    ]
+  },
+  "org/invite/rm": {
+    "examples": [
+      {
+        "command": "rig org invite rm inv-3f9a2c1d"
+      }
+    ]
+  },
+  "org/leave": {
+    "warning": "You are out of the team until an Owner invites you again.",
+    "examples": [
+      {
+        "command": "rig org leave acme"
+      }
+    ]
+  },
+  "org/ls": {
+    "examples": [
+      {
+        "command": "rig org ls"
+      },
+      {
+        "description": "Teams you deleted and can restore",
+        "command": "rig org ls --state deleted"
+      }
+    ]
+  },
+  "org/member": {
+    "note": "See [Teams](/concepts/teams)."
+  },
+  "org/member/ls": {
+    "examples": [
+      {
+        "command": "rig org member ls"
+      },
+      {
+        "description": "Former members whose workspaces the team keeps",
+        "command": "rig org member ls --state removed"
+      }
+    ]
+  },
+  "org/member/rm": {
+    "warning": "Without `--transfer-to`, the team keeps the workspaces and snapshots they made for 30 days, then deletes them.",
+    "examples": [
+      {
+        "command": "rig org member rm ana@example.com --dry-run"
+      },
+      {
+        "command": "rig org member rm ana@example.com --confirm ana@example.com --transfer-to ben@example.com"
+      }
+    ]
+  },
+  "org/member/set": {
+    "examples": [
+      {
+        "command": "rig org member set ana@example.com --role admin"
+      },
+      {
+        "description": "A role on one project",
+        "command": "rig org member set ana@example.com --project support-desk --role maintainer"
+      },
+      {
+        "description": "Take a project role away",
+        "command": "rig org member set ana@example.com --project support-desk --role none"
+      }
+    ]
+  },
+  "org/member/show": {
+    "examples": [
+      {
+        "command": "rig org member show ana@example.com"
+      }
+    ]
+  },
+  "org/member/transfer": {
+    "examples": [
+      {
+        "command": "rig org member transfer ana@example.com --to ben@example.com"
+      }
+    ]
+  },
+  "org/new": {
+    "examples": [
+      {
+        "command": "rig org new --name acme"
+      }
+    ]
+  },
+  "org/restore": {
+    "examples": [
+      {
+        "command": "rig org restore acme"
+      }
+    ]
+  },
+  "org/rm": {
+    "warning": "The team is deleted. An Owner can restore it for 30 days.",
+    "examples": [
+      {
+        "command": "rig org rm acme --dry-run"
+      },
+      {
+        "command": "rig org rm acme --confirm acme"
+      }
+    ]
+  },
+  "org/set": {
+    "examples": [
+      {
+        "description": "Rename it",
+        "command": "rig org set --name acme-labs"
+      },
+      {
+        "description": "Mail about failed deploys",
+        "command": "rig org set --email-deploy-failed"
+      }
+    ]
+  },
+  "org/show": {
+    "examples": [
+      {
+        "command": "rig org show"
+      },
+      {
+        "command": "rig org show acme"
       }
     ]
   },
@@ -711,6 +770,20 @@
         "description": "From another folder",
         "command": "rig project show --project shop"
       }
+    ],
+    "note": "What each environment runs, what fails there, and the next command."
+  },
+  "promote": {
+    "note": "See [Promote and roll back](/deploy/promote-and-rollback).",
+    "examples": [
+      {
+        "description": "Run what staging runs",
+        "command": "rig promote -e production --from-environment staging"
+      },
+      {
+        "description": "See what would change",
+        "command": "rig promote -e production --dry-run"
+      }
     ]
   },
   "proxy": {
@@ -720,13 +793,6 @@
     "examples": [
       {
         "command": "rig proxy dotenv"
-      }
-    ]
-  },
-  "proxy/env": {
-    "examples": [
-      {
-        "command": "rig proxy env"
       }
     ]
   },
@@ -749,125 +815,69 @@
       }
     ]
   },
-  "proxy/path": {
+  "proxy/show": {
     "examples": [
       {
-        "command": "rig proxy path"
-      }
-    ]
-  },
-  "proxy/status": {
-    "examples": [
-      {
-        "command": "rig proxy status"
-      }
-    ]
-  },
-  "publish": {
-    "note": "An [optional feature](/concepts/optional-features).",
-    "examples": [
-      {
-        "command": "rig publish --dry-run"
-      },
-      {
-        "command": "rig publish --version 1.2.0"
+        "command": "rig proxy show"
       }
     ]
   },
   "recipe": {
     "note": "An [optional feature](/concepts/optional-features). See [Catalog and recipes](/guides/catalog)."
   },
-  "recipe/app": {},
-  "recipe/app/delete": {
-    "warning": "A deleted version can't be installed any more. `--all-versions` deletes every one.",
-    "examples": [
-      {
-        "command": "rig recipe app delete --ref @acme/notes@1.2.3"
-      }
-    ]
-  },
-  "recipe/app/deprecate": {
-    "examples": [
-      {
-        "command": "rig recipe app deprecate --ref @acme/notes@1.2.3"
-      }
-    ]
-  },
-  "recipe/app/health": {
-    "examples": [
-      {
-        "command": "rig recipe app health"
-      }
-    ]
-  },
-  "recipe/app/info": {
-    "examples": [
-      {
-        "command": "rig recipe app info @acme/notes@1.2.3"
-      }
-    ]
-  },
-  "recipe/app/init": {
-    "examples": [
-      {
-        "command": "rig recipe app init --vendor acme --slug notes --name Notes"
-      }
-    ]
-  },
-  "recipe/app/install": {
+  "recipe/install": {
     "note": "It starts the install and returns.",
     "examples": [
       {
-        "command": "rig recipe app install --ref claude -w ana-dev"
+        "command": "rig recipe install --ref claude -w ana-dev"
+      },
+      {
+        "command": "rig recipe install --ref @acme/notes@1.2.3 -w ana-dev"
       }
     ]
   },
-  "recipe/app/install-record": {
+  "recipe/ls": {
     "examples": [
       {
-        "command": "rig recipe app install-record -a notes"
+        "command": "rig recipe ls"
+      },
+      {
+        "command": "rig recipe ls --type builtin"
       }
     ]
   },
-  "recipe/app/lint": {
+  "recipe/publish": {
     "examples": [
       {
-        "command": "rig recipe app lint rig.yaml"
+        "command": "rig recipe publish --dry-run"
+      },
+      {
+        "command": "rig recipe publish --version 1.2.0"
       }
     ]
   },
-  "recipe/app/ls": {
+  "recipe/rm": {
+    "warning": "A deleted version can't be installed any more. `--all-versions` deletes every one.",
     "examples": [
       {
-        "command": "rig recipe app ls --type builtin"
+        "command": "rig recipe rm --ref @acme/notes@1.2.3"
       }
     ]
   },
-  "recipe/app/profile": {
+  "recipe/show": {
     "examples": [
       {
-        "command": "rig recipe app profile --username acme"
+        "command": "rig recipe show --ref @acme/notes"
+      },
+      {
+        "command": "rig recipe show --ref claude"
       }
     ]
   },
-  "recipe/app/test": {
+  "recipe/yank": {
     "examples": [
       {
-        "command": "rig recipe app test rig.yaml"
-      }
-    ]
-  },
-  "recipe/app/versions": {
-    "examples": [
-      {
-        "command": "rig recipe app versions --ref @acme/notes"
-      }
-    ]
-  },
-  "recipe/app/yank": {
-    "examples": [
-      {
-        "command": "rig recipe app yank --ref @acme/notes@1.2.3"
+        "command": "rig recipe yank --ref @acme/notes@1.2.3"
       }
     ]
   },
@@ -876,21 +886,26 @@
     "examples": [
       {
         "command": "rig release ls -e production"
+      },
+      {
+        "description": "Those that failed",
+        "command": "rig release ls --status failed"
+      },
+      {
+        "description": "A workspace's",
+        "command": "rig release ls -w ana-dev"
       }
     ]
   },
   "release/show": {
     "examples": [
       {
-        "command": "rig release show --release wp4y5cuq"
-      },
-      {
-        "description": "With the whole build log",
-        "command": "rig release show --release wp4y5cuq --log"
+        "command": "rig release show --release rel-3f9a2c1d"
       }
     ]
   },
   "rollback": {
+    "note": "See [Promote and roll back](/deploy/promote-and-rollback). A workspace's apps go back with `-w`: `rig release ls -w <WORKSPACE>` lists the releases.",
     "examples": [
       {
         "description": "Put an environment back on the release it ran before",
@@ -899,41 +914,21 @@
       {
         "description": "Go to a given release",
         "command": "rig rollback -e production --release rel-3f9a2c1d"
+      },
+      {
+        "description": "A workspace's apps",
+        "command": "rig rollback -w ana-dev --release rel-3f9a2c1d"
       }
     ],
-    "note": "See [Promote and roll back](/deploy/promote-and-rollback). In a workspace: `rig app-release ls`, then `rig app-release rollback -w <WORKSPACE> --release <RELEASE>`."
+    "warning": "Data in volumes isn't rolled back: check that the older code can read it."
   },
   "sandbox": {
     "note": "See [Sandboxes](/guides/sandboxes)."
-  },
-  "sandbox/cp": {
-    "examples": [
-      {
-        "command": "rig sandbox cp -s tests:/home/developer/report.json report.json"
-      },
-      {
-        "command": "rig sandbox cp fixtures.sql -s tests:/home/developer/fixtures.sql"
-      }
-    ]
   },
   "sandbox/discard-layer": {
     "examples": [
       {
         "command": "rig sandbox discard-layer -s tests"
-      }
-    ]
-  },
-  "sandbox/exec": {
-    "examples": [
-      {
-        "command": "rig sandbox exec -s tests -- git status"
-      }
-    ]
-  },
-  "sandbox/logs": {
-    "examples": [
-      {
-        "command": "rig sandbox logs -s tests -f"
       }
     ]
   },
@@ -984,14 +979,6 @@
     ],
     "long": false
   },
-  "sandbox/shell": {
-    "note": "For 30 minutes at most. What is typed isn't recorded.",
-    "examples": [
-      {
-        "command": "rig sandbox shell -s tests"
-      }
-    ]
-  },
   "sandbox/show": {
     "examples": [
       {
@@ -1013,6 +1000,9 @@
     "examples": [
       {
         "command": "rig secret ls -e production"
+      },
+      {
+        "command": "rig secret ls -w ana-dev"
       }
     ]
   },
@@ -1021,6 +1011,9 @@
     "examples": [
       {
         "command": "rig secret rm --name STRIPE_KEY -e staging"
+      },
+      {
+        "command": "rig secret rm --name OPENAI_API_KEY -w ana-dev"
       }
     ]
   },
@@ -1030,92 +1023,33 @@
         "command": "rig secret set --name STRIPE_KEY -e production < stripe-live.txt"
       },
       {
+        "description": "A workspace's",
+        "command": "rig secret set --name OPENAI_API_KEY -w ana-dev < key.txt"
+      },
+      {
         "description": "Say an environment does without it",
         "command": "rig secret set --name STRIPE_KEY -e staging --not-used"
       }
     ]
   },
-  "service-spec": {
-    "note": "An [optional feature](/concepts/optional-features). See [Service specs](/guides/service-specs)."
-  },
-  "service-spec/create": {
-    "inside": "Run it on your machine: a workspace refuses it. Service specs apply to your other workspaces too.",
+  "shell": {
+    "note": "See [Open a shell](/operate/app-shell).",
     "examples": [
       {
-        "command": "rig service-spec create -f worker.yaml"
-      }
-    ]
-  },
-  "service-spec/get": {
-    "examples": [
+        "description": "In an app",
+        "command": "rig shell -a web -e production"
+      },
       {
-        "command": "rig service-spec get --id worker"
-      }
-    ]
-  },
-  "service-spec/ls": {
-    "examples": [
+        "description": "In a protected environment",
+        "command": "rig shell -a web -e production --reason 'inspect a stuck job'"
+      },
       {
-        "command": "rig service-spec ls"
-      }
-    ]
-  },
-  "service-spec/rm": {
-    "warning": "It can't be brought back: keep its YAML file.",
-    "inside": "Run it on your machine: a workspace refuses it. Service specs apply to your other workspaces too.",
-    "examples": [
+        "description": "In a sandbox",
+        "command": "rig shell -s tests"
+      },
       {
-        "command": "rig service-spec rm --id worker"
-      }
-    ]
-  },
-  "service-spec/update": {
-    "inside": "Run it on your machine: a workspace refuses it. Service specs apply to your other workspaces too.",
-    "examples": [
-      {
-        "command": "rig service-spec update --id worker -f worker.yaml"
-      }
-    ]
-  },
-  "setup-script": {
-    "note": "An [optional feature](/concepts/optional-features). See [Setup scripts](/guides/setup-scripts)."
-  },
-  "setup-script/create": {
-    "inside": "Run it on your machine: a workspace refuses it. Setup scripts run in your other workspaces too.",
-    "examples": [
-      {
-        "command": "rig setup-script create -n dotfiles -f dotfiles.sh"
-      }
-    ]
-  },
-  "setup-script/get": {
-    "examples": [
-      {
-        "command": "rig setup-script get --id dotfiles"
-      }
-    ]
-  },
-  "setup-script/ls": {
-    "examples": [
-      {
-        "command": "rig setup-script ls"
-      }
-    ]
-  },
-  "setup-script/rm": {
-    "warning": "It can't be brought back: keep its file.",
-    "inside": "Run it on your machine: a workspace refuses it. Setup scripts run in your other workspaces too.",
-    "examples": [
-      {
-        "command": "rig setup-script rm --id dotfiles"
-      }
-    ]
-  },
-  "setup-script/update": {
-    "inside": "Run it on your machine: a workspace refuses it. Setup scripts run in your other workspaces too.",
-    "examples": [
-      {
-        "command": "rig setup-script update --id dotfiles -f dotfiles.sh"
+        "description": "In your workspace",
+        "command": "rig shell -w ana-dev"
       }
     ]
   },
@@ -1174,107 +1108,71 @@
       }
     ]
   },
-  "ssh": {
+  "ssh-key": {
     "note": "See [SSH access](/guides/ssh-access)."
   },
-  "ssh/add": {
-    "note": "A key that is on your account already isn't added again.",
+  "ssh-key/add": {
+    "note": "A key that is on your account already is sent to your workspaces again.",
     "examples": [
       {
-        "command": "rig ssh add"
+        "command": "rig ssh-key add"
       },
       {
-        "command": "rig ssh add -n work-laptop -f ~/.ssh/work_ed25519.pub"
+        "command": "rig ssh-key add -n work-laptop -f ~/.ssh/work_ed25519.pub"
       }
     ]
   },
-  "ssh/ls": {
+  "ssh-key/ls": {
     "examples": [
       {
-        "command": "rig ssh ls"
+        "command": "rig ssh-key ls"
       }
     ]
   },
-  "ssh/rm": {
+  "ssh-key/rm": {
     "warning": "Running workspaces stop accepting the key. Check first that another key of yours signs in.",
     "examples": [
       {
-        "command": "rig ssh rm -n work-laptop"
+        "command": "rig ssh-key rm -n work-laptop"
       }
     ]
   },
-  "ssh/set": {
+  "ssh-key/set": {
     "examples": [
       {
-        "command": "rig ssh set --key laptop --name old-laptop"
+        "command": "rig ssh-key set --key laptop --name old-laptop"
       }
     ]
   },
-  "ssh/show": {
+  "ssh-key/show": {
     "examples": [
       {
-        "command": "rig ssh show --key laptop"
+        "command": "rig ssh-key show --key laptop"
       }
     ]
   },
-  "ssh/sync": {
-    "examples": [
-      {
-        "command": "rig ssh sync -w ana-dev"
-      }
-    ]
-  },
-  "ssh/trust": {
-    "examples": [
-      {
-        "command": "rig ssh trust"
-      }
-    ]
-  },
-  "status": {
-    "examples": [
-      {
-        "command": "rig status"
-      }
-    ]
-  },
-  "tools": {
+  "tool": {
     "note": "An [optional feature](/concepts/optional-features)."
   },
-  "tools/install": {
-    "note": "It prints the job id that `rig tools install-status` takes.",
+  "tool/ls": {
     "examples": [
       {
-        "command": "rig tools install -t virtual-browser -w ana-dev"
+        "command": "rig tool ls -w ana-dev"
       }
     ]
   },
-  "tools/install-status": {
+  "tool/start": {
+    "note": "It waits until the tool runs; `--no-wait` returns at once.",
     "examples": [
       {
-        "command": "rig tools install-status -t virtual-browser -w ana-dev --job-id JOB_ID"
+        "command": "rig tool start -t virtual-browser -w ana-dev"
       }
     ]
   },
-  "tools/launch": {
-    "note": "While the tool starts, `rig tools ls` shows its status, then its URL.",
+  "tool/stop": {
     "examples": [
       {
-        "command": "rig tools launch -t virtual-browser -w ana-dev"
-      }
-    ]
-  },
-  "tools/ls": {
-    "examples": [
-      {
-        "command": "rig tools ls -w ana-dev"
-      }
-    ]
-  },
-  "tools/stop": {
-    "examples": [
-      {
-        "command": "rig tools stop -t virtual-browser -w ana-dev"
+        "command": "rig tool stop -t virtual-browser -w ana-dev"
       }
     ]
   },
@@ -1308,10 +1206,10 @@
       }
     ]
   },
-  "tunnel/status": {
+  "tunnel/show": {
     "examples": [
       {
-        "command": "rig tunnel status"
+        "command": "rig tunnel show"
       }
     ]
   },
@@ -1342,6 +1240,21 @@
       }
     ]
   },
+  "usage": {
+    "note": "`--from` and `--to` show the hours alone.",
+    "examples": [
+      {
+        "command": "rig usage"
+      },
+      {
+        "command": "rig usage --days 7"
+      },
+      {
+        "description": "Hours by project, for a month",
+        "command": "rig usage --from 2026-12-01 --to 2027-01-01 --by project"
+      }
+    ]
+  },
   "validate": {
     "examples": [
       {
@@ -1359,6 +1272,14 @@
     "examples": [
       {
         "command": "rig variable ls -e production"
+      },
+      {
+        "description": "A workspace's",
+        "command": "rig variable ls -w ana-dev"
+      },
+      {
+        "description": "The settings of an app from the catalog",
+        "command": "rig variable ls -w ana-dev -a jupyter"
       }
     ]
   },
@@ -1366,6 +1287,10 @@
     "examples": [
       {
         "command": "rig variable rm REPLY_TONE -e staging"
+      },
+      {
+        "description": "A workspace's",
+        "command": "rig variable rm LOG_LEVEL -w ana-dev"
       }
     ]
   },
@@ -1377,19 +1302,19 @@
       {
         "description": "One app's own",
         "command": "rig variable set REPLY_TONE=formal -e production -a api"
+      },
+      {
+        "description": "A workspace's",
+        "command": "rig variable set LOG_LEVEL=info -w ana-dev"
+      },
+      {
+        "description": "A setting of an app from the catalog",
+        "command": "rig variable set theme=dark -w ana-dev -a jupyter"
       }
     ]
   },
   "volume": {
     "note": "See [Volumes](/guides/persistent-volumes)."
-  },
-  "volume/create": {
-    "note": "Stop the workspace first.",
-    "examples": [
-      {
-        "command": "rig volume create -w ana-dev -n data --size-mb 1024 --mount-path /home/developer/data"
-      }
-    ]
   },
   "volume/ls": {
     "examples": [
@@ -1398,11 +1323,11 @@
       }
     ]
   },
-  "volume/resize": {
-    "note": "Stop the workspace first. A volume only grows.",
+  "volume/new": {
+    "note": "Stop the workspace first.",
     "examples": [
       {
-        "command": "rig volume resize -w ana-dev --volume data --size-mb 5120"
+        "command": "rig volume new -w ana-dev -n data --size-mb 1024 --mount-path /home/developer/data"
       }
     ]
   },
@@ -1412,6 +1337,14 @@
     "examples": [
       {
         "command": "rig volume rm -w ana-dev --volume data --confirm data"
+      }
+    ]
+  },
+  "volume/set": {
+    "note": "Stop the workspace first. A volume only grows.",
+    "examples": [
+      {
+        "command": "rig volume set -w ana-dev --volume data --size-mb 5120"
       }
     ]
   },
@@ -1433,80 +1366,10 @@
   "workspace": {
     "note": "See [Workspaces](/guides/workspaces)."
   },
-  "workspace/ai": {},
-  "workspace/ai/mode": {
-    "examples": [
-      {
-        "command": "rig workspace ai mode credits -w ana-dev"
-      }
-    ]
-  },
-  "workspace/ai/show": {
-    "examples": [
-      {
-        "command": "rig workspace ai show -w ana-dev"
-      }
-    ]
-  },
-  "workspace/cancel": {
-    "inside": "Run it on your machine: a workspace refuses it.",
-    "examples": [
-      {
-        "command": "rig workspace cancel -w ana-dev"
-      }
-    ]
-  },
-  "workspace/env": {},
-  "workspace/env/get": {
-    "examples": [
-      {
-        "command": "rig workspace env get LOG_LEVEL -w ana-dev"
-      }
-    ]
-  },
-  "workspace/env/ls": {
-    "examples": [
-      {
-        "command": "rig workspace env ls -w ana-dev"
-      }
-    ]
-  },
-  "workspace/env/set": {
-    "note": "What runs already reads the new value when it restarts.",
-    "examples": [
-      {
-        "command": "rig workspace env set LOG_LEVEL=info -w ana-dev"
-      },
-      {
-        "command": "rig workspace env set API_TOKEN=abc123 --secret -w ana-dev"
-      }
-    ]
-  },
-  "workspace/env/unset": {
-    "examples": [
-      {
-        "command": "rig workspace env unset LOG_LEVEL -w ana-dev"
-      }
-    ]
-  },
-  "workspace/logs": {
-    "examples": [
-      {
-        "command": "rig workspace logs -w ana-dev -f"
-      }
-    ]
-  },
   "workspace/ls": {
     "examples": [
       {
         "command": "rig workspace ls --state running"
-      }
-    ]
-  },
-  "workspace/metrics": {
-    "examples": [
-      {
-        "command": "rig workspace metrics -w ana-dev"
       }
     ]
   },
@@ -1519,43 +1382,12 @@
       }
     ]
   },
-  "workspace/ports": {
-    "examples": [
-      {
-        "command": "rig workspace ports -w ana-dev"
-      }
-    ]
-  },
-  "workspace/reconcile": {
-    "note": "It installs again the apps the workspace should have and doesn't.",
-    "examples": [
-      {
-        "command": "rig workspace reconcile -w ana-dev"
-      }
-    ]
-  },
-  "workspace/resize": {
-    "note": "The workspace must be stopped, or pass `--stop` or `--restart`. A disk only grows.",
-    "examples": [
-      {
-        "command": "rig workspace resize -w ana-dev --ram 2048 --restart"
-      }
-    ]
-  },
   "workspace/restart": {
     "warning": "Its apps, shells and running commands end.",
     "inside": "Run it on your machine: a workspace refuses it.",
     "examples": [
       {
         "command": "rig workspace restart -w ana-dev"
-      }
-    ]
-  },
-  "workspace/retry": {
-    "inside": "Run it on your machine: a workspace refuses it.",
-    "examples": [
-      {
-        "command": "rig workspace retry -w ana-dev"
       }
     ]
   },
@@ -1571,13 +1403,6 @@
       }
     ]
   },
-  "workspace/services": {
-    "examples": [
-      {
-        "command": "rig workspace services -w ana-dev"
-      }
-    ]
-  },
   "workspace/set": {
     "examples": [
       {
@@ -1587,13 +1412,22 @@
       {
         "description": "Resize it",
         "command": "rig workspace set -w my-project --vcpu 4 --ram 8192"
+      },
+      {
+        "description": "Pay its AI calls with the tools' own sign-ins",
+        "command": "rig workspace set -w my-project --ai-mode tool"
       }
-    ]
+    ],
+    "inside": "Inside a workspace it renames that workspace and changes its AI mode, on that workspace alone. A new size is refused there: run it on your machine."
   },
   "workspace/show": {
     "examples": [
       {
         "command": "rig workspace show -w ana-dev"
+      },
+      {
+        "description": "What listens on a port",
+        "command": "rig workspace show -w ana-dev --port 3000"
       }
     ]
   },
@@ -1614,10 +1448,11 @@
       {
         "command": "rig workspace start -w ana-dev"
       }
-    ]
+    ],
+    "note": "A start that failed is tried again."
   },
   "workspace/stop": {
-    "note": "The disk stays, and so do its RAM, disk and slot in your [limits](/concepts/limits).",
+    "note": "A start that is under way is cancelled, and the workspace stays, marked failed: `rig workspace start` tries again. Otherwise the disk stays, and so do its RAM, disk and slot in your [limits](/concepts/limits).",
     "warning": "Its apps, shells and running commands end.",
     "inside": "Run it on your machine: a workspace refuses it.",
     "examples": [
@@ -1626,30 +1461,15 @@
       }
     ]
   },
-  "promote": {
-    "note": "See [Promote and roll back](/deploy/promote-and-rollback).",
+  "workspace/trust": {
+    "note": "See [SSH access](/guides/ssh-access#when-it-doesnt-connect).",
     "examples": [
       {
-        "description": "Run what staging runs",
-        "command": "rig promote -e production --from-environment staging"
+        "command": "rig workspace trust"
       },
       {
-        "description": "See what would change",
-        "command": "rig promote -e production --dry-run"
-      }
-    ]
-  },
-  "ci/ls": {
-    "examples": [
-      {
-        "command": "rig ci ls"
-      }
-    ]
-  },
-  "environment/set": {
-    "examples": [
-      {
-        "command": "rig environment set -e production --protected"
+        "description": "One workspace's host",
+        "command": "rig workspace trust -w ana-dev"
       }
     ]
   }

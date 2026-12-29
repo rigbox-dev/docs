@@ -8,33 +8,15 @@
       "api-reference/workspaces/delete",
       "api-reference/workspaces/start",
       "api-reference/workspaces/stop",
-      "api-reference/workspaces/update-env",
-      "api-reference/workspaces/update-resources",
-      "api-reference/workspaces/get-metrics",
-      "api-reference/workspaces/get-logs",
-      "api-reference/workspaces/stream-logs",
       "api-reference/workspaces/update",
       "api-reference/workspaces/restart",
       "api-reference/workspaces/retry",
-      "api-reference/workspaces/from-definition",
       "api-reference/workspaces/get-env",
       "api-reference/workspaces/patch-env",
       "api-reference/workspaces/replace-env",
       "api-reference/workspaces/get-ai",
       "api-reference/workspaces/update-ai",
-      "api-reference/workspaces/metrics-series",
-      "api-reference/workspaces/metrics-summary",
-      "api-reference/workspaces/ai-usage-series",
-      "api-reference/workspaces/ai-usage-summary",
       "api-reference/workspaces/archive"
-    ]
-  },
-  {
-    "group": "Workspace Services",
-    "pages": [
-      "api-reference/workspace-services/list",
-      "api-reference/workspace-services/get",
-      "api-reference/workspace-services/logs"
     ]
   },
   {
@@ -48,13 +30,7 @@
       "api-reference/apps/start",
       "api-reference/apps/stop",
       "api-reference/apps/restart",
-      "api-reference/apps/get-params",
-      "api-reference/apps/update-params",
-      "api-reference/apps/update-visibility",
       "api-reference/apps/health-check",
-      "api-reference/apps/expose-port",
-      "api-reference/apps/reconcile",
-      "api-reference/apps/listening-ports",
       "api-reference/apps/list-hostnames",
       "api-reference/apps/add-hostname",
       "api-reference/apps/remove-hostname",
@@ -64,11 +40,7 @@
       "api-reference/apps/update-env",
       "api-reference/apps/patch-env",
       "api-reference/apps/list-services",
-      "api-reference/apps/service-logs",
-      "api-reference/apps/metrics-series",
-      "api-reference/apps/metrics-summary",
       "api-reference/apps/refresh-source",
-      "api-reference/apps/refresh-source-status",
       "api-reference/apps/shell",
       "api-reference/apps/exec",
       "api-reference/apps/copy"
@@ -86,10 +58,11 @@
     ]
   },
   {
-    "group": "App Logs",
+    "group": "Logs and metrics",
     "pages": [
-      "api-reference/app-logs/get-logs",
-      "api-reference/app-logs/stream-logs",
+      "api-reference/logs/read",
+      "api-reference/logs/stream",
+      "api-reference/metrics/get",
       "api-reference/app-logs/list-sources",
       "api-reference/app-logs/get-source",
       "api-reference/app-logs/create-source",
@@ -100,13 +73,8 @@
   {
     "group": "App Catalog",
     "pages": [
-      "api-reference/app-catalog/list",
       "api-reference/app-catalog/install",
-      "api-reference/app-catalog/job-status",
-      "api-reference/app-catalog/refs",
-      "api-reference/app-catalog/ref",
-      "api-reference/deploy/preview",
-      "api-reference/deploy/launch"
+      "api-reference/app-catalog/refs"
     ]
   },
   {
@@ -138,18 +106,13 @@
   {
     "group": "Templates",
     "pages": [
-      "api-reference/templates/list",
-      "api-reference/templates/quick-deploy"
+      "api-reference/templates/list"
     ]
   },
   {
     "group": "AI",
     "pages": [
       "api-reference/ai/get-credits",
-      "api-reference/ai/get-limits",
-      "api-reference/ai/get-usage",
-      "api-reference/ai/get-defaults",
-      "api-reference/ai/update-defaults",
       "api-reference/ai/providers-list",
       "api-reference/ai/providers-get",
       "api-reference/ai/providers-update",
@@ -197,8 +160,6 @@
   {
     "group": "User Settings",
     "pages": [
-      "api-reference/users/get-settings",
-      "api-reference/users/update-settings",
       "api-reference/users/list-regions"
     ]
   },
@@ -234,7 +195,6 @@
       "api-reference/sandboxes/get",
       "api-reference/sandboxes/delete",
       "api-reference/sandboxes/resume",
-      "api-reference/sandboxes/output",
       "api-reference/sandboxes/follow",
       "api-reference/sandboxes/exec",
       "api-reference/sandboxes/shell",
@@ -246,10 +206,10 @@
   {
     "group": "Network access",
     "pages": [
-      "api-reference/egress-policies/list",
-      "api-reference/egress-policies/get",
-      "api-reference/egress-policies/update",
-      "api-reference/egress-policies/allow"
+      "api-reference/network-policies/list",
+      "api-reference/network-policies/get",
+      "api-reference/network-policies/update",
+      "api-reference/network-policies/allow"
     ]
   },
   {
@@ -296,9 +256,6 @@
       "api-reference/organizations/features-update",
       "api-reference/organizations/ai-get",
       "api-reference/organizations/ai-update",
-      "api-reference/organizations/ai-usage-series",
-      "api-reference/organizations/ai-usage-summary",
-      "api-reference/organizations/box-hours",
       "api-reference/organizations/billing",
       "api-reference/organizations/invoices"
     ]
@@ -377,10 +334,13 @@
       "api-reference/environments/update-env",
       "api-reference/environments/replace-env",
       "api-reference/environments/get-preview-env",
-      "api-reference/environments/update-preview-env",
-      "api-reference/environments/list-volumes",
-      "api-reference/environments/get-volume",
-      "api-reference/environments/delete-volume"
+      "api-reference/environments/update-preview-env"
+    ]
+  },
+  {
+    "group": "Usage",
+    "pages": [
+      "api-reference/usage/get"
     ]
   }
 ]

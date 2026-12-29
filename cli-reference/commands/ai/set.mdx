@@ -1,0 +1,31 @@
+---
+title: "rig ai set"
+sidebarTitle: "set"
+description: "Change your organization's AI: its model, how calls are paid, its budget"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig ai set --provider anthropic --model claude-sonnet-4-20250514
+rig ai set --mode credits
+rig ai set --budget 50
+```
+
+## Arguments
+
+```text
+rig ai set <--provider <PROVIDER>|--model <MODEL>|--mode <MODE>|--budget <USD>>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--provider PROVIDER` | Its provider: google, openai or anthropic. Alone, it takes that provider's default model. |
+| `--model MODEL` | The model `rigbox/default` names, such as claude-sonnet-4-20250514. Alone, it sets the provider to the model's own. |
+| `--mode MODE` | How model calls are paid: credits (Rigbox credits, metered) or tool (each tool's own sign-in, not metered). |
+| `--budget USD` | The monthly AI budget, in dollars; it stops metered calls. `none` removes it. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig ai update`.

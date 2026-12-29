@@ -1,0 +1,27 @@
+---
+title: "rig usage"
+sidebarTitle: "usage"
+description: "Show what your organization used: hours of running boxes, and AI"
+---
+
+Everyone in it reads the hours of the boxes they may see; who pays for its AI reads what that cost.
+
+`--from` and `--to` show the hours alone.
+
+```bash
+rig usage
+rig usage --days 7
+# Hours by project, for a month
+rig usage --from 2026-12-01 --to 2027-01-01 --by project
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--days DAYS` | How many days back to show. Default: `30`. |
+| `--from DAY` | The first day, such as 2026-12-01, or an RFC 3339 time: box-hours alone [default: 30 days before `--to`]. Not with `--days`. |
+| `--to DAY` | Up to this day or time, which isn't counted: box-hours alone [default: now]. Not with `--days`. |
+| `--by BY` | What box-hours are split by [default: kind]. One of `kind`, `box`, `member`, `project`, `environment`. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

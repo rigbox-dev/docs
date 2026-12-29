@@ -1,0 +1,7 @@
+---
+title: "Read usage"
+openapi: "/openapi/rigbox-api.json GET /api/v1/usage"
+description: "Read the AI an organization used, or the hours its boxes ran."
+---
+
+Say what with `of`: `ai` or `boxes`. Each has its own permission and period. `view=series` and `view=summary` of `of=ai` take `range`, and `workspace` narrows `of=ai` to one workspace. `organization` names another organization than the one the call acts in.

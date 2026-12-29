@@ -1,0 +1,31 @@
+---
+title: "rig network enforce"
+sidebarTitle: "enforce"
+description: "Block what an environment's apps call outside their rig.yaml, or go back to observing"
+---
+
+It first shows what enforcing would have blocked in the last 7 days, then asks. Run it on your machine: a workspace refuses it.
+
+```bash
+# See what it would block
+rig network enforce -e production --dry-run
+rig network enforce -e production --yes
+# Go back to observing
+rig network enforce -e production --observe
+```
+
+## Arguments
+
+```text
+rig network enforce --environment <ENVIRONMENT>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-e, --environment ENVIRONMENT` | The environment. Required. |
+| `--project PROJECT` | The environment's project [default: the rig.yaml here]. |
+| `--observe` | Go back to observing: nothing is blocked, and what enforcing would block is still logged. |
+| `-y, --yes` | Skip the confirmation. |
+| `--dry-run` | Print the hosts it would block, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

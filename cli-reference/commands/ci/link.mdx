@@ -8,14 +8,15 @@ Writes the environment's deploy rule: a run is let in by the token GitHub signs 
 
 For example: rig ci link `-e` production `--ref` refs/heads/main
 
-With `--workspace` it binds a repository to a workspace instead.
+With `-w` it lets a repository's workflow deploy to your workspace.
 
-Run it on your machine: a workspace refuses it.
+With `-e preview`, the repository's pull requests deploy previews. Run it on your machine: a workspace refuses it.
 
 ```bash
-rig ci link --repo owner/repo --workspace ana-dev
 # Let a GitHub Actions run deploy to an environment
 rig ci link -e production --ref refs/heads/main
+# To your workspace
+rig ci link --repo owner/repo --workspace ana-dev
 ```
 
 ## Arguments

@@ -1,0 +1,42 @@
+---
+title: "rig logs"
+sidebarTitle: "logs"
+description: "Read what an app, a workspace, a sandbox, a release or a build printed"
+---
+
+Without a target it lists what you can read here, each as a command.
+
+A sandbox: while it runs, what its command has printed so far, up to its last 8 MiB, and with `-f` what it prints from now on. Once it has ended, the last 256 KiB, kept for 14 days among your newest 50, with the values you gave the run shown as [KEY]. Only who started it can read it.
+
+```bash
+# An app in an environment
+rig logs -a web -e production
+# Follow it
+rig logs -a web -e production -f
+# A workspace
+rig logs -w ana-dev
+# A sandbox
+rig logs -s tests -f
+# What a release's builds printed
+rig logs --release rel-3f9a2c1d
+# A build that has no release
+rig logs --build bld-8d2k1m5q
+# What the install of an app in a workspace printed
+rig logs -a jupyter -w ana-dev --install
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `-a, --app APP` | An app, by name, id, unique prefix or subdomain; with `--release`, its build alone. Not with `--sandbox`, `--build`. |
+| `-e, --environment ENVIRONMENT` | The environment the app is in. Without `-a`, lists its apps. Not with `--workspace`, `--sandbox`, `--release`, `--build`. |
+| `--project PROJECT` | Project name, id or unique prefix, when several have that environment. |
+| `-w, --workspace WORKSPACE` | A workspace, by name, id or unique prefix; with `-a`, the one the app is in. Not with `--sandbox`, `--build`. |
+| `-s, --sandbox SANDBOX` | A sandbox, by name, id or unique prefix. Not with `--release`, `--build`. |
+| `--release RELEASE` | What a release's builds printed, by id or unique prefix (from rig release ls); with `-w`, what an app release did there. Not with `--build`. |
+| `--build BUILD` | A build with no release of its own, such as a sandbox's install, by id or unique prefix. Not with `--follow`. |
+| `-f, --follow` | Print what comes from now on, until Ctrl-C or its end. |
+| `--install` | What the install of an app in a workspace printed. Not with `--environment`, `--release`. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

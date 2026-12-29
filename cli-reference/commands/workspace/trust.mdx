@@ -1,0 +1,23 @@
+---
+title: "rig workspace trust"
+sidebarTitle: "trust"
+description: "Trust the SSH host keys Rigbox serves again, after it changed them"
+---
+
+Without `-w`: of every host your workspaces are on.
+
+See [SSH access](/guides/ssh-access#when-it-doesnt-connect). Run it on your machine: a workspace refuses it.
+
+```bash
+rig workspace trust
+# One workspace's host
+rig workspace trust -w ana-dev
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Only the host of this workspace, by name, id or unique prefix. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

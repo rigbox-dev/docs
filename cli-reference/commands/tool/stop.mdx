@@ -1,0 +1,25 @@
+---
+title: "rig tool stop"
+sidebarTitle: "stop"
+description: "Stop a tool"
+---
+
+Inside a workspace, leave out `--workspace` for that workspace.
+
+```bash
+rig tool stop -t virtual-browser -w ana-dev
+```
+
+## Arguments
+
+```text
+rig tool stop --tool <TOOL> --workspace <WORKSPACE>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-t, --tool TOOL` | Tool id, such as virtual-browser (from `rig tool ls`). Required. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

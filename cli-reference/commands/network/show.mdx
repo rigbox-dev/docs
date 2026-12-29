@@ -1,0 +1,33 @@
+---
+title: "rig network show"
+sidebarTitle: "show"
+description: "Show what a sandbox, the default policy or an app may reach, and what was blocked or would be"
+---
+
+```bash
+# The default policy
+rig network show --policy default
+# One sandbox
+rig network show --sandbox tests --since 1h
+# An app of an environment
+rig network show -a web -e production
+```
+
+## Arguments
+
+```text
+rig network show <--sandbox <SANDBOX>|--policy <POLICY>|--app <APP>>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-s, --sandbox SANDBOX` | One sandbox, by id, name or unique prefix: its allowed hosts and its blocked connections. |
+| `--policy POLICY` | The organization's policy, which every sandbox and build uses: default. |
+| `-a, --app APP` | An app of an environment: the hosts its rig.yaml lists, and what enforcing would block. |
+| `-e, --environment ENVIRONMENT` | The app's environment [default: the only one it runs in]. |
+| `--project PROJECT` | The environment's project [default: the rig.yaml here]. |
+| `--since DURATION` | How far back to look: what was blocked is kept for 24 h, what would be for 7 days [default: 24h]. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig network get`.

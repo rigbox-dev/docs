@@ -1,0 +1,28 @@
+---
+title: "rig operations"
+sidebarTitle: "operations"
+description: "What runs, and what ended or failed in the last 7 days"
+---
+
+Everything that takes a while is one: a deploy, a workspace's start, a snapshot. A failed one is shown whole with `--id`.
+
+```bash
+rig operations
+# What runs on one thing
+rig operations --target ws-k3m9q2xa
+# Wait for one
+rig operations --id 0194c6f2 -f
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--id ID` | Show one whole, by its id or the start of it. Not with `--target`, `--max-items`, `--starting-token`, `--page-size`. |
+| `--target ID` | Only those on one thing, by its whole id, such as ws-k3m9q2xa. |
+| `-f, --follow` | Wait for the one `--id` names, or for the newest that runs on `--target`; it exits 1 when that failed. |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

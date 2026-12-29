@@ -31,10 +31,10 @@ Sandboxes are on for some accounts only. Others get `403 FEATURE_OFF`: write to 
 
 512 MiB is too little to build or type-check a large TypeScript project.
 
-A compiler takes about 20 seconds to add, and `sudo` asks for no password:
+A compiler takes about 30 seconds to add, and `sudo` asks for no password:
 
 ```bash
-rig sandbox exec -s box -- sh -c 'sudo apt-get update && sudo apt-get install -y build-essential'
+rig exec -s box -- sh -c 'sudo apt-get update && sudo apt-get install -y build-essential'
 ```
 
 Run it yourself before you hand the work to an agent. Claude Code and Codex can run their commands in a sandbox of their own, where `sudo` is off.
@@ -97,10 +97,10 @@ Commits are yours, and pull requests are the Rigbox app's. A run that an API key
 
 ```bash
 rig sandbox run --stay --name tests -- sh -c 'git clone --depth 1 https://github.com/acme/app'
-rig sandbox shell -s tests
-rig sandbox exec -s tests -- git -C app status
-rig sandbox cp report.json -s tests:/home/developer/report.json
-rig sandbox cp -r -s tests:/home/developer/app/results ./results
+rig shell -s tests
+rig exec -s tests -- git -C app status
+rig cp report.json -s tests:/home/developer/report.json
+rig cp -r -s tests:/home/developer/app/results ./results
 ```
 
 With `--stay`, or without a command, the sandbox runs on until its lifetime ends or you remove it, and counts as running all that time. Otherwise it and its files go when its command ends: copy out what you need before that, or keep its disk. `rig sandbox wait -s tests` waits for the command.
@@ -112,8 +112,8 @@ With `--stay`, or without a command, the sandbox runs on until its lifetime ends
 ## Read its output
 
 ```bash
-rig sandbox logs -s tests
-rig sandbox logs -s tests -f
+rig logs -s tests
+rig logs -s tests -f
 ```
 
 The last 256 KiB stay for 14 days, for your newest 50 sandboxes. Only who started it can read them. `--no-keep-output` keeps nothing.
@@ -125,7 +125,7 @@ In what is kept, `[DATABASE_URL]` stands where a value you passed was printed. T
 ```bash
 rig sandbox run --keep 7d --name checkout-fix -- ./fix.sh
 rig sandbox resume -s checkout-fix -- ./fix.sh --again
-rig sandbox exec -s checkout-fix -- git -C app diff
+rig exec -s checkout-fix -- git -C app diff
 ```
 
 `--keep` takes hours or days, up to what your organization allows (7 days). The disk boots again, without the values and sign-ins you had passed, and is kept again when that run ends.
@@ -164,7 +164,7 @@ apps:
       cpp:
         install: sudo apt-get update -qq && sudo apt-get install -y -qq g++
         timeout: 10m
-        egress: []
+        network: []
         max: 1
 environments:
   staging:
@@ -178,7 +178,7 @@ environments:
 
 - `install:` runs in the app's folder, for at most 10 minutes. It may leave up to 3 GiB under `/etc`, `/home`, `/opt`, `/usr`, `/var/lib` and `/work`. It gets none of the app's variables or secrets.
 - `timeout` is the longest one runs. Your organization's policy sets the most.
-- `egress` lists the hosts it reaches. Each must be one your organization allows: `rig egress allow --policy default --host api.example.com`.
+- `network` lists the hosts it reaches. Each must be one your organization allows: `rig network allow --policy default --host api.example.com`.
 - `max` is how many run at once, for this app in this environment. They count toward your plan's running sandboxes.
 
 To give each sandbox a file of your app, copy it to `/work`, where its commands run:
@@ -231,7 +231,7 @@ A key for this alone, input, sessions and copies: [Run code over the API](/guide
 | Start it | [`POST /sandboxes`](/api-reference/sandboxes/create) with a `command` |
 | List what ran lately | [`GET /sandboxes`](/api-reference/sandboxes/list) with `state` and `ended_after`, an RFC 3339 time: only sandboxes whose last run ended after it, `ended` and `kept` ones. `?ended_after=2026-12-23T09:00:00Z` |
 | Wait until `state` is `ended`, `failed` or `kept` | [`GET /sandboxes/{id}`](/api-reference/sandboxes/get), which then has `exit_code` and `ended_by` |
-| Read what it printed | [`GET /sandboxes/{id}/output`](/api-reference/sandboxes/output) |
+| Read what it printed | [`GET /logs?sandbox={id}`](/api-reference/logs/read) |
 | End it, delete its kept disk, or clear its record | [`DELETE /sandboxes/{id}`](/api-reference/sandboxes/delete) |
 | Clear the records of all that ended | [`POST /sandboxes/clear`](/api-reference/sandboxes/clear) |
 

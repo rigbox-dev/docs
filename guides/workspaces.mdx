@@ -34,22 +34,22 @@ Stopping keeps the disk and ends the processes and the apps' URLs. A stopped wor
 ## Resize
 
 ```bash
-rig workspace resize -w my-project --ram 4096 --vcpu 2 --disk 20480 --restart
+rig workspace set -w my-project --ram 4GB --vcpu 2 --disk 20GB
 ```
 
-The disk can grow, never shrink. `--restart` stops a running workspace, resizes it and starts it again. If the start ends with `DISK_NOT_GROWN`, restart once more, then write to support@rigbox.dev.
+The disk can grow, never shrink. A new size restarts a running workspace: it asks first, and `--restart` skips the question. It waits until the workspace is back. If the start ends with `DISK_NOT_GROWN`, restart once more, then write to support@rigbox.dev.
 
 ## Variables, metrics and logs
 
 ```bash
-rig workspace env set -w my-project DATABASE_URL=postgres://localhost/dev
-rig workspace metrics -w my-project
-rig workspace logs -w my-project --follow
+rig variable set DATABASE_URL=postgres://localhost/dev -w my-project
+rig workspace show -w my-project
+rig logs -w my-project --follow
 ```
 
-A process reads a new variable when it starts again. An app's own variables go in [`rig.yaml`](/configure/environment).
+A process reads a new variable when it starts again, and new shells have it at once. `rig secret set --name NAME -w my-project` sets a secret from standard input. An app's own variables go in [`rig.yaml`](/configure/environment).
 
-`rig workspace services -w my-project` lists the databases and queues that a template or a catalog app installed, and whether they answer. Rigbox starts and restarts those: leave their systemd units alone.
+`rig workspace show` also has what the workspace uses, its ports and AI, and lists the databases and queues that a template or a catalog app installed, and whether they answer. Rigbox starts and restarts those: leave their systemd units alone.
 
 ## Delete
 

@@ -4,7 +4,7 @@ description: "Open a shell in an app, run one command, and copy files in or out.
 ---
 
 ```bash
-rig app shell -a web -e production
+rig shell -a web -e production
 ```
 
 You are the app's own user, in its directory, with its variables and secrets, and can do there what the app can. A shell ends after 30 minutes. Type `exit` to leave sooner.
@@ -16,8 +16,8 @@ In the console, it is the app's **Shell** tab, there while the app runs.
 You get its output and its exit code.
 
 ```bash
-rig app exec -a web -e production -- python manage.py check
-cat fix.py | rig app exec -a web -e production -i -- python manage.py shell
+rig exec -a web -e production -- python manage.py check
+cat fix.py | rig exec -a web -e production -i -- python manage.py shell
 ```
 
 `-i` sends what you pipe in. A command may run for 10 minutes; `--timeout 30m` gives it longer.
@@ -27,8 +27,8 @@ cat fix.py | rig app exec -a web -e production -i -- python manage.py shell
 The app's side is `-a APP:/path`, with the whole path.
 
 ```bash
-rig app cp ./uploads -a web:/data/ -e production -r
-rig app cp -a web:/data/site.db ./site.db -e production
+rig cp ./uploads -a web:/data/ -e production -r
+rig cp -a web:/data/site.db ./site.db -e production
 ```
 
 <Warning>

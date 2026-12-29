@@ -1,13 +1,15 @@
 ---
 title: "rig workspace show"
 sidebarTitle: "show"
-description: "Show a workspace: its state, its size, and why it stopped if Rigbox stopped it"
+description: "Show a workspace: its state and size, what it uses, its services, ports and AI"
 ---
 
-Inside a workspace, `--workspace` is that workspace unless you name another.
+Inside a workspace, leave out `--workspace` for that workspace.
 
 ```bash
 rig workspace show -w ana-dev
+# What listens on a port
+rig workspace show -w ana-dev --port 3000
 ```
 
 ## Arguments
@@ -19,6 +21,7 @@ rig workspace show --workspace <WORKSPACE>
 | Argument | What it is |
 | --- | --- |
 | `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `--port PORT` | Only what listens on this port, and how to give it a URL. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
 

@@ -8,25 +8,29 @@ description: Every rig command, and the flags they all take.
 
 ## Commands
 
+**See what happened**
+
+- [`logs`](/cli-reference/commands/logs), [`usage`](/cli-reference/commands/usage), [`limits`](/cli-reference/commands/limits), [`audit`](/cli-reference/commands/audit), [`operations`](/cli-reference/commands/operations), [`whoami`](/cli-reference/commands/whoami)
+
 **Develop and deploy**
 
-- [`init`](/cli-reference/commands/init), [`validate`](/cli-reference/commands/validate), [`deploy`](/cli-reference/commands/deploy)
-- [`project`](/cli-reference/commands/project), [`environment`](/cli-reference/commands/environment), [`variable`](/cli-reference/commands/variable), [`secret`](/cli-reference/commands/secret)
-- [`app`](/cli-reference/commands/app), [`volume`](/cli-reference/commands/volume), [`build`](/cli-reference/commands/build)
-- [`release`](/cli-reference/commands/release), [`app-release`](/cli-reference/commands/app-release), [`promote`](/cli-reference/commands/promote), [`rollback`](/cli-reference/commands/rollback)
-- [`ci`](/cli-reference/commands/ci)
+- [`init`](/cli-reference/commands/init), [`validate`](/cli-reference/commands/validate), [`deploy`](/cli-reference/commands/deploy), [`promote`](/cli-reference/commands/promote), [`rollback`](/cli-reference/commands/rollback)
+- [`project`](/cli-reference/commands/project), [`environment`](/cli-reference/commands/environment), [`release`](/cli-reference/commands/release), [`variable`](/cli-reference/commands/variable), [`secret`](/cli-reference/commands/secret)
+- [`app`](/cli-reference/commands/app), [`volume`](/cli-reference/commands/volume), [`ci`](/cli-reference/commands/ci)
+
+**Inside a running app, sandbox or workspace**
+
+- [`shell`](/cli-reference/commands/shell), [`exec`](/cli-reference/commands/exec), [`cp`](/cli-reference/commands/cp)
 
 **Workspaces and sandboxes**
 
-- [`workspace`](/cli-reference/commands/workspace), [`snapshot`](/cli-reference/commands/snapshot), [`ssh`](/cli-reference/commands/ssh)
-- [`sandbox`](/cli-reference/commands/sandbox), [`egress`](/cli-reference/commands/egress)
-- [`proxy`](/cli-reference/commands/proxy), inside a workspace
+- [`workspace`](/cli-reference/commands/workspace), [`sandbox`](/cli-reference/commands/sandbox), [`snapshot`](/cli-reference/commands/snapshot)
+- [`network`](/cli-reference/commands/network), [`proxy`](/cli-reference/commands/proxy), inside a workspace
 
-**Account**
+**Your account**
 
-- [`login`](/cli-reference/commands/login), [`logout`](/cli-reference/commands/logout), [`whoami`](/cli-reference/commands/whoami), [`status`](/cli-reference/commands/status), [`account`](/cli-reference/commands/account)
-- [`api-key`](/cli-reference/commands/api-key), [`limits`](/cli-reference/commands/limits), [`ai`](/cli-reference/commands/ai), [`audit`](/cli-reference/commands/audit)
-- `rig org`, for [teams](/concepts/teams) and [optional features](/concepts/optional-features), and `rig operation`, for [operations](/build/api-conventions#operations): see their `--help`
+- [`login`](/cli-reference/commands/login), [`logout`](/cli-reference/commands/logout), [`account`](/cli-reference/commands/account), [`api-key`](/cli-reference/commands/api-key), [`ssh-key`](/cli-reference/commands/ssh-key), [`ai`](/cli-reference/commands/ai)
+- [`org`](/cli-reference/commands/org), for [teams](/concepts/teams)
 
 **The CLI itself**
 
@@ -34,9 +38,9 @@ description: Every rig command, and the flags they all take.
 
 **[Optional features](/concepts/optional-features)**, which leave `rig --help` while they are off
 
-- [`tunnel`](/cli-reference/commands/tunnel), [`tools`](/cli-reference/commands/tools), [`recipe`](/cli-reference/commands/recipe), [`publish`](/cli-reference/commands/publish), [`setup-script`](/cli-reference/commands/setup-script), [`service-spec`](/cli-reference/commands/service-spec)
+- [`tunnel`](/cli-reference/commands/tunnel), [`tool`](/cli-reference/commands/tool), [`recipe`](/cli-reference/commands/recipe)
 
-The command pages are made from rig 0.18's own help.
+The command pages are made from rig 0.20's own help.
 
 ## Flags every command takes
 

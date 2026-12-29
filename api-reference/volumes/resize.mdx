@@ -1,6 +1,8 @@
 ---
 title: "Resize a persistent volume"
-openapi: "/openapi/rigbox-api.json POST /api/v1/workspaces/{id}/volumes/{volume_id}/resize"
+openapi: "/openapi/rigbox-api.json PATCH /api/v1/volumes/{id}"
 ---
 
 See [persistent volumes](/guides/persistent-volumes) for mounting, capacity, and recovery guidance. Workspace root filesystem snapshots do not include volume contents.
+
+A volume only grows. Send `size_mb`.

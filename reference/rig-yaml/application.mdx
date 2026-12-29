@@ -32,7 +32,7 @@ With one app and no `apps:`, these keys are at the top of the file. They are the
 | `build.command` | command | required in the map | The command, when the build needs variables. |
 | `build.env` | map of name to text | none | Variables of the build alone. |
 | `buildMemory` | size, 512MB to 64GB | in an environment 2GB, in a workspace the app's `memory` | The memory of `install` and `build`, inside the plan's. In an environment the build has a box of its own, with 1.5 GB of disk for each GB. |
-| `cpu` | 0.25 to 32 | all the plan has | The most vCPUs the app may use, such as `0.5` or `1.5`. A running app counts as 0.1 toward your [running vCPUs](/concepts/limits#an-apps-cpu). In an environment only. **A place may change it.** |
+| `cpu` | 0.25 to 32, or `min` and `max` | `min` 0.1, `max` all the plan has | What it keeps under load and the most it may use. See [CPU](#cpu). Not in a workspace. **A place may change it.** |
 | `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
 | `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
 | `memory` | size, 512MB or more | `512MB` | In an environment, its box's memory. In a workspace, the most it may use. **A place may change it.** |
@@ -60,6 +60,21 @@ build:
 ```
 
 See [commands](/configure/commands).
+
+## CPU
+
+Every app keeps a share of 0.1 vCPU under load, and may use all of your plan's CPU while nothing else wants it. `cpu:` changes both:
+
+```yaml
+apps:
+  web: { cpu: 1 }                     # at most 1 vCPU
+  db:  { cpu: { min: 0.5 } }          # half a vCPU kept under load, up to all of your plan's
+  api: { cpu: { min: 0.2, max: 1 } }
+```
+
+`min` is the share the app keeps under load: 0.1 to 32 vCPUs, in hundredths. It is not a hard guarantee: while every core is taken, the app gets a little less than the number. All the minimums of your running apps together fit your plan's CPU: 0.5 on Starter, 1 on Developer, 2 on Pro. `max` is the most it may use, 0.25 to your plan's CPU. The maximums may add up to more than your plan, as apps are rarely busy at once; together they never use more than it has. A `cpu:` in an environment replaces the app's whole.
+
+Workspaces, sandboxes and builds share what the minimums leave, and use the apps' part while they are idle. A stopped app sets nothing aside. Together they keep a tenth of your plan's CPU, also when your minimums fill the plan. A deploy that needs more than your plan has is refused with `LIMIT_REACHED`, and starts nothing.
 
 ## Health
 
@@ -117,7 +132,7 @@ apps:
 - It may run 15 minutes. That limit is fixed.
 - It takes 0.1 vCPU and its `memory` while its deploy goes on, and nothing after it has ended.
 - It runs in every deploy and every promote that has it, also when nothing else changed, so its command must be safe to run again. It doesn't run on a rollback or a restart: a rollback doesn't undo a migration.
-- `rig app logs` prints the last 1000 lines of its last run, after its box is gone too. `rig app shell`, `rig app exec` and `rig app cp` reach it only while a deploy runs it. `rig app start`, `stop` and `restart` are refused with `APP_IS_A_JOB`.
+- `rig logs` prints the last 1000 lines of its last run, after its box is gone too. `rig shell`, `rig exec` and `rig cp` reach it only while a deploy runs it. `rig app start`, `stop` and `restart` are refused with `APP_IS_A_JOB`.
 
 The version that serves goes on serving while the job runs, on the same database, and keeps serving if the deploy fails after it. Write a migration that suits the old version and the new one: add a column in one deploy, and drop the old one in a later deploy, once nothing reads it.
 
@@ -134,7 +149,7 @@ An app that runs in an environment can't change into a job or from one. Give the
 | `dependsOn` | list of apps | none | The apps it calls, started first. Gives it `RIGBOX_<NAME>_URL` for each, and a database's `DATABASE_URL`. |
 | `dependsOn.name` | app | required in the map | The app, when it is optional. |
 | `dependsOn.optional` | `true`, `false` | `false` | Lets a place leave that app out. |
-| `egress` | list of host, `*.host` or `host:port` | every host | The hosts outside Rigbox it calls. Others are blocked once the environment enforces it. |
+| `network` | list of host, `*.host` or `host:port` | every host | The hosts outside Rigbox it calls. Others are blocked once the environment enforces it. |
 
 A place that runs an app must also run the apps it depends on, unless one is optional:
 
@@ -144,7 +159,7 @@ dependsOn:
   - { name: search, optional: true }
 ```
 
-`egress` takes up to 100 hosts. It blocks nothing until you [enforce it](/guides/network-access#what-your-apps-reach).
+`network` takes up to 100 hosts. It blocks nothing until you [enforce it](/guides/network-access#what-your-apps-reach).
 
 ## Variables, secrets and AI
 
@@ -188,7 +203,7 @@ sandboxes:
   cpp:
     install: sudo apt-get update -qq && sudo apt-get install -y -qq g++
     timeout: 10m
-    egress: []
+    network: []
     max: 1
 ```
 
@@ -198,7 +213,7 @@ sandboxes:
 | `size` | `small`, `medium` | `small` | `small`: 1 CPU, 1 GB of memory (512 MB on Starter), 2 GB of disk. `medium`: 2 CPUs, 4 GB, 20 GB. In an environment only `small`. |
 | `timeout` | time | `10m` | Stopped after this long. The organization's limit is the most: 4h unless changed. |
 | `max` | 1 or more | the plan's count | How many run at once, for this app in this environment. **A place may change it.** |
-| `egress` | list of host or `*.host` | no host | What it may reach, among the hosts the organization allows. `[]` is none. |
+| `network` | list of host or `*.host` | no host | What it may reach, among the hosts the organization allows. `[]` is none. |
 | `ai` | map | no AI | Rigbox's AI gateway, for each sandbox. Not in an environment. |
 | `ai.managed` | `true`, `false` | `false` | As for an app. |
 | `ai.budgetUsd` | dollars, 0.01 or more | `5` | The most one sandbox spends in its life. |

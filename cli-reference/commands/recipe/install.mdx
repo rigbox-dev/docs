@@ -1,0 +1,27 @@
+---
+title: "rig recipe install"
+sidebarTitle: "install"
+description: "Install a recipe, or an app of the catalog such as a coding agent, into a workspace"
+---
+
+It starts the install and returns. Inside a workspace, leave out `--workspace` for that workspace.
+
+```bash
+rig recipe install --ref claude -w ana-dev
+rig recipe install --ref @acme/notes@1.2.3 -w ana-dev
+```
+
+## Arguments
+
+```text
+rig recipe install --ref <DEPLOY_REF> --workspace <WORKSPACE>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-r, --ref DEPLOY_REF` | What to install: an exact @vendor/slug@1.2.3, or a catalog id such as claude. Required. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `--param PARAMS` | Recipe parameter in `key=value` form (repeatable). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

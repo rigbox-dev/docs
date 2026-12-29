@@ -1,15 +1,21 @@
 ---
 title: "rig variable set"
 sidebarTitle: "set"
-description: "Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal -e production"
+description: "Set a variable of an environment, a workspace or an app: rig variable set REPLY_TONE=formal -e production"
 ---
 
-The apps that read it start again with the new value; nothing is built.
+In an environment it answers what rig.yaml describes, and the apps that read it start again with the new value; nothing is built. In a workspace, new shells have it at once and an app at its next restart; a setting of a catalog app is applied at once.
+
+A stored secret is refused: remove it, then set it as a variable.
 
 ```bash
 rig variable set REPLY_TONE=formal -e production
 # One app's own
 rig variable set REPLY_TONE=formal -e production -a api
+# A workspace's
+rig variable set LOG_LEVEL=info -w ana-dev
+# A setting of an app from the catalog
+rig variable set theme=dark -w ana-dev -a jupyter
 ```
 
 ## Arguments
@@ -23,8 +29,9 @@ rig variable set [NAME=VALUE]...
 | `NAME=VALUE` | NAME=VALUE pairs; with `--not-used`, names alone. Not with `--missing`. |
 | `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
-| `-a, --app APP` | Only this app's own, when several describe the same name. |
-| `--not-used` | Say the environment does without them, so no deploy asks. |
+| `-w, --workspace WORKSPACE` | Your workspace in place of an environment, by name, id or unique prefix. Not with `--environment`, `--project`. |
+| `-a, --app APP` | Only this app's own, when several describe the same name; with `-w`, the app in the workspace. |
+| `--not-used` | Say the environment does without them, so no deploy asks. Not with `--workspace`. |
 | `--missing` | With `--not-used`: every variable that has no value there. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 

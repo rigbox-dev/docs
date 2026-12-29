@@ -39,7 +39,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Pick another name and send the request again.
 
-**Answered by:** 39 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 43 of the API's 325 calls. The API reference names it on each.
 
 <a id="ALWAYS_BLOCKED"></a>
 
@@ -49,7 +49,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave the address out: no policy can open it.
 
-**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`.
+**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `PATCH /v1/network-policies/{id}`, `POST /v1/network-policies/{id}/allow`.
 
 <a id="AMBIGUOUS_REFERENCE"></a>
 
@@ -59,7 +59,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Use more of the id, or the whole id, of one of details.candidates.
 
-**Answered by:** 161 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 223 of the API's 325 calls. The API reference names it on each.
 
 <a id="API_KEY_EXPIRED"></a>
 
@@ -69,17 +69,57 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Make a new key (rig api-key new) and use it instead.
 
-**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 314 of the API's 325 calls. The API reference names it on each.
 
 <a id="APP_HOSTS_IN_RIG_YAML"></a>
 
 ### APP_HOSTS_IN_RIG_YAML
 
-`422` An app's outside hosts live in its rig.yaml, so each release carries them: add the host under egress there and deploy.
+`422` An app's outside hosts live in its rig.yaml, so each release carries them: add the host under network there and deploy.
 
-**What to do:** Add the host to the app's egress in rig.yaml and deploy.
+**What to do:** Add the host to the app's network in rig.yaml and deploy.
 
-**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`.
+**Answered by:** `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `PATCH /v1/network-policies/{id}`, `POST /v1/network-policies/{id}/allow`.
+
+<a id="APP_IS_A_JOB"></a>
+
+### APP_IS_A_JOB
+
+`409` The app is a job, which a deploy or a promote runs once and nobody starts, stops or restarts.
+
+**What to do:** Run rig deploy, or rig promote: each runs the job once.
+
+**Answered by:** `POST /v1/apps/{id}/restart`, `POST /v1/apps/{id}/start`, `POST /v1/apps/{id}/stop`.
+
+<a id="APP_NOT_ANSWERING"></a>
+
+### APP_NOT_ANSWERING
+
+`503` You called an app's own address, and the app hasn't come up for 15 minutes or more.
+
+**What to do:** Have the app's owner look at its logs with rig logs, then deploy it again.
+
+**Answered by:** Any call can.
+
+<a id="APP_STARTING"></a>
+
+### APP_STARTING
+
+`503` You called an app's own address while the app is starting: its box is being replaced or its data restored.
+
+**What to do:** Wait the seconds in Retry-After, then send the request again.
+
+**Answered by:** Any call can.
+
+<a id="APP_STOPPED"></a>
+
+### APP_STOPPED
+
+`503` You called an app's own address, and the app is stopped.
+
+**What to do:** Have the app's owner start it.
+
+**Answered by:** Any call can.
 
 <a id="BYOK_REMOVED"></a>
 
@@ -99,7 +139,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait the seconds in Retry-After, then send the request again. If there is none, give support the request_id.
 
-**Answered by:** 21 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 23 of the API's 325 calls. The API reference names it on each.
 
 <a id="CONFIRMATION_REQUIRED"></a>
 
@@ -119,7 +159,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then retry against its current state.
 
-**Answered by:** 120 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 140 of the API's 325 calls. The API reference names it on each.
 
 <a id="CREATOR_LEFT_TEAM"></a>
 
@@ -179,7 +219,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** 93 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 109 of the API's 325 calls. The API reference names it on each.
 
 <a id="FORBIDDEN"></a>
 
@@ -189,7 +229,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask an owner of the organization for the permission the detail or details.permission names.
 
-**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 314 of the API's 325 calls. The API reference names it on each.
 
 <a id="GENERATED_SECRET"></a>
 
@@ -209,7 +249,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Do what the detail says, then send the request again.
 
-**Answered by:** `PATCH /v1/environments/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/projects/{id}`, `PATCH /v1/projects/{id}/env`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** 13 of the API's 325 calls. The API reference names it on each.
 
 <a id="GITHUB_TOKEN_REFUSED"></a>
 
@@ -229,7 +269,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send the request again in a few minutes.
 
-**Answered by:** `PATCH /v1/environments/{id}`, `PATCH /v1/environments/{id}/env`, `PUT /v1/environments/{id}/env`, `PATCH /v1/projects/{id}`, `PATCH /v1/projects/{id}/env`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/discard-layer`, `POST /v1/sandboxes/{id}/resume`.
+**Answered by:** 13 of the API's 325 calls. The API reference names it on each.
 
 <a id="IDEMPOTENCY_IN_FLIGHT"></a>
 
@@ -239,7 +279,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Wait for the first call with this Idempotency-Key to finish, then retry it once.
 
-**Answered by:** 112 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 131 of the API's 325 calls. The API reference names it on each.
 
 <a id="IDEMPOTENCY_MISMATCH"></a>
 
@@ -249,7 +289,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send this body with a new Idempotency-Key, or repeat the first body.
 
-**Answered by:** 112 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 131 of the API's 325 calls. The API reference names it on each.
 
 <a id="INTERNAL_ERROR"></a>
 
@@ -269,7 +309,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Fix the field the detail names and send the request again.
 
-**Answered by:** 269 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 306 of the API's 325 calls. The API reference names it on each.
 
 <a id="INVITATION_EXPIRED"></a>
 
@@ -289,17 +329,17 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** If the organization has other members, make one of them an Owner first, then send the request again.
 
-**Answered by:** `DELETE /v1/auth/account`, `DELETE /v1/members/{id}`, `PATCH /v1/members/{id}`, `POST /v1/members/{id}/leave`.
+**Answered by:** `DELETE /v1/account`, `DELETE /v1/auth/account`, `DELETE /v1/members/{id}`, `PATCH /v1/members/{id}`, `POST /v1/members/{id}/leave`.
 
 <a id="LIMIT_REACHED"></a>
 
 ### LIMIT_REACHED
 
-`429` A limit of the plan is used up, or the call asks past it.
+`429` A limit of the plan, or of the API key, is used up, or the call asks past it.
 
 **What to do:** Free what the detail names, or change plan under Billing.
 
-**Answered by:** 25 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 27 of the API's 325 calls. The API reference names it on each.
 
 <a id="METHOD_NOT_ALLOWED"></a>
 
@@ -339,7 +379,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Check the id or name with the resource's list command; it may belong to another organization.
 
-**Answered by:** 199 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 230 of the API's 325 calls. The API reference names it on each.
 
 <a id="NOT_UPDATABLE"></a>
 
@@ -349,7 +389,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave the field out, or make a new resource with the value you want.
 
-**Answered by:** 13 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 14 of the API's 325 calls. The API reference names it on each.
 
 <a id="NO_PREVIOUS_RELEASE"></a>
 
@@ -365,7 +405,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 ### OPERATION_NOT_CANCELLABLE
 
-`409` Only a workspace that is being created can be cancelled, and the operation is something else or has finished.
+`409` Only the start of a workspace can be cancelled, and the operation is something else or has finished.
 
 **What to do:** Do what the detail says instead, or wait for the operation to finish.
 
@@ -389,7 +429,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Send a smaller body.
 
-**Answered by:** `POST /v1/apps/{id}/copy`, `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `POST /v1/sandboxes/{id}/copy`, `POST /v1/snapshots`.
+**Answered by:** `POST /v1/apps/{id}/copy`, `PATCH /v1/egress-policies/{id}`, `POST /v1/egress-policies/{id}/allow`, `PATCH /v1/network-policies/{id}`, `POST /v1/network-policies/{id}/allow`, `POST /v1/sandboxes`, `POST /v1/sandboxes/{id}/copy`, `POST /v1/snapshots`.
 
 <a id="PAYMENT_REQUIRED"></a>
 
@@ -399,7 +439,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Add credit or change plan under Billing, then retry.
 
-**Answered by:** 27 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 31 of the API's 325 calls. The API reference names it on each.
 
 <a id="POLICY_DENIED"></a>
 
@@ -419,7 +459,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Read the resource again, then send the change with its new ETag in If-Match.
 
-**Answered by:** 39 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 42 of the API's 325 calls. The API reference names it on each.
 
 <a id="PROJECT_NOT_EMPTY"></a>
 
@@ -509,7 +549,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Ask whom the detail names to do it, or an Owner to change your role.
 
-**Answered by:** 125 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 146 of the API's 325 calls. The API reference names it on each.
 
 <a id="SANDBOX_DISK_GONE"></a>
 
@@ -530,6 +570,16 @@ Work that goes on after its call was answered fails with a code too: see [operat
 **What to do:** Start a new sandbox, or resume this one if its disk was kept.
 
 **Answered by:** `POST /v1/sandboxes/{id}/copy`, `POST /v1/sandboxes/{id}/exec`, `POST /v1/sandboxes/{id}/follow`, `POST /v1/sandboxes/{id}/shell`.
+
+<a id="SANDBOX_KIND_UNKNOWN"></a>
+
+### SANDBOX_KIND_UNKNOWN
+
+`404` The app that asked has no such kind of sandbox in the deploy it runs.
+
+**What to do:** Name one the detail lists, or add it under sandboxes: of the app in rig.yaml and deploy.
+
+**Answered by:** `POST /v1/sandboxes`.
 
 <a id="SNAPSHOT_ON_ANOTHER_NODE"></a>
 
@@ -569,7 +619,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Answer our email about it, or write to support@rigbox.dev.
 
-**Answered by:** 32 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 35 of the API's 325 calls. The API reference names it on each.
 
 <a id="TEAMS_NOT_OPEN"></a>
 
@@ -609,7 +659,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Sign in again, or pass a valid API key as `Authorization: Bearer rb_...`.
 
-**Answered by:** 275 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 314 of the API's 325 calls. The API reference names it on each.
 
 <a id="UNAVAILABLE"></a>
 
@@ -649,7 +699,7 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 **What to do:** Leave validate_only out to make the change.
 
-**Answered by:** 63 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 79 of the API's 325 calls. The API reference names it on each.
 
 <a id="VALUES_MISSING"></a>
 
@@ -707,9 +757,9 @@ Work that goes on after its call was answered fails with a code too: see [operat
 
 `409` The workspace is still stopping, or the call fits only once others have stopped; the problem names them.
 
-**What to do:** Wait until the workspace has stopped, then send the request again if you still need it.
+**What to do:** Wait until it has stopped, then send the request again if you still need it.
 
-**Answered by:** 42 of the API's 286 calls. The API reference names it on each.
+**Answered by:** 53 of the API's 325 calls. The API reference names it on each.
 
 <a id="ai-gateway"></a>
 
@@ -763,10 +813,15 @@ An operation's `error.code`: the call was accepted and its work failed after.
 | Code | What it means | What to do |
 | --- | --- | --- |
 | <a id="operations-AGENT_RESTARTED"></a>`AGENT_RESTARTED` | The node's agent restarted while the work ran; the message says what is left. | Run it again. |
+| <a id="operations-BOX_FAILED"></a>`BOX_FAILED` | The box of an app in an environment didn't start, or stopped; the message says which app and why. | Read the app's logs. A restore's message names the snapshot that puts back what was there. |
 | <a id="operations-BUILD_FAILED"></a>`BUILD_FAILED` | An app of the release could not be built; the message names it and how to read its log. | Read the build's log, fix the app and make the release again. |
 | <a id="operations-CANCELLED"></a>`CANCELLED` | The caller cancelled the work before it finished. | Start it again if you still need it. |
 | <a id="operations-DISK_NOT_GROWN"></a>`DISK_NOT_GROWN` | The workspace runs, but its disk could not be grown to its new size inside. | Restart it to try again; if that ends the same way, contact support. |
 | <a id="operations-DOWNLOAD_FAILED"></a>`DOWNLOAD_FAILED` | A download of a workspace's data stopped part way; the message says why. | Download it again. |
+| <a id="operations-INSTALL_FAILED"></a>`INSTALL_FAILED` | A step of the workspace's `install` failed, and those after it didn't run; or bash couldn't read the steps, and none ran. | Fix the step and send the install again: `rig deploy` runs it again after a failure. |
+| <a id="operations-INSTALL_INTERRUPTED"></a>`INSTALL_INTERRUPTED` | The workspace stopped, restarted or went down while its `install` steps ran, or Rigbox lost track of them, so some may not have run. | Start the workspace and send the install again. |
+| <a id="operations-INSTALL_REPLACED"></a>`INSTALL_REPLACED` | A later update gave the workspace other `install` steps, or none, before these had ended. | Nothing, if that update is yours: wait for its Operation instead. |
+| <a id="operations-JOB_FAILED"></a>`JOB_FAILED` | A job of the deploy (`kind: job`) didn't end with 0, so nothing was switched: the message names it, what ended it and its last lines. `details.reason` is exit, with the `exit_code`, signal, time_limit when it ran past the 15 minutes a job has, or box when its box stopped or started again; `details.app` is its name. | Read the output the message quotes, or `rig app logs` of the job, fix it, then deploy again: that runs it again. |
 | <a id="operations-NOTHING_LISTENING"></a>`NOTHING_LISTENING` | An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. | Have the app listen on 0.0.0.0 at its declared port, then deploy again. |
 | <a id="operations-SANDBOX_FAILED"></a>`SANDBOX_FAILED` | The sandbox's boot failed; remove it to free what it holds. | Remove the sandbox and start a new one. |
 | <a id="operations-SNAPSHOT_COPY_FAILED"></a>`SNAPSHOT_COPY_FAILED` | A snapshot's copy failed; the message says what was undone and what, if anything, is left. | Do what the message says, then run it again. |

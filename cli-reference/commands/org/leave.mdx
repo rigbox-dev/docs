@@ -1,0 +1,29 @@
+---
+title: "rig org leave"
+sidebarTitle: "leave"
+description: "Leave the organization; its last Owner makes another member an Owner first"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+You are out of the team until an Owner invites you again.
+</Warning>
+
+```bash
+rig org leave acme
+```
+
+## Arguments
+
+```text
+rig org leave [ORG]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `ORG` | Same as `--org`. |
+| `-f, --force` | Skip the confirmation. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

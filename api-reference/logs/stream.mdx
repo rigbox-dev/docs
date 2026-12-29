@@ -1,0 +1,7 @@
+---
+title: "Follow a log"
+openapi: "/openapi/rigbox-api.json GET /api/v1/logs/stream"
+description: "Follow the log of an app or a workspace as it is written."
+---
+
+Set `Accept: text/event-stream` and consume the response as an SSE stream. Name `app` or `workspace`. Supports `lines` and `interval_ms`. A sandbox is followed with [`POST /v1/sandboxes/{id}/follow`](/api-reference/sandboxes/follow).

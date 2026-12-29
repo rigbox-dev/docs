@@ -18,12 +18,12 @@ curl "https://api.rigbox.dev/api/v1/snapshots?max_results=20" \
 A call whose work goes on answers `202` with a `Location` header and an operation. Read it until `done` is `true`: then it has a `response` or an [`error`](/reference/errors#operations).
 
 ```bash
-rig operation ls
-rig operation show <OPERATION>
-rig operation cancel <OPERATION>
+rig operations
+rig operations --id <OPERATION>
+rig operations --id <OPERATION> -f
 ```
 
-In the API that is [`GET /v1/operations/{id}`](/api-reference/operations/get). Operations are kept 7 days. Installs and app releases have a status of their own instead: read it on the app or the release.
+In the API that is [`GET /v1/operations/{id}`](/api-reference/operations/get). Operations are kept 7 days. An app's install or source refresh is read by its job id the same way, but isn't listed. An app release has a status of its own: read it on the release.
 
 ## Retry safely
 

@@ -1,0 +1,30 @@
+---
+title: "rig volume set"
+sidebarTitle: "set"
+description: "Change the size of a workspace's volume"
+---
+
+An environment's volume has its size in rig.yaml.
+
+Stop the workspace first. A volume only grows. Inside a workspace, leave out `--workspace` for that workspace.
+
+```bash
+rig volume set -w ana-dev --volume data --size-mb 5120
+```
+
+## Arguments
+
+```text
+rig volume set --workspace <WORKSPACE> --volume <VOLUME> --size-mb <SIZE_MB>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `--volume VOLUME` | Volume id, name or unique prefix (from `rig volume ls`). Required. |
+| `--size-mb SIZE_MB` | New volume size in MiB. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig volume update`.

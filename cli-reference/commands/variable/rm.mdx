@@ -1,13 +1,13 @@
 ---
 title: "rig variable rm"
 sidebarTitle: "rm"
-description: "Take an answer back: the variable has its default again, or the next deploy asks"
+description: "Remove a variable: it has its default again, or the next deploy asks"
 ---
-
-Inside a workspace it acts on that workspace and takes no `NAME`, `--environment`, `--project`, `--app` or `--dry-run`.
 
 ```bash
 rig variable rm REPLY_TONE -e staging
+# A workspace's
+rig variable rm LOG_LEVEL -w ana-dev
 ```
 
 ## Arguments
@@ -21,7 +21,8 @@ rig variable rm <NAME>...
 | `NAME` | Names of variables. Required. |
 | `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
-| `-a, --app APP` | Only this app's own, when several describe the same name. |
+| `-w, --workspace WORKSPACE` | Your workspace in place of an environment, by name, id or unique prefix. Not with `--environment`, `--project`. |
+| `-a, --app APP` | Only this app's own, when several describe the same name; with `-w`, the app in the workspace. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -40,7 +40,9 @@ A place is `workspace` or `environments.<name>`:
 | `apps` | list of apps, or map | every app | Exactly the apps that run here. A map says what differs beside each. |
 | `apps.<name>.env` | map of name to value | the app's | Added by name. A described variable gets its value here. |
 | `apps.<name>.memory` | size | the app's | Replaces it. |
-| `apps.<name>.cpu` | 0.25 to 32 | the app's | Replaces it. |
+| `apps.<name>.cpu` | 0.25 to 32, or `min` and `max` | the app's | Replaces its whole [`cpu`](/reference/rig-yaml/application#cpu). |
+| `apps.<name>.volumes` | map of volume name | the app's | Only `size`, for a volume the app has. It can grow, never shrink. |
+| `apps.<name>.volumes.<name>.size` | size | the volume's | Replaces it. |
 | `apps.<name>.visibility` | `private`, `public`, or map | the app's | Replaces it. |
 | `apps.<name>.visibility.emails` | list of addresses | none | Only these people. |
 | `apps.<name>.hostnames` | list of hostnames | a generated address | Its own names here. Never under `preview`. |

@@ -1,0 +1,26 @@
+---
+title: "rig org member ls"
+sidebarTitle: "ls"
+description: "List members"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org member ls
+# Former members whose workspaces the team keeps
+rig org member ls --state removed
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--state STATE` | `removed` lists the former members whose workspaces and snapshots the team still keeps, for its Owners and Admins; in your organization of one, the teams you left that still keep yours. Left out, who is in it; repeat it for any of several, other filters narrow. |
+| `--max-items N` | Stop after N items and print the token to resume from. |
+| `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
+| `--page-size N` | How many each request asks for, 1 to 200. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org member list`.

@@ -9,9 +9,10 @@
     "images": [],
     "volumes": [
       "api-reference/volumes/list",
+      "api-reference/volumes/get",
       "api-reference/volumes/create",
-      "api-reference/volumes/delete",
-      "api-reference/volumes/resize"
+      "api-reference/volumes/resize",
+      "api-reference/volumes/delete"
     ]
   },
   "coverage_notes": {

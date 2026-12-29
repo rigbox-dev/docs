@@ -1,19 +1,13 @@
 ---
 title: "rig ci"
 sidebarTitle: "ci"
-description: "Deploy from GitHub: connections and Actions bindings"
+description: "Deploy from GitHub Actions, with no stored key"
 ---
 
-A connection deploys each push to its branch through the Rigbox GitHub App (`connect`, `disconnect`, `secrets`). An Actions binding deploys from a GitHub Actions workflow (`link`, `unlink`). `status` lists both.
-
-See [Deploy from GitHub](/guides/github) and [GitHub Actions](/guides/github-actions). Run it on your machine: a workspace refuses it.
+See [GitHub Actions](/guides/github-actions). Run it on your machine: a workspace refuses it.
 
 ## Commands
 
-- [`rig ci connect`](/cli-reference/commands/ci/connect): Connect a GitHub repository to a workspace so a push to its branch deploys
-- [`rig ci disconnect`](/cli-reference/commands/ci/disconnect): Remove a GitHub connection; pushes stop deploying
 - [`rig ci link`](/cli-reference/commands/ci/link): Say which GitHub Actions runs deploy to an environment, with no stored key
-- [`rig ci ls`](/cli-reference/commands/ci/ls): List a project's environments with the GitHub Actions runs that deploy there
-- [`rig ci secrets`](/cli-reference/commands/ci/secrets): Manage the runtime secrets a GitHub connection deploys with
-- [`rig ci status`](/cli-reference/commands/ci/status): Show repository bindings, and GitHub connections with each declared secret's state
-- [`rig ci unlink`](/cli-reference/commands/ci/unlink): Remove an environment's deploy rule, or a workspace's GitHub Actions binding
+- [`rig ci ls`](/cli-reference/commands/ci/ls): List what GitHub Actions runs may deploy to a project's environments, or to a workspace
+- [`rig ci unlink`](/cli-reference/commands/ci/unlink): Let GitHub Actions deploy to an environment, or a workspace, no more

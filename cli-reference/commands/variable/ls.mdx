@@ -1,13 +1,17 @@
 ---
 title: "rig variable ls"
 sidebarTitle: "ls"
-description: "List an environment's variables, with their values and where each is from"
+description: "List the variables of an environment, a workspace or an app, with their values"
 ---
 
-FROM is the line of rig.yaml, who answered, or the description's default. A value rig.yaml gives can't be set outside it.
+In an environment, FROM is the line of rig.yaml, who answered, or the description's default. A value rig.yaml gives can't be set outside it. With `-w` `-a`, the settings of an app from the catalog are listed too, with what each is and its default.
 
 ```bash
 rig variable ls -e production
+# A workspace's
+rig variable ls -w ana-dev
+# The settings of an app from the catalog
+rig variable ls -w ana-dev -a jupyter
 ```
 
 ## Arguments
@@ -16,7 +20,8 @@ rig variable ls -e production
 | --- | --- |
 | `-e, --environment ENVIRONMENT` | Environment name (repeatable; default: $RIG_ENVIRONMENT). preview is the set every preview reads. |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
-| `-a, --app APP` | Only this app's. |
+| `-w, --workspace WORKSPACE` | Your workspace in place of an environment, by name, id or unique prefix. Not with `--environment`, `--project`. |
+| `-a, --app APP` | Only this app's; with `-w`, the app in the workspace. |
 | `--max-items N` | Stop after N items and print the token to resume from. |
 | `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
 | `--page-size N` | How many each request asks for, 1 to 200. |

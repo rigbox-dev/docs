@@ -1,0 +1,7 @@
+---
+title: "Read a log"
+openapi: "/openapi/rigbox-api.json GET /api/v1/logs"
+description: "Read what an app, a workspace, a sandbox, a release or a build printed."
+---
+
+Name exactly one of `app`, `workspace`, `sandbox`, `release` or `build`. `service` narrows an app or a workspace to one of its services, and `unit` a workspace to a systemd unit. A release of an environment has a log for each app's build: read [the release](/api-reference/app-releases/get), then ask for the `build`.

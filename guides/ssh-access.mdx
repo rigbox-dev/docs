@@ -32,13 +32,13 @@ rsync -av ./project/ my-project:/home/developer/project/
 ## Keys
 
 ```bash
-rig ssh ls
-rig ssh add --name work-laptop --file ~/.ssh/work.pub
-rig ssh set --key work-laptop --name ana-laptop
-rig ssh rm --name ana-laptop
+rig ssh-key ls
+rig ssh-key add --name work-laptop --file ~/.ssh/work.pub
+rig ssh-key set --key work-laptop --name ana-laptop
+rig ssh-key rm --name ana-laptop
 ```
 
-Running workspaces take a new key within seconds and drop a removed one at once. `rig ssh sync -w my-project` sends them again if one didn't. Check that another key works before you remove one.
+Running workspaces take a new key within seconds and drop a removed one at once. `rig ssh-key add` with a key that is there already sends it to them again, if one didn't take it. Check that another key works before you remove one.
 
 `rig config set ssh-setup false` stops `rig` from touching your keys and SSH configuration. Then use the full `ssh USER@HOST` that `ssh-info` prints.
 
@@ -48,6 +48,6 @@ Running workspaces take a new key within seconds and drop a removed one at once.
 | --- | --- |
 | The workspace isn't running | `rig workspace start -w my-project` |
 | Could not resolve hostname | Run `rig workspace ssh-info -w my-project`, which writes the entry again. If it can't change `~/.ssh/config`, it prints the line to add. |
-| Permission denied | See that `rig ssh ls` has your key, then `rig ssh sync -w my-project`. `ssh -i` picks a key. |
+| Permission denied | See that `rig ssh-key ls` has your key, then add it again with `rig ssh-key add`. `ssh -i` picks a key. |
 | Connection timed out | Your network must allow port 22 out. |
-| The host key changed | Rigbox refuses it. When Rigbox has announced new keys, run `rig ssh trust`. Never turn the check off. |
+| The host key changed | Rigbox refuses it. When Rigbox has announced new keys, run `rig workspace trust`. Never turn the check off. |

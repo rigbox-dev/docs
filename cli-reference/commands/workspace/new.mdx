@@ -23,10 +23,8 @@ rig workspace new --name <NAME>
 | `-r, --ram RAM` | RAM in MB (raised to template+catalog floor if lower). |
 | `--vcpu VCPU` | vCPU count (minimum: 1). |
 | `-d, --disk DISK` | Disk size in MB (raised to template+catalog floor if lower). |
-| `-c, --catalog CATALOG` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe app install --ref <id>`. |
+| `-c, --catalog CATALOG` | Catalog recipe id to install at first boot (repeatable); to add one to an existing workspace, use `rig recipe install --ref <id>`. |
 | `--env ENV` | Workspace-level environment variable in `KEY=VALUE` form (repeatable). |
-| `--setup-script-id SETUP_SCRIPT_IDS` | Setup script to attach at first boot, by id, name or unique prefix (repeatable). |
-| `--service-spec-id SERVICE_SPEC_IDS` | Service spec to attach at first boot, by id, name or unique prefix (repeatable). |
 | `--app-param APP_PARAMS` | Catalog-app parameter in `catalog_id:key=value` form (repeatable). |
 | `--wait-for-apps` | Wait until every catalog app is active (default: on when `--catalog` is set). |
 | `-a, --auto-size` | Auto-size RAM and disk from catalog minimums (default: on when `--ram`/`--disk` unset). |
@@ -34,5 +32,3 @@ rig workspace new --name <NAME>
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
-
-Also `rig workspace spawn`.

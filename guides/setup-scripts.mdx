@@ -8,19 +8,16 @@ Off until you turn it on: `rig org features set --setup-scripts`. See [optional 
 </Note>
 
 ```bash
-cat > data-tools.sh <<'EOF'
-#!/bin/bash
-set -e
-pip install pandas scikit-learn
-EOF
-rig setup-script create --name data-tools --file data-tools.sh
-rig workspace new --name analysis --template dev --setup-script-id <ID>
+rig api POST /v1/setup-scripts --body '{"name": "data-tools", "content": "#!/bin/bash\nset -e\npip install pandas scikit-learn\n"}'
+rig api POST /v1/workspaces --body '{"name": "analysis", "template_id": "dev", "setup_script_ids": ["<ID>"]}'
 ```
 
-It runs as `developer` in `/home/developer`, with `sudo`, once at the first start. Without `set -e`, a script goes on after a command that failed. Repeat `--setup-script-id` for more: they run in that order, after the template's own.
+The first call [makes the script](/api-reference/setup-scripts/create) and answers its id. The second makes a workspace that runs it.
 
-For a script that runs at every start, create it in the [API](/api-reference/setup-scripts/create) with `run_on: every_start`.
+It runs as `developer` in `/home/developer`, with `sudo`, once at the first start. Without `set -e`, a script goes on after a command that failed. Name more ids in `setup_script_ids`: they run in that order, after the template's own. A script made with `"run_on": "every_start"` runs at every start.
 
-A script that fails doesn't stop the workspace from starting: look at `rig workspace logs -w analysis`.
+A script that fails doesn't stop the workspace from starting: look at `rig logs -w analysis`.
 
-`rig setup-script ls`, `get`, `update` and `rm` manage them, from your computer only. A change reaches a workspace at its next start, if the script runs then; deleting a script undoes nothing it did.
+The [setup script calls](/api-reference/setup-scripts/list) list, change and delete them. A change reaches a workspace at its next start, if the script runs then; deleting a script undoes nothing it did.
+
+A workspace that `rig deploy` makes installs what [`install`](/reference/rig-yaml/workspace#install) in its `rig.yaml` says.

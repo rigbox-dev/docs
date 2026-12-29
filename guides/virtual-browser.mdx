@@ -8,11 +8,9 @@ Off until you turn it on: `rig org features set --tools`. See [optional features
 </Note>
 
 ```bash
-rig tools install -w my-project --tool virtual-browser   # once, 3 to 5 minutes; prints a job id
-rig tools install-status -w my-project --tool virtual-browser --job-id <JOB_ID>
-rig tools launch -w my-project --tool virtual-browser
-rig tools ls -w my-project                               # its URL, once it runs
-rig tools stop -w my-project --tool virtual-browser
+rig tool start -w my-project --tool virtual-browser   # installs it first, once: 3 to 5 minutes
+rig tool ls -w my-project                             # its URL, once it runs
+rig tool stop -w my-project --tool virtual-browser
 ```
 
 It reaches what runs in the workspace, such as `http://localhost:3000`. The install brings Playwright with Chromium and Firefox, which your scripts can use without the tool.

@@ -1,0 +1,32 @@
+---
+title: "rig org rm"
+sidebarTitle: "rm"
+description: "Delete a team that holds nothing (type its name to confirm); an Owner can restore it for 30 days"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+The team is deleted. An Owner can restore it for 30 days.
+</Warning>
+
+```bash
+rig org rm acme --dry-run
+rig org rm acme --confirm acme
+```
+
+## Arguments
+
+```text
+rig org rm [ORG]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `ORG` | Same as `--org`. |
+| `--confirm NAME` | Its name, instead of typing it at the prompt. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org delete`.

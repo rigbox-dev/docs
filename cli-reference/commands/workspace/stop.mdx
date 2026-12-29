@@ -1,10 +1,12 @@
 ---
 title: "rig workspace stop"
 sidebarTitle: "stop"
-description: "Stop a workspace"
+description: "Stop a workspace, or cancel the start of one that is starting"
 ---
 
-The disk stays, and so do its RAM, disk and slot in your [limits](/concepts/limits). Run it on your machine: a workspace refuses it.
+A start that is cancelled leaves the workspace there, marked failed: rig workspace start tries again.
+
+A start that is under way is cancelled, and the workspace stays, marked failed: `rig workspace start` tries again. Otherwise the disk stays, and so do its RAM, disk and slot in your [limits](/concepts/limits). Run it on your machine: a workspace refuses it.
 
 <Warning>
 Its apps, shells and running commands end.

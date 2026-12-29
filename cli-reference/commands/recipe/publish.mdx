@@ -1,0 +1,32 @@
+---
+title: "rig recipe publish"
+sidebarTitle: "publish"
+description: "Publish the rig.yaml here to the community registry"
+---
+
+Its publish: block says who publishes it, and the version:
+
+publish: &#123; vendor: alice, version: 1.0.0 &#125;
+
+The first time, the vendor name becomes yours: you are asked first, or pass `--yes`. rig validate checks what the registry asks of the file.
+
+```bash
+rig recipe publish --dry-run
+rig recipe publish --version 1.2.0
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--from-dir FROM_DIR` | Project directory containing rig.yaml. Defaults to cwd. |
+| `--vendor VENDOR` | The name you publish under, which the first publish claims for you. Overrides the `publish:` block. |
+| `--slug SLUG` | Recipe/definition slug. Overrides the `publish:` block. |
+| `--version VERSION` | Version to publish. Required unless the `publish:` block sets one. |
+| `--app APP` | Publish only the named child app (multi-app projects); skips the workspace definition. |
+| `--from-manifest FROM_MANIFEST` | Publish a workspace definition written as JSON (`-` reads stdin). |
+| `-n, --dry-run` | Print what would be published without calling the API. |
+| `--inline` | Carry local apps inside the workspace definition instead of publishing each as its own app recipe: one registry entry. Secrets resolved into those apps then follow the definition's visibility. Multi-app projects only. Not with `--app`, `--from-manifest`. |
+| `--yes` | Claim the vendor name without asking, the first time you publish. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

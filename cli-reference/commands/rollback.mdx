@@ -1,18 +1,24 @@
 ---
 title: "rig rollback"
 sidebarTitle: "rollback"
-description: "Put an environment back on its previous release, or a named one"
+description: "Put an environment, or a workspace's apps, back on the release before"
 ---
 
-Nothing is rebuilt, and the values set now are used. Data in volumes isn't rolled back: restore a snapshot for that. An app of a workspace goes back with `rig app-release rollback`.
+Nothing is rebuilt. An environment runs it with the values set now; the apps of a workspace get that release's own variables and secrets back. Data in volumes isn't rolled back: restore a snapshot for that.
 
-See [Promote and roll back](/deploy/promote-and-rollback). In a workspace: `rig app-release ls`, then `rig app-release rollback -w <WORKSPACE> --release <RELEASE>`.
+See [Promote and roll back](/deploy/promote-and-rollback). A workspace's apps go back with `-w`: `rig release ls -w <WORKSPACE>` lists the releases.
+
+<Warning>
+Data in volumes isn't rolled back: check that the older code can read it.
+</Warning>
 
 ```bash
 # Put an environment back on the release it ran before
 rig rollback -e production
 # Go to a given release
 rig rollback -e production --release rel-3f9a2c1d
+# A workspace's apps
+rig rollback -w ana-dev --release rel-3f9a2c1d
 ```
 
 ## Arguments
@@ -20,6 +26,7 @@ rig rollback -e production --release rel-3f9a2c1d
 | Argument | What it is |
 | --- | --- |
 | `-e, --environment ENVIRONMENT` | Environment to roll back, by name, id or unique prefix [default: $RIG_ENVIRONMENT]. |
+| `-w, --workspace WORKSPACE` | Your workspace in place of an environment, by name, id or unique prefix. Not with `--environment`, `--project`. |
 | `--release RELEASE` | Go to this release instead of the previous one, by id or unique prefix (from `rig release ls`). |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
 | `--yes` | Skip the confirmation, for scripts. |

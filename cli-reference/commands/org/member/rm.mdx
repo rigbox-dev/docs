@@ -1,0 +1,34 @@
+---
+title: "rig org member rm"
+sidebarTitle: "rm"
+description: "Delete a member"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+Without `--transfer-to`, the team keeps the workspaces and snapshots they made for 30 days, then deletes them.
+</Warning>
+
+```bash
+rig org member rm ana@example.com --dry-run
+rig org member rm ana@example.com --confirm ana@example.com --transfer-to ben@example.com
+```
+
+## Arguments
+
+```text
+rig org member rm [MEMBER]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `MEMBER` | Same as `--member`. |
+| `--member MEMBER` | The member's email, id or unique prefix. Not with `MEMBER`. |
+| `--transfer-to TRANSFER_TO` | The Owner, by email or member id, who takes over the workspaces and snapshots the member made [default: nobody: the team keeps them 30 days, theirs to download and an Owner's to transfer, then deletes them]; repeat it for any of several, other filters narrow. |
+| `--confirm CONFIRM` | The member's email, typed to confirm the delete; repeat it for any of several, other filters narrow. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org member delete`.

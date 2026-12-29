@@ -1,13 +1,14 @@
 ---
 title: "rig ci ls"
 sidebarTitle: "ls"
-description: "List a project's environments with the GitHub Actions runs that deploy there"
+description: "List what GitHub Actions runs may deploy to a project's environments, or to a workspace"
 ---
 
 Run it on your machine: a workspace refuses it.
 
 ```bash
 rig ci ls
+rig ci ls --project support-desk
 ```
 
 ## Arguments
@@ -15,6 +16,7 @@ rig ci ls
 | Argument | What it is |
 | --- | --- |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
+| `-w, --workspace WORKSPACE` | What deploys this workspace, by name, id or unique prefix. Not with `--project`. |
 | `--max-items N` | Stop after N items and print the token to resume from. |
 | `--starting-token TOKEN` | Resume from the token an earlier list ended with. |
 | `--page-size N` | How many each request asks for, 1 to 200. |

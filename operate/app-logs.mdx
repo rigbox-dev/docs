@@ -4,11 +4,11 @@ description: "What an app prints, and what its install and build printed."
 ---
 
 ```bash
-rig app logs -a web -e production --follow   # in an environment
-rig app logs -a web -w my-project --follow   # in a workspace
+rig logs -a web -e production --follow   # in an environment
+rig logs -a web -w my-project --follow   # in a workspace
 ```
 
-Output can hold secrets: read it before you share it. More files of an app can be read as [log sources](/api-reference/app-logs/list-sources), and the [API](/api-reference/app-logs/get-logs) streams them.
+Output can hold secrets: read it before you share it. [Log sources](/api-reference/app-logs/list-sources) add more files of an app, and the [API](/api-reference/logs/read) reads them.
 
 <span id="install-and-build" />
 
@@ -16,8 +16,9 @@ Output can hold secrets: read it before you share it. More files of an app can b
 
 | What failed | Command |
 | --- | --- |
-| A deploy to an environment | The deploy prints the failed step. `rig release show --release <RELEASE_ID> --log` has all of it |
-| An app release in a workspace | `rig app-release logs -w my-project --release <RELEASE_ID>` |
-| An app from the catalog | `rig app logs -a jupyter --install` |
-| An environment release's build | `rig build ls`, then `rig build logs <BUILD_ID>` |
-| The workspace itself | `rig workspace logs -w my-project` |
+| A deploy to an environment | The deploy prints the failed step. `rig logs --release <RELEASE_ID> -a web` has all of that app's build |
+| An app release in a workspace | `rig logs -w my-project --release <RELEASE_ID>` |
+| An app from the catalog | `rig logs -a jupyter -w my-project --install` |
+| An environment release's build | `rig release ls`, then `rig logs --release <RELEASE_ID>` |
+| A build with no release, such as a sandbox's install | `rig logs --build <BUILD_ID>` |
+| The workspace itself | `rig logs -w my-project` |

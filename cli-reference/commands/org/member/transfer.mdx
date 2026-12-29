@@ -1,0 +1,26 @@
+---
+title: "rig org member transfer"
+sidebarTitle: "transfer"
+description: "Transfer a member"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org member transfer ana@example.com --to ben@example.com
+```
+
+## Arguments
+
+```text
+rig org member transfer [MEMBER]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `MEMBER` | Same as `--member`. |
+| `--member MEMBER` | The member's email, id or unique prefix. Not with `MEMBER`. |
+| `--to TO` | The Owner who gets it, by email [default: you]. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

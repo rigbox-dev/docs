@@ -7,19 +7,12 @@ description: Start a process of yours with every workspace that you attach it to
 Off until you turn it on: `rig org features set --service-specs`. See [optional features](/concepts/optional-features).
 </Note>
 
-```yaml api-server.yaml
-name: api-server
-exec_start: node /home/developer/app/server.js
-env_vars:
-  PORT: "3000"
-restart_policy: always     # or on-failure, the default, or no
-auto_enable: true          # start it with the workspace; false when left out
+```bash
+rig api POST /v1/service-specs --body '{"name": "api-server", "exec_start": "node /home/developer/app/server.js", "env_vars": {"PORT": "3000"}, "restart_policy": "always", "auto_enable": true}'
+rig api POST /v1/workspaces --body '{"name": "my-project", "template_id": "dev", "service_spec_ids": ["<ID>"]}'
 ```
 
-```bash
-rig service-spec create --file api-server.yaml
-rig workspace new --name my-project --template dev --service-spec-id <ID>
-```
+The first call [makes the spec](/api-reference/service-specs/create) and answers its id. The second makes a workspace that runs it. `restart_policy` is `always`, `on-failure` (the default) or `no`. `auto_enable: true` starts it with the workspace; without it, it doesn't.
 
 It becomes the systemd unit `rigbox-svc-api-server`, run as `developer`, and starts after the [setup scripts](/guides/setup-scripts). In the workspace:
 
@@ -28,6 +21,6 @@ sudo systemctl status rigbox-svc-api-server
 sudo journalctl -u rigbox-svc-api-server -f
 ```
 
-`rig service-spec ls`, `get`, `update` and `rm` manage them, from your computer only. A change counts from the workspace's next start.
+The [service spec calls](/api-reference/service-specs/list) list, change and delete them. A change counts from the workspace's next start.
 
 An app with a `rig.yaml` needs none of this: [deploy it](/deploy/app-releases).

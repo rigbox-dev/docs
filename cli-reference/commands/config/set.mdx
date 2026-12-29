@@ -1,7 +1,7 @@
 ---
 title: "rig config set"
 sidebarTitle: "set"
-description: "Set a default: `rig config set output yaml`"
+description: "Set a default"
 ---
 
 ```bash
@@ -17,7 +17,7 @@ rig config set <KEY> <VALUE>
 
 | Argument | What it is |
 | --- | --- |
-| `KEY` | Setting key (e.g. output, pager). Required. |
+| `KEY` | Which setting, one of: output: human &#124; json &#124; yaml &#124; text &#124; table; pager: &lt;string&gt;; verbose: true &#124; false; telemetry: true &#124; false; update-check: true &#124; false; ssh-setup: true &#124; false; trace-bodies: true &#124; false. Required. |
 | `VALUE` | Value to store. Required. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

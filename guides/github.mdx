@@ -3,18 +3,13 @@ title: Deploy from GitHub
 description: Connect a repository to a workspace so that each push deploys.
 ---
 
-```bash
-rig ci connect --repo acme/shop --workspace shop --branch main
-rig ci status --repo acme/shop
-```
-
-Each push to the branch then deploys the `rig.yaml` committed there. The first time, the browser opens for you to give the Rigbox GitHub App access to the repository.
+Connect a repository in the console, and each push to its branch deploys the `rig.yaml` committed there. The first time, you give the Rigbox GitHub App access to the repository.
 
 A connection deploys to a workspace. To deploy an [environment](/deploy/environments) on a push, use a [workflow](/guides/github-actions#deploy-an-environment). Pull requests get no preview of their own.
 
 <span id="connect-in-the-console" />
 
-## In the console
+## Connect it
 
 1. Connect your GitHub account under **Settings › GitHub** and give the app access to the repository.
 2. Choose the repository when you create a workspace, or in an existing workspace's **GitHub deployments** settings.
@@ -26,13 +21,9 @@ Once a connection has deployed an app, [`rig deploy` no longer does](/deploy/app
 
 A push never reads your shell or `.env` files. It takes the file's [secrets](/configure/secrets) from the connection, which keeps them encrypted:
 
-```bash
-rig ci secrets set --name STRIPE_KEY --repo acme/shop < stripe.txt
-```
+In the console, the workspace's **Runtime secrets** take `NAME=value` lines. The name is the secret's `from`, or its `name` without one. The next push deploys with the new value.
 
-The name is the secret's `from`, or its `name` without one. The console has the same under **Runtime secrets**, as `NAME=value` lines. The next push deploys with the new value.
-
-`rig ci status` lists each secret the branch's `rig.yaml` names as `set` or `missing`. A push fails on a missing secret with `required: true`, and leaves out any other.
+The console lists each secret the branch's `rig.yaml` names as `set` or `missing`. A push fails on a missing secret with `required: true`, and leaves out any other.
 
 `rig deploy` in the project's folder also stores the values of your `.env` files in the connection, says which, and ends with an error because it deploys nothing.
 
@@ -44,15 +35,11 @@ A workspace with a new owner needs its runtime secrets set again.
 
 ## Disconnect
 
-```bash
-rig ci disconnect --repo acme/shop --workspace shop
-```
-
-The apps keep running. Rigbox keeps the secrets, so connecting again has them.
+In the workspace's **GitHub deployments** settings, choose **Disconnect**. The apps keep running. Rigbox keeps the secrets, so connecting again has them.
 
 ## When a push deploys nothing
 
-The commit gets a failed status named *Rigbox deploy (branch)* that says why, for example "rig.yaml doesn't validate: 18 problems. Line 3: …". Its link opens the deployment with the first problems and their lines. The workspace's page shows the same, with the commit and when it was pushed, until a later push deploys. `rig ci status` shows the same: which commit, when, why, and the first problems with their lines in rig.yaml. `rig validate` lists every problem before you push.
+The commit gets a failed status named *Rigbox deploy (branch)* that says why, for example "rig.yaml doesn't validate: 18 problems. Line 3: …". Its link opens the deployment with the first problems and their lines. The workspace's page shows the same, with the commit and when it was pushed, until a later push deploys. `rig validate` lists every problem before you push.
 
 A status can be read by everyone who can read the repository. It never has a secret's value; it can name a secret that your `rig.yaml` asks for.
 
@@ -63,7 +50,7 @@ No status on GitHub? The Rigbox app needs the *Commit statuses* permission. The 
 | What you see | Do |
 | --- | --- |
 | The repository isn't in the list | Pick the right GitHub account, and give the app access to the repository. |
-| Nothing happened | Check the branch with `rig ci status`. |
+| Nothing happened | Check the branch in the workspace's **GitHub deployments** settings. |
 | **Skipped** | [Connect GitHub again](#in-a-team). |
 | A secret has no value | Set it, then push again or retry the deployment. |
 | The deploy failed | Read its log in the workspace. See [troubleshooting](/operate/deployment). |

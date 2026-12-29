@@ -14,7 +14,7 @@ Pick the model by its name, whoever makes it: `anthropic/claude-sonnet-5.6`, `op
 ## In a workspace
 
 ```bash
-rig workspace ai mode -w my-project credits   # from your computer; a new shell has it at once, apps at their next restart
+rig workspace set -w my-project --ai-mode credits   # from your computer; a new shell has it at once, apps at their next restart
 eval "$(rig proxy on)"                        # in the workspace, for this shell
 curl "$OPENAI_BASE_URL/chat/completions" \
   -H "Authorization: Bearer $OPENAI_API_KEY" -H "Content-Type: application/json" \
@@ -22,7 +22,7 @@ curl "$OPENAI_BASE_URL/chat/completions" \
        "messages":[{"role":"user","content":"What is a micro-VM?"}]}'
 ```
 
-`rig proxy status` shows the address, the mode and the credits left. `eval "$(rig proxy off)"` undoes it and leaves your own keys alone. In mode `tool`, a tool uses its own sign-in and nothing is metered.
+`rig proxy show` shows the address, the mode and the credits left. `eval "$(rig proxy off)"` undoes it and leaves your own keys alone. In mode `tool`, a tool uses its own sign-in and nothing is metered.
 
 <span id="base-urls-for-clients" />
 
@@ -36,8 +36,8 @@ It serves chat completions, responses, embeddings, audio and the list of models 
 ## Defaults and a budget
 
 ```bash
-rig ai defaults --provider google --mode credits --budget 50
-rig ai usage
+rig ai set --provider google --mode credits --budget 50
+rig usage
 ```
 
 These count for the whole organization. `--provider` alone takes that provider's default model, and `--model` alone sets the provider too. The budget is in dollars and starts again each month (UTC): past it, a metered call answers `402 BUDGET_EXCEEDED`. `--budget none` removes it.

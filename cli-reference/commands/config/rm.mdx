@@ -1,0 +1,21 @@
+---
+title: "rig config rm"
+sidebarTitle: "rm"
+description: "Go back to a setting's own default"
+---
+
+```bash
+rig config rm output
+```
+
+## Arguments
+
+```text
+rig config rm <KEY>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `KEY` | Which setting, one of: output: human &#124; json &#124; yaml &#124; text &#124; table; pager: &lt;string&gt;; verbose: true &#124; false; telemetry: true &#124; false; update-check: true &#124; false; ssh-setup: true &#124; false; trace-bodies: true &#124; false. Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

@@ -8,22 +8,13 @@ See [Workspaces](/guides/workspaces).
 
 ## Commands
 
-- [`rig workspace ai`](/cli-reference/commands/workspace/ai): Manage workspace AI configuration
-- [`rig workspace cancel`](/cli-reference/commands/workspace/cancel): Cancel an in-progress workspace creation
-- [`rig workspace env`](/cli-reference/commands/workspace/env): Manage workspace environment variables
-- [`rig workspace logs`](/cli-reference/commands/workspace/logs): View workspace logs
 - [`rig workspace ls`](/cli-reference/commands/workspace/ls): List all workspaces in your account
-- [`rig workspace metrics`](/cli-reference/commands/workspace/metrics): Show live CPU, RAM, and disk metrics
 - [`rig workspace new`](/cli-reference/commands/workspace/new): Create a workspace and start it
-- [`rig workspace ports`](/cli-reference/commands/workspace/ports): List ports the workspace is currently listening on
-- [`rig workspace reconcile`](/cli-reference/commands/workspace/reconcile): Reconcile workspace apps with the template
-- [`rig workspace resize`](/cli-reference/commands/workspace/resize): Resize workspace resources
 - [`rig workspace restart`](/cli-reference/commands/workspace/restart): Restart a workspace
-- [`rig workspace retry`](/cli-reference/commands/workspace/retry): Retry a workspace that failed during creation
 - [`rig workspace rm`](/cli-reference/commands/workspace/rm): Delete a workspace (type its name to confirm)
-- [`rig workspace services`](/cli-reference/commands/workspace/services): List background services tracked in the workspace
-- [`rig workspace set`](/cli-reference/commands/workspace/set): Rename a workspace, or change its size
-- [`rig workspace show`](/cli-reference/commands/workspace/show): Show a workspace: its state, its size, and why it stopped if Rigbox stopped it
+- [`rig workspace set`](/cli-reference/commands/workspace/set): Rename a workspace, or change its size or how its AI is paid
+- [`rig workspace show`](/cli-reference/commands/workspace/show): Show a workspace: its state and size, what it uses, its services, ports and AI
 - [`rig workspace ssh-info`](/cli-reference/commands/workspace/ssh-info): Print SSH connection info for a workspace
-- [`rig workspace start`](/cli-reference/commands/workspace/start): Start a workspace
-- [`rig workspace stop`](/cli-reference/commands/workspace/stop): Stop a workspace
+- [`rig workspace start`](/cli-reference/commands/workspace/start): Start a workspace, or try again to start one that failed
+- [`rig workspace stop`](/cli-reference/commands/workspace/stop): Stop a workspace, or cancel the start of one that is starting
+- [`rig workspace trust`](/cli-reference/commands/workspace/trust): Trust the SSH host keys Rigbox serves again, after it changed them
