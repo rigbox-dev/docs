@@ -149,6 +149,22 @@ An event is a [CloudEvents 1.0](https://cloudevents.io) envelope. It names what 
 | <a id="dev.rigbox.release.updated"></a>`dev.rigbox.release.updated` | A project's release moved on: it was built, or failed. | Who made it, Owners and Admins |
 | <a id="dev.rigbox.release.deleted"></a>`dev.rigbox.release.deleted` | A project's release was deleted. | Who made it, Owners and Admins |
 
+## repository_connection
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.repository_connection.created"></a>`dev.rigbox.repository_connection.created` | A repository was connected to an environment. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.repository_connection.updated"></a>`dev.rigbox.repository_connection.updated` | A connected repository's settings changed, someone took it over, or its pushes stopped or arrive again. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.repository_connection.deleted"></a>`dev.rigbox.repository_connection.deleted` | A repository was disconnected from an environment. | Who made it, Owners and Admins |
+
+## repository_push
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.repository_push.created"></a>`dev.rigbox.repository_push.created` | A commit of a repository waits to be deployed. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.repository_push.updated"></a>`dev.rigbox.repository_push.updated` | A repository's commit moved on: it deploys, or ended. | Who made it, Owners and Admins |
+| <a id="dev.rigbox.repository_push.deleted"></a>`dev.rigbox.repository_push.deleted` | The record of a repository's commit was removed. | Who made it, Owners and Admins |
+
 ## sandbox
 
 | Type | What happened | Who sees it |

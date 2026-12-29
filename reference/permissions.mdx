@@ -73,18 +73,15 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="apps.metrics"></a>`apps.metrics` | See an app's metrics over time. | `GET /v1/metrics?app=&view=series` |
 | <a id="apps.metrics_summary"></a>`apps.metrics_summary` | See an app's metrics in total. | `GET /v1/metrics?app=`<br />`GET /v1/metrics?app=&view=summary` |
 | <a id="apps.named_service_logs"></a>`apps.named_service_logs` | Read the logs of a database or daemon of a workspace, by its name. | `GET /v1/logs?workspace=&service=` |
-| <a id="apps.params.get"></a>`apps.params.get` | See the settings an app was made with. | `GET /v1/apps/{id}/params` |
 | <a id="apps.refresh_source"></a>`apps.refresh_source` | Fetch an app's source again and run it. | `POST /v1/apps/{id}/refresh-source` |
-| <a id="apps.refresh_source_status"></a>`apps.refresh_source_status` | See how far fetching an app's source is. | `GET /v1/apps/{id}/refresh-source/{job_id}` |
 | <a id="apps.restart"></a>`apps.restart` | Restart an app. | `POST /v1/apps/{id}/restart` |
-| <a id="apps.service"></a>`apps.service` | See one of the databases and daemons beside an app in its workspace. | `GET /v1/workspaces/{id}/services/{name}` |
 | <a id="apps.service_logs"></a>`apps.service_logs` | Read the logs of a database or daemon beside an app. | `GET /v1/logs?app=&service=` |
-| <a id="apps.services"></a>`apps.services` | List the databases and daemons beside an app in its workspace, and whether they are healthy. | `GET /v1/apps/{id}/services`<br />`GET /v1/workspaces/{id}/services` |
+| <a id="apps.services"></a>`apps.services` | List the databases and daemons beside an app in its workspace, and whether they are healthy. | `GET /v1/apps/{id}/services` |
 | <a id="apps.shell"></a>`apps.shell` | Open a shell in an app of an environment. | `POST /v1/apps/{id}/shell` |
 | <a id="apps.start"></a>`apps.start` | Start an app. | `POST /v1/apps/{id}/start` |
 | <a id="apps.stop"></a>`apps.stop` | Stop an app. | `POST /v1/apps/{id}/stop` |
 | <a id="apps.stream_logs"></a>`apps.stream_logs` | Follow an app's logs as they are written. | `GET /v1/logs/stream?app=` |
-| <a id="apps.update"></a>`apps.update` | Change an app: its name, its settings and who can open it. | `PATCH /v1/apps/{id}`<br />`PATCH /v1/apps/{id}/params`<br />`PUT /v1/apps/{id}/visibility` |
+| <a id="apps.update"></a>`apps.update` | Change an app: its name, its settings and who can open it. | `PATCH /v1/apps/{id}` |
 
 ## audit_events
 
@@ -128,17 +125,10 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="builds.list"></a>`builds.list` | List image builds. | The CLI |
 | <a id="builds.logs"></a>`builds.logs` | Read an image build's log. | The CLI |
 
-## catalog_apps
-
-| Permission | What it allows | Calls |
-| --- | --- | --- |
-| <a id="catalog_apps.list"></a>`catalog_apps.list` | List the apps you can install in a workspace. | `GET /v1/app-catalog` |
-
 ## catalog_refs
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="catalog_refs.get"></a>`catalog_refs.get` | See one catalog entry you can deploy. | `GET /v1/catalog/detail` |
 | <a id="catalog_refs.list"></a>`catalog_refs.list` | List the catalog entries you can deploy. | `GET /v1/catalog` |
 
 ## checkout_sessions
@@ -188,13 +178,12 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="dashboards.get"></a>`dashboards.get` | See the console's overview. | `GET /v1/dashboard` |
+| <a id="dashboards.get"></a>`dashboards.get` | See the console's overview. | The console |
 
 ## deploys
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="deploys.preview"></a>`deploys.preview` | See what a catalog entry would deploy. | `GET /v1/deploy/preview` |
 | <a id="deploys.preview_workspace_definition"></a>`deploys.preview_workspace_definition` | See what a workspace definition would deploy. | `GET /v1/deploy/workspace-definitions/preview` |
 
 ## environments
@@ -277,12 +266,6 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="hostnames.get"></a>`hostnames.get` | See one of an app's custom hostnames, and the DNS records it needs. | `GET /v1/apps/{id}/hostnames/{hostname}` |
 | <a id="hostnames.list"></a>`hostnames.list` | List an app's custom hostnames. | `GET /v1/apps/{id}/hostnames` |
 
-## install_jobs
-
-| Permission | What it allows | Calls |
-| --- | --- | --- |
-| <a id="install_jobs.get"></a>`install_jobs.get` | See how far installing an app is. | `GET /v1/workspaces/{id}/jobs/{job_id}` |
-
 ## invitations
 
 | Permission | What it allows | Calls |
@@ -304,7 +287,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | Permission | What it allows | Calls |
 | --- | --- | --- |
 | <a id="limits.get"></a>`limits.get` | See one limit and how much of it is used. | `GET /v1/limits/{id}` |
-| <a id="limits.list"></a>`limits.list` | List an organization's limits and what is used of each. | `GET /v1/limits`<br />`GET /v1/users/me/limits` |
+| <a id="limits.list"></a>`limits.list` | List an organization's limits and what is used of each. | `GET /v1/limits` |
 | <a id="limits.update"></a>`limits.update` | Change one of an organization's limits. Only Rigbox does: write to support@rigbox.dev. | `PATCH /v1/limits/{id}` |
 
 ## log_sources
@@ -349,8 +332,6 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="organizations.ai.get"></a>`organizations.ai.get` | See an organization's AI mode and default model, at the older address. | `GET /v1/users/me/ai-defaults` |
-| <a id="organizations.ai.update"></a>`organizations.ai.update` | Change an organization's AI mode and default model, at the older address. | `PUT /v1/users/me/ai-defaults` |
 | <a id="organizations.ai_settings.get"></a>`organizations.ai_settings.get` | See an organization's AI settings. | `GET /v1/organizations/{id}/ai` |
 | <a id="organizations.ai_settings.update"></a>`organizations.ai_settings.update` | Change an organization's AI mode, models and budget. | `PATCH /v1/organizations/{id}/ai` |
 | <a id="organizations.ai_usage.get"></a>`organizations.ai_usage.get` | See an organization's AI usage by day and by workspace. | `GET /v1/usage?of=ai` |
@@ -367,8 +348,6 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="organizations.list"></a>`organizations.list` | List the organizations you are in. | `GET /v1/organizations` |
 | <a id="organizations.regions.get"></a>`organizations.regions.get` | List the regions an organization's workspaces can go to. | `GET /v1/organizations/{id}/regions` |
 | <a id="organizations.restore"></a>`organizations.restore` | Restore a deleted organization. | `POST /v1/organizations/{id}/restore` |
-| <a id="organizations.settings.get"></a>`organizations.settings.get` | See an organization's settings. | `GET /v1/organizations/{id}/settings` |
-| <a id="organizations.settings.update"></a>`organizations.settings.update` | Change an organization's settings. | `PATCH /v1/organizations/{id}/settings` |
 | <a id="organizations.update"></a>`organizations.update` | Rename an organization. | `PATCH /v1/organizations/{id}` |
 
 ## portal_sessions
@@ -610,22 +589,18 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="workspaces.ai_usage_summary"></a>`workspaces.ai_usage_summary` | See a workspace's AI usage in total. | `GET /v1/usage?of=ai&workspace=`<br />`GET /v1/usage?of=ai&workspace=&view=summary` |
 | <a id="workspaces.archive"></a>`workspaces.archive` | Download a workspace's data. Only the member who made it can. | `GET /v1/workspaces/{id}/archive` |
 | <a id="workspaces.create"></a>`workspaces.create` | Make a workspace. | `POST /v1/workspaces` |
-| <a id="workspaces.create_from_definition"></a>`workspaces.create_from_definition` | Make a workspace from a workspace definition. | `POST /v1/workspaces/from-definition` |
 | <a id="workspaces.delete"></a>`workspaces.delete` | Delete a workspace and its data. | `DELETE /v1/workspaces/{id}` |
 | <a id="workspaces.deploy"></a>`workspaces.deploy` | Deploy a catalog entry to a workspace. | `POST /v1/recipes/{vendor}/{slug}/{version}/install?workspace=` |
 | <a id="workspaces.env.get"></a>`workspaces.env.get` | Read a workspace's variables. | `GET /v1/workspaces/{id}/env` |
-| <a id="workspaces.env.update"></a>`workspaces.env.update` | Change a workspace's variables. | `PATCH /v1/workspaces/{id}/env`<br />`POST /v1/workspaces/{id}/env`<br />`PUT /v1/workspaces/{id}/env` |
-| <a id="workspaces.expose_port"></a>`workspaces.expose_port` | Give a port of a workspace a web address. | `POST /v1/workspaces/{id}/expose-port` |
+| <a id="workspaces.env.update"></a>`workspaces.env.update` | Change a workspace's variables. | `PATCH /v1/workspaces/{id}/env`<br />`PUT /v1/workspaces/{id}/env` |
+| <a id="workspaces.expose_port"></a>`workspaces.expose_port` | Give a port of a workspace a web address. | The CLI |
 | <a id="workspaces.get"></a>`workspaces.get` | See one workspace. | `GET /v1/workspaces/{id}` |
-| <a id="workspaces.install_app"></a>`workspaces.install_app` | Install a catalog app in a workspace. | `POST /v1/recipes/{vendor}/{slug}/{version}/install?workspace=` |
 | <a id="workspaces.list"></a>`workspaces.list` | List workspaces. | `GET /v1/workspaces` |
-| <a id="workspaces.listening_ports"></a>`workspaces.listening_ports` | List the ports something listens on in a workspace. | `GET /v1/workspaces/{id}/listening-ports` |
 | <a id="workspaces.logs"></a>`workspaces.logs` | Read a workspace's logs. | `GET /v1/logs?workspace=`<br />`GET /v1/logs?workspace=&unit=` |
 | <a id="workspaces.metrics"></a>`workspaces.metrics` | See what a workspace uses right now. | `GET /v1/metrics?workspace=` |
 | <a id="workspaces.metrics_series"></a>`workspaces.metrics_series` | See what a workspace used over time. | `GET /v1/metrics?workspace=&view=series` |
 | <a id="workspaces.metrics_summary"></a>`workspaces.metrics_summary` | See what a workspace used in total. | `GET /v1/metrics?workspace=&view=summary` |
-| <a id="workspaces.quick_deploy"></a>`workspaces.quick_deploy` | Make a workspace from a template. | `POST /v1/quick-deploy` |
-| <a id="workspaces.reconcile_apps"></a>`workspaces.reconcile_apps` | Bring a workspace's apps in line with its template. | `POST /v1/workspaces/{id}/reconcile-apps` |
+| <a id="workspaces.reconcile_apps"></a>`workspaces.reconcile_apps` | Bring a workspace's apps in line with its template. | The console |
 | <a id="workspaces.restart"></a>`workspaces.restart` | Restart a workspace. | `POST /v1/workspaces/{id}/restart` |
 | <a id="workspaces.retry"></a>`workspaces.retry` | Try a workspace's failed boot again. | `POST /v1/workspaces/{id}/retry` |
 | <a id="workspaces.ssh_host_keys"></a>`workspaces.ssh_host_keys` | Read a workspace's SSH host keys, to check whom you connect to. | `GET /v1/workspaces/{id}/ssh-host-keys` |
@@ -634,7 +609,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="workspaces.stop"></a>`workspaces.stop` | Stop a workspace. | `POST /v1/workspaces/{id}/stop` |
 | <a id="workspaces.stream_logs"></a>`workspaces.stream_logs` | Follow a workspace's logs as they are written. | `GET /v1/logs/stream?workspace=`<br />`GET /v1/logs/stream?workspace=&unit=` |
 | <a id="workspaces.sync_ssh_keys"></a>`workspaces.sync_ssh_keys` | Put your account's SSH keys in a workspace. | `POST /v1/workspaces/{id}/ssh-keys/sync` |
-| <a id="workspaces.update"></a>`workspaces.update` | Change a workspace: its name, size and settings. | `PATCH /v1/workspaces/{id}`<br />`PUT /v1/workspaces/{id}/resources` |
+| <a id="workspaces.update"></a>`workspaces.update` | Change a workspace: its name, size and settings. | `PATCH /v1/workspaces/{id}` |
 
 <a id="audit-log-only"></a>
 
@@ -660,6 +635,7 @@ Actions no API call of yours checks: sessions over SSH or in the console, and wh
 | <a id="github_events.receive"></a>`github_events.receive` | Rigbox applied what GitHub told it: a push, or access taken away. |
 | <a id="organizations.purge"></a>`organizations.purge` | A deleted organization's 30 days passed and its data was removed. |
 | <a id="organizations.refund"></a>`organizations.refund` | A payment for an organization that never started was returned. |
+| <a id="organizations.settings.update"></a>`organizations.settings.update` | An Owner or Admin changed an organization's settings. |
 | <a id="projects.set_preview_rule"></a>`projects.set_preview_rule` | Someone wrote, changed or removed the rule that says which repository's pull requests make a project's previews. |
 | <a id="sandboxes.report"></a>`sandboxes.report` | Rigbox saw a sandbox flood or scan the network, and stopped nothing. |
 | <a id="snapshots.transfer"></a>`snapshots.transfer` | A former member's snapshot went to an Owner. |
