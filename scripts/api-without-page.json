@@ -57,5 +57,17 @@
     "PATCH /api/v1/projects/{id}",
     "POST /api/v1/projects",
     "POST /api/v1/releases"
+  ],
+  "connected repositories: not open to every account": [
+    "DELETE /api/v1/repository-connections/{id}",
+    "GET /api/v1/repository-connections",
+    "GET /api/v1/repository-connections/source",
+    "GET /api/v1/repository-connections/{id}",
+    "GET /api/v1/repository-pushes",
+    "GET /api/v1/repository-pushes/{id}",
+    "PATCH /api/v1/repository-connections/{id}",
+    "POST /api/v1/repository-connections",
+    "POST /api/v1/repository-connections/{id}/deploy",
+    "POST /api/v1/repository-pushes"
   ]
 }
