@@ -51,7 +51,8 @@
           {
             "group": "Sandboxes",
             "pages": [
-              "guides/sandboxes"
+              "guides/sandboxes",
+              "guides/sandboxes-api"
             ]
           },
           {

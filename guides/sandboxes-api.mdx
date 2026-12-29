@@ -1,0 +1,114 @@
+---
+title: "Run code over the API"
+description: "A key that only runs sandboxes, one call for each run, and a WebSocket for commands and files."
+---
+
+Make a key that only runs sandboxes, and cap it:
+
+```bash
+curl -X POST https://api.rigbox.dev/v1/api-keys -H "Authorization: Bearer $RIG_API_KEY" -H 'content-type: application/json' \
+  -d '{"name": "judge", "policy": "default", "running_sandboxes": 4, "ai_spend_usd": 5, "ai_spend_period": "day"}'
+```
+
+`running_sandboxes` is how many the key may have running at once. `ai_spend_usd` is what all its sandboxes together may spend on AI in a UTC `day` or `month` (`month` unless given); a sandbox starts only if its whole `ai_budget_usd` still fits. Both are optional and come within your plan's own limits. `PATCH /v1/api-keys/{id}` changes them, and `null` removes one. Past a cap a start answers `429 LIMIT_REACHED` and names the key.
+
+Start a sandbox with its input, and keep its output until you have read it:
+
+```bash
+curl -X POST https://api.rigbox.dev/v1/sandboxes -H "Authorization: Bearer $JUDGE_KEY" -H 'content-type: application/json' -H 'Idempotency-Key: job-1841' \
+  -d '{"command": ["python3", "-c", "print(sum(map(int, input().split())))"], "stdin": "3 4\n", "egress": "none", "timeout_seconds": 10, "output_until_read": true}'
+```
+
+- The answer is an operation. The sandbox's id is the end of its `metadata.target`: `rig:sandbox:sbx-r4h8n2vc`.
+- `stdin` takes at most 4 MiB of text, in a request of at most 13 MiB. Send a few large ones at a time: what one account sends at once is bounded, and past that a call answers `429 RATE_LIMITED`, or `503 CAPACITY_UNAVAILABLE` when Rigbox is taking all it can, with `Retry-After`. Nothing was made, so send it again.
+- `size` is `small` unless given, and `egress` is `policy`: the hosts your organization's policy lists. `none` reaches nothing.
+- Every call on a sandbox takes its id, a unique start of it or its name, whether it runs or has ended. A call that only reads takes a unique start of the name too. When several ended ones have the name, the answer is `400 AMBIGUOUS_REFERENCE` with their ids. A program deletes by id: a name may mean another one by the time it asks again. A key held to one project is told of that project's sandboxes alone.
+
+## Read the output
+
+`GET /v1/sandboxes/{id}` has `exit_code` once the command has ended. From then `GET /v1/sandboxes/{id}/output` answers the last 256 KiB of it.
+
+| At create | How long it is kept |
+|---|---|
+| nothing | 14 days, among your newest 50 |
+| `output_until_read: true` | until you say you have it, or remove the sandbox; 60 minutes at most, among your newest 1,000 |
+| `keep_output: false` | not at all: only `follow` shows it, while the sandbox runs |
+
+An output may go sooner when the server that keeps it is short of room for outputs: the oldest go first. So read it soon after the command has ended.
+
+Read as often as you like; a read deletes nothing. When you have it all, ask once more with `?from=` the answer's `total_bytes`, when that isn't 0: that deletes it.
+
+## Clear it
+
+`DELETE /v1/sandboxes/{id}` stops one that runs. On one that has ended it clears the record and its output: `204`, and `404` from then on. You can send it as soon as `exit_code` is there: while the box is still going the answer is `202`, and the record and its output go as soon as the box has gone. A second `DELETE` before that is `404`. What it used stays on your bill.
+
+## Open a session
+
+A shell, a command, a copy and a view of the output run over a WebSocket. Open one in two steps.
+
+1. `POST /v1/sandboxes/{id}/exec`, `/copy`, `/follow` or `/shell` with your key. The answer has `attach`, `protocol` and `ticket`.
+2. Within 30 seconds, connect a WebSocket to `attach` on the same host, and offer two subprotocols: the `protocol`, and `rigbox.ticket.` followed by the ticket. Send no key. The ticket works once; after that, or too late, the answer is `404`.
+
+| Call | Body |
+|---|---|
+| `exec` | `command`, a list; `stdin`, true to send input; `timeout_seconds`, 1 to 86400, 600 unless given |
+| `copy` | `direction`, `in` or `out`; `path`, absolute, in the sandbox; `bytes`, the size of all files, for `in`; `recursive`, true to copy a folder out |
+| `follow` | `from`, the byte to start at, or nothing for from now on; `until_now`, true to stop at what there is |
+| `shell` | `reason`, for the audit log, optional |
+
+### What you receive
+
+Text messages are JSON; binary messages are output.
+
+| Message | Meaning |
+|---|---|
+| `{"type": "ready", "resumable": false}` | The session is open. Always first. |
+| binary | For `exec`, `copy` and `follow`, the first byte is 1 for stdout or 2 for stderr, and at most 32 KiB follow. For `shell`, all of it is the terminal's. |
+| `{"type": "at", "offset": 0, "lines": 0}` | `follow` only: the place in the whole output of the next byte. It comes first, after a gap the sandbox no longer had, and last. |
+| `{"type": "stopped", "bytes": 67108864}` | `follow` only: the session has shown 64 MiB. Follow again `from` where it stopped. |
+| `{"type": "pong", "id": "…"}` | The answer to your `ping`. |
+| `{"type": "exit", "code": 0, "why": null}` | It is over. `code` is the command's own, 128 plus the signal that ended it, or 124 with `why` `timeout`. For `copy`, 0 is a whole copy. For `follow` it is not the command's: read `exit_code`. |
+| `{"type": "error", "message": "…"}` | It didn't open or was cut off, and why. |
+
+### What you send
+
+Input as binary messages, then `{"type": "end"}`; the program waits for more until then. Also `{"type": "resize", "cols": 100, "rows": 30}` for a shell and `{"type": "ping", "id": "a"}`. A message holds at most 256 KiB. Anything else closes the session.
+
+### Copy files in
+
+Send this stream as input, cut into messages wherever you like:
+
+- for a file: 4 bytes, big-endian, with the length of the JSON that follows; `{"type": "file", "path": "tests/case.bin", "size": 3000000, "mode": 420}`; its `size` bytes; the 32 bytes of their SHA-256.
+- for a folder: the length, and `{"type": "dir", "path": "tests"}`. A folder comes before what is in it.
+- at the end: the length, and `{"type": "end", "skipped": 0}`. Then `{"type": "end"}` as a text message.
+
+Paths are relative, with no `.` or `..`. All start with one name: a copy carries one file or one folder, so put several files in a folder or copy them one by one. If `path` is a folder or ends in `/`, the copy goes inside it; otherwise it takes that name. Missing folders above it are made. `mode` is a number: 420 is `0644`. A file appears only once its checksum is right. On success stdout has one line, `{"files": 3, "bytes": 3000021, "path": "/work/tests"}`; a wrong checksum, or more than the `bytes` you gave, ends with `exit` 1 and the reason on stderr.
+
+### Copy files out
+
+stdout is the same stream. Join the messages, check each sum, and take it as whole only once the `end` entry and `exit` 0 have come. `skipped` counts links and devices, which aren't copied.
+
+### Limits
+
+| Limit | Value |
+|---|---|
+| Sessions | 8 at once per sandbox, then `409`; when the server has too many, `503` |
+| Longest | a shell 30 minutes, a copy 1 hour, a command its `timeout_seconds` |
+| Fastest | 4 MiB/s for `shell` and `follow`, 16 for `exec`, 64 for `copy` |
+| Quiet | the server sends a WebSocket ping every 15 seconds; a client silent for 90 is gone |
+
+### When it closes
+
+| Code | Meaning |
+|---|---|
+| 1000 | It ended; or the program took none of your input for 5 minutes |
+| 1002 | You sent something that isn't in the protocol |
+| 1012 | The server restarted: open another |
+| 4003 | Your access ended |
+| 4004 | It didn't open, the sandbox ended, or it stopped answering |
+
+If the connection drops, what ran in the session ends. `follow` can go on: open another `from` the last place you had.
+
+Before it opens, the call itself can answer `409 SANDBOX_EXITED` (it has ended or is ending), `409 CONFLICT` (it is still starting, or for `follow` it was given no command) and `413 PAYLOAD_TOO_LARGE` (a copy larger than the disk left).
+
+Every field: [`POST /v1/sandboxes`](/api-reference/sandboxes/create). What a sandbox is, and `rig sandbox`: [Sandboxes](/guides/sandboxes).
