@@ -1,39 +1,31 @@
 ---
 title: "App releases in a workspace"
 sidebarTitle: "App releases"
-description: "Deploy into a workspace, stage a release, roll back, and see who owns an app."
+description: "Deploy into a workspace, roll back, and see who owns an app."
 ---
 
 ```bash
 rig deploy -w my-project           # deploy the files on disk
 rig deploy -w my-project --watch   # again at each change; one app only
-rig app-release ls -w my-project
+rig release ls -w my-project
 ```
 
 A deploy prepares the release in folders of its own, starts it in place of the one that runs, and checks it. The apps restart; the workspace, its files and its other apps stay as they are. If a release fails, read why:
 
 ```bash
-rig app-release logs -w my-project --release <RELEASE_ID>
+rig logs -w my-project --release <RELEASE_ID>
 ```
 
 `rig deploy` puts a workspace's apps in as an app release and runs it. To try a change before it is live, deploy it to an environment: `rig deploy -e staging`, then `rig promote -e production`. `--build-only` builds an environment's release and stops; it needs `-e`.
 
 The workspace must be running. A deploy, an activation and a rollback stop with a warning when it isn't: `rig workspace start -w my-project`.
 
-## Prepare now, start later
-
-```bash
-rig deploy -w my-project --sync-only
-rig app-release activate -w my-project --release <RELEASE_ID>
-```
-
-A prepared release waits 24 hours.
-
 ## Roll back
 
 ```bash
-rig app-release ls -w my-project
-rig app-release rollback -w my-project --release <RELEASE_ID>
+rig release ls -w my-project
+rig rollback -w my-project                          # the release before this one
+rig rollback -w my-project --release <RELEASE_ID>   # or one you choose
 ```
 
 This brings back the code and settings of that release and restarts its apps.

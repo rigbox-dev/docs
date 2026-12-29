@@ -39,7 +39,7 @@ To grow or delete one, stop the workspace first:
 ```bash
 rig workspace stop -w my-project
 rig volume ls -w my-project
-rig volume resize -w my-project --volume data --size-mb 5120
+rig volume set -w my-project --volume data --size-mb 5120
 rig volume rm -w my-project --volume data
 rig workspace start -w my-project
 ```

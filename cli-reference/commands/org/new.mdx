@@ -1,0 +1,23 @@
+---
+title: "rig org new"
+sidebarTitle: "new"
+description: "Create an organization"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org new --name acme
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--name NAME` | Its name. |
+| `--plan PLAN` | `team`, the one value in v1 [default: team]. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org create`.

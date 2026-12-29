@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
-      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.18.0 bash
+      - run: curl -fsSL https://rigbox.dev/install.sh | RIG_VERSION=v0.20.0 bash
       - run: ~/.local/bin/rig deploy -e production
 ```
 
@@ -84,7 +84,7 @@ jobs:
           persist-credentials: false
       - uses: rigbox-dev/deploy-action@v1
         with:
-          cli-version: v0.18.0
+          cli-version: v0.20.0
         env:
           STRIPE_KEY: ${{ secrets.STRIPE_KEY }}
 ```
@@ -99,7 +99,7 @@ It deploys the commit of the run. `env` gives values to the names under `secrets
 It gives back `workspace-id`, `url`, `apps`, `success`, `failures`, `duration-ms`, `result` and `exit-code`. One app that fails fails the job. It runs on Linux x64 and macOS runners.
 
 ```bash
-rig ci status                                     # what is linked
+rig ci ls -w shop                                 # what is linked
 rig ci unlink --repo acme/shop --workspace shop   # its credentials stop working
 ```
 
@@ -108,5 +108,5 @@ rig ci unlink --repo acme/shop --workspace shop   # its credentials stop working
 | What it says | Do |
 | --- | --- |
 | The OIDC variables are missing | Add `id-token: write` under `permissions`. |
-| No permitted binding | Check `rig ci status`. Link again if 24 hours went by. |
+| No permitted binding | Check `rig ci ls -w shop`. Link again if 24 hours went by. |
 | The repository was transferred or made again | Unlink it and link it again. |

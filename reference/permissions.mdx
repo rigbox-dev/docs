@@ -14,10 +14,10 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | Permission | What it allows | Calls |
 | --- | --- | --- |
 | <a id="accounts.change_password"></a>`accounts.change_password` | Change your password. | `POST /v1/auth/change-password` |
-| <a id="accounts.delete"></a>`accounts.delete` | Delete your account and everything it owns. | `DELETE /v1/auth/account` |
-| <a id="accounts.get"></a>`accounts.get` | See your account. | `GET /v1/auth/me` |
+| <a id="accounts.delete"></a>`accounts.delete` | Delete your account and everything it owns. | `DELETE /v1/account` |
+| <a id="accounts.get"></a>`accounts.get` | See your account. | `GET /v1/whoami` |
 | <a id="accounts.link_clerk"></a>`accounts.link_clerk` | Link a new way to sign in to your account. | The console |
-| <a id="accounts.preview_deletion"></a>`accounts.preview_deletion` | See what deleting your account would remove. | `GET /v1/auth/account/deletion-preview` |
+| <a id="accounts.preview_deletion"></a>`accounts.preview_deletion` | See what deleting your account would remove. | `GET /v1/account/deletion-preview` |
 
 ## ai_providers
 
@@ -38,35 +38,16 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="api_keys.list"></a>`api_keys.list` | List API keys. A key's secret is never shown again. | `GET /v1/api-keys` |
 | <a id="api_keys.update"></a>`api_keys.update` | Rename an API key. | `PATCH /v1/api-keys/{id}` |
 
-## app_recipe_versions
-
-| Permission | What it allows | Calls |
-| --- | --- | --- |
-| <a id="app_recipe_versions.delete"></a>`app_recipe_versions.delete` | Delete one version of an app recipe you published. | `DELETE /v1/community/app-recipes/{vendor}/{slug}/{version}` |
-| <a id="app_recipe_versions.deprecate"></a>`app_recipe_versions.deprecate` | Mark a version of your app recipe as deprecated. | `POST /v1/community/app-recipes/{vendor}/{slug}/{version}/deprecate` |
-| <a id="app_recipe_versions.get"></a>`app_recipe_versions.get` | See one version of an app recipe. | `GET /v1/community/app-recipes/{vendor}/{slug}/{version}` |
-| <a id="app_recipe_versions.list"></a>`app_recipe_versions.list` | List an app recipe's versions. | `GET /v1/community/app-recipes/{vendor}/{slug}/versions` |
-| <a id="app_recipe_versions.publish"></a>`app_recipe_versions.publish` | Publish a version of an app recipe. | `POST /v1/community/app-recipes` |
-| <a id="app_recipe_versions.yank"></a>`app_recipe_versions.yank` | Withdraw a version of your app recipe. | `POST /v1/community/app-recipes/{vendor}/{slug}/{version}/yank` |
-
-## app_recipes
-
-| Permission | What it allows | Calls |
-| --- | --- | --- |
-| <a id="app_recipes.delete"></a>`app_recipes.delete` | Delete an app recipe you published, with all its versions. | `DELETE /v1/community/app-recipes/{vendor}/{slug}` |
-| <a id="app_recipes.list"></a>`app_recipes.list` | List published app recipes. | `GET /v1/community/app-recipes` |
-| <a id="app_recipes.update"></a>`app_recipes.update` | Change who sees an app recipe you published. | `PATCH /v1/community/app-recipes/{vendor}/{slug}/visibility` |
-
 ## app_releases
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="app_releases.activate"></a>`app_releases.activate` | Make a release of a workspace's app the one it runs. | `POST /v1/workspaces/{id}/app-releases/{release_id}/activate` |
-| <a id="app_releases.create"></a>`app_releases.create` | Make a release of a workspace's app. | `POST /v1/workspaces/{id}/app-releases` |
-| <a id="app_releases.delete"></a>`app_releases.delete` | Delete a release of a workspace's app. | `DELETE /v1/workspaces/{id}/app-releases/{release_id}` |
-| <a id="app_releases.get"></a>`app_releases.get` | See one release of a workspace's app. | `GET /v1/workspaces/{id}/app-releases/{release_id}` |
-| <a id="app_releases.list"></a>`app_releases.list` | List the releases of a workspace's apps. | `GET /v1/workspaces/{id}/app-releases` |
-| <a id="app_releases.logs"></a>`app_releases.logs` | Read a release's log. | `GET /v1/workspaces/{id}/app-releases/{release_id}/logs` |
+| <a id="app_releases.activate"></a>`app_releases.activate` | Make a release of a workspace's app the one it runs. | `POST /v1/releases/{id}/activate` |
+| <a id="app_releases.create"></a>`app_releases.create` | Make a release of a workspace's app. | `POST /v1/releases?workspace=` |
+| <a id="app_releases.delete"></a>`app_releases.delete` | Delete a release of a workspace's app. | `DELETE /v1/releases/{id}` |
+| <a id="app_releases.get"></a>`app_releases.get` | See one release of a workspace's app. | `GET /v1/releases/{id}?workspace=`<br />`GET /v1/releases/{id}` |
+| <a id="app_releases.list"></a>`app_releases.list` | List the releases of a workspace's apps. | `GET /v1/releases?workspace=` |
+| <a id="app_releases.logs"></a>`app_releases.logs` | Read a release's log. | `GET /v1/logs?release=`<br />`GET /v1/logs?workspace=&release=` |
 
 ## app_sessions
 
@@ -88,21 +69,21 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="apps.get"></a>`apps.get` | See one app. | `GET /v1/apps/{id}` |
 | <a id="apps.health"></a>`apps.health` | Check whether an app answers. | `GET /v1/apps/{id}/health` |
 | <a id="apps.list"></a>`apps.list` | List apps. | `GET /v1/apps` |
-| <a id="apps.logs"></a>`apps.logs` | Read an app's logs. | `GET /v1/apps/{id}/logs` |
-| <a id="apps.metrics"></a>`apps.metrics` | See an app's metrics over time. | `GET /v1/apps/{id}/metrics` |
-| <a id="apps.metrics_summary"></a>`apps.metrics_summary` | See an app's metrics in total. | `GET /v1/apps/{id}/metrics/summary` |
-| <a id="apps.named_service_logs"></a>`apps.named_service_logs` | Read the logs of a database or daemon of a workspace, by its name. | `GET /v1/workspaces/{id}/services/{name}/logs` |
+| <a id="apps.logs"></a>`apps.logs` | Read an app's logs. | `GET /v1/logs?app=` |
+| <a id="apps.metrics"></a>`apps.metrics` | See an app's metrics over time. | `GET /v1/metrics?app=&view=series` |
+| <a id="apps.metrics_summary"></a>`apps.metrics_summary` | See an app's metrics in total. | `GET /v1/metrics?app=`<br />`GET /v1/metrics?app=&view=summary` |
+| <a id="apps.named_service_logs"></a>`apps.named_service_logs` | Read the logs of a database or daemon of a workspace, by its name. | `GET /v1/logs?workspace=&service=` |
 | <a id="apps.params.get"></a>`apps.params.get` | See the settings an app was made with. | `GET /v1/apps/{id}/params` |
 | <a id="apps.refresh_source"></a>`apps.refresh_source` | Fetch an app's source again and run it. | `POST /v1/apps/{id}/refresh-source` |
 | <a id="apps.refresh_source_status"></a>`apps.refresh_source_status` | See how far fetching an app's source is. | `GET /v1/apps/{id}/refresh-source/{job_id}` |
 | <a id="apps.restart"></a>`apps.restart` | Restart an app. | `POST /v1/apps/{id}/restart` |
 | <a id="apps.service"></a>`apps.service` | See one of the databases and daemons beside an app in its workspace. | `GET /v1/workspaces/{id}/services/{name}` |
-| <a id="apps.service_logs"></a>`apps.service_logs` | Read the logs of a database or daemon beside an app. | `GET /v1/apps/{id}/service-logs` |
+| <a id="apps.service_logs"></a>`apps.service_logs` | Read the logs of a database or daemon beside an app. | `GET /v1/logs?app=&service=` |
 | <a id="apps.services"></a>`apps.services` | List the databases and daemons beside an app in its workspace, and whether they are healthy. | `GET /v1/apps/{id}/services`<br />`GET /v1/workspaces/{id}/services` |
 | <a id="apps.shell"></a>`apps.shell` | Open a shell in an app of an environment. | `POST /v1/apps/{id}/shell` |
 | <a id="apps.start"></a>`apps.start` | Start an app. | `POST /v1/apps/{id}/start` |
 | <a id="apps.stop"></a>`apps.stop` | Stop an app. | `POST /v1/apps/{id}/stop` |
-| <a id="apps.stream_logs"></a>`apps.stream_logs` | Follow an app's logs as they are written. | `GET /v1/apps/{id}/logs/stream` |
+| <a id="apps.stream_logs"></a>`apps.stream_logs` | Follow an app's logs as they are written. | `GET /v1/logs/stream?app=` |
 | <a id="apps.update"></a>`apps.update` | Change an app: its name, its settings and who can open it. | `PATCH /v1/apps/{id}`<br />`PATCH /v1/apps/{id}/params`<br />`PUT /v1/apps/{id}/visibility` |
 
 ## audit_events
@@ -170,7 +151,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="cli_metrics.ingest"></a>`cli_metrics.ingest` | Send the CLI's own metrics to Rigbox. | `POST /v1/metrics` |
+| <a id="cli_metrics.ingest"></a>`cli_metrics.ingest` | Send the CLI's own metrics to Rigbox. | `POST /v1/telemetry/metrics` |
 
 ## cli_sessions
 
@@ -182,7 +163,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="cli_traces.ingest"></a>`cli_traces.ingest` | Send the CLI's own traces to Rigbox. | `POST /v1/traces` |
+| <a id="cli_traces.ingest"></a>`cli_traces.ingest` | Send the CLI's own traces to Rigbox. | `POST /v1/telemetry/traces` |
 
 ## community_installs
 
@@ -215,15 +196,6 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | --- | --- | --- |
 | <a id="deploys.preview"></a>`deploys.preview` | See what a catalog entry would deploy. | `GET /v1/deploy/preview` |
 | <a id="deploys.preview_workspace_definition"></a>`deploys.preview_workspace_definition` | See what a workspace definition would deploy. | `GET /v1/deploy/workspace-definitions/preview` |
-
-## egress_policies
-
-| Permission | What it allows | Calls |
-| --- | --- | --- |
-| <a id="egress_policies.allow"></a>`egress_policies.allow` | Allow one more address in an egress policy. | `POST /v1/egress-policies/{id}/allow` |
-| <a id="egress_policies.get"></a>`egress_policies.get` | See one egress policy: where an app or a sandbox may connect to. | `GET /v1/egress-policies/{id}` |
-| <a id="egress_policies.list"></a>`egress_policies.list` | List egress policies. | `GET /v1/egress-policies` |
-| <a id="egress_policies.update"></a>`egress_policies.update` | Change an egress policy. | `PATCH /v1/egress-policies/{id}` |
 
 ## environments
 
@@ -356,6 +328,15 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="members.transfer"></a>`members.transfer` | Give what a former member made to an Owner. | `POST /v1/members/{id}/transfer` |
 | <a id="members.update"></a>`members.update` | Change a member's role. | `PATCH /v1/members/{id}` |
 
+## network_policies
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="network_policies.allow"></a>`network_policies.allow` | Allow one more address in a network policy. | `POST /v1/network-policies/{id}/allow` |
+| <a id="network_policies.get"></a>`network_policies.get` | See one network policy: where an app or a sandbox may connect to. | `GET /v1/network-policies/{id}` |
+| <a id="network_policies.list"></a>`network_policies.list` | List network policies. | `GET /v1/network-policies` |
+| <a id="network_policies.update"></a>`network_policies.update` | Change a network policy. | `PATCH /v1/network-policies/{id}` |
+
 ## operations
 
 | Permission | What it allows | Calls |
@@ -372,11 +353,11 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="organizations.ai.update"></a>`organizations.ai.update` | Change an organization's AI mode and default model, at the older address. | `PUT /v1/users/me/ai-defaults` |
 | <a id="organizations.ai_settings.get"></a>`organizations.ai_settings.get` | See an organization's AI settings. | `GET /v1/organizations/{id}/ai` |
 | <a id="organizations.ai_settings.update"></a>`organizations.ai_settings.update` | Change an organization's AI mode, models and budget. | `PATCH /v1/organizations/{id}/ai` |
-| <a id="organizations.ai_usage.get"></a>`organizations.ai_usage.get` | See an organization's AI usage by day and by workspace. | `GET /v1/organizations/{id}/ai-usage` |
-| <a id="organizations.ai_usage_metrics.get"></a>`organizations.ai_usage_metrics.get` | See an organization's AI usage over time. | `GET /v1/organizations/{id}/ai-usage/metrics` |
-| <a id="organizations.ai_usage_summary.get"></a>`organizations.ai_usage_summary.get` | See an organization's AI usage in total. | `GET /v1/organizations/{id}/ai-usage/metrics/summary` |
+| <a id="organizations.ai_usage.get"></a>`organizations.ai_usage.get` | See an organization's AI usage by day and by workspace. | `GET /v1/usage?of=ai` |
+| <a id="organizations.ai_usage_metrics.get"></a>`organizations.ai_usage_metrics.get` | See an organization's AI usage over time. | `GET /v1/usage?of=ai&view=series` |
+| <a id="organizations.ai_usage_summary.get"></a>`organizations.ai_usage_summary.get` | See an organization's AI usage in total. | `GET /v1/usage?of=ai&view=summary` |
 | <a id="organizations.billing.get"></a>`organizations.billing.get` | See how an organization is paid for. | `GET /v1/organizations/{id}/billing` |
-| <a id="organizations.box_hours.get"></a>`organizations.box_hours.get` | See how long an organization's workspaces, sandboxes and apps ran. | `GET /v1/organizations/{id}/box-hours` |
+| <a id="organizations.box_hours.get"></a>`organizations.box_hours.get` | See how long an organization's workspaces, sandboxes and apps ran. | `GET /v1/usage?of=boxes` |
 | <a id="organizations.create"></a>`organizations.create` | Make an organization. | `POST /v1/organizations` |
 | <a id="organizations.credits.get"></a>`organizations.credits.get` | See an organization's AI credits. | `GET /v1/organizations/{id}/credits` |
 | <a id="organizations.delete"></a>`organizations.delete` | Delete an organization. It can be restored for 30 days. | `DELETE /v1/organizations/{id}` |
@@ -408,6 +389,25 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="projects.list"></a>`projects.list` | List projects. | `GET /v1/projects` |
 | <a id="projects.update"></a>`projects.update` | Change a project. | `PATCH /v1/projects/{id}` |
 
+## recipe_versions
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="recipe_versions.delete"></a>`recipe_versions.delete` | Delete one version of an app recipe you published. | `DELETE /v1/recipes/{vendor}/{slug}/{version}` |
+| <a id="recipe_versions.deprecate"></a>`recipe_versions.deprecate` | Mark a version of your app recipe as deprecated. | `POST /v1/recipes/{vendor}/{slug}/{version}/deprecate` |
+| <a id="recipe_versions.get"></a>`recipe_versions.get` | See one version of an app recipe. | `GET /v1/recipes/{vendor}/{slug}/{version}` |
+| <a id="recipe_versions.list"></a>`recipe_versions.list` | List an app recipe's versions. | `GET /v1/recipes/{vendor}/{slug}/versions` |
+| <a id="recipe_versions.publish"></a>`recipe_versions.publish` | Publish a version of an app recipe. | `POST /v1/recipes` |
+| <a id="recipe_versions.yank"></a>`recipe_versions.yank` | Withdraw a version of your app recipe. | `POST /v1/recipes/{vendor}/{slug}/{version}/yank` |
+
+## recipes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="recipes.delete"></a>`recipes.delete` | Delete an app recipe you published, with all its versions. | `DELETE /v1/recipes/{vendor}/{slug}` |
+| <a id="recipes.list"></a>`recipes.list` | List published app recipes. | `GET /v1/recipes` |
+| <a id="recipes.update"></a>`recipes.update` | Change who sees an app recipe you published. | `PATCH /v1/recipes/{vendor}/{slug}/visibility` |
+
 ## registry_stats
 
 | Permission | What it allows | Calls |
@@ -418,8 +418,8 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="release_blobs.list_missing"></a>`release_blobs.list_missing` | Ask which files of an app release still need uploading. | `POST /v1/workspaces/{id}/app-releases/blobs/missing` |
-| <a id="release_blobs.upload"></a>`release_blobs.upload` | Upload a file of an app release. | `PUT /v1/workspaces/{id}/app-releases/blobs/{digest}` |
+| <a id="release_blobs.list_missing"></a>`release_blobs.list_missing` | Ask which files of an app release still need uploading. | `POST /v1/release-blobs/missing?workspace=` |
+| <a id="release_blobs.upload"></a>`release_blobs.upload` | Upload a file of an app release. | `PUT /v1/release-blobs/{digest}?workspace=` |
 
 ## release_sources
 
@@ -435,6 +435,26 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="releases.create"></a>`releases.create` | Make a release of a project's apps. | `POST /v1/releases` |
 | <a id="releases.get"></a>`releases.get` | See one release. | `GET /v1/releases/{id}` |
 | <a id="releases.list"></a>`releases.list` | List the releases of a project. | `GET /v1/releases` |
+
+## repository_connections
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="repository_connections.create"></a>`repository_connections.create` | Connect a GitHub repository, so that each push to a branch deploys to an environment. | `POST /v1/repository-connections` |
+| <a id="repository_connections.delete"></a>`repository_connections.delete` | Disconnect a repository from an environment. | `DELETE /v1/repository-connections/{id}` |
+| <a id="repository_connections.deploy"></a>`repository_connections.deploy` | Deploy the head of a connected repository's branch now. | `POST /v1/repository-connections/{id}/deploy` |
+| <a id="repository_connections.get"></a>`repository_connections.get` | See one repository that deploys to an environment, and its last push. | `GET /v1/repository-connections/{id}` |
+| <a id="repository_connections.list"></a>`repository_connections.list` | List the repositories that deploy to environments. | `GET /v1/repository-connections` |
+| <a id="repository_connections.source"></a>`repository_connections.source` | Look at a GitHub repository before it is deployed. Changes nothing. | `GET /v1/repository-connections/source` |
+| <a id="repository_connections.update"></a>`repository_connections.update` | Change what a connected repository deploys, or take it over. | `PATCH /v1/repository-connections/{id}` |
+
+## repository_pushes
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="repository_pushes.create"></a>`repository_pushes.create` | Deploy a public GitHub repository once. | `POST /v1/repository-pushes` |
+| <a id="repository_pushes.get"></a>`repository_pushes.get` | See what became of one push. | `GET /v1/repository-pushes/{id}` |
+| <a id="repository_pushes.list"></a>`repository_pushes.list` | List a repository's pushes and what became of each. | `GET /v1/repository-pushes` |
 
 ## roadmap_votes
 
@@ -456,7 +476,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="sandboxes.follow"></a>`sandboxes.follow` | Follow what a sandbox's command prints. Only the member who made it can. | `POST /v1/sandboxes/{id}/follow` |
 | <a id="sandboxes.get"></a>`sandboxes.get` | See one sandbox. | `GET /v1/sandboxes/{id}` |
 | <a id="sandboxes.list"></a>`sandboxes.list` | List sandboxes. | `GET /v1/sandboxes` |
-| <a id="sandboxes.output.get"></a>`sandboxes.output.get` | Read what is kept of a sandbox's output. Only the member who made it can. | `GET /v1/sandboxes/{id}/output` |
+| <a id="sandboxes.output.get"></a>`sandboxes.output.get` | Read what is kept of a sandbox's output. Only the member who made it can. | `GET /v1/logs?sandbox=` |
 | <a id="sandboxes.resume"></a>`sandboxes.resume` | Start a sandbox again from its kept disk. Only the member who made it can. | `POST /v1/sandboxes/{id}/resume` |
 | <a id="sandboxes.shell"></a>`sandboxes.shell` | Open a shell in a sandbox. Only the member who made it can. | `POST /v1/sandboxes/{id}/shell` |
 
@@ -551,11 +571,11 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 
 | Permission | What it allows | Calls |
 | --- | --- | --- |
-| <a id="volumes.create"></a>`volumes.create` | Add a volume to a workspace. | `POST /v1/workspaces/{id}/volumes` |
-| <a id="volumes.delete"></a>`volumes.delete` | Delete a volume and its data; its snapshots stay for 30 days. | `DELETE /v1/volumes/{id}`<br />`DELETE /v1/workspaces/{id}/volumes/{volume_id}` |
+| <a id="volumes.create"></a>`volumes.create` | Add a volume to a workspace. | `POST /v1/volumes?workspace=` |
+| <a id="volumes.delete"></a>`volumes.delete` | Delete a volume and its data; its snapshots stay for 30 days. | `DELETE /v1/volumes/{id}`<br />`DELETE /v1/volumes/{id}` |
 | <a id="volumes.get"></a>`volumes.get` | See one volume. | `GET /v1/volumes/{id}` |
-| <a id="volumes.list"></a>`volumes.list` | List volumes. | `GET /v1/volumes`<br />`GET /v1/workspaces/{id}/volumes` |
-| <a id="volumes.resize"></a>`volumes.resize` | Make a volume larger. | `POST /v1/workspaces/{id}/volumes/{volume_id}/resize` |
+| <a id="volumes.list"></a>`volumes.list` | List volumes. | `GET /v1/volumes`<br />`GET /v1/volumes?workspace=` |
+| <a id="volumes.resize"></a>`volumes.resize` | Make a volume larger. | `PATCH /v1/volumes/{id}` |
 
 ## wallets
 
@@ -586,24 +606,24 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | --- | --- | --- |
 | <a id="workspaces.ai.get"></a>`workspaces.ai.get` | See a workspace's AI settings. | `GET /v1/workspaces/{id}/ai` |
 | <a id="workspaces.ai.update"></a>`workspaces.ai.update` | Change a workspace's AI mode, model or budget. | `PATCH /v1/workspaces/{id}/ai` |
-| <a id="workspaces.ai_usage_metrics"></a>`workspaces.ai_usage_metrics` | See a workspace's AI usage over time. | `GET /v1/workspaces/{id}/ai-usage/metrics` |
-| <a id="workspaces.ai_usage_summary"></a>`workspaces.ai_usage_summary` | See a workspace's AI usage in total. | `GET /v1/workspaces/{id}/ai-usage/metrics/summary` |
+| <a id="workspaces.ai_usage_metrics"></a>`workspaces.ai_usage_metrics` | See a workspace's AI usage over time. | `GET /v1/usage?of=ai&workspace=&view=series` |
+| <a id="workspaces.ai_usage_summary"></a>`workspaces.ai_usage_summary` | See a workspace's AI usage in total. | `GET /v1/usage?of=ai&workspace=`<br />`GET /v1/usage?of=ai&workspace=&view=summary` |
 | <a id="workspaces.archive"></a>`workspaces.archive` | Download a workspace's data. Only the member who made it can. | `GET /v1/workspaces/{id}/archive` |
 | <a id="workspaces.create"></a>`workspaces.create` | Make a workspace. | `POST /v1/workspaces` |
 | <a id="workspaces.create_from_definition"></a>`workspaces.create_from_definition` | Make a workspace from a workspace definition. | `POST /v1/workspaces/from-definition` |
 | <a id="workspaces.delete"></a>`workspaces.delete` | Delete a workspace and its data. | `DELETE /v1/workspaces/{id}` |
-| <a id="workspaces.deploy"></a>`workspaces.deploy` | Deploy a catalog entry to a workspace. | `POST /v1/workspaces/{id}/deploy/launch` |
+| <a id="workspaces.deploy"></a>`workspaces.deploy` | Deploy a catalog entry to a workspace. | `POST /v1/recipes/{vendor}/{slug}/{version}/install?workspace=` |
 | <a id="workspaces.env.get"></a>`workspaces.env.get` | Read a workspace's variables. | `GET /v1/workspaces/{id}/env` |
 | <a id="workspaces.env.update"></a>`workspaces.env.update` | Change a workspace's variables. | `PATCH /v1/workspaces/{id}/env`<br />`POST /v1/workspaces/{id}/env`<br />`PUT /v1/workspaces/{id}/env` |
 | <a id="workspaces.expose_port"></a>`workspaces.expose_port` | Give a port of a workspace a web address. | `POST /v1/workspaces/{id}/expose-port` |
 | <a id="workspaces.get"></a>`workspaces.get` | See one workspace. | `GET /v1/workspaces/{id}` |
-| <a id="workspaces.install_app"></a>`workspaces.install_app` | Install a catalog app in a workspace. | `POST /v1/workspaces/{id}/install-app` |
+| <a id="workspaces.install_app"></a>`workspaces.install_app` | Install a catalog app in a workspace. | `POST /v1/recipes/{vendor}/{slug}/{version}/install?workspace=` |
 | <a id="workspaces.list"></a>`workspaces.list` | List workspaces. | `GET /v1/workspaces` |
 | <a id="workspaces.listening_ports"></a>`workspaces.listening_ports` | List the ports something listens on in a workspace. | `GET /v1/workspaces/{id}/listening-ports` |
-| <a id="workspaces.logs"></a>`workspaces.logs` | Read a workspace's logs. | `GET /v1/workspaces/{id}/logs` |
-| <a id="workspaces.metrics"></a>`workspaces.metrics` | See what a workspace uses right now. | `GET /v1/workspaces/{id}/metrics` |
-| <a id="workspaces.metrics_series"></a>`workspaces.metrics_series` | See what a workspace used over time. | `GET /v1/workspaces/{id}/metrics/series` |
-| <a id="workspaces.metrics_summary"></a>`workspaces.metrics_summary` | See what a workspace used in total. | `GET /v1/workspaces/{id}/metrics/summary` |
+| <a id="workspaces.logs"></a>`workspaces.logs` | Read a workspace's logs. | `GET /v1/logs?workspace=`<br />`GET /v1/logs?workspace=&unit=` |
+| <a id="workspaces.metrics"></a>`workspaces.metrics` | See what a workspace uses right now. | `GET /v1/metrics?workspace=` |
+| <a id="workspaces.metrics_series"></a>`workspaces.metrics_series` | See what a workspace used over time. | `GET /v1/metrics?workspace=&view=series` |
+| <a id="workspaces.metrics_summary"></a>`workspaces.metrics_summary` | See what a workspace used in total. | `GET /v1/metrics?workspace=&view=summary` |
 | <a id="workspaces.quick_deploy"></a>`workspaces.quick_deploy` | Make a workspace from a template. | `POST /v1/quick-deploy` |
 | <a id="workspaces.reconcile_apps"></a>`workspaces.reconcile_apps` | Bring a workspace's apps in line with its template. | `POST /v1/workspaces/{id}/reconcile-apps` |
 | <a id="workspaces.restart"></a>`workspaces.restart` | Restart a workspace. | `POST /v1/workspaces/{id}/restart` |
@@ -612,7 +632,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="workspaces.ssh_keys"></a>`workspaces.ssh_keys` | List the SSH keys that open a workspace. | `GET /v1/workspaces/{id}/ssh-keys` |
 | <a id="workspaces.start"></a>`workspaces.start` | Start a workspace. | `POST /v1/workspaces/{id}/start` |
 | <a id="workspaces.stop"></a>`workspaces.stop` | Stop a workspace. | `POST /v1/workspaces/{id}/stop` |
-| <a id="workspaces.stream_logs"></a>`workspaces.stream_logs` | Follow a workspace's logs as they are written. | `GET /v1/workspaces/{id}/logs/stream` |
+| <a id="workspaces.stream_logs"></a>`workspaces.stream_logs` | Follow a workspace's logs as they are written. | `GET /v1/logs/stream?workspace=`<br />`GET /v1/logs/stream?workspace=&unit=` |
 | <a id="workspaces.sync_ssh_keys"></a>`workspaces.sync_ssh_keys` | Put your account's SSH keys in a workspace. | `POST /v1/workspaces/{id}/ssh-keys/sync` |
 | <a id="workspaces.update"></a>`workspaces.update` | Change a workspace: its name, size and settings. | `PATCH /v1/workspaces/{id}`<br />`PUT /v1/workspaces/{id}/resources` |
 

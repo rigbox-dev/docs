@@ -1,13 +1,13 @@
 ---
 title: "rig variable"
 sidebarTitle: "variable"
-description: "An environment's variables: what each app reads, and where its value is from"
+description: "Variables of an environment, a workspace or one app: what each is, and where it is from"
 ---
 
 See [Variables](/configure/environment).
 
 ## Commands
 
-- [`rig variable ls`](/cli-reference/commands/variable/ls): List an environment's variables, with their values and where each is from
-- [`rig variable rm`](/cli-reference/commands/variable/rm): Take an answer back: the variable has its default again, or the next deploy asks
-- [`rig variable set`](/cli-reference/commands/variable/set): Answer a variable that rig.yaml describes: rig variable set REPLY_TONE=formal `-e` production
+- [`rig variable ls`](/cli-reference/commands/variable/ls): List the variables of an environment, a workspace or an app, with their values
+- [`rig variable rm`](/cli-reference/commands/variable/rm): Remove a variable: it has its default again, or the next deploy asks
+- [`rig variable set`](/cli-reference/commands/variable/set): Set a variable of an environment, a workspace or an app: rig variable set REPLY_TONE=formal `-e` production

@@ -4,27 +4,29 @@ description: Give a server you started in a workspace a URL.
 ---
 
 ```bash
-rig workspace ports -w my-project
-rig app new -w my-project --name preview --port 3000
+rig workspace show -w my-project --port 3000
+rig app register -w my-project --name preview --port 3000
 ```
 
-The first command lists what listens. The second gives the port an HTTPS URL and prints it. It is [private](/guides/visibility) until you share it: `rig app share -a preview --public`. The server listens on `0.0.0.0`.
+The first command says what listens on the port, and how to give it a URL. The second gives the port an HTTPS URL and prints it. It is [private](/guides/visibility) until you share it: `rig app share -a preview --public`. The server listens on `0.0.0.0`.
 
-`rig app expose-port -w my-project --port 3000 --wrap` does both and suggests the name.
+`rig app register` records the app and starts nothing, so it works before anything listens. With `--service`, it also makes a service of the process that listens on the port now, so that it runs at every start of the workspace.
 
 This is for a server you run yourself while you develop. An app in `rig.yaml` gets its URL from the deploy.
 
 ```bash
 rig app ls -w my-project
-rig app health -a preview
+rig app show -a preview
 rig app rm -a preview       # the URL goes; your server keeps running
 ```
 
-To rename an app, which changes its URL at once, use the API:
+To rename an app:
 
 ```bash
-rig api PATCH /v1/apps/<APP_ID> --body '{"name": "demo"}'
+rig app set -a preview --name demo
 ```
+
+Its URL stays.
 
 ## Start and stop an app
 
@@ -34,4 +36,4 @@ rig app start -a web
 rig app restart -a web
 ```
 
-These act on the process of an app that Rigbox runs, such as one you deployed. Rigbox can't stop a server you started yourself.
+These act on the process of an app that Rigbox runs, such as one you deployed or made a service with `--service`. Rigbox can't stop a server you started yourself.

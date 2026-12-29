@@ -1,0 +1,24 @@
+---
+title: "rig recipe yank"
+sidebarTitle: "yank"
+description: "Take a version you published out of what can be installed; who has it keeps it"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig recipe yank --ref @acme/notes@1.2.3
+```
+
+## Arguments
+
+```text
+rig recipe yank --ref <DEPLOY_REF>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-r, --ref DEPLOY_REF` | Exact recipe ref, e.g. @vendor/slug@1.2.3. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

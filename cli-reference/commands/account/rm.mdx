@@ -1,0 +1,28 @@
+---
+title: "rig account rm"
+sidebarTitle: "rm"
+description: "Permanently delete your account and everything it owns"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+Your account and everything it owns are deleted for good. Copy out what you need first.
+</Warning>
+
+```bash
+# List what would go
+rig account rm --dry-run
+rig account rm --confirm ana@example.com
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--confirm EMAIL` | Your account email, to confirm without an interactive prompt. |
+| `-n, --dry-run` | Show what would be deleted, then exit without deleting anything. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig account delete`.

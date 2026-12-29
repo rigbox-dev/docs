@@ -8,9 +8,9 @@ Off until you turn it on: `rig org features set --registry`. See [optional featu
 </Note>
 
 ```bash
-rig recipe app ls
-rig recipe app install -r vscode -w my-project
-rig app logs -a <APP> -w my-project --install
+rig recipe ls
+rig recipe install -r vscode -w my-project
+rig logs -a <APP> -w my-project --install
 ```
 
 The install returns at once with the app's name and URL, and goes on in the workspace. The URL is private until you [share it](/guides/visibility).
@@ -23,7 +23,7 @@ The install returns at once with the app's name and URL, and goes on in the work
 
 An agent has no URL: run it over [SSH](/guides/ssh-access). `rig workspace new --catalog claude` installs one with a new workspace.
 
-`rig recipe app info vscode` shows what an app needs and sets. `rig app stop`, `start`, `restart` and `rm` work as for your own apps.
+`rig recipe show -r vscode` shows what an app needs and sets. `rig app stop`, `start`, `restart` and `rm` work as for your own apps.
 
 Others publish recipes too, as `@vendor/name@1.2.3`: read what one does before you install it.
 
@@ -46,17 +46,17 @@ publish: { vendor: ana, slug: desk, version: 1.0.0, summary: A help desk }
 ```
 
 ```bash
-rig publish --dry-run
-rig publish
+rig recipe publish --dry-run
+rig recipe publish
 ```
 
-The install script and the app get each value as an environment variable of its name. A generated secret is made at the install and shown once. A volume is a folder on the workspace's disk, and its size isn't reserved. `buildMemory` has no effect in a workspace. A recipe has no `image`, `build`, `processes`, `sandboxes` or `ai`: the check says what to write instead. The [keys](/reference/rig-yaml/configuration) are those of any `rig.yaml`. To start one, use [`rig recipe app init`](/cli-reference/commands/recipe/app/init).
+The first time, `rig` asks to claim your vendor name. The install script and the app get each value as an environment variable of its name. A generated secret is made at the install and shown once. A volume is a folder on the workspace's disk, and its size isn't reserved. `buildMemory` has no effect in a workspace. A recipe has no `image`, `build`, `processes`, `sandboxes` or `ai`: the check says what to write instead. The [keys](/reference/rig-yaml/configuration) are those of any `rig.yaml`. To start one, run [`rig init`](/cli-reference/commands/init) and add the `publish:` block. `rig validate` checks the file as the registry does.
 
 ## Change an installed app's settings
 
-On the app's page, under **Settings**, or with `rig app param`. The app restarts with the new value. A secret shows only that it is set.
+On the app's page, under **Settings**, or with `rig variable`. The app restarts with the new value. A secret shows only that it is set.
 
 ```bash
-rig app param ls -a desk -w my-project
-rig app param set -a desk -w my-project TONE=plain
+rig variable ls -w my-project -a desk
+rig variable set TONE=plain -w my-project -a desk
 ```

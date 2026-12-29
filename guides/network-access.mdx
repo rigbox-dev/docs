@@ -6,8 +6,8 @@ description: "Which hosts sandboxes, builds and an environment's apps can reach.
 ## Sandboxes and builds
 
 ```bash
-rig egress show --policy default
-rig egress allow --policy default --host sentry.io
+rig network show --policy default
+rig network allow --policy default --host sentry.io
 ```
 
 They reach GitHub, the common package registries, the AI gateway and the hosts on your organization's list. A host you add is open within seconds, in running ones too. Only an Owner or Admin changes the list, which holds up to 100 entries:
@@ -19,7 +19,7 @@ They reach GitHub, the common package registries, the AI gateway and the hosts o
 | `203.0.113.9` | Everything at that address |
 | `db.example.com:5432` | One port |
 
-To take one away, use **Egress** in the console. Open connections to it are cut.
+To take one away, use **Network** in the console. Open connections to it are cut.
 
 ## Your apps
 
@@ -33,12 +33,12 @@ apps:
     path: ./api
     port: 4000
     start: npm start
-    egress: [api.stripe.com, "*.sentry.io"]
+    network: [api.stripe.com, "*.sentry.io"]
 ```
 
 ```bash
-rig egress show -a api -e production      # hosts it called that aren't listed
-rig egress enforce -e production
+rig network show -a api -e production      # hosts it called that aren't listed
+rig network enforce -e production
 ```
 
 `enforce` shows what it would have blocked in the last 7 days and asks. Running apps follow within a minute, without a restart. `--dry-run` only shows, `--yes` is for scripts, and `--observe` goes back. To add a host, change `rig.yaml` and deploy.
@@ -51,7 +51,7 @@ Private and local addresses, `*.internal`, and ports 25, 53 and 853.
 
 ## When something can't connect
 
-`rig egress show` names each refused host and why. Add `--sandbox NAME` for one sandbox.
+`rig network show` names each refused host and why. Add `--sandbox NAME` for one sandbox.
 
 | It says | Do |
 | --- | --- |

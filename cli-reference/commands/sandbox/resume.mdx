@@ -4,7 +4,7 @@ sidebarTitle: "resume"
 description: "Boot a kept sandbox's disk again, on its node, and run a command in it"
 ---
 
-Inside a workspace it acts on that workspace and takes no `--sandbox`, `--stay`, `--timeout`, `--secret`, `--environment`, `--project`, `--no-secrets`, `--dry-run` or `COMMAND`.
+Run it on your machine: a workspace refuses it.
 
 ```bash
 rig sandbox resume -s tests -- make test
@@ -18,9 +18,9 @@ rig sandbox resume --sandbox <SANDBOX> [-- <COMMAND>...]
 
 | Argument | What it is |
 | --- | --- |
-| `COMMAND` | What to run in it [optional: without one it runs nothing until rig sandbox exec or shell]. |
+| `COMMAND` | What to run in it [optional: without one it runs nothing until rig exec or shell]. |
 | `-s, --sandbox SANDBOX` | A kept sandbox: id, name or unique prefix. Required. |
-| `--stay` | Leave it running after its command exits, for rig sandbox exec, shell and cp [without a command: always]. |
+| `--stay` | Leave it running after its command exits, for rig exec, shell and cp [without a command: always]. |
 | `--timeout DURATION` | End it this long after its command starts, 1s to 24h, such as 30s or 10m; this then exits 124 [default: its lifetime]. |
 | `--secret NAME` | One of an environment's secrets for it, with `-e` (repeatable), instead of those its last run had [default: the same ones, as they are stored now]. |
 | `-e, --environment ENVIRONMENT` | The environment `--secret` reads from, by name, id or unique prefix. |

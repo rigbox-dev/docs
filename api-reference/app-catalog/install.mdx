@@ -1,7 +1,7 @@
 ---
 title: Install App
-description: Install a catalog app into a workspace.
-openapi: "/openapi/rigbox-api.json POST /api/v1/workspaces/{id}/install-app"
+description: Install a recipe or a catalog app into a workspace.
+openapi: "/openapi/rigbox-api.json POST /api/v1/recipes/{vendor}/{slug}/{version}/install"
 ---
 
-Installation runs as a background job. Use [Get Job Status](/api-reference/app-catalog/job-status) to track progress.
+Installation runs as a background job. Read it with [Get Operation](/api-reference/operations/get): the job's id is the operation's.

@@ -1,0 +1,27 @@
+---
+title: "rig ssh-key set"
+sidebarTitle: "set"
+description: "Rename a registered SSH public key; workspaces keep accepting it"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig ssh-key set --key laptop --name old-laptop
+```
+
+## Arguments
+
+```text
+rig ssh-key set --key <KEY> --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--key KEY` | Key name, id, unique prefix or SHA256 fingerprint (from `rig ssh-key ls`). Required. |
+| `-n, --name NAME` | A new name; 1 to 63 characters: lowercase letters, digits and -, starting with a letter. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig ssh-key update`.

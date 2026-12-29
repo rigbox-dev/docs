@@ -3,3 +3,5 @@ title: Update App
 openapi: "/openapi/rigbox-api.json PATCH /api/v1/apps/{id}"
 description: "Update an app's name, port mapping, or other configuration."
 ---
+
+Send `visibility` and `allowed_emails` to set who can open the app. Anyone with the URL can open a public app. A private app asks for a sign-in. A shared app opens for its owner and the email addresses you allow. For direct HTTP access, send an `X-Rigbox-Key` header with one of your `rb_*` API keys. See [app visibility](/guides/visibility).

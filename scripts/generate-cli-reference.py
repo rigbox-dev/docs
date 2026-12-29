@@ -11,6 +11,8 @@ What the export doesn't say stands in cli-reference/command-notes.json, by comma
   warning   what it deletes, ends or opens to others
   inside    what differs inside a workspace, in place of the line made from the export
   long      false leaves out the help's paragraphs after the first
+  about     the command's help line and paragraphs, in place of the export's
+  omit      true gives the command no page: it is not for everyone yet
 """
 import argparse
 import html
@@ -23,6 +25,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 PAGES = ROOT / 'cli-reference/commands'
 SURFACE = ROOT / 'cli-reference/command-surface.json'
+REFUSED = '(on your computer or in the console)'
 GLOBAL = 'It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).'
 
 
@@ -81,15 +84,15 @@ def inside(modes, note):
         listed = ' or '.join([', '.join(gone[:-1]), gone[-1]] if len(gone) > 1 else gone)
         return f'Inside a workspace it acts on that workspace and takes no {listed}.'
     if optional:
-        return f'Inside a workspace, {", ".join(optional)} is that workspace unless you name another.'
+        return f'Inside a workspace, leave out {", ".join(optional)} for that workspace.'
     return ''
 
 
-def page(key, modes, note, commands):
+def page(key, modes, note, commands, notes):
     command = modes.get('local') or modes['workspace']
     name = 'rig ' + ' '.join(command['path'])
-    first, _, rest = (command['about'] or name).partition('\n\n')
-    children = sorted(k for k in commands if k.startswith(key + '/') and k.count('/') == key.count('/') + 1)
+    first, _, rest = (note.get('about') or command['about'] or name).partition('\n\n')
+    children = sorted(k for k in commands if k.startswith(key + '/') and k.count('/') == key.count('/') + 1 and not notes.get(k, {}).get('omit'))
     out = ['---', 'title: ' + json.dumps(name), 'sidebarTitle: ' + json.dumps(command['path'][-1]),
            'description: ' + json.dumps(re.sub(r'\s+', ' ', first), ensure_ascii=False), '---', '']
     if rest and note.get('long', True):
@@ -122,7 +125,7 @@ def page(key, modes, note, commands):
     if children:
         out += ['## Commands', '']
         for child in children:
-            about = next(iter(commands[child].values()))['about'] or ''
+            about = notes.get(child, {}).get('about') or next(iter(commands[child].values()))['about'] or ''
             out += [f"- [`rig {child.replace('/', ' ')}`](/cli-reference/commands/{child}): {text(' '.join(about.partition(chr(10) * 2)[0].split()))}"]
         out += ['']
     return '\n'.join(out)
@@ -165,7 +168,7 @@ def main():
     commands = {}
     for mode in ('local', 'workspace'):
         for command in surface[mode]:
-            if command['path']:
+            if command['path'] and not (mode == 'workspace' and command['about'].endswith(REFUSED)):
                 commands.setdefault('/'.join(command['path']), {})[mode] = command
     wrong = [f'{k}: no command' for k in notes if k not in commands]
     outputs, samples = {}, []
@@ -173,16 +176,19 @@ def main():
         outputs[SURFACE] = json.dumps(surface, indent=2) + '\n'
     for key, modes in sorted(commands.items()):
         note = notes.get(key, {})
+        if note.get('omit'):
+            continue
         if not note.get('examples') and not any(k.startswith(key + '/') for k in commands):
             wrong += [f'{key}: no example in command-notes.json']
         for index, example in enumerate(note.get('examples', [])):
             mode = 'local' if 'local' in modes else 'workspace'
             samples.append({'key': f'{key}:{index}', 'mode': mode, 'argv': argv(example['command'])})
             wrong += misuse(key, modes[mode], samples[-1]['argv'])
-        outputs[PAGES / f'{key}.mdx'] = page(key, modes, note, commands)
+        outputs[PAGES / f'{key}.mdx'] = page(key, modes, note, commands, notes)
     if wrong:
         sys.exit('\n'.join(wrong))
-    outputs[ROOT / 'scripts/cli-navigation.json'] = json.dumps(tree(commands), indent=2) + '\n'
+    shown = {k: v for k, v in commands.items() if not notes.get(k, {}).get('omit')}
+    outputs[ROOT / 'scripts/cli-navigation.json'] = json.dumps(tree(shown), indent=2) + '\n'
     outputs[ROOT / 'scripts/cli-examples.json'] = json.dumps(samples, indent=2) + '\n'
     stale = set(PAGES.rglob('*.mdx')) - set(outputs)
     if args.check:

@@ -1,0 +1,46 @@
+---
+title: "rig org set"
+sidebarTitle: "set"
+description: "Update an organization"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+# Rename it
+rig org set --name acme-labs
+# Mail about failed deploys
+rig org set --email-deploy-failed
+```
+
+## Arguments
+
+```text
+rig org set <--name <NAME>|--avatar-url <AVATAR_URL>|--default-image <DEFAULT_IMAGE>|--default-region <DEFAULT_REGION>|--display-name <DISPLAY_NAME>|--email-crash-loop|--no-email-crash-loop|--email-deploy-failed|--no-email-deploy-failed|--email-disk-high|--no-email-disk-high|--email-key-expiry|--no-email-key-expiry|--maintenance-updates|--no-maintenance-updates|--usage-alerts|--no-usage-alerts> [ORG]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `ORG` | Same as `--org`. |
+| `--name NAME` | Its name. |
+| `--avatar-url AVATAR_URL` | Its avatar url. |
+| `--default-image DEFAULT_IMAGE` | Its default image. |
+| `--default-region DEFAULT_REGION` | Its default region. |
+| `--display-name DISPLAY_NAME` | Its display name. |
+| `--email-crash-loop` | Email you when an app keeps crashing, in every organization you own or administer. |
+| `--no-email-crash-loop` | Turn email-crash-loop off. |
+| `--email-deploy-failed` | Email you when a deploy fails, in every organization you own or administer. |
+| `--no-email-deploy-failed` | Turn email-deploy-failed off. |
+| `--email-disk-high` | Email you when a disk is over 80% full, in every organization you own or administer. |
+| `--no-email-disk-high` | Turn email-disk-high off. |
+| `--email-key-expiry` | Email you 7 days before one of your API keys expires. |
+| `--no-email-key-expiry` | Turn email-key-expiry off. |
+| `--maintenance-updates` | Turn maintenance-updates on. |
+| `--no-maintenance-updates` | Turn maintenance-updates off. |
+| `--usage-alerts` | Turn usage-alerts on. |
+| `--no-usage-alerts` | Turn usage-alerts off. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org update`.

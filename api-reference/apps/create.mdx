@@ -3,3 +3,5 @@ title: Create App
 openapi: "/openapi/rigbox-api.json POST /api/v1/apps"
 description: Create a new app by mapping a workspace port to a public subdomain.
 ---
+
+To give a port of a workspace a URL, send `workspace_id`, `name` and `port`, and `"service": true` to make a service of what listens there. Without `service`, nothing is started.

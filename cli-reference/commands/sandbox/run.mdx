@@ -24,7 +24,7 @@ rig sandbox run [-- <COMMAND>...]
 
 | Argument | What it is |
 | --- | --- |
-| `COMMAND` | What to run, such as python3 `--version` [optional: without one the sandbox stays for rig sandbox exec or shell]. |
+| `COMMAND` | What to run, such as python3 `--version` [optional: without one the sandbox stays for rig exec or shell]. |
 | `--repo OWNER/REPO` | Work on this GitHub repository: cloned to /work on a new branch, worker/&lt;name&gt;, with git and gh signed in to it alone. |
 | `--branch BRANCH` | Branch to start from [default: the repository's default branch]. |
 | `--auth TOOL` | Your own sign-in for this tool, read from this machine and passed with the run, instead of Rigbox credits. Not metered; Rigbox keeps no copy, and what the run executes can read it. One of `claude`, `codex`, `pi`. |
@@ -36,9 +36,9 @@ rig sandbox run [-- <COMMAND>...]
 | `-n, --name NAME` | A name to find it by [default: generated]; 1 to 63 characters: lowercase letters, digits and -, starting with a letter. |
 | `--no-keep-output` | Keep none of its output once it has gone; without this, its last 256 KiB stays for 14 days. |
 | `--keep DURATION` | Keep its disk after it exits, for rig sandbox resume, up to your policy's keep days [default: not kept]. |
-| `--stay` | Leave it running after its command exits, for rig sandbox exec, shell and cp [without a command: always]. |
+| `--stay` | Leave it running after its command exits, for rig exec, shell and cp [without a command: always]. |
 | `--ai-budget USD` | The most its AI calls may spend of your organization's credits, in dollars; 0 for none [default: 5, or what your API key allows]. |
-| `--no-network` | Let it connect to nothing: no host, no repository, no AI. rig sandbox exec, shell and cp still reach it. Not with `--repo`, `--auth`. |
+| `--no-network` | Let it connect to nothing: no host, no repository, no AI. rig exec, shell and cp still reach it. Not with `--repo`, `--auth`. |
 | `--timeout DURATION` | End it this long after its command starts, 1s to 24h, such as 30s or 10m; this then exits 124 [default: its lifetime]. |
 | `-i, --interactive` | Send this command's stdin, piped or from a file, as the command's input: text, at most 128 KiB. |
 | `--detach` | Print its id and return instead of following it. |

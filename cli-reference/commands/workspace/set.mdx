@@ -1,24 +1,26 @@
 ---
 title: "rig workspace set"
 sidebarTitle: "set"
-description: "Rename a workspace, or change its size"
+description: "Rename a workspace, or change its size or how its AI is paid"
 ---
 
-A new size restarts a running workspace, and this waits until it is back.
+A new size restarts a running workspace: it asks first, and waits until the workspace is back.
 
-Inside a workspace it acts on that workspace and takes no `--workspace`, `--name`, `--vcpu`, `--ram`, `--disk` or `--dry-run`.
+Inside a workspace it renames that workspace and changes its AI mode, on that workspace alone. A new size is refused there: run it on your machine.
 
 ```bash
 # Rename it
 rig workspace set -w my-project --name shop-dev
 # Resize it
 rig workspace set -w my-project --vcpu 4 --ram 8192
+# Pay its AI calls with the tools' own sign-ins
+rig workspace set -w my-project --ai-mode tool
 ```
 
 ## Arguments
 
 ```text
-rig workspace set --workspace <WORKSPACE> <--name <NAME>|--vcpu <N>|--ram <MIB>|--disk <MIB>>
+rig workspace set --workspace <WORKSPACE> <--name <NAME>|--vcpu <N>|--ram <SIZE>|--disk <SIZE>|--ai-mode <MODE>|--ai-model <MODEL>>
 ```
 
 | Argument | What it is |
@@ -26,8 +28,11 @@ rig workspace set --workspace <WORKSPACE> <--name <NAME>|--vcpu <N>|--ram <MIB>|
 | `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
 | `-n, --name NAME` | A new name; its apps' URLs stay. |
 | `--vcpu N` | A new vCPU count; a running workspace restarts to take it. |
-| `--ram MIB` | A new memory size in MiB; a running workspace restarts to take it. |
-| `--disk MIB` | A new disk size in MiB, which only grows; a running workspace restarts to take it. |
+| `--ram SIZE` | A new memory size, such as 4GB, or in MiB; a running workspace restarts to take it. |
+| `--disk SIZE` | A new disk size, such as 20GB, or in MiB, which only grows; a running workspace restarts to take it. |
+| `--restart` | Restart a running workspace for its new size without asking (for scripts). |
+| `--ai-mode MODE` | How its model calls are paid: Rigbox credits, metered, or each tool's own sign-in; it takes effect at its next start. |
+| `--ai-model MODEL` | The model `rigbox/default` names here: a google/, openai/ or anthropic/ model id, or a bare claude-* or gpt-* id. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

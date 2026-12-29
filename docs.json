@@ -171,9 +171,6 @@
                   "api-reference/organizations/features-update",
                   "api-reference/organizations/ai-get",
                   "api-reference/organizations/ai-update",
-                  "api-reference/organizations/ai-usage-series",
-                  "api-reference/organizations/ai-usage-summary",
-                  "api-reference/organizations/box-hours",
                   "api-reference/organizations/billing",
                   "api-reference/organizations/invoices"
                 ]
@@ -213,33 +210,15 @@
                   "api-reference/workspaces/delete",
                   "api-reference/workspaces/start",
                   "api-reference/workspaces/stop",
-                  "api-reference/workspaces/update-env",
-                  "api-reference/workspaces/update-resources",
-                  "api-reference/workspaces/get-metrics",
-                  "api-reference/workspaces/get-logs",
-                  "api-reference/workspaces/stream-logs",
                   "api-reference/workspaces/update",
                   "api-reference/workspaces/restart",
                   "api-reference/workspaces/retry",
-                  "api-reference/workspaces/from-definition",
                   "api-reference/workspaces/get-env",
                   "api-reference/workspaces/patch-env",
                   "api-reference/workspaces/replace-env",
                   "api-reference/workspaces/get-ai",
                   "api-reference/workspaces/update-ai",
-                  "api-reference/workspaces/metrics-series",
-                  "api-reference/workspaces/metrics-summary",
-                  "api-reference/workspaces/ai-usage-series",
-                  "api-reference/workspaces/ai-usage-summary",
                   "api-reference/workspaces/archive"
-                ]
-              },
-              {
-                "group": "Workspace Services",
-                "pages": [
-                  "api-reference/workspace-services/list",
-                  "api-reference/workspace-services/get",
-                  "api-reference/workspace-services/logs"
                 ]
               },
               {
@@ -268,7 +247,6 @@
                   "api-reference/sandboxes/get",
                   "api-reference/sandboxes/delete",
                   "api-reference/sandboxes/resume",
-                  "api-reference/sandboxes/output",
                   "api-reference/sandboxes/follow",
                   "api-reference/sandboxes/exec",
                   "api-reference/sandboxes/shell",
@@ -280,10 +258,10 @@
               {
                 "group": "Network access",
                 "pages": [
-                  "api-reference/egress-policies/list",
-                  "api-reference/egress-policies/get",
-                  "api-reference/egress-policies/update",
-                  "api-reference/egress-policies/allow"
+                  "api-reference/network-policies/list",
+                  "api-reference/network-policies/get",
+                  "api-reference/network-policies/update",
+                  "api-reference/network-policies/allow"
                 ]
               }
             ]
@@ -302,13 +280,7 @@
                   "api-reference/apps/start",
                   "api-reference/apps/stop",
                   "api-reference/apps/restart",
-                  "api-reference/apps/get-params",
-                  "api-reference/apps/update-params",
-                  "api-reference/apps/update-visibility",
                   "api-reference/apps/health-check",
-                  "api-reference/apps/expose-port",
-                  "api-reference/apps/reconcile",
-                  "api-reference/apps/listening-ports",
                   "api-reference/apps/list-hostnames",
                   "api-reference/apps/add-hostname",
                   "api-reference/apps/remove-hostname",
@@ -318,11 +290,7 @@
                   "api-reference/apps/update-env",
                   "api-reference/apps/patch-env",
                   "api-reference/apps/list-services",
-                  "api-reference/apps/service-logs",
-                  "api-reference/apps/metrics-series",
-                  "api-reference/apps/metrics-summary",
                   "api-reference/apps/refresh-source",
-                  "api-reference/apps/refresh-source-status",
                   "api-reference/apps/shell",
                   "api-reference/apps/exec",
                   "api-reference/apps/copy"
@@ -343,17 +311,15 @@
                   "api-reference/environments/update-env",
                   "api-reference/environments/replace-env",
                   "api-reference/environments/get-preview-env",
-                  "api-reference/environments/update-preview-env",
-                  "api-reference/environments/list-volumes",
-                  "api-reference/environments/get-volume",
-                  "api-reference/environments/delete-volume"
+                  "api-reference/environments/update-preview-env"
                 ]
               },
               {
-                "group": "App Logs",
+                "group": "Logs and metrics",
                 "pages": [
-                  "api-reference/app-logs/get-logs",
-                  "api-reference/app-logs/stream-logs",
+                  "api-reference/logs/read",
+                  "api-reference/logs/stream",
+                  "api-reference/metrics/get",
                   "api-reference/app-logs/list-sources",
                   "api-reference/app-logs/get-source",
                   "api-reference/app-logs/create-source",
@@ -368,7 +334,6 @@
                   "api-reference/app-releases/create",
                   "api-reference/app-releases/get",
                   "api-reference/app-releases/activate",
-                  "api-reference/app-releases/logs",
                   "api-reference/app-releases/missing-blobs",
                   "api-reference/app-releases/upload-blob",
                   "api-reference/app-releases/delete"
@@ -415,9 +380,10 @@
                 "group": "Volumes",
                 "pages": [
                   "api-reference/volumes/list",
+                  "api-reference/volumes/get",
                   "api-reference/volumes/create",
-                  "api-reference/volumes/delete",
-                  "api-reference/volumes/resize"
+                  "api-reference/volumes/resize",
+                  "api-reference/volumes/delete"
                 ]
               }
             ]
@@ -429,10 +395,6 @@
                 "group": "AI",
                 "pages": [
                   "api-reference/ai/get-credits",
-                  "api-reference/ai/get-limits",
-                  "api-reference/ai/get-usage",
-                  "api-reference/ai/get-defaults",
-                  "api-reference/ai/update-defaults",
                   "api-reference/ai/providers-list",
                   "api-reference/ai/providers-get",
                   "api-reference/ai/providers-update",
@@ -465,13 +427,8 @@
               {
                 "group": "App Catalog",
                 "pages": [
-                  "api-reference/app-catalog/list",
                   "api-reference/app-catalog/install",
-                  "api-reference/app-catalog/job-status",
-                  "api-reference/app-catalog/refs",
-                  "api-reference/app-catalog/ref",
-                  "api-reference/deploy/preview",
-                  "api-reference/deploy/launch"
+                  "api-reference/app-catalog/refs"
                 ]
               },
               {
@@ -508,8 +465,7 @@
               {
                 "group": "Templates",
                 "pages": [
-                  "api-reference/templates/list",
-                  "api-reference/templates/quick-deploy"
+                  "api-reference/templates/list"
                 ]
               },
               {
@@ -574,10 +530,14 @@
                 ]
               },
               {
+                "group": "Usage",
+                "pages": [
+                  "api-reference/usage/get"
+                ]
+              },
+              {
                 "group": "User Settings",
                 "pages": [
-                  "api-reference/users/get-settings",
-                  "api-reference/users/update-settings",
                   "api-reference/users/list-regions"
                 ]
               },
@@ -919,7 +879,7 @@
     },
     {
       "source": "/cli-reference/commands/build/image",
-      "destination": "/cli-reference/commands/build"
+      "destination": "/cli-reference/commands/release"
     },
     {
       "source": "/cli-reference/commands/release/create",
@@ -928,6 +888,650 @@
     {
       "source": "/cli-reference/commands/release/activate",
       "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/account/delete",
+      "destination": "/cli-reference/commands/account/rm"
+    },
+    {
+      "source": "/cli-reference/commands/ai/credits",
+      "destination": "/cli-reference/commands/ai/show"
+    },
+    {
+      "source": "/cli-reference/commands/ai/defaults",
+      "destination": "/cli-reference/commands/ai/show"
+    },
+    {
+      "source": "/cli-reference/commands/ai/usage",
+      "destination": "/cli-reference/commands/usage"
+    },
+    {
+      "source": "/cli-reference/commands/app-release",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/app-release/activate",
+      "destination": "/cli-reference/commands/rollback"
+    },
+    {
+      "source": "/cli-reference/commands/app-release/delete",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/app-release/logs",
+      "destination": "/cli-reference/commands/logs"
+    },
+    {
+      "source": "/cli-reference/commands/app-release/ls",
+      "destination": "/cli-reference/commands/release/ls"
+    },
+    {
+      "source": "/cli-reference/commands/app-release/rollback",
+      "destination": "/cli-reference/commands/rollback"
+    },
+    {
+      "source": "/cli-reference/commands/app/cp",
+      "destination": "/cli-reference/commands/cp"
+    },
+    {
+      "source": "/cli-reference/commands/app/env",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/env/ls",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/env/set",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/env/unset",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/exec",
+      "destination": "/cli-reference/commands/exec"
+    },
+    {
+      "source": "/cli-reference/commands/app/expose-port",
+      "destination": "/cli-reference/commands/app/register"
+    },
+    {
+      "source": "/cli-reference/commands/app/health",
+      "destination": "/cli-reference/commands/app/show"
+    },
+    {
+      "source": "/cli-reference/commands/app/log-source",
+      "destination": "/cli-reference/commands/app"
+    },
+    {
+      "source": "/cli-reference/commands/app/log-source/add",
+      "destination": "/cli-reference/commands/app"
+    },
+    {
+      "source": "/cli-reference/commands/app/log-source/ls",
+      "destination": "/cli-reference/commands/app"
+    },
+    {
+      "source": "/cli-reference/commands/app/log-source/rm",
+      "destination": "/cli-reference/commands/app"
+    },
+    {
+      "source": "/cli-reference/commands/app/log-source/update",
+      "destination": "/cli-reference/commands/app"
+    },
+    {
+      "source": "/cli-reference/commands/app/logs",
+      "destination": "/cli-reference/commands/logs"
+    },
+    {
+      "source": "/cli-reference/commands/app/new",
+      "destination": "/cli-reference/commands/app/register"
+    },
+    {
+      "source": "/cli-reference/commands/app/param",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/param/get",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/param/ls",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/param/set",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/param/unset",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/app/rename",
+      "destination": "/cli-reference/commands/app/set"
+    },
+    {
+      "source": "/cli-reference/commands/app/shell",
+      "destination": "/cli-reference/commands/shell"
+    },
+    {
+      "source": "/cli-reference/commands/build",
+      "destination": "/cli-reference/commands/release"
+    },
+    {
+      "source": "/cli-reference/commands/build/logs",
+      "destination": "/cli-reference/commands/logs"
+    },
+    {
+      "source": "/cli-reference/commands/build/ls",
+      "destination": "/cli-reference/commands/release/ls"
+    },
+    {
+      "source": "/cli-reference/commands/ci/connect",
+      "destination": "/cli-reference/commands/ci"
+    },
+    {
+      "source": "/cli-reference/commands/ci/disconnect",
+      "destination": "/cli-reference/commands/ci"
+    },
+    {
+      "source": "/cli-reference/commands/ci/secrets",
+      "destination": "/cli-reference/commands/ci"
+    },
+    {
+      "source": "/cli-reference/commands/ci/secrets/set",
+      "destination": "/cli-reference/commands/ci"
+    },
+    {
+      "source": "/cli-reference/commands/ci/status",
+      "destination": "/cli-reference/commands/ci"
+    },
+    {
+      "source": "/cli-reference/commands/config/get",
+      "destination": "/cli-reference/commands/config/ls"
+    },
+    {
+      "source": "/cli-reference/commands/config/list",
+      "destination": "/cli-reference/commands/config/ls"
+    },
+    {
+      "source": "/cli-reference/commands/config/unset",
+      "destination": "/cli-reference/commands/config/rm"
+    },
+    {
+      "source": "/cli-reference/commands/egress",
+      "destination": "/cli-reference/commands/network"
+    },
+    {
+      "source": "/cli-reference/commands/egress/allow",
+      "destination": "/cli-reference/commands/network/allow"
+    },
+    {
+      "source": "/cli-reference/commands/egress/enforce",
+      "destination": "/cli-reference/commands/network/enforce"
+    },
+    {
+      "source": "/cli-reference/commands/egress/show",
+      "destination": "/cli-reference/commands/network/show"
+    },
+    {
+      "source": "/cli-reference/commands/proxy/env",
+      "destination": "/cli-reference/commands/proxy/show"
+    },
+    {
+      "source": "/cli-reference/commands/proxy/path",
+      "destination": "/cli-reference/commands/proxy/show"
+    },
+    {
+      "source": "/cli-reference/commands/proxy/status",
+      "destination": "/cli-reference/commands/proxy/show"
+    },
+    {
+      "source": "/cli-reference/commands/publish",
+      "destination": "/cli-reference/commands/recipe/publish"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app",
+      "destination": "/cli-reference/commands/recipe"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/delete",
+      "destination": "/cli-reference/commands/recipe/rm"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/deprecate",
+      "destination": "/cli-reference/commands/recipe/yank"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/health",
+      "destination": "/cli-reference/commands/recipe/show"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/info",
+      "destination": "/cli-reference/commands/recipe/show"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/init",
+      "destination": "/cli-reference/commands/init"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/install-record",
+      "destination": "/cli-reference/commands/recipe/install"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/install",
+      "destination": "/cli-reference/commands/recipe/install"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/lint",
+      "destination": "/cli-reference/commands/validate"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/ls",
+      "destination": "/cli-reference/commands/recipe/ls"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/profile",
+      "destination": "/cli-reference/commands/recipe/show"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/test",
+      "destination": "/cli-reference/commands/validate"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/versions",
+      "destination": "/cli-reference/commands/recipe/show"
+    },
+    {
+      "source": "/cli-reference/commands/recipe/app/yank",
+      "destination": "/cli-reference/commands/recipe/yank"
+    },
+    {
+      "source": "/cli-reference/commands/sandbox/cp",
+      "destination": "/cli-reference/commands/cp"
+    },
+    {
+      "source": "/cli-reference/commands/sandbox/exec",
+      "destination": "/cli-reference/commands/exec"
+    },
+    {
+      "source": "/cli-reference/commands/sandbox/logs",
+      "destination": "/cli-reference/commands/logs"
+    },
+    {
+      "source": "/cli-reference/commands/sandbox/shell",
+      "destination": "/cli-reference/commands/shell"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec/create",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec/get",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec/ls",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec/rm",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/service-spec/update",
+      "destination": "/guides/service-specs"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script/create",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script/get",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script/ls",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script/rm",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/setup-script/update",
+      "destination": "/guides/setup-scripts"
+    },
+    {
+      "source": "/cli-reference/commands/ssh",
+      "destination": "/cli-reference/commands/ssh-key"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/add",
+      "destination": "/cli-reference/commands/ssh-key/add"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/ls",
+      "destination": "/cli-reference/commands/ssh-key/ls"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/rm",
+      "destination": "/cli-reference/commands/ssh-key/rm"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/set",
+      "destination": "/cli-reference/commands/ssh-key/set"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/show",
+      "destination": "/cli-reference/commands/ssh-key/show"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/sync",
+      "destination": "/cli-reference/commands/ssh-key/add"
+    },
+    {
+      "source": "/cli-reference/commands/ssh/trust",
+      "destination": "/cli-reference/commands/workspace/trust"
+    },
+    {
+      "source": "/cli-reference/commands/status",
+      "destination": "/cli-reference/commands/project/show"
+    },
+    {
+      "source": "/cli-reference/commands/tools",
+      "destination": "/cli-reference/commands/tool"
+    },
+    {
+      "source": "/cli-reference/commands/tools/install-status",
+      "destination": "/cli-reference/commands/tool/ls"
+    },
+    {
+      "source": "/cli-reference/commands/tools/install",
+      "destination": "/cli-reference/commands/tool/start"
+    },
+    {
+      "source": "/cli-reference/commands/tools/launch",
+      "destination": "/cli-reference/commands/tool/start"
+    },
+    {
+      "source": "/cli-reference/commands/tools/ls",
+      "destination": "/cli-reference/commands/tool/ls"
+    },
+    {
+      "source": "/cli-reference/commands/tools/stop",
+      "destination": "/cli-reference/commands/tool/stop"
+    },
+    {
+      "source": "/cli-reference/commands/tunnel/status",
+      "destination": "/cli-reference/commands/tunnel/show"
+    },
+    {
+      "source": "/cli-reference/commands/volume/create",
+      "destination": "/cli-reference/commands/volume/new"
+    },
+    {
+      "source": "/cli-reference/commands/volume/resize",
+      "destination": "/cli-reference/commands/volume/set"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/ai",
+      "destination": "/cli-reference/commands/ai"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/ai/mode",
+      "destination": "/cli-reference/commands/ai"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/ai/show",
+      "destination": "/cli-reference/commands/ai"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/cancel",
+      "destination": "/cli-reference/commands/workspace/stop"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/env",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/env/get",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/env/ls",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/env/set",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/env/unset",
+      "destination": "/cli-reference/commands/variable"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/logs",
+      "destination": "/cli-reference/commands/logs"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/metrics",
+      "destination": "/cli-reference/commands/workspace/show"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/ports",
+      "destination": "/cli-reference/commands/workspace/show"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/reconcile",
+      "destination": "/cli-reference/commands/workspace/show"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/resize",
+      "destination": "/cli-reference/commands/workspace/set"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/retry",
+      "destination": "/cli-reference/commands/workspace/start"
+    },
+    {
+      "source": "/cli-reference/commands/workspace/services",
+      "destination": "/cli-reference/commands/workspace/show"
+    },
+    {
+      "source": "/api-reference/app-logs/get-logs",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/app-logs/stream-logs",
+      "destination": "/api-reference/logs/stream"
+    },
+    {
+      "source": "/api-reference/workspaces/get-logs",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/workspaces/stream-logs",
+      "destination": "/api-reference/logs/stream"
+    },
+    {
+      "source": "/api-reference/workspace-services/logs",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/apps/service-logs",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/app-releases/logs",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/sandboxes/output",
+      "destination": "/api-reference/logs/read"
+    },
+    {
+      "source": "/api-reference/apps/metrics-series",
+      "destination": "/api-reference/metrics/get"
+    },
+    {
+      "source": "/api-reference/apps/metrics-summary",
+      "destination": "/api-reference/metrics/get"
+    },
+    {
+      "source": "/api-reference/workspaces/get-metrics",
+      "destination": "/api-reference/metrics/get"
+    },
+    {
+      "source": "/api-reference/workspaces/metrics-series",
+      "destination": "/api-reference/metrics/get"
+    },
+    {
+      "source": "/api-reference/workspaces/metrics-summary",
+      "destination": "/api-reference/metrics/get"
+    },
+    {
+      "source": "/api-reference/ai/get-usage",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/organizations/ai-usage-series",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/organizations/ai-usage-summary",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/organizations/box-hours",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/workspaces/ai-usage-series",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/workspaces/ai-usage-summary",
+      "destination": "/api-reference/usage/get"
+    },
+    {
+      "source": "/api-reference/ai/get-limits",
+      "destination": "/api-reference/limits/list"
+    },
+    {
+      "source": "/api-reference/ai/get-defaults",
+      "destination": "/api-reference/organizations/ai-get"
+    },
+    {
+      "source": "/api-reference/ai/update-defaults",
+      "destination": "/api-reference/organizations/ai-update"
+    },
+    {
+      "source": "/api-reference/app-catalog/list",
+      "destination": "/api-reference/app-catalog/refs"
+    },
+    {
+      "source": "/api-reference/app-catalog/ref",
+      "destination": "/api-reference/app-catalog/refs"
+    },
+    {
+      "source": "/api-reference/deploy/preview",
+      "destination": "/api-reference/app-catalog/refs"
+    },
+    {
+      "source": "/api-reference/deploy/launch",
+      "destination": "/api-reference/app-catalog/install"
+    },
+    {
+      "source": "/api-reference/app-catalog/job-status",
+      "destination": "/api-reference/operations/get"
+    },
+    {
+      "source": "/api-reference/apps/refresh-source-status",
+      "destination": "/api-reference/operations/get"
+    },
+    {
+      "source": "/api-reference/templates/quick-deploy",
+      "destination": "/api-reference/workspaces/create"
+    },
+    {
+      "source": "/api-reference/workspaces/from-definition",
+      "destination": "/api-reference/workspaces/create"
+    },
+    {
+      "source": "/api-reference/workspaces/update-resources",
+      "destination": "/api-reference/workspaces/update"
+    },
+    {
+      "source": "/api-reference/workspaces/update-env",
+      "destination": "/api-reference/workspaces/patch-env"
+    },
+    {
+      "source": "/api-reference/workspace-services/list",
+      "destination": "/api-reference/workspaces/get"
+    },
+    {
+      "source": "/api-reference/workspace-services/get",
+      "destination": "/api-reference/workspaces/get"
+    },
+    {
+      "source": "/api-reference/apps/listening-ports",
+      "destination": "/api-reference/workspaces/get"
+    },
+    {
+      "source": "/api-reference/apps/get-params",
+      "destination": "/api-reference/apps/get-env"
+    },
+    {
+      "source": "/api-reference/apps/update-params",
+      "destination": "/api-reference/apps/update-env"
+    },
+    {
+      "source": "/api-reference/apps/update-visibility",
+      "destination": "/api-reference/apps/update"
+    },
+    {
+      "source": "/api-reference/apps/expose-port",
+      "destination": "/api-reference/apps/create"
+    },
+    {
+      "source": "/api-reference/apps/reconcile",
+      "destination": "/api-reference/workspaces/start"
+    },
+    {
+      "source": "/api-reference/users/get-settings",
+      "destination": "/api-reference/organizations/get"
+    },
+    {
+      "source": "/api-reference/users/update-settings",
+      "destination": "/api-reference/organizations/update"
+    },
+    {
+      "source": "/api-reference/environments/list-volumes",
+      "destination": "/api-reference/volumes/list"
+    },
+    {
+      "source": "/api-reference/environments/delete-volume",
+      "destination": "/api-reference/volumes/delete"
+    },
+    {
+      "source": "/api-reference/environments/get-volume",
+      "destination": "/api-reference/volumes/get"
+    },
+    {
+      "source": "/api-reference/egress-policies/:slug*",
+      "destination": "/api-reference/network-policies/:slug*"
     },
     {
       "source": "/errors/ACCOUNT_LINK_REQUIRED",
@@ -956,6 +1560,22 @@
     {
       "source": "/errors/APP_HOSTS_IN_RIG_YAML",
       "destination": "/reference/errors#APP_HOSTS_IN_RIG_YAML"
+    },
+    {
+      "source": "/errors/APP_IS_A_JOB",
+      "destination": "/reference/errors#APP_IS_A_JOB"
+    },
+    {
+      "source": "/errors/APP_NOT_ANSWERING",
+      "destination": "/reference/errors#APP_NOT_ANSWERING"
+    },
+    {
+      "source": "/errors/APP_STARTING",
+      "destination": "/reference/errors#APP_STARTING"
+    },
+    {
+      "source": "/errors/APP_STOPPED",
+      "destination": "/reference/errors#APP_STOPPED"
     },
     {
       "source": "/errors/BYOK_REMOVED",
@@ -1136,6 +1756,10 @@
     {
       "source": "/errors/SANDBOX_EXITED",
       "destination": "/reference/errors#SANDBOX_EXITED"
+    },
+    {
+      "source": "/errors/SANDBOX_KIND_UNKNOWN",
+      "destination": "/reference/errors#SANDBOX_KIND_UNKNOWN"
     },
     {
       "source": "/errors/SNAPSHOT_ON_ANOTHER_NODE",

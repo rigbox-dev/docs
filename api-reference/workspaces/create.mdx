@@ -5,3 +5,5 @@ description: Provision a new micro-VM workspace with custom resources.
 ---
 
 The workspace starts in `provisioned` status. Pass `template_id` to create it from a template; requested RAM, vCPU, and disk values below the template/catalog floor are raised before the workspace is stored. Call [Start Workspace](/api-reference/workspaces/start) to boot it.
+
+Pass `template_id`, `catalog_ids`, `app_params` or `env_vars` to bring apps with it, or `definition_ref` to make it from a workspace definition.

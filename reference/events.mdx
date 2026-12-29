@@ -71,14 +71,6 @@ An event is a [CloudEvents 1.0](https://cloudevents.io) envelope. It names what 
 | <a id="dev.rigbox.build.updated"></a>`dev.rigbox.build.updated` | An image build moved on, finished or failed. | Who made it, Owners and Admins |
 | <a id="dev.rigbox.build.deleted"></a>`dev.rigbox.build.deleted` | An image build's record was removed. | Who made it, Owners and Admins |
 
-## egress_policy
-
-| Type | What happened | Who sees it |
-| --- | --- | --- |
-| <a id="dev.rigbox.egress_policy.created"></a>`dev.rigbox.egress_policy.created` | An egress policy was made. One of an environment's is told to who sees its project alone. | Every member |
-| <a id="dev.rigbox.egress_policy.updated"></a>`dev.rigbox.egress_policy.updated` | An egress policy changed, or an address was allowed in it. | Every member |
-| <a id="dev.rigbox.egress_policy.deleted"></a>`dev.rigbox.egress_policy.deleted` | An egress policy was deleted. | Every member |
-
 ## environment
 
 | Type | What happened | Who sees it |
@@ -124,6 +116,14 @@ An event is a [CloudEvents 1.0](https://cloudevents.io) envelope. It names what 
 | <a id="dev.rigbox.member.created"></a>`dev.rigbox.member.created` | Someone joined the organization. | Every member |
 | <a id="dev.rigbox.member.updated"></a>`dev.rigbox.member.updated` | A member's role changed. | Every member |
 | <a id="dev.rigbox.member.deleted"></a>`dev.rigbox.member.deleted` | A member left the organization or was removed. | Every member |
+
+## network_policy
+
+| Type | What happened | Who sees it |
+| --- | --- | --- |
+| <a id="dev.rigbox.network_policy.created"></a>`dev.rigbox.network_policy.created` | A network policy was made. One of an environment's is told to who sees its project alone. | Every member |
+| <a id="dev.rigbox.network_policy.updated"></a>`dev.rigbox.network_policy.updated` | A network policy changed, or an address was allowed in it. | Every member |
+| <a id="dev.rigbox.network_policy.deleted"></a>`dev.rigbox.network_policy.deleted` | A network policy was deleted. | Every member |
 
 ## organization
 

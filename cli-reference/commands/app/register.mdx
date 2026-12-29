@@ -1,0 +1,38 @@
+---
+title: "rig app register"
+sidebarTitle: "register"
+description: "Give something that runs in a workspace a name and a URL"
+---
+
+It records the app and starts nothing, so it works before anything listens. An app in rig.yaml needs none of this: rig deploy makes it.
+
+`--service` makes a service of the process that listens on the port now, so that it runs at every start of the workspace.
+
+An app in `rig.yaml` needs none of this: [`rig deploy`](/cli-reference/commands/deploy) makes it.
+
+```bash
+# Give a server on port 3000 a name and a URL
+rig app register -n web -p 3000 -w ana-dev
+# Make a service of the process that listens there
+rig app register -n web -p 3000 -w ana-dev --service
+```
+
+## Arguments
+
+```text
+rig app register --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-n, --name NAME` | App name. Required. |
+| `-p, --port PORT` | The port it listens on; a service's, needed unless it is a cli app. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix (default: the one this rig.yaml deploys to). |
+| `--service` | Make the process that listens there now a service too. Not with `--kind`, `--description`. |
+| `-k, --kind KIND` | cli is a command for the terminal: it has no port and no URL [default: service]. |
+| `-d, --description DESCRIPTION` | A line shown beside it. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig app create`.

@@ -69,7 +69,7 @@ environments:
 | `apps` | map of name to app | none | What the project has: up to 32 in one environment. |
 | `workspace` | map | none | The dev machine each member makes, and what runs on it. |
 | `environments` | map of name to place | any name works | Where `rig deploy -e NAME` may go. `preview` stands for every name not listed. |
-| `publish` | map | none | How `rig publish` lists it. A deploy doesn't read it. |
+| `publish` | map | none | How `rig recipe publish` lists it. A deploy doesn't read it. |
 
 A file with no `apps:` has one app, and that app's keys are at the top. A file with `apps:` can't have an app's keys beside it.
 
@@ -88,7 +88,7 @@ A key Rigbox doesn't know is an error. Keys at the top that start with `x-` are 
 
 ## Publish
 
-Only `rig publish` reads `publish:`.
+Only `rig recipe publish` reads `publish:`.
 
 | Key | Takes | Default | What it does |
 | --- | --- | --- | --- |
@@ -112,6 +112,7 @@ Only `rig publish` reads `publish:`.
 | `processes` | A workspace | Write one command as `start` |
 | `sandboxes` on an app | A workspace | Remove it. You can start [sandboxes](/guides/sandboxes) yourself |
 | `ai` on a sandbox kind, and `size: medium` | An environment | Remove `ai`, and write `size: small` |
+| `cpu` on an app | A workspace | Remove it. The machine's own size is `workspace.cpu` |
 | `image: postgres@17` | A workspace | Leave the app out of that place's `apps:`, and run Postgres on the machine: `sudo apt-get install postgresql` |
 | `generate: true` on a secret | A workspace | Remove `generate`, and set the value yourself |
 | A described variable with no value | A workspace | Give it a `default`, or write its value under `workspace.env` |
@@ -119,4 +120,4 @@ Only `rig publish` reads `publish:`.
 
 An app with `kind: cli` has no box, so no environment runs it.
 
-`replicas`, `region`, `schedule`, `cron`, `jobs`, `static`, `promoteFrom`, and `cpu` on an app aren't keys. `rig validate` refuses each by name.
+`replicas`, `region`, `schedule`, `cron`, `jobs`, `static`, and `promoteFrom` aren't keys. `rig validate` refuses each by name.

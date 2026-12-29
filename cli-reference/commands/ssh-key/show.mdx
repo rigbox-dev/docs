@@ -1,0 +1,25 @@
+---
+title: "rig ssh-key show"
+sidebarTitle: "show"
+description: "Show one registered SSH public key"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig ssh-key show --key laptop
+```
+
+## Arguments
+
+```text
+rig ssh-key show --key <KEY>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `--key KEY` | Key name, id, unique prefix or SHA256 fingerprint (from `rig ssh-key ls`). Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig ssh-key get`.

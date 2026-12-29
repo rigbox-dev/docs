@@ -19,7 +19,7 @@ apps:
 
 ```bash
 rig deploy -e production
-rig app exec -a db -e production -- psql -U app -d app -c 'SELECT version()'
+rig exec -a db -e production -- psql -U app -d app -c 'SELECT version()'
 ```
 
 This runs PostgreSQL in an [environment](/deploy/environments), with a database `app`. The image is `postgres@17` or `postgres@16`. The [volume](/guides/persistent-volumes) is required, at least 1 GB, and keeps the data across deploys. To grow it, raise `size` and deploy.
@@ -59,8 +59,8 @@ The old version still serves while it runs, so write migrations that suit both v
 The database is dumped, with its roles, a few minutes after it is made and then every night at 01:30 UTC. The last 7 dumps are kept on its volume.
 
 ```bash
-rig app exec -a db -e production -- rigbox-postgres dumps
-rig app exec -a db -e production --timeout 2h -- rigbox-postgres dump     # one now
+rig exec -a db -e production -- rigbox-postgres dumps
+rig exec -a db -e production --timeout 2h -- rigbox-postgres dump     # one now
 ```
 
 <Warning>
@@ -68,7 +68,7 @@ The dumps are on the same disk as the database, and no copy leaves the machine. 
 </Warning>
 
 ```bash
-rig app cp -a db:/var/lib/postgresql/data/backups/20261227T013000Z ./20261227T013000Z -e production -r
+rig cp -a db:/var/lib/postgresql/data/backups/20261227T013000Z ./20261227T013000Z -e production -r
 ```
 
 No dump is made when the volume lacks the room for it, so look at the list now and then. A protected environment also needs a [`--reason`](/operate/app-shell#who-can-and-what-is-recorded) for each of these commands.
@@ -88,8 +88,8 @@ Restore into a second database, look at it, then move your apps to it.
 2. Copy the dump into it from your computer, and restore it:
 
    ```bash
-   rig app cp ./20261227T013000Z -a db2:/var/lib/postgresql/data/ -e production -r
-   rig app exec -a db2 -e production --timeout 2h -- \
+   rig cp ./20261227T013000Z -a db2:/var/lib/postgresql/data/ -e production -r
+   rig exec -a db2 -e production --timeout 2h -- \
      rigbox-postgres restore /var/lib/postgresql/data/20261227T013000Z
    ```
 
@@ -98,7 +98,7 @@ Restore into a second database, look at it, then move your apps to it.
 3. Look at it:
 
    ```bash
-   rig app exec -a db2 -e production -- psql -U app -d app -c '\dt'
+   rig exec -a db2 -e production -- psql -U app -d app -c '\dt'
    ```
 
 4. Write `dependsOn: [db2]` on `api` and deploy. `DATABASE_URL` is now `db2`'s; code that reads `RIGBOX_DB_URL` needs `RIGBOX_DB2_URL`.

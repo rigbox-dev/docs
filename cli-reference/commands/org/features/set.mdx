@@ -1,0 +1,42 @@
+---
+title: "rig org features set"
+sidebarTitle: "set"
+description: "Turn optional features on or off"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org features set --tunnels
+# Turn one off
+rig org features set --no-tunnels
+```
+
+## Arguments
+
+```text
+rig org features set [ORG]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `ORG` | Same as `--org`. |
+| `--registry` | Turn registry on. |
+| `--no-registry` | Turn registry off. |
+| `--roadmap` | Turn roadmap on. |
+| `--no-roadmap` | Turn roadmap off. |
+| `--service-specs` | Turn service-specs on. |
+| `--no-service-specs` | Turn service-specs off. |
+| `--setup-scripts` | Turn setup-scripts on. |
+| `--no-setup-scripts` | Turn setup-scripts off. |
+| `--tools` | Turn tools on. |
+| `--no-tools` | Turn tools off. |
+| `--tunnels` | Turn tunnels on. |
+| `--no-tunnels` | Turn tunnels off. |
+| `--workspace-apps` | Turn workspace-apps on. |
+| `--no-workspace-apps` | Turn workspace-apps off. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org features update`.

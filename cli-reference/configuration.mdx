@@ -31,7 +31,7 @@ $ rig snapshot rm -w ana-dev -s before-upgrade --dry-run
   would delete before-upgrade (snap-4t8w1n6c)
 ```
 
-`--dry-run` works on the commands that change something. Rigbox checks permissions, values and limits as for the real change, and writes nothing. When the change wouldn't pass, it prints the error and exits 1. A few, such as `rig ci` and `rig rollback`, can't be checked yet: their dry run says so. Inside a workspace only `rig deploy` and `rig publish` take it.
+`--dry-run` works on the commands that change something. Rigbox checks permissions, values and limits as for the real change, and writes nothing. When the change wouldn't pass, it prints the error and exits 1. A few, such as `rig ci` and `rig rollback`, can't be checked yet: their dry run says so. Inside a workspace, the commands that work there take it too.
 
 A command that deletes data asks for the name of what goes. A script passes `--confirm NAME`. Others, such as `rig app rm` and `rig api-key rm`, ask yes or no, and a script passes `--force`. Without either and without a terminal, nothing is deleted and the command fails.
 
@@ -52,8 +52,8 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
   request_id: 01a2a5db-ef28-7d62-a43b-a9e92d754ef0
 ```
 
-- The exit status is 2 for `UNAUTHORIZED` and 1 for any other [error](/reference/errors). `rig sandbox run`, `exec`, `shell` and `wait` exit with their command's own, and `run` and `wait` with 124 when `--timeout` ended the sandbox.
-- Errors go to stdout. `rig sandbox run`, `exec` and `logs` print theirs on stderr.
+- The exit status is 2 for `UNAUTHORIZED` and 1 for any other [error](/reference/errors). `rig sandbox run`, `rig exec`, `rig shell` and `rig sandbox wait` exit with their command's own, and `run` and `wait` with 124 when `--timeout` ended the sandbox.
+- Errors go to stdout. `rig sandbox run`, `rig exec` and `rig logs` print theirs on stderr.
 - With `--output json` an error is one line with `event`, `code`, `message`, `next_step` and `request_id`.
 - `UNAVAILABLE` means that Rigbox can't be reached.
 
@@ -64,7 +64,7 @@ error[NOT_FOUND]: No operation with this id. List them with GET /v1/operations.
 ## Settings
 
 ```bash
-rig config list
+rig config ls
 rig config set pager off
 ```
 

@@ -3,16 +3,15 @@
     "group": "account",
     "root": "cli-reference/commands/account",
     "pages": [
-      "cli-reference/commands/account/delete"
+      "cli-reference/commands/account/rm"
     ]
   },
   {
     "group": "ai",
     "root": "cli-reference/commands/ai",
     "pages": [
-      "cli-reference/commands/ai/credits",
-      "cli-reference/commands/ai/defaults",
-      "cli-reference/commands/ai/usage"
+      "cli-reference/commands/ai/set",
+      "cli-reference/commands/ai/show"
     ]
   },
   "cli-reference/commands/api",
@@ -31,19 +30,6 @@
     "group": "app",
     "root": "cli-reference/commands/app",
     "pages": [
-      "cli-reference/commands/app/cp",
-      {
-        "group": "env",
-        "root": "cli-reference/commands/app/env",
-        "pages": [
-          "cli-reference/commands/app/env/ls",
-          "cli-reference/commands/app/env/set",
-          "cli-reference/commands/app/env/unset"
-        ]
-      },
-      "cli-reference/commands/app/exec",
-      "cli-reference/commands/app/expose-port",
-      "cli-reference/commands/app/health",
       {
         "group": "hostname",
         "root": "cli-reference/commands/app/hostname",
@@ -53,75 +39,24 @@
           "cli-reference/commands/app/hostname/rm"
         ]
       },
-      {
-        "group": "log-source",
-        "root": "cli-reference/commands/app/log-source",
-        "pages": [
-          "cli-reference/commands/app/log-source/add",
-          "cli-reference/commands/app/log-source/ls",
-          "cli-reference/commands/app/log-source/rm",
-          "cli-reference/commands/app/log-source/update"
-        ]
-      },
-      "cli-reference/commands/app/logs",
       "cli-reference/commands/app/ls",
-      "cli-reference/commands/app/new",
-      {
-        "group": "param",
-        "root": "cli-reference/commands/app/param",
-        "pages": [
-          "cli-reference/commands/app/param/get",
-          "cli-reference/commands/app/param/ls",
-          "cli-reference/commands/app/param/set",
-          "cli-reference/commands/app/param/unset"
-        ]
-      },
-      "cli-reference/commands/app/rename",
+      "cli-reference/commands/app/register",
       "cli-reference/commands/app/restart",
       "cli-reference/commands/app/rm",
+      "cli-reference/commands/app/set",
       "cli-reference/commands/app/share",
-      "cli-reference/commands/app/shell",
       "cli-reference/commands/app/show",
       "cli-reference/commands/app/start",
       "cli-reference/commands/app/stop"
     ]
   },
-  {
-    "group": "app-release",
-    "root": "cli-reference/commands/app-release",
-    "pages": [
-      "cli-reference/commands/app-release/activate",
-      "cli-reference/commands/app-release/delete",
-      "cli-reference/commands/app-release/logs",
-      "cli-reference/commands/app-release/ls",
-      "cli-reference/commands/app-release/rollback"
-    ]
-  },
   "cli-reference/commands/audit",
-  {
-    "group": "build",
-    "root": "cli-reference/commands/build",
-    "pages": [
-      "cli-reference/commands/build/logs",
-      "cli-reference/commands/build/ls"
-    ]
-  },
   {
     "group": "ci",
     "root": "cli-reference/commands/ci",
     "pages": [
-      "cli-reference/commands/ci/connect",
-      "cli-reference/commands/ci/disconnect",
       "cli-reference/commands/ci/link",
       "cli-reference/commands/ci/ls",
-      {
-        "group": "secrets",
-        "root": "cli-reference/commands/ci/secrets",
-        "pages": [
-          "cli-reference/commands/ci/secrets/set"
-        ]
-      },
-      "cli-reference/commands/ci/status",
       "cli-reference/commands/ci/unlink"
     ]
   },
@@ -130,22 +65,13 @@
     "group": "config",
     "root": "cli-reference/commands/config",
     "pages": [
-      "cli-reference/commands/config/get",
-      "cli-reference/commands/config/list",
-      "cli-reference/commands/config/set",
-      "cli-reference/commands/config/unset"
+      "cli-reference/commands/config/ls",
+      "cli-reference/commands/config/rm",
+      "cli-reference/commands/config/set"
     ]
   },
+  "cli-reference/commands/cp",
   "cli-reference/commands/deploy",
-  {
-    "group": "egress",
-    "root": "cli-reference/commands/egress",
-    "pages": [
-      "cli-reference/commands/egress/allow",
-      "cli-reference/commands/egress/enforce",
-      "cli-reference/commands/egress/show"
-    ]
-  },
   {
     "group": "environment",
     "root": "cli-reference/commands/environment",
@@ -156,10 +82,65 @@
       "cli-reference/commands/environment/show"
     ]
   },
+  "cli-reference/commands/exec",
   "cli-reference/commands/init",
   "cli-reference/commands/limits",
   "cli-reference/commands/login",
   "cli-reference/commands/logout",
+  "cli-reference/commands/logs",
+  {
+    "group": "network",
+    "root": "cli-reference/commands/network",
+    "pages": [
+      "cli-reference/commands/network/allow",
+      "cli-reference/commands/network/enforce",
+      "cli-reference/commands/network/show"
+    ]
+  },
+  "cli-reference/commands/operations",
+  {
+    "group": "org",
+    "root": "cli-reference/commands/org",
+    "pages": [
+      "cli-reference/commands/org/billing",
+      {
+        "group": "features",
+        "root": "cli-reference/commands/org/features",
+        "pages": [
+          "cli-reference/commands/org/features/set",
+          "cli-reference/commands/org/features/show"
+        ]
+      },
+      {
+        "group": "invite",
+        "root": "cli-reference/commands/org/invite",
+        "pages": [
+          "cli-reference/commands/org/invite/accept",
+          "cli-reference/commands/org/invite/ls",
+          "cli-reference/commands/org/invite/new",
+          "cli-reference/commands/org/invite/rm"
+        ]
+      },
+      "cli-reference/commands/org/leave",
+      "cli-reference/commands/org/ls",
+      {
+        "group": "member",
+        "root": "cli-reference/commands/org/member",
+        "pages": [
+          "cli-reference/commands/org/member/ls",
+          "cli-reference/commands/org/member/rm",
+          "cli-reference/commands/org/member/set",
+          "cli-reference/commands/org/member/show",
+          "cli-reference/commands/org/member/transfer"
+        ]
+      },
+      "cli-reference/commands/org/new",
+      "cli-reference/commands/org/restore",
+      "cli-reference/commands/org/rm",
+      "cli-reference/commands/org/set",
+      "cli-reference/commands/org/show"
+    ]
+  },
   {
     "group": "project",
     "root": "cli-reference/commands/project",
@@ -177,37 +158,21 @@
     "root": "cli-reference/commands/proxy",
     "pages": [
       "cli-reference/commands/proxy/dotenv",
-      "cli-reference/commands/proxy/env",
       "cli-reference/commands/proxy/off",
       "cli-reference/commands/proxy/on",
-      "cli-reference/commands/proxy/path",
-      "cli-reference/commands/proxy/status"
+      "cli-reference/commands/proxy/show"
     ]
   },
-  "cli-reference/commands/publish",
   {
     "group": "recipe",
     "root": "cli-reference/commands/recipe",
     "pages": [
-      {
-        "group": "app",
-        "root": "cli-reference/commands/recipe/app",
-        "pages": [
-          "cli-reference/commands/recipe/app/delete",
-          "cli-reference/commands/recipe/app/deprecate",
-          "cli-reference/commands/recipe/app/health",
-          "cli-reference/commands/recipe/app/info",
-          "cli-reference/commands/recipe/app/init",
-          "cli-reference/commands/recipe/app/install",
-          "cli-reference/commands/recipe/app/install-record",
-          "cli-reference/commands/recipe/app/lint",
-          "cli-reference/commands/recipe/app/ls",
-          "cli-reference/commands/recipe/app/profile",
-          "cli-reference/commands/recipe/app/test",
-          "cli-reference/commands/recipe/app/versions",
-          "cli-reference/commands/recipe/app/yank"
-        ]
-      }
+      "cli-reference/commands/recipe/install",
+      "cli-reference/commands/recipe/ls",
+      "cli-reference/commands/recipe/publish",
+      "cli-reference/commands/recipe/rm",
+      "cli-reference/commands/recipe/show",
+      "cli-reference/commands/recipe/yank"
     ]
   },
   {
@@ -223,15 +188,11 @@
     "group": "sandbox",
     "root": "cli-reference/commands/sandbox",
     "pages": [
-      "cli-reference/commands/sandbox/cp",
       "cli-reference/commands/sandbox/discard-layer",
-      "cli-reference/commands/sandbox/exec",
-      "cli-reference/commands/sandbox/logs",
       "cli-reference/commands/sandbox/ls",
       "cli-reference/commands/sandbox/resume",
       "cli-reference/commands/sandbox/rm",
       "cli-reference/commands/sandbox/run",
-      "cli-reference/commands/sandbox/shell",
       "cli-reference/commands/sandbox/show",
       "cli-reference/commands/sandbox/wait"
     ]
@@ -245,28 +206,7 @@
       "cli-reference/commands/secret/set"
     ]
   },
-  {
-    "group": "service-spec",
-    "root": "cli-reference/commands/service-spec",
-    "pages": [
-      "cli-reference/commands/service-spec/create",
-      "cli-reference/commands/service-spec/get",
-      "cli-reference/commands/service-spec/ls",
-      "cli-reference/commands/service-spec/rm",
-      "cli-reference/commands/service-spec/update"
-    ]
-  },
-  {
-    "group": "setup-script",
-    "root": "cli-reference/commands/setup-script",
-    "pages": [
-      "cli-reference/commands/setup-script/create",
-      "cli-reference/commands/setup-script/get",
-      "cli-reference/commands/setup-script/ls",
-      "cli-reference/commands/setup-script/rm",
-      "cli-reference/commands/setup-script/update"
-    ]
-  },
+  "cli-reference/commands/shell",
   {
     "group": "snapshot",
     "root": "cli-reference/commands/snapshot",
@@ -281,28 +221,23 @@
     ]
   },
   {
-    "group": "ssh",
-    "root": "cli-reference/commands/ssh",
+    "group": "ssh-key",
+    "root": "cli-reference/commands/ssh-key",
     "pages": [
-      "cli-reference/commands/ssh/add",
-      "cli-reference/commands/ssh/ls",
-      "cli-reference/commands/ssh/rm",
-      "cli-reference/commands/ssh/set",
-      "cli-reference/commands/ssh/show",
-      "cli-reference/commands/ssh/sync",
-      "cli-reference/commands/ssh/trust"
+      "cli-reference/commands/ssh-key/add",
+      "cli-reference/commands/ssh-key/ls",
+      "cli-reference/commands/ssh-key/rm",
+      "cli-reference/commands/ssh-key/set",
+      "cli-reference/commands/ssh-key/show"
     ]
   },
-  "cli-reference/commands/status",
   {
-    "group": "tools",
-    "root": "cli-reference/commands/tools",
+    "group": "tool",
+    "root": "cli-reference/commands/tool",
     "pages": [
-      "cli-reference/commands/tools/install",
-      "cli-reference/commands/tools/install-status",
-      "cli-reference/commands/tools/launch",
-      "cli-reference/commands/tools/ls",
-      "cli-reference/commands/tools/stop"
+      "cli-reference/commands/tool/ls",
+      "cli-reference/commands/tool/start",
+      "cli-reference/commands/tool/stop"
     ]
   },
   {
@@ -312,12 +247,13 @@
       "cli-reference/commands/tunnel/ls",
       "cli-reference/commands/tunnel/run",
       "cli-reference/commands/tunnel/share",
-      "cli-reference/commands/tunnel/status",
+      "cli-reference/commands/tunnel/show",
       "cli-reference/commands/tunnel/stop"
     ]
   },
   "cli-reference/commands/uninstall",
   "cli-reference/commands/update",
+  "cli-reference/commands/usage",
   "cli-reference/commands/validate",
   {
     "group": "variable",
@@ -332,10 +268,10 @@
     "group": "volume",
     "root": "cli-reference/commands/volume",
     "pages": [
-      "cli-reference/commands/volume/create",
       "cli-reference/commands/volume/ls",
-      "cli-reference/commands/volume/resize",
+      "cli-reference/commands/volume/new",
       "cli-reference/commands/volume/rm",
+      "cli-reference/commands/volume/set",
       "cli-reference/commands/volume/show"
     ]
   },
@@ -344,41 +280,16 @@
     "group": "workspace",
     "root": "cli-reference/commands/workspace",
     "pages": [
-      {
-        "group": "ai",
-        "root": "cli-reference/commands/workspace/ai",
-        "pages": [
-          "cli-reference/commands/workspace/ai/mode",
-          "cli-reference/commands/workspace/ai/show"
-        ]
-      },
-      "cli-reference/commands/workspace/cancel",
-      {
-        "group": "env",
-        "root": "cli-reference/commands/workspace/env",
-        "pages": [
-          "cli-reference/commands/workspace/env/get",
-          "cli-reference/commands/workspace/env/ls",
-          "cli-reference/commands/workspace/env/set",
-          "cli-reference/commands/workspace/env/unset"
-        ]
-      },
-      "cli-reference/commands/workspace/logs",
       "cli-reference/commands/workspace/ls",
-      "cli-reference/commands/workspace/metrics",
       "cli-reference/commands/workspace/new",
-      "cli-reference/commands/workspace/ports",
-      "cli-reference/commands/workspace/reconcile",
-      "cli-reference/commands/workspace/resize",
       "cli-reference/commands/workspace/restart",
-      "cli-reference/commands/workspace/retry",
       "cli-reference/commands/workspace/rm",
-      "cli-reference/commands/workspace/services",
       "cli-reference/commands/workspace/set",
       "cli-reference/commands/workspace/show",
       "cli-reference/commands/workspace/ssh-info",
       "cli-reference/commands/workspace/start",
-      "cli-reference/commands/workspace/stop"
+      "cli-reference/commands/workspace/stop",
+      "cli-reference/commands/workspace/trust"
     ]
   }
 ]

@@ -1,11 +1,17 @@
 ---
 title: "rig release ls"
 sidebarTitle: "ls"
-description: "List a project's releases, newest first: status, who started each, where it runs"
+description: "List a project's releases, or those of a workspace's apps, newest first"
 ---
+
+Each deploy to an environment builds one, and one that failed is in the list too. With `-w`, it lists those that deploys to your workspace made.
 
 ```bash
 rig release ls -e production
+# Those that failed
+rig release ls --status failed
+# A workspace's
+rig release ls -w ana-dev
 ```
 
 ## Arguments
@@ -14,6 +20,7 @@ rig release ls -e production
 | --- | --- |
 | `--project PROJECT` | Project [default: the rig.yaml here, else every project]. |
 | `-e, --environment ENVIRONMENT` | Only releases this environment has run. |
+| `-w, --workspace WORKSPACE` | The app releases of this workspace instead, by its name, id or unique prefix. Not with `--project`, `--environment`, `--status`. |
 | `--status STATUS` | building, failed or ready [default: all]. |
 | `--max-items N` | Stop after N items and print the token to resume from. |
 | `--starting-token TOKEN` | Resume from the token an earlier list ended with. |

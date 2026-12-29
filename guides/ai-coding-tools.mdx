@@ -19,7 +19,7 @@ An agent can read every file and credential in its workspace, and use what they 
 ## Pay with Rigbox credits
 
 ```bash
-rig workspace ai mode -w agent credits     # new shells have it at once, apps at their next restart
+rig workspace set -w agent --ai-mode credits     # new shells have it at once, apps at their next restart
 ```
 
 Then, in the workspace, point the tool at the [AI proxy](/guides/managed-proxy):
@@ -29,14 +29,14 @@ Then, in the workspace, point the tool at the [AI proxy](/guides/managed-proxy):
 | Claude Code | `export ANTHROPIC_BASE_URL=http://172.16.0.1:9090 ANTHROPIC_AUTH_TOKEN=managed-by-rigbox` |
 | Codex, and others that read `OPENAI_BASE_URL` | `eval "$(rig proxy on)"` |
 
-An agent can spend a lot in a loop. `rig ai defaults --budget 50` stops your organization's metered calls at $50 a month, and `rig proxy status` shows what is left. `rig workspace ai mode -w agent tool` goes back to the tool's own sign-in.
+An agent can spend a lot in a loop. `rig ai set --budget 50` stops your organization's metered calls at $50 a month, and `rig proxy show` shows what is left. `rig workspace set -w agent --ai-mode tool` goes back to the tool's own sign-in.
 
 ## From the catalog
 
 With the [catalog](/guides/catalog) turned on, Rigbox installs an agent and sets it up for the proxy:
 
 ```bash
-rig recipe app install --ref claude -w agent
+rig recipe install --ref claude -w agent
 ```
 
 <span id="claude-code" />

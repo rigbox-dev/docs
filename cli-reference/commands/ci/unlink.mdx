@@ -1,10 +1,12 @@
 ---
 title: "rig ci unlink"
 sidebarTitle: "unlink"
-description: "Remove an environment's deploy rule, or a workspace's GitHub Actions binding"
+description: "Let GitHub Actions deploy to an environment, or a workspace, no more"
 ---
 
-The keys its runs were given end at once.
+The keys its runs were given end at once. What runs stays.
+
+For example: rig ci unlink `-e` production
 
 Run it on your machine: a workspace refuses it.
 
@@ -13,19 +15,24 @@ Deploys from the repository's workflow are refused from then on.
 </Warning>
 
 ```bash
-rig ci unlink --repo owner/repo
 # Remove an environment's deploy rule
 rig ci unlink -e production
+# A workspace's
+rig ci unlink --repo owner/repo --workspace ana-dev
 ```
 
 ## Arguments
 
+```text
+rig ci unlink <--environment <ENVIRONMENT>|--workspace <WORKSPACE>>
+```
+
 | Argument | What it is |
 | --- | --- |
-| `-e, --environment ENVIRONMENT` | The environment whose rule goes; preview for pull requests. Not with `--repo`, `--workspace`. |
+| `-e, --environment ENVIRONMENT` | The environment whose rule goes; preview for pull requests. Not with `--repo`. |
 | `--project PROJECT` | Project name, id or unique prefix, from `rig project ls` (default: the rig.yaml here). |
-| `--repo OWNER/REPO` | A workspace's GitHub owner/repository. |
-| `-w, --workspace WORKSPACE` | Its workspace, by name, id or unique prefix; required when a repository has multiple bindings. |
+| `-w, --workspace WORKSPACE` | Or a workspace, by name, id or unique prefix. |
+| `--repo OWNER/REPO` | The GitHub owner/repository that deploys to the workspace. |
 | `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

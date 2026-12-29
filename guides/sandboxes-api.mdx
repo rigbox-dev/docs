@@ -26,7 +26,7 @@ curl -X POST https://api.rigbox.dev/v1/sandboxes -H "Authorization: Bearer $JUDG
 
 ## Read the output
 
-`GET /v1/sandboxes/{id}` has `exit_code` once the command has ended. From then `GET /v1/sandboxes/{id}/output` answers the last 256 KiB of it.
+`GET /v1/sandboxes/{id}` has `exit_code` once the command has ended. From then `GET /v1/logs?sandbox={id}` answers the last 256 KiB of it.
 
 | At create | How long it is kept |
 |---|---|

@@ -28,16 +28,13 @@ rig deploy -w ana-dev
 | `-n, --name NAME` | Workspace name when spawning a new workspace. |
 | `--app APP` | Deploy only the named app (multi-app projects). With `-e`, repeat it for more than one; the environment's other apps stay as they are. |
 | `--watch` | Re-deploy on source changes (single-app projects only). |
-| `--prune-stale` | Drop .rig.lock bindings to workspaces that no longer exist, then exit without deploying. |
-| `-e, --environment ENVIRONMENT` | Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT. Not with `--workspace`, `--stage`. |
-| `--stage STAGE` | Deployment stage. Also loads `.env.<stage>` and `.env.<stage>.local` (precedence: real env &gt; .env.&lt;stage&gt;.local &gt; .env.local &gt; .env.&lt;stage&gt; &gt; .env). Falls back to $RIG_ENV. |
-| `--no-env-file` | Skip auto-loading `.env` / `.env.<stage>` files. |
-| `--rebuild` | With `-e`: build again even if this commit already has a release, for a build that went wrong. Its sandboxes are prepared again too, and the older release stays for rollback. Not with `--workspace`, `--prune-stale`. |
-| `--confirm APP|HOSTNAME` | With `-e`: go on with what the deploy takes away. Name an app that rig.yaml no longer has, to delete it, or a hostname: one that an app in your workspaces answers on now, to move it here, or one that rig.yaml no longer lists, to remove it. Repeat it for each. For an app, a terminal asks without it. Not with `--workspace`, `--prune-stale`. |
+| `-e, --environment ENVIRONMENT` | Run each app in a box of its own in this environment (staging, pr-142), from the commit you are on; a new name makes it. The commit's files are uploaded, so it needs no push. Also loads `.env.<environment>`. Falls back to $RIG_ENVIRONMENT. Not with `--workspace`. |
+| `--no-env-file` | Read no `.env` file. |
+| `--rebuild` | With `-e`: build again even if this commit already has a release, for a build that went wrong. Its sandboxes are prepared again too, and the older release stays for rollback. Not with `--workspace`. |
+| `--confirm APP|HOSTNAME` | With `-e`: go on with what the deploy takes away. Name an app that rig.yaml no longer has, to delete it, or a hostname: one that an app in your workspaces answers on now, to move it here, or one that rig.yaml no longer lists, to remove it. Repeat it for each. For an app, a terminal asks without it. Not with `--workspace`. |
 | `--add-volumes` | Allow stopping a pre-existing workspace to add the volumes rig.yaml declares that it doesn't have yet, then starting it again. Volumes attach at boot, so this restarts the workspace's apps. |
 | `--build-only` | With `-e`: build the release and stop, without deploying it. |
-| `--sync-only` | Stage a release of the workspace's apps and don't activate it, so what runs isn't interrupted. `rig app-release activate` runs it. |
-| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything. With `-e` it says app by app what would be created, updated, replaced and deleted. Not with `--build-only`, `--prune-stale`, `--watch`, `--add-volumes`. |
+| `--dry-run` | Check rig.yaml, the target workspace and the release a deploy would create, and show what it would upload and run, without changing anything. With `-e` it says app by app what would be created, updated, replaced and deleted. Not with `--build-only`, `--watch`, `--add-volumes`. |
 | `--deployment-id DEPLOYMENT_ID` | Stable deployment attempt ID for retries (deploys into a workspace only). |
 
 It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

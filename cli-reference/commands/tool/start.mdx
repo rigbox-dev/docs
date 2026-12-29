@@ -1,0 +1,26 @@
+---
+title: "rig tool start"
+sidebarTitle: "start"
+description: "Start a tool, installing it first when the workspace doesn't have it"
+---
+
+It waits until the tool runs; `--no-wait` returns at once. Inside a workspace, leave out `--workspace` for that workspace.
+
+```bash
+rig tool start -t virtual-browser -w ana-dev
+```
+
+## Arguments
+
+```text
+rig tool start --tool <TOOL> --workspace <WORKSPACE>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-t, --tool TOOL` | Tool id, such as virtual-browser (from `rig tool ls`). Required. |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `--no-wait` | Return once it is asked for, instead of waiting until the tool runs. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

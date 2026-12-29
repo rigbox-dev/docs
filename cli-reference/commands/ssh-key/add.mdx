@@ -1,0 +1,24 @@
+---
+title: "rig ssh-key add"
+sidebarTitle: "add"
+description: "Add an SSH public key and set up `ssh <workspace>` on this machine"
+---
+
+Every workspace you have takes it, those that run at once. A key that is there already is sent to them again.
+
+A key that is on your account already is sent to your workspaces again. Run it on your machine: a workspace refuses it.
+
+```bash
+rig ssh-key add
+rig ssh-key add -n work-laptop -f ~/.ssh/work_ed25519.pub
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `-n, --name NAME` | Key name (default: laptop-&lt;hostname&gt;). |
+| `-f, --file FILE` | Path to public key file (default: ~/.ssh/id_ed25519.pub, created if you have no key). |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

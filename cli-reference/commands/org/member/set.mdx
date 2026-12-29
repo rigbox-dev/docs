@@ -1,0 +1,33 @@
+---
+title: "rig org member set"
+sidebarTitle: "set"
+description: "Update a member"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org member set ana@example.com --role admin
+# A role on one project
+rig org member set ana@example.com --project support-desk --role maintainer
+# Take a project role away
+rig org member set ana@example.com --project support-desk --role none
+```
+
+## Arguments
+
+```text
+rig org member set [MEMBER]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `MEMBER` | Same as `--member`. |
+| `--member MEMBER` | The member's email, id or unique prefix. Not with `MEMBER`. |
+| `--role ROLE` | Organization: owner, admin or member. With `--project`: maintainer, developer, or none to take theirs away. |
+| `--project PROJECT` | For a role on a project: its name, id or unique prefix. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org member update`.

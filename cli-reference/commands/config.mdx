@@ -1,14 +1,13 @@
 ---
 title: "rig config"
 sidebarTitle: "config"
-description: "View or set persisted CLI defaults (output, pager)"
+description: "Your defaults for rig on this machine: output and pager"
 ---
 
 The settings are `output`, `pager`, `verbose`, `telemetry`, `trace-bodies` and `ssh-setup`: see [Scripting](/cli-reference/configuration).
 
 ## Commands
 
-- [`rig config get`](/cli-reference/commands/config/get): Print a configured default
-- [`rig config list`](/cli-reference/commands/config/list): List configured defaults
-- [`rig config set`](/cli-reference/commands/config/set): Set a default: `rig config set output yaml`
-- [`rig config unset`](/cli-reference/commands/config/unset): Clear a default (revert to the built-in)
+- [`rig config ls`](/cli-reference/commands/config/ls): List your defaults: what each is set to and what it takes
+- [`rig config rm`](/cli-reference/commands/config/rm): Go back to a setting's own default
+- [`rig config set`](/cli-reference/commands/config/set): Set a default

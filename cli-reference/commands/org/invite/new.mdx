@@ -1,0 +1,26 @@
+---
+title: "rig org invite new"
+sidebarTitle: "new"
+description: "Create an invitation"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org invite new --email ana@example.com --role member
+# To one project
+rig org invite new --email ana@example.com --project support-desk --role developer
+```
+
+## Arguments
+
+| Argument | What it is |
+| --- | --- |
+| `--email EMAIL` | Who to invite: only someone signed in with this email accepts it. |
+| `--role ROLE` | owner, admin or member [default: member]. With `--project`: maintainer or developer [default: developer], and they join as a member. |
+| `--project PROJECT` | A project they get a role on, by name, id or unique prefix. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig org invite create`.

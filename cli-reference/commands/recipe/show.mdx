@@ -1,0 +1,24 @@
+---
+title: "rig recipe show"
+sidebarTitle: "show"
+description: "Show a recipe: what it installs, what it needs, and its versions"
+---
+
+```bash
+rig recipe show --ref @acme/notes
+rig recipe show --ref claude
+```
+
+## Arguments
+
+```text
+rig recipe show --ref <RECIPE_REF>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-r, --ref RECIPE_REF` | The recipe: @vendor/slug, one version of it as @vendor/slug@1.2.3, or a catalog id such as claude. Required. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig recipe get`.

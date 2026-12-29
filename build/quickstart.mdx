@@ -23,9 +23,9 @@ The key acts for your whole account. Keep it on your backend: check there which 
 | Deploy an app to an environment | `rig deploy -e NAME` on your backend, with a [project's key](/cli-reference/authentication#api-keys) |
 | Give a user a machine | [`POST /workspaces`](/api-reference/workspaces/create), then [`GET /workspaces/{id}`](/api-reference/workspaces/get) until it is `running` |
 | Stop or delete it | [`POST /workspaces/{id}/stop`](/api-reference/workspaces/stop), [`DELETE /workspaces/{id}`](/api-reference/workspaces/delete) |
-| Put an app in it | [`POST /workspaces/{id}/app-releases`](/api-reference/app-releases/create), poll [the release](/api-reference/app-releases/get), then [activate it](/api-reference/app-releases/activate) |
-| Say who can open the app | [`PUT /apps/{id}/visibility`](/api-reference/apps/update-visibility) |
-| Read its logs | [`GET /apps/{id}/logs`](/api-reference/app-logs/get-logs) |
+| Put an app in it | [`POST /releases?workspace={id}`](/api-reference/app-releases/create), poll [the release](/api-reference/app-releases/get), then [activate it](/api-reference/app-releases/activate) |
+| Say who can open the app | [`PATCH /apps/{id}`](/api-reference/apps/update) |
+| Read its logs | [`GET /logs?app={id}`](/api-reference/logs/read) |
 | Limit what each of your users spends on AI | [The AI proxy's subject headers](/guides/managed-proxy#per-subject-cost-and-budgets) |
 
 Store the ids that come back and use the URL an app answers with; don't build either from a name.

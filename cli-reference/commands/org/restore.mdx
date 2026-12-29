@@ -1,0 +1,24 @@
+---
+title: "rig org restore"
+sidebarTitle: "restore"
+description: "Restore a team deleted in the last 30 days, with its members and their roles"
+---
+
+Run it on your machine: a workspace refuses it.
+
+```bash
+rig org restore acme
+```
+
+## Arguments
+
+```text
+rig org restore [ORG]
+```
+
+| Argument | What it is |
+| --- | --- |
+| `ORG` | Same as `--org`. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

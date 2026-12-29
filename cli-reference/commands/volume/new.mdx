@@ -1,0 +1,29 @@
+---
+title: "rig volume new"
+sidebarTitle: "new"
+description: "Add a volume to a workspace: a disk of its own, kept when apps change"
+---
+
+Stop the workspace first. Inside a workspace, leave out `--workspace` for that workspace.
+
+```bash
+rig volume new -w ana-dev -n data --size-mb 1024 --mount-path /home/developer/data
+```
+
+## Arguments
+
+```text
+rig volume new --workspace <WORKSPACE> --name <NAME> --size-mb <SIZE_MB> --mount-path <MOUNT_PATH>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-w, --workspace WORKSPACE` | Workspace name, id or unique prefix. Required. |
+| `-n, --name NAME` | Volume name. Required. |
+| `--size-mb SIZE_MB` | Volume size in MiB. Required. |
+| `--mount-path MOUNT_PATH` | Absolute mount path inside the workspace. Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig volume create`.

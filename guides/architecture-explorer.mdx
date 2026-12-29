@@ -8,11 +8,9 @@ Off until you turn it on: `rig org features set --tools`. See [optional features
 </Note>
 
 ```bash
-rig tools install -w my-project --tool architecture   # once, 1 to 3 minutes; prints a job id
-rig tools install-status -w my-project --tool architecture --job-id <JOB_ID>
-rig tools launch -w my-project --tool architecture
-rig tools ls -w my-project                            # its URL, once it runs
-rig tools stop -w my-project --tool architecture
+rig tool start -w my-project --tool architecture   # installs it first, once: 1 to 3 minutes
+rig tool ls -w my-project                          # its URL, once it runs
+rig tool stop -w my-project --tool architecture
 ```
 
 It reads Rust, TypeScript and JavaScript projects, up to 5 in a workspace, by their `Cargo.toml` or `package.json`. Clone the code before you launch it.

@@ -1,0 +1,30 @@
+---
+title: "rig ssh-key rm"
+sidebarTitle: "rm"
+description: "Remove a registered SSH public key"
+---
+
+Run it on your machine: a workspace refuses it.
+
+<Warning>
+Running workspaces stop accepting the key. Check first that another key of yours signs in.
+</Warning>
+
+```bash
+rig ssh-key rm -n work-laptop
+```
+
+## Arguments
+
+```text
+rig ssh-key rm --name <NAME>
+```
+
+| Argument | What it is |
+| --- | --- |
+| `-n, --name NAME` | Key name, id or unique prefix (from `rig ssh-key ls`). Required. |
+| `--dry-run` | Print the request and Rigbox's answer, and change nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig ssh-key delete`.

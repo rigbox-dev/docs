@@ -1,11 +1,16 @@
 ---
 title: "rig recipe"
 sidebarTitle: "recipe"
-description: "Publish and install community recipes"
+description: "Community recipes: apps to install, and yours to publish"
 ---
 
 An [optional feature](/concepts/optional-features). See [Catalog and recipes](/guides/catalog).
 
 ## Commands
 
-- [`rig recipe app`](/cli-reference/commands/recipe/app): Per-app recipes for installing into existing workspaces
+- [`rig recipe install`](/cli-reference/commands/recipe/install): Install a recipe, or an app of the catalog such as a coding agent, into a workspace
+- [`rig recipe ls`](/cli-reference/commands/recipe/ls): List the recipes you can install
+- [`rig recipe publish`](/cli-reference/commands/recipe/publish): Publish the rig.yaml here to the community registry
+- [`rig recipe rm`](/cli-reference/commands/recipe/rm): Delete a version you published, or all of them
+- [`rig recipe show`](/cli-reference/commands/recipe/show): Show a recipe: what it installs, what it needs, and its versions
+- [`rig recipe yank`](/cli-reference/commands/recipe/yank): Take a version you published out of what can be installed; who has it keeps it

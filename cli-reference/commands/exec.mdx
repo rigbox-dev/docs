@@ -1,0 +1,44 @@
+---
+title: "rig exec"
+sidebarTitle: "exec"
+description: "Run one command in a running app, a sandbox or your workspace, and exit as it does"
+---
+
+Without a target it lists those you can enter.
+
+In an app it runs as the app's own user, in the app's directory and with its variables, and can do there what the app can. The audit log shows a command while it runs and keeps that it ran, its exit code and how long it took, never the command.
+
+In a sandbox, a process it leaves in the background, such as a server, keeps running after it exits, until the sandbox goes. When the command runs past `--timeout`, or this rig goes or loses its connection, its processes are ended, those too.
+
+```bash
+# In an app
+rig exec -a web -e production -- python manage.py check
+# Send it what you pipe in
+rig exec -a web -e production -i -- python manage.py shell
+# In a sandbox
+rig exec -s tests -- git status
+# In your workspace
+rig exec -w ana-dev -- uptime
+```
+
+## Arguments
+
+```text
+rig exec -- <COMMAND>...
+```
+
+| Argument | What it is |
+| --- | --- |
+| `COMMAND` | What to run, such as ./migrate `--all`. Required. |
+| `-a, --app APP` | An app that runs in an environment, by name, id or unique prefix. Not with `--sandbox`, `--workspace`. |
+| `-e, --environment ENVIRONMENT` | The environment the app is in. Without `-a`, lists its apps. |
+| `--project PROJECT` | Project name, id or unique prefix, when several have that environment. |
+| `--no-resume` | Refuse a sandbox that isn't running instead of resuming its kept disk. Not with `--app`, `--workspace`. |
+| `-s, --sandbox SANDBOX` | A sandbox, by name, id or unique prefix. One whose disk is kept is resumed first, and stays. Not with `--workspace`, `--environment`. |
+| `-w, --workspace WORKSPACE` | Your workspace, by name, id or unique prefix. This goes over SSH. Not with `--environment`. |
+| `--reason TEXT` | Why. Required for an app in a protected environment; kept in the audit log. Not with `--sandbox`, `--workspace`. |
+| `-i, --interactive` | Pipe this terminal's stdin to the command, so a harness here drives one there. |
+| `--timeout DURATION` | Stop the command after this long, such as 90s, 10m or 2h. Default: `10m`. |
+| `--dry-run` | Print what would run where, and run nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).

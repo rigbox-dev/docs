@@ -1,0 +1,43 @@
+---
+title: "rig cp"
+sidebarTitle: "cp"
+description: "Copy files into a running app, a sandbox or your workspace, or out of one"
+---
+
+The side written first is the source. Of an app, only what is on one of its volumes outlives a deploy or a restart: each starts the app from its image again.
+
+Paths in an app are whole ones, such as `/data/site.db`.
+
+```bash
+# Files into an app's volume
+rig cp ./uploads -a web:/data/ -e production -r
+# A file out of it
+rig cp -a web:/data/site.db ./site.db -e production
+# A file out of a sandbox
+rig cp -s tests:/home/developer/report.json report.json
+# A file into a sandbox
+rig cp fixtures.sql -s tests:/home/developer/fixtures.sql
+```
+
+## Arguments
+
+```text
+Usage: rig cp <SRC> <DST>  (one side is -a <APP>:<PATH>, -s <SANDBOX>:<PATH> or -w <WORKSPACE>:<PATH>)
+```
+
+| Argument | What it is |
+| --- | --- |
+| `LOCAL` | The other side: a file or directory here. |
+| `-a, --app APP:PATH` | An app that runs in an environment, by name, id or unique prefix, and a path in it. Not with `--sandbox`, `--workspace`. |
+| `-s, --sandbox SANDBOX:PATH` | A sandbox, by name, id or unique prefix, and a path in it. One whose disk is kept is resumed first, and stays. Not with `--app`, `--workspace`, `--environment`. |
+| `-w, --workspace WORKSPACE:PATH` | Your workspace, by name, id or unique prefix, and a path in it. This goes over SSH. Not with `--app`, `--sandbox`, `--environment`. |
+| `-e, --environment ENVIRONMENT` | The environment the app is in. Without `-a`, lists its apps. |
+| `--project PROJECT` | Project name, id or unique prefix, when several have that environment. |
+| `--no-resume` | Refuse a sandbox that isn't running instead of resuming its kept disk. Not with `--app`, `--workspace`. |
+| `-r, --recursive` | Copy a directory and what it holds. |
+| `--reason TEXT` | Why. Required for an app in a protected environment; kept in the audit log. Not with `--sandbox`, `--workspace`. |
+| `--dry-run` | Print what would be copied where, and copy nothing. |
+
+It also takes the [flags every command takes](/cli-reference/cli#flags-every-command-takes).
+
+Also `rig copy`.
