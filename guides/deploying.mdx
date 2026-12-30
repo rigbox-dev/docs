@@ -27,8 +27,8 @@ The app listens on `0.0.0.0` and `$PORT`. Files that must last go on a [volume](
 | Command | Where the apps run |
 | --- | --- |
 | `rig deploy -e NAME` | In an [environment](/deploy/environments): each app in a virtual machine of its own, from the commit you are on |
-| `rig deploy` | In a [workspace](/guides/workspaces), to try them while you develop: from the files on disk |
-| A push to GitHub | In the workspace you [connected](/guides/github), or wherever your [workflow](/guides/github-actions) deploys |
+| `rig deploy` | In a [workspace](/guides/workspaces), to try them while you develop: from the files on disk. An [optional feature](/concepts/optional-features) |
+| A push to GitHub | In the environment or workspace you [connected](/guides/github), or wherever your [workflow](/guides/github-actions) deploys |
 
 `-w` names the workspace. Without `-e` or `-w`, a deploy goes to `$RIG_ENVIRONMENT` when that is set, else to the workspace in `.rig.lock`, which you keep for that, else to a new one named by the file's `name:`.
 

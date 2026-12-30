@@ -1,15 +1,30 @@
 ---
 title: Deploy from GitHub
-description: Connect a repository to a workspace so that each push deploys.
+description: Connect a repository so that each push deploys to an environment or a workspace.
 ---
 
-Connect a repository in the console, and each push to its branch deploys the `rig.yaml` committed there. The first time, you give the Rigbox GitHub App access to the repository.
+Each push to a branch deploys the `rig.yaml` committed there. The first time, connect your GitHub account under **Settings › GitHub** and give the Rigbox app access to the repository.
 
-A connection deploys to a workspace. To deploy an [environment](/deploy/environments) on a push, use a [workflow](/guides/github-actions#deploy-an-environment). Pull requests get no preview of their own.
+## Deploy an environment
+
+From the project's folder:
+
+```bash
+rig ci connect -e production --branch main
+rig ci status
+```
+
+It deploys the branch's newest commit now, then every push, as you. It needs no workflow and no key. `--pull-requests` gives each pull request a [preview](/deploy/environments) too.
+
+Set the environment's [secrets](/configure/secrets) and [variables](/configure/environment) first: a push can't be asked for one. A push that would delete an app is stopped too. Run `rig deploy -e production --confirm <app>` yourself. To make an app public by a push, connect with `--allow-public`.
+
+`rig ci disconnect -e production` ends it, and the apps keep running.
+
+The rest of this page is about a connection to a [workspace](/guides/workspaces).
 
 <span id="connect-in-the-console" />
 
-## Connect it
+## Connect a workspace
 
 1. Connect your GitHub account under **Settings › GitHub** and give the app access to the repository.
 2. Choose the repository when you create a workspace, or in an existing workspace's **GitHub deployments** settings.

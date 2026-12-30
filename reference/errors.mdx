@@ -816,6 +816,7 @@ An operation's `error.code`: the call was accepted and its work failed after.
 | <a id="operations-BOX_FAILED"></a>`BOX_FAILED` | The box of an app in an environment didn't start, or stopped; the message says which app and why. | Read the app's logs. A restore's message names the snapshot that puts back what was there. |
 | <a id="operations-BUILD_FAILED"></a>`BUILD_FAILED` | An app of the release could not be built; the message names it and how to read its log. | Read the build's log, fix the app and make the release again. |
 | <a id="operations-CANCELLED"></a>`CANCELLED` | The caller cancelled the work before it finished. | Start it again if you still need it. |
+| <a id="operations-DEPLOY_TIMED_OUT"></a>`DEPLOY_TIMED_OUT` | The deploy wasn't done in time, so nothing was switched: the environment still runs what it did. | Deploy again. |
 | <a id="operations-DISK_NOT_GROWN"></a>`DISK_NOT_GROWN` | The workspace runs, but its disk could not be grown to its new size inside. | Restart it to try again; if that ends the same way, contact support. |
 | <a id="operations-DOWNLOAD_FAILED"></a>`DOWNLOAD_FAILED` | A download of a workspace's data stopped part way; the message says why. | Download it again. |
 | <a id="operations-INSTALL_FAILED"></a>`INSTALL_FAILED` | A step of the workspace's `install` failed, and those after it didn't run; or bash couldn't read the steps, and none ran. | Fix the step and send the install again: `rig deploy` runs it again after a failure. |
@@ -823,11 +824,28 @@ An operation's `error.code`: the call was accepted and its work failed after.
 | <a id="operations-INSTALL_REPLACED"></a>`INSTALL_REPLACED` | A later update gave the workspace other `install` steps, or none, before these had ended. | Nothing, if that update is yours: wait for its Operation instead. |
 | <a id="operations-JOB_FAILED"></a>`JOB_FAILED` | A job of the deploy (`kind: job`) didn't end with 0, so nothing was switched: the message names it, what ended it and its last lines. `details.reason` is exit, with the `exit_code`, signal, time_limit when it ran past the 15 minutes a job has, or box when its box stopped or started again; `details.app` is its name. | Read the output the message quotes, or `rig logs -a <app> -e <environment>`, fix it, then deploy again: that runs it again. |
 | <a id="operations-NOTHING_LISTENING"></a>`NOTHING_LISTENING` | An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. | Have the app listen on 0.0.0.0 at its declared port, then deploy again. |
+| <a id="operations-ROUTES_NOT_PUBLISHED"></a>`ROUTES_NOT_PUBLISHED` | The deploy opens an app to fewer people and Rigbox couldn't close it to the others, so nothing was switched: the environment still runs what it did. | Deploy again. |
 | <a id="operations-SANDBOX_FAILED"></a>`SANDBOX_FAILED` | The sandbox's boot failed; remove it to free what it holds. | Remove the sandbox and start a new one. |
 | <a id="operations-SNAPSHOT_COPY_FAILED"></a>`SNAPSHOT_COPY_FAILED` | A snapshot's copy failed; the message says what was undone and what, if anything, is left. | Do what the message says, then run it again. |
 | <a id="operations-UNHEALTHY"></a>`UNHEALTHY` | A worker, a process of an app, or an app's `health.command` in the deploy: it didn't keep running, or didn't succeed, in the app's health wait. `details.reason` is process_stopped, with the `process` by name when the app has several, health_command, or unread when its box didn't say. | Read the output the message quotes, fix what stops, then deploy again. |
 | <a id="operations-WORKSPACE_DELETED"></a>`WORKSPACE_DELETED` | The workspace or sandbox was deleted before the work finished. | Nothing: what the work was for is gone. |
 | <a id="operations-WORKSPACE_FAILED"></a>`WORKSPACE_FAILED` | The workspace's boot failed; the message says why and what to do next. | Do what the message says; details.failure_code is one of the codes under Failed boots. |
+
+<a id="warnings"></a>
+
+## Warnings
+
+An operation's `warnings[].code`: its work was done, and there is something to know.
+
+| Code | What it means | What to do |
+| --- | --- | --- |
+| <a id="warnings-HOSTNAME_LEFT"></a>`HOSTNAME_LEFT` | The environment was deleted, and the message says where a rigbox.dev name its app had leads now. | Nothing, unless you want the name in another app: list it in that app's hostnames. |
+| <a id="warnings-HOSTNAME_PENDING"></a>`HOSTNAME_PENDING` | An app is live without one of its hostnames, which isn't proven yours yet or is another app's. | Do what the message says; nothing else of the deploy waits for it. |
+| <a id="warnings-LOOPBACK_ONLY"></a>`LOOPBACK_ONLY` | An app also listens on a port of 127.0.0.1, which nothing outside its box reaches. | Bind 0.0.0.0 if something should reach it. |
+| <a id="warnings-SECRET_SHOWN_ONCE"></a>`SECRET_SHOWN_ONCE` | The deploy made a secret, and its answer was the only time its value is shown. | Keep the value. If nobody did, set one of your own, as the message says. |
+| <a id="warnings-VOLUMES_DELETED"></a>`VOLUMES_DELETED` | The delete of the environment took its volumes and their data; the message names them. | Nothing: the data is gone. |
+| <a id="warnings-VOLUME_DETACHED"></a>`VOLUME_DETACHED` | No app mounts the volume any more. | Declare it in rig.yaml again to have it back, or delete it with rig volume rm. |
+| <a id="warnings-VOLUME_NOT_ROLLED_BACK"></a>`VOLUME_NOT_ROLLED_BACK` | A rollback put the apps back and left their volumes' data as it was. | Restore a snapshot of the volume if you want older data. |
 
 <a id="failed-boots"></a>
 
