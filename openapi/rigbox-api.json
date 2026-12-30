@@ -20106,7 +20106,7 @@
           "Recipes"
         ],
         "summary": "Install a recipe in a workspace.",
-        "description": "Install this version in the workspace. One of Rigbox's own is `rigbox/{catalog_id}/builtin`. Poll `GET /v1/operations/{job_id}` with the answer's `install.job_id`. An app that is installed already is updated in place: its settings, variables and generated keys are set again from `params` and the defaults, and it is private again.",
+        "description": "Install this version in the workspace. One of Rigbox's own is `rigbox/{catalog_id}/builtin`. Poll `GET /v1/operations/{job_id}` with the answer's `install.job_id`. An app that is installed already is updated in place: its settings, variables and generated keys are set again from `params` and the defaults, and it is private again. An install that fails keeps the app's data, settings, address and access, and starts the service it had again; what the install script itself changed stays. The operation says why it failed.",
         "operationId": "install_recipe",
         "parameters": [
           {
@@ -36143,6 +36143,15 @@
             "readOnly": true,
             "pattern": "^vol-[a-z0-9]{8}$"
           },
+          "measured_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time",
+            "description": "When `used_mb` was read; null while it never was.",
+            "readOnly": true
+          },
           "mount_path": {
             "type": [
               "string",
@@ -36183,6 +36192,26 @@
             "type": "string",
             "format": "date-time",
             "description": "When it last grew, or its delete began: its version, which `If-Match`\nchecks.",
+            "readOnly": true
+          },
+          "usable_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "What its filesystem holds in all, in MiB: less than `size_mb`, a part\nbeing the filesystem's own. How full a volume is, is `used_mb` of this.\nNull while it never was read.",
+            "example": 973,
+            "readOnly": true
+          },
+          "used_mb": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "How much of its size is written, as last read in the app's guest, in\nMiB; all of it once nothing more can be written. Null while it was\nnever read. It is what it was when `measured_at` says: an app that\ndoesn't run is not read.",
+            "example": 430,
             "readOnly": true
           }
         },
@@ -42416,7 +42445,7 @@
       },
       "OperationError": {
         "type": "object",
-        "description": "Why an operation did not succeed. Its codes: CANCELLED: The caller cancelled the work before it finished. WORKSPACE_FAILED: The workspace's boot failed; the message says why and what to do next. WORKSPACE_DELETED: The workspace or sandbox was deleted before the work finished. INSTALL_FAILED: A step of the workspace's `install` failed, and those after it didn't run; or bash couldn't read the steps, and none ran. The workspace is up, with what the steps that ran left. `details`, for the workspace's owner alone, has what is known of the step: its `line`, its `exit_code` and `output`, its last lines. INSTALL_INTERRUPTED: The workspace stopped, restarted or went down while its `install` steps ran, or Rigbox lost track of them, so some may not have run. INSTALL_REPLACED: A later update gave the workspace other `install` steps, or none, before these had ended. AGENT_RESTARTED: The node's agent restarted while the work ran; the message says what is left. Run it again. SANDBOX_FAILED: The sandbox's boot failed; remove it to free what it holds. SNAPSHOT_COPY_FAILED: A snapshot's copy failed; the message says what was undone and what, if anything, is left. DOWNLOAD_FAILED: A download of a workspace's data stopped part way; the message says why. Nothing in it changed. BUILD_FAILED: An app of the release could not be built; the message names it and how to read its log. DISK_NOT_GROWN: The workspace runs, but its disk could not be grown to its new size inside. BOX_FAILED: The box of an app in an environment didn't start, or stopped; the message says which app and why. NOTHING_LISTENING: An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. UNHEALTHY: A worker, a process of an app, or an app's `health.command` in the deploy: it didn't keep running, or didn't succeed, in the app's health wait. `details.reason` is process_stopped, with the `process` by name when the app has several, health_command, or unread when its box didn't say. JOB_FAILED: A job of the deploy (`kind: job`) didn't end with 0, so nothing was switched: the message names it, what ended it and its last lines. `details.reason` is exit, with the `exit_code`, signal, time_limit when it ran past the 15 minutes a job has, or box when its box stopped or started again; `details.app` is its name.",
+        "description": "Why an operation did not succeed. Its codes: CANCELLED: The caller cancelled the work before it finished. WORKSPACE_FAILED: The workspace's boot failed; the message says why and what to do next. WORKSPACE_DELETED: The workspace or sandbox was deleted before the work finished. INSTALL_FAILED: A step of the workspace's `install` failed, and those after it didn't run; or bash couldn't read the steps, and none ran. The workspace is up, with what the steps that ran left. `details`, for the workspace's owner alone, has what is known of the step: its `line`, its `exit_code` and `output`, its last lines. INSTALL_INTERRUPTED: The workspace stopped, restarted or went down while its `install` steps ran, or Rigbox lost track of them, so some may not have run. INSTALL_REPLACED: A later update gave the workspace other `install` steps, or none, before these had ended. AGENT_RESTARTED: The node's agent restarted while the work ran; the message says what is left. Run it again. SANDBOX_FAILED: The sandbox's boot failed; remove it to free what it holds. SNAPSHOT_COPY_FAILED: A snapshot's copy failed; the message says what was undone and what, if anything, is left. DOWNLOAD_FAILED: A download of a workspace's data stopped part way; the message says why. Nothing in it changed. BUILD_FAILED: An app of the release could not be built; the message names it and how to read its log. DISK_NOT_GROWN: The workspace runs, but its disk could not be grown to its new size inside. BOX_FAILED: The box of an app in an environment didn't start, or stopped; the message says which app and why. NOTHING_LISTENING: An app of the deploy gave no answer on its declared port in its health wait, and the message says what it listens on, or it stopped answering as the deploy went live. `details.reason` is LOOPBACK_ONLY when that port is open on 127.0.0.1 only. UNHEALTHY: A worker, a process of an app, or an app's `health.command` in the deploy: it didn't keep running, or didn't succeed, in the app's health wait. `details.reason` is process_stopped, with the `process` by name when the app has several, health_command, or unread when its box didn't say. JOB_FAILED: A job of the deploy (`kind: job`) didn't end with 0, so nothing was switched: the message names it, what ended it and its last lines. `details.reason` is exit, with the `exit_code`, signal, time_limit when it ran past the 15 minutes a job has, or box when its box stopped or started again; `details.app` is its name. DEPLOY_TIMED_OUT: The deploy wasn't done in time, so nothing was switched: the environment still runs what it did. ROUTES_NOT_PUBLISHED: The deploy opens an app to fewer people and Rigbox couldn't close it to the others, so nothing was switched: the environment still runs what it did.",
         "required": [
           "code",
           "message"
