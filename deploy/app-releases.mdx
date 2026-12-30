@@ -10,6 +10,8 @@ rig deploy -w my-project --watch   # again at each change; one app only
 rig release ls -w my-project
 ```
 
+Apps in a workspace are an [optional feature](/concepts/optional-features). An Owner or Admin turns it on: `rig org features set --workspace-apps`.
+
 A deploy prepares the release in folders of its own, starts it in place of the one that runs, and checks it. The apps restart; the workspace, its files and its other apps stay as they are. If a release fails, read why:
 
 ```bash

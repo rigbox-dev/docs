@@ -192,6 +192,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | --- | --- | --- |
 | <a id="environments.create"></a>`environments.create` | Make an environment before its first deploy. | `POST /v1/environments` |
 | <a id="environments.delete"></a>`environments.delete` | Delete an environment with its apps and their disks. | `DELETE /v1/environments/{id}` |
+| <a id="environments.deploy"></a>`environments.deploy` | Deploy apps into an environment, or check what a deploy would do. | The CLI |
 | <a id="environments.env.get"></a>`environments.env.get` | Read an environment's variables, and the names of its secrets. A secret's value is never shown. | `GET /v1/environments/{id}/env` |
 | <a id="environments.env.update"></a>`environments.env.update` | Answer an environment's variables and set its secrets. | `PATCH /v1/environments/{id}/env`<br />`PUT /v1/environments/{id}/env` |
 | <a id="environments.get"></a>`environments.get` | See one environment. | `GET /v1/environments/{id}` |

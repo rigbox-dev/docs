@@ -21,7 +21,7 @@ rig org features set --no-tunnels
 | `roadmap` | Votes on the roadmap |
 | `workspace_apps` | Deploying apps into a workspace |
 
-The last is on, unless your account has [environments](/deploy/environments) and no app in a workspace. The others are off until you turn them on.
+The last is on for an account with an app in a workspace, or one made in the last 90 days. The others are off until you turn them on.
 
 A feature that is off isn't in the console or in `rig --help`, and its API answers `403 FEATURE_OFF`. Its data is kept. Turning `tunnels` off ends a running tunnel.
 
