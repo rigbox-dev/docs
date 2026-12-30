@@ -30,6 +30,8 @@ rig volume rm -e production --app notes --volume data
 
 A volume you take out of `rig.yaml` is kept, and the deploy says so. `rig volume rm` deletes it with its data once no app declares it. In the console, **Delete** is in the volume's menu, on the environment's page. Deleting the environment deletes its volumes.
 
+The environment's page and the app's show how much of each volume is used while the app runs, in amber over 80 percent; the API has it as `used_mb`. Nothing can be written to a full volume, and the app may not start: delete what you don't need, or give it a larger `size` in `rig.yaml` and deploy.
+
 ## In a workspace
 
 A new volume needs a restart of the workspace: `rig deploy --add-volumes` stops it, adds the volume and starts it again.
