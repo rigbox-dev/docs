@@ -288,6 +288,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "ai_provider",
+          "method": "list",
+          "permission": "ai_providers.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -309,12 +314,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "ai_provider",
-          "method": "list",
-          "permission": "ai_providers.list"
-        }
+        ]
       }
     },
     "/api/v1/ai-providers/{id}": {
@@ -383,6 +383,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "ai_provider",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "ai_providers.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -412,17 +422,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "ai_provider",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "ai_providers.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -714,6 +714,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "ai_provider",
+          "lookup": {
+            "field": "name",
+            "id_prefix": false,
+            "unique_within": "organization"
+          },
+          "method": "update",
+          "permission": "ai_providers.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -759,17 +769,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "ai_provider",
-          "lookup": {
-            "field": "name",
-            "id_prefix": false,
-            "unique_within": "organization"
-          },
-          "method": "update",
-          "permission": "ai_providers.update"
-        }
+        ]
       }
     },
     "/api/v1/api-keys": {
@@ -838,6 +838,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "api_key",
+          "method": "list",
+          "permission": "api_keys.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -859,12 +864,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "api_key",
-          "method": "list",
-          "permission": "api_keys.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -954,6 +954,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "api_key",
+          "method": "create",
+          "permission": "api_keys.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -999,12 +1004,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "api_key",
-          "method": "create",
-          "permission": "api_keys.create"
-        }
+        ]
       }
     },
     "/api/v1/api-keys/{id}": {
@@ -1213,6 +1213,23 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [],
+            "keeps": [
+              "sandbox"
+            ],
+            "tier": "confirm"
+          },
+          "kind": "api_key",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "delete",
+          "permission": "api_keys.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -1266,24 +1283,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [],
-            "keeps": [
-              "sandbox"
-            ],
-            "tier": "confirm"
-          },
-          "kind": "api_key",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "delete",
-          "permission": "api_keys.delete"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -1564,6 +1564,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "app",
+          "method": "list",
+          "permission": "apps.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -1593,12 +1598,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "app",
-          "method": "list",
-          "permission": "apps.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -1709,6 +1709,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "app",
+          "method": "create",
+          "permission": "apps.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -1770,12 +1775,7 @@
             "code": "PAYMENT_REQUIRED",
             "status": 402
           }
-        ],
-        "x-rig-resource": {
-          "kind": "app",
-          "method": "create",
-          "permission": "apps.create"
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}": {
@@ -2214,6 +2214,21 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "create_only": [
+            "app_kind",
+            "protocol",
+            "workspace_id"
+          ],
+          "kind": "app",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "update",
+          "permission": "apps.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -2275,22 +2290,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "create_only": [
-            "app_kind",
-            "protocol",
-            "workspace_id"
-          ],
-          "kind": "app",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "project"
-          },
-          "method": "update",
-          "permission": "apps.update"
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/copy": {
@@ -2391,6 +2391,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "copy",
+          "permission": "apps.copy",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -2448,15 +2456,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "copy",
-          "permission": "apps.copy",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/env": {
@@ -2518,6 +2518,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "app",
+          "method": "get",
+          "permission": "apps.env.get",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -2551,13 +2557,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "app",
-          "method": "get",
-          "permission": "apps.env.get",
-          "singleton": "env"
-        }
+        ]
       },
       "put": {
         "tags": [
@@ -2642,6 +2642,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "app",
+          "method": "update",
+          "permission": "apps.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -2699,13 +2705,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "app",
-          "method": "update",
-          "permission": "apps.env.update",
-          "singleton": "env"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -2824,6 +2824,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "app",
+          "method": "update",
+          "permission": "apps.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -2881,13 +2887,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "app",
-          "method": "update",
-          "permission": "apps.env.update",
-          "singleton": "env"
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/exec": {
@@ -2985,6 +2985,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "exec",
+          "permission": "apps.exec",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -3038,15 +3046,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "exec",
-          "permission": "apps.exec",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/health": {
@@ -3100,6 +3100,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "health",
+          "permission": "apps.health",
+          "safe": true
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -3133,15 +3141,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "health",
-          "permission": "apps.health",
-          "safe": true
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/hostnames": {
@@ -3694,6 +3694,23 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [],
+            "keeps": [
+              "app"
+            ],
+            "tier": "confirm"
+          },
+          "kind": "hostname",
+          "lookup": {
+            "field": "hostname",
+            "id_prefix": false,
+            "unique_within": "organization"
+          },
+          "method": "delete",
+          "permission": "hostnames.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -3747,24 +3764,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [],
-            "keeps": [
-              "app"
-            ],
-            "tier": "confirm"
-          },
-          "kind": "hostname",
-          "lookup": {
-            "field": "hostname",
-            "id_prefix": false,
-            "unique_within": "organization"
-          },
-          "method": "delete",
-          "permission": "hostnames.delete"
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/hostnames/{hostname}/check": {
@@ -4178,6 +4178,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "log_source",
+          "method": "create",
+          "permission": "log_sources.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -4227,12 +4232,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "log_source",
-          "method": "create",
-          "permission": "log_sources.create"
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/log-sources/{source_id}": {
@@ -4310,6 +4310,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "log_source",
+          "lookup": {
+            "field": "display_name",
+            "id_prefix": true,
+            "unique_within": "parent"
+          },
+          "method": "get",
+          "permission": "log_sources.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -4343,17 +4353,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "log_source",
-          "lookup": {
-            "field": "display_name",
-            "id_prefix": true,
-            "unique_within": "parent"
-          },
-          "method": "get",
-          "permission": "log_sources.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -4817,6 +4817,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "refresh-source",
+          "permission": "apps.refresh_source",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -4874,15 +4882,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "refresh-source",
-          "permission": "apps.refresh_source",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/restart": {
@@ -4976,6 +4976,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "restart",
+          "permission": "apps.restart",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -5041,15 +5049,7 @@
             "code": "PAYMENT_REQUIRED",
             "status": 402
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "restart",
-          "permission": "apps.restart",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/services": {
@@ -5103,6 +5103,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "services",
+          "permission": "apps.services",
+          "safe": true
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -5136,15 +5144,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "services",
-          "permission": "apps.services",
-          "safe": true
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/shell": {
@@ -5394,6 +5394,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "start",
+          "permission": "apps.start",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -5459,15 +5467,7 @@
             "code": "PAYMENT_REQUIRED",
             "status": 402
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "start",
-          "permission": "apps.start",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/apps/{id}/stop": {
@@ -5555,6 +5555,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "app",
+          "long_running": false,
+          "method": "stop",
+          "permission": "apps.stop",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -5616,15 +5624,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "app",
-          "long_running": false,
-          "method": "stop",
-          "permission": "apps.stop",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/audit-events": {
@@ -6318,6 +6318,7 @@
           }
         },
         "deprecated": true,
+        "x-sunset": "2027-04-30",
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -6331,8 +6332,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-sunset": "2027-04-30"
+        ]
       }
     },
     "/api/v1/auth/cli-session/{code}/approve": {
@@ -10695,6 +10695,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "list",
+          "permission": "environments.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -10724,12 +10729,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "environment",
-          "method": "list",
-          "permission": "environments.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -11138,6 +11138,26 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [
+              "app"
+            ],
+            "keeps": [
+              "release",
+              "snapshot"
+            ],
+            "tier": "typed"
+          },
+          "kind": "environment",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "delete",
+          "permission": "environments.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -11199,27 +11219,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [
-              "app"
-            ],
-            "keeps": [
-              "release",
-              "snapshot"
-            ],
-            "tier": "typed"
-          },
-          "kind": "environment",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "project"
-          },
-          "method": "delete",
-          "permission": "environments.delete"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -11349,6 +11349,20 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "create_only": [
+            "name",
+            "project"
+          ],
+          "kind": "environment",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "update",
+          "permission": "environments.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -11410,21 +11424,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "create_only": [
-            "name",
-            "project"
-          ],
-          "kind": "environment",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "project"
-          },
-          "method": "update",
-          "permission": "environments.update"
-        }
+        ]
       }
     },
     "/api/v1/environments/{id}/env": {
@@ -11664,6 +11664,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "update",
+          "permission": "environments.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -11725,13 +11731,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "environment",
-          "method": "update",
-          "permission": "environments.env.update",
-          "singleton": "env"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -11870,6 +11870,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "environment",
+          "method": "update",
+          "permission": "environments.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -11939,13 +11945,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "environment",
-          "method": "update",
-          "permission": "environments.env.update",
-          "singleton": "env"
-        }
+        ]
       }
     },
     "/api/v1/environments/{id}/promote": {
@@ -12069,6 +12069,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "environment",
+          "long_running": true,
+          "method": "promote",
+          "permission": "environments.promote",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -12138,15 +12146,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "environment",
-          "long_running": true,
-          "method": "promote",
-          "permission": "environments.promote",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/environments/{id}/restart": {
@@ -12270,6 +12270,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "environment",
+          "long_running": true,
+          "method": "restart",
+          "permission": "environments.restart",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -12323,15 +12331,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "environment",
-          "long_running": true,
-          "method": "restart",
-          "permission": "environments.restart",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/environments/{id}/rollback": {
@@ -12923,6 +12923,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "invitation",
+          "lookup": {
+            "field": "email",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "invitations.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -12952,17 +12962,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "invitation",
-          "lookup": {
-            "field": "email",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "invitations.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -13446,6 +13446,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "limit",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "limits.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -13475,17 +13485,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "limit",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "limits.get"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -13609,6 +13609,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "limit",
+          "lookup": {
+            "field": "name",
+            "id_prefix": false,
+            "unique_within": "organization"
+          },
+          "method": "update",
+          "permission": "limits.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -13646,17 +13656,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "limit",
-          "lookup": {
-            "field": "name",
-            "id_prefix": false,
-            "unique_within": "organization"
-          },
-          "method": "update",
-          "permission": "limits.update"
-        }
+        ]
       }
     },
     "/api/v1/logs": {
@@ -14203,6 +14203,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "member",
+          "lookup": {
+            "field": "email",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "members.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -14232,17 +14242,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "member",
-          "lookup": {
-            "field": "email",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "members.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -14880,6 +14880,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "member",
+          "long_running": false,
+          "method": "transfer",
+          "permission": "members.transfer",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -14929,15 +14937,7 @@
             "code": "NOT_AN_OWNER",
             "status": 409
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "member",
-          "long_running": false,
-          "method": "transfer",
-          "permission": "members.transfer",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/metrics": {
@@ -15284,6 +15284,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "network_policy",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "network_policies.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -15317,17 +15327,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "network_policy",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "network_policies.get"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -16024,6 +16024,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "operation",
+          "long_running": false,
+          "method": "cancel",
+          "permission": "operations.cancel",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16073,15 +16081,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "operation",
-          "long_running": false,
-          "method": "cancel",
-          "permission": "operations.cancel",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/organizations": {
@@ -16160,6 +16160,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "list",
+          "permission": "organizations.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16181,12 +16186,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "list",
-          "permission": "organizations.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -16294,6 +16294,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "create",
+          "permission": "organizations.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16331,12 +16336,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "create",
-          "permission": "organizations.create"
-        }
+        ]
       }
     },
     "/api/v1/organizations/{id}": {
@@ -16405,6 +16405,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "global"
+          },
+          "method": "get",
+          "permission": "organizations.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16434,17 +16444,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "global"
-          },
-          "method": "get",
-          "permission": "organizations.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -16576,6 +16576,26 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [
+              "member",
+              "invitation"
+            ],
+            "keeps": [
+              "audit_event"
+            ],
+            "tier": "typed"
+          },
+          "kind": "organization",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "global"
+          },
+          "method": "delete",
+          "permission": "organizations.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16629,27 +16649,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [
-              "member",
-              "invitation"
-            ],
-            "keeps": [
-              "audit_event"
-            ],
-            "tier": "typed"
-          },
-          "kind": "organization",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "global"
-          },
-          "method": "delete",
-          "permission": "organizations.delete"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -16897,6 +16897,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "get",
+          "permission": "organizations.ai_settings.get",
+          "singleton": "ai_settings"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -16926,13 +16932,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "get",
-          "permission": "organizations.ai_settings.get",
-          "singleton": "ai_settings"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -17068,6 +17068,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "update",
+          "permission": "organizations.ai_settings.update",
+          "singleton": "ai_settings"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -17125,13 +17131,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "update",
-          "permission": "organizations.ai_settings.update",
-          "singleton": "ai_settings"
-        }
+        ]
       }
     },
     "/api/v1/organizations/{id}/billing": {
@@ -17299,6 +17299,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "get",
+          "permission": "organizations.credits.get",
+          "singleton": "credits"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -17328,13 +17334,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "get",
-          "permission": "organizations.credits.get",
-          "singleton": "credits"
-        }
+        ]
       }
     },
     "/api/v1/organizations/{id}/features": {
@@ -17536,6 +17536,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "update",
+          "permission": "organizations.features.update",
+          "singleton": "features"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -17585,13 +17591,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "update",
-          "permission": "organizations.features.update",
-          "singleton": "features"
-        }
+        ]
       }
     },
     "/api/v1/organizations/{id}/regions": {
@@ -17652,6 +17652,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "organization",
+          "method": "get",
+          "permission": "organizations.regions.get",
+          "singleton": "regions"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -17681,13 +17687,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "organization",
-          "method": "get",
-          "permission": "organizations.regions.get",
-          "singleton": "regions"
-        }
+        ]
       }
     },
     "/api/v1/organizations/{id}/restore": {
@@ -17799,6 +17799,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "organization",
+          "long_running": true,
+          "method": "restore",
+          "permission": "organizations.restore",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -17844,15 +17852,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "organization",
-          "long_running": true,
-          "method": "restore",
-          "permission": "organizations.restore",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/organizations/{organization_id}/invoices": {
@@ -18057,6 +18057,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "list",
+          "permission": "projects.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -18082,12 +18087,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "project",
-          "method": "list",
-          "permission": "projects.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -18195,6 +18195,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "create",
+          "permission": "projects.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -18232,12 +18237,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "project",
-          "method": "create",
-          "permission": "projects.create"
-        }
+        ]
       }
     },
     "/api/v1/projects/{id}": {
@@ -18306,6 +18306,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "project",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "projects.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -18339,17 +18349,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "project",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "projects.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -18466,6 +18466,25 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [
+              "release"
+            ],
+            "keeps": [
+              "snapshot"
+            ],
+            "tier": "typed"
+          },
+          "kind": "project",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "delete",
+          "permission": "projects.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -18523,26 +18542,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [
-              "release"
-            ],
-            "keeps": [
-              "snapshot"
-            ],
-            "tier": "typed"
-          },
-          "kind": "project",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "delete",
-          "permission": "projects.delete"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -18804,6 +18804,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "get",
+          "permission": "projects.env.get",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -18837,13 +18843,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "project",
-          "method": "get",
-          "permission": "projects.env.get",
-          "singleton": "env"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -18982,6 +18982,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "project",
+          "method": "update",
+          "permission": "projects.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -19043,13 +19049,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "project",
-          "method": "update",
-          "permission": "projects.env.update",
-          "singleton": "env"
-        }
+        ]
       }
     },
     "/api/v1/recipes": {
@@ -20885,15 +20885,11 @@
             "bearer": []
           }
         ],
-        "x-rig-also": [
-          {
-            "request": null,
-            "response": {
-              "$ref": "#/components/schemas/Page_AppRelease"
-            },
-            "with": "workspace"
-          }
-        ],
+        "x-rig-resource": {
+          "kind": "release",
+          "method": "list",
+          "permission": "releases.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -20932,11 +20928,15 @@
             "status": 403
           }
         ],
-        "x-rig-resource": {
-          "kind": "release",
-          "method": "list",
-          "permission": "releases.list"
-        }
+        "x-rig-also": [
+          {
+            "request": null,
+            "response": {
+              "$ref": "#/components/schemas/Page_AppRelease"
+            },
+            "with": "workspace"
+          }
+        ]
       },
       "post": {
         "tags": [
@@ -21088,6 +21088,11 @@
             "with": "workspace"
           }
         ],
+        "x-rig-resource": {
+          "kind": "release",
+          "method": "create",
+          "permission": "releases.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -21165,12 +21170,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "release",
-          "method": "create",
-          "permission": "releases.create"
-        }
+        ]
       }
     },
     "/api/v1/releases/{id}": {
@@ -21248,22 +21248,6 @@
             "bearer": []
           }
         ],
-        "x-rig-also": [
-          {
-            "request": null,
-            "response": {
-              "$ref": "#/components/schemas/ReleaseResponse"
-            },
-            "with": "workspace"
-          },
-          {
-            "request": null,
-            "response": {
-              "$ref": "#/components/schemas/ReleaseResponse"
-            },
-            "with": "id"
-          }
-        ],
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -21300,6 +21284,22 @@
           {
             "code": "ROLE_REQUIRED",
             "status": 403
+          }
+        ],
+        "x-rig-also": [
+          {
+            "request": null,
+            "response": {
+              "$ref": "#/components/schemas/ReleaseResponse"
+            },
+            "with": "workspace"
+          },
+          {
+            "request": null,
+            "response": {
+              "$ref": "#/components/schemas/ReleaseResponse"
+            },
+            "with": "id"
           }
         ],
         "x-rig-resource": {
@@ -21751,6 +21751,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "repository_connection",
+          "method": "list",
+          "permission": "repository_connections.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -21776,12 +21781,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "repository_connection",
-          "method": "list",
-          "permission": "repository_connections.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -21895,6 +21895,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "repository_connection",
+          "method": "create",
+          "permission": "repository_connections.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -21960,12 +21965,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "repository_connection",
-          "method": "create",
-          "permission": "repository_connections.create"
-        }
+        ]
       }
     },
     "/api/v1/repository-connections/source": {
@@ -22066,6 +22066,15 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "repository_connection",
+          "long_running": false,
+          "method": "source",
+          "on_collection": true,
+          "permission": "repository_connections.source",
+          "safe": true
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -22095,16 +22104,7 @@
             "code": "GITHUB_UNAVAILABLE",
             "status": 503
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "repository_connection",
-          "long_running": false,
-          "method": "source",
-          "on_collection": true,
-          "permission": "repository_connections.source",
-          "safe": true
-        }
+        ]
       }
     },
     "/api/v1/repository-connections/{id}": {
@@ -22515,6 +22515,20 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "create_only": [
+            "environment_id",
+            "repository"
+          ],
+          "kind": "repository_connection",
+          "lookup": {
+            "field": null,
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "update",
+          "permission": "repository_connections.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -22580,21 +22594,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "create_only": [
-            "environment_id",
-            "repository"
-          ],
-          "kind": "repository_connection",
-          "lookup": {
-            "field": null,
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "update",
-          "permission": "repository_connections.update"
-        }
+        ]
       }
     },
     "/api/v1/repository-connections/{id}/deploy": {
@@ -22698,6 +22698,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "repository_connection",
+          "long_running": false,
+          "method": "deploy",
+          "permission": "repository_connections.deploy",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -22755,15 +22763,7 @@
             "code": "ENVIRONMENT_PROTECTED",
             "status": 409
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "repository_connection",
-          "long_running": false,
-          "method": "deploy",
-          "permission": "repository_connections.deploy",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/repository-pushes": {
@@ -23003,6 +23003,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "repository_push",
+          "method": "create",
+          "permission": "repository_pushes.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -23064,12 +23069,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "repository_push",
-          "method": "create",
-          "permission": "repository_pushes.create"
-        }
+        ]
       }
     },
     "/api/v1/repository-pushes/{id}": {
@@ -23583,6 +23583,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "sandbox",
+          "method": "create",
+          "permission": "sandboxes.create"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -23668,12 +23673,7 @@
             "code": "PAYMENT_REQUIRED",
             "status": 402
           }
-        ],
-        "x-rig-resource": {
-          "kind": "sandbox",
-          "method": "create",
-          "permission": "sandboxes.create"
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/clear": {
@@ -23773,6 +23773,15 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "clear",
+          "on_collection": true,
+          "permission": "sandboxes.clear",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -23802,16 +23811,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "sandbox",
-          "long_running": false,
-          "method": "clear",
-          "on_collection": true,
-          "permission": "sandboxes.clear",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/{id}": {
@@ -23880,6 +23880,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "sandbox",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "sandboxes.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -23913,17 +23923,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "sandbox",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "sandboxes.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -24042,6 +24042,28 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "delete": {
+            "cascade": [
+              "vm",
+              "disk_copy",
+              "namespace",
+              "kept_disk"
+            ],
+            "keeps": [
+              "record"
+            ],
+            "tier": "confirm"
+          },
+          "kind": "sandbox",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "delete",
+          "permission": "sandboxes.delete"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -24095,29 +24117,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "delete": {
-            "cascade": [
-              "vm",
-              "disk_copy",
-              "namespace",
-              "kept_disk"
-            ],
-            "keeps": [
-              "record"
-            ],
-            "tier": "confirm"
-          },
-          "kind": "sandbox",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "delete",
-          "permission": "sandboxes.delete"
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/{id}/copy": {
@@ -24230,6 +24230,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "copy",
+          "permission": "sandboxes.copy",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -24283,15 +24291,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "sandbox",
-          "long_running": false,
-          "method": "copy",
-          "permission": "sandboxes.copy",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/{id}/discard-layer": {
@@ -24395,6 +24395,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "discard-layer",
+          "permission": "sandboxes.discard_layer",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -24444,15 +24452,7 @@
             "code": "GITHUB_UNAVAILABLE",
             "status": 503
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "sandbox",
-          "long_running": false,
-          "method": "discard-layer",
-          "permission": "sandboxes.discard_layer",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/{id}/exec": {
@@ -24562,6 +24562,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "sandbox",
+          "long_running": false,
+          "method": "exec",
+          "permission": "sandboxes.exec",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -24611,15 +24619,7 @@
             "code": "FEATURE_OFF",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "sandbox",
-          "long_running": false,
-          "method": "exec",
-          "permission": "sandboxes.exec",
-          "safe": false
-        }
+        ]
       }
     },
     "/api/v1/sandboxes/{id}/follow": {
@@ -26307,6 +26307,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "snapshot",
+          "method": "list",
+          "permission": "snapshots.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -26332,12 +26337,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "snapshot",
-          "method": "list",
-          "permission": "snapshots.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -26620,6 +26620,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "snapshot",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "snapshots.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -26653,17 +26663,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "snapshot",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "snapshots.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -26980,6 +26980,19 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "create_only": [
+            "source"
+          ],
+          "kind": "snapshot",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "update",
+          "permission": "snapshots.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -27033,20 +27046,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "create_only": [
-            "source"
-          ],
-          "kind": "snapshot",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "update",
-          "permission": "snapshots.update"
-        }
+        ]
       }
     },
     "/api/v1/snapshots/{id}/archive": {
@@ -27107,6 +27107,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "snapshot",
+          "long_running": false,
+          "method": "archive",
+          "permission": "snapshots.archive",
+          "safe": true
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -27140,15 +27148,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "snapshot",
-          "long_running": false,
-          "method": "archive",
-          "permission": "snapshots.archive",
-          "safe": true
-        }
+        ]
       }
     },
     "/api/v1/snapshots/{id}/clone": {
@@ -27865,6 +27865,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "ssh_key",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "ssh_keys.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -27894,17 +27904,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "ssh_key",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "ssh_keys.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -28195,6 +28195,19 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "create_only": [
+            "public_key"
+          ],
+          "kind": "ssh_key",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "update",
+          "permission": "ssh_keys.update"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -28240,20 +28253,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "create_only": [
-            "public_key"
-          ],
-          "kind": "ssh_key",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "update",
-          "permission": "ssh_keys.update"
-        }
+        ]
       }
     },
     "/api/v1/telemetry/metrics": {
@@ -29814,6 +29814,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "volume",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "project"
+          },
+          "method": "get",
+          "permission": "volumes.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -29843,17 +29853,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "volume",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "project"
-          },
-          "method": "get",
-          "permission": "volumes.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -30409,6 +30409,11 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "workspace",
+          "method": "list",
+          "permission": "workspaces.list"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -30430,12 +30435,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "kind": "workspace",
-          "method": "list",
-          "permission": "workspaces.list"
-        }
+        ]
       },
       "post": {
         "tags": [
@@ -30711,6 +30711,16 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "workspace",
+          "lookup": {
+            "field": "name",
+            "id_prefix": true,
+            "unique_within": "organization"
+          },
+          "method": "get",
+          "permission": "workspaces.get"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -30744,17 +30754,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "workspace",
-          "lookup": {
-            "field": "name",
-            "id_prefix": true,
-            "unique_within": "organization"
-          },
-          "method": "get",
-          "permission": "workspaces.get"
-        }
+        ]
       },
       "delete": {
         "tags": [
@@ -31252,6 +31252,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "workspace",
+          "method": "get",
+          "permission": "workspaces.ai.get",
+          "singleton": "ai"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -31285,13 +31291,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "workspace",
-          "method": "get",
-          "permission": "workspaces.ai.get",
-          "singleton": "ai"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -31547,6 +31547,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "workspace",
+          "long_running": false,
+          "method": "archive",
+          "permission": "workspaces.archive",
+          "safe": true
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -31584,15 +31592,7 @@
             "code": "RATE_LIMITED",
             "status": 429
           }
-        ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "workspace",
-          "long_running": false,
-          "method": "archive",
-          "permission": "workspaces.archive",
-          "safe": true
-        }
+        ]
       }
     },
     "/api/v1/workspaces/{id}/env": {
@@ -31836,6 +31836,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "workspace",
+          "method": "update",
+          "permission": "workspaces.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -31905,13 +31911,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "workspace",
-          "method": "update",
-          "permission": "workspaces.env.update",
-          "singleton": "env"
-        }
+        ]
       },
       "patch": {
         "tags": [
@@ -32047,6 +32047,12 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "kind": "workspace",
+          "method": "update",
+          "permission": "workspaces.env.update",
+          "singleton": "env"
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -32116,13 +32122,7 @@
             "code": "ROLE_REQUIRED",
             "status": 403
           }
-        ],
-        "x-rig-resource": {
-          "kind": "workspace",
-          "method": "update",
-          "permission": "workspaces.env.update",
-          "singleton": "env"
-        }
+        ]
       }
     },
     "/api/v1/workspaces/{id}/restart": {
@@ -32249,6 +32249,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "workspace",
+          "long_running": true,
+          "method": "restart",
+          "permission": "workspaces.restart",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -32319,14 +32327,6 @@
             "status": 402
           }
         ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "workspace",
-          "long_running": true,
-          "method": "restart",
-          "permission": "workspaces.restart",
-          "safe": false
-        },
         "description": "Stop the workspace VM and boot it again as one operation, keeping its CPU reservation throughout. Returns 202 at once; poll the workspace until it reports running."
       }
     },
@@ -32454,6 +32454,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "workspace",
+          "long_running": true,
+          "method": "retry",
+          "permission": "workspaces.retry",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -32532,14 +32540,6 @@
             "status": 402
           }
         ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "workspace",
-          "long_running": true,
-          "method": "retry",
-          "permission": "workspaces.retry",
-          "safe": false
-        },
         "description": "Retry provisioning for a workspace that previously failed to come up."
       }
     },
@@ -33028,6 +33028,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "workspace",
+          "long_running": true,
+          "method": "start",
+          "permission": "workspaces.start",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -33106,14 +33114,6 @@
             "status": 402
           }
         ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "workspace",
-          "long_running": true,
-          "method": "start",
-          "permission": "workspaces.start",
-          "safe": false
-        },
         "description": "Boot the workspace VM. The response comes at once with the workspace `starting`; with `wait=true` (or `wait_secs`) it comes once the workspace is running or has failed."
       }
     },
@@ -33235,6 +33235,14 @@
             "bearer": []
           }
         ],
+        "x-rig-resource": {
+          "custom": true,
+          "kind": "workspace",
+          "long_running": true,
+          "method": "stop",
+          "permission": "workspaces.stop",
+          "safe": false
+        },
         "x-rig-problems": [
           {
             "code": "INVALID_ARGUMENT",
@@ -33285,14 +33293,6 @@
             "status": 403
           }
         ],
-        "x-rig-resource": {
-          "custom": true,
-          "kind": "workspace",
-          "long_running": true,
-          "method": "stop",
-          "permission": "workspaces.stop",
-          "safe": false
-        },
         "description": "Stop the workspace VM while preserving its disk and configuration."
       }
     },
@@ -34416,11 +34416,11 @@
           "hostname": {
             "type": "string",
             "description": "A hostname on a domain you control, such as `shop.example.com`.",
+            "x-rig-message": "A hostname on a domain you own, like shop.example.com.",
             "x-rig-limits": {
               "maxLength": 260,
               "minLength": 1
-            },
-            "x-rig-message": "A hostname on a domain you own, like shop.example.com."
+            }
           }
         },
         "additionalProperties": false
@@ -35209,14 +35209,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "api-keys/{id}"
-          ],
-          "plural": "api-keys",
-          "singular": "api-key",
-          "type": "rigbox.dev/api-key"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -35254,6 +35246,14 @@
             "settings"
           ],
           "title": "API Keys"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "api-keys/{id}"
+          ],
+          "plural": "api-keys",
+          "singular": "api-key",
+          "type": "rigbox.dev/api-key"
         }
       },
       "ApiKeyPatch": {
@@ -36215,14 +36215,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "volumes/{id}"
-          ],
-          "plural": "volumes",
-          "singular": "volume",
-          "type": "rigbox.dev/volume"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -36259,6 +36251,14 @@
             "settings"
           ],
           "title": "Volumes"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "volumes/{id}"
+          ],
+          "plural": "volumes",
+          "singular": "volume",
+          "type": "rigbox.dev/volume"
         }
       },
       "ApproveCliSessionResponse": {
@@ -37681,10 +37681,10 @@
               "string",
               "null"
             ],
+            "x-rig-message": "At most 256 characters.",
             "x-rig-limits": {
               "maxLength": 256
-            },
-            "x-rig-message": "At most 256 characters."
+            }
           },
           "is_primary": {
             "type": [
@@ -37694,11 +37694,11 @@
           },
           "source_ref": {
             "type": "string",
+            "x-rig-message": "A systemd unit, a container's name, or the full path of a file.",
             "x-rig-limits": {
               "maxLength": 1024,
               "minLength": 1
-            },
-            "x-rig-message": "A systemd unit, a container's name, or the full path of a file."
+            }
           },
           "source_type": {
             "type": "string",
@@ -37777,12 +37777,12 @@
           "metadata": {},
           "name": {
             "type": "string",
+            "x-rig-message": "1 to 64 characters: letters, digits and single dashes between them.",
             "x-rig-limits": {
               "maxLength": 64,
               "minLength": 1,
               "pattern": "^\\s*[A-Za-z0-9]+(-[A-Za-z0-9]+)*\\s*$"
-            },
-            "x-rig-message": "1 to 64 characters: letters, digits and single dashes between them."
+            }
           },
           "port": {
             "type": [
@@ -37791,11 +37791,11 @@
             ],
             "format": "int32",
             "minimum": 0,
+            "x-rig-message": "",
             "x-rig-limits": {
               "maximum": 65535,
               "minimum": 1
-            },
-            "x-rig-message": ""
+            }
           },
           "protocol": {
             "type": [
@@ -37809,11 +37809,11 @@
           },
           "workspace_id": {
             "type": "string",
+            "x-rig-message": "The workspace it runs in, as ws-a1b2c3d4.",
             "x-rig-limits": {
               "maxLength": 64,
               "minLength": 1
-            },
-            "x-rig-message": "The workspace it runs in, as ws-a1b2c3d4."
+            }
           }
         }
       },
@@ -39715,14 +39715,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "environments/{id}"
-          ],
-          "plural": "environments",
-          "singular": "environment",
-          "type": "rigbox.dev/environment"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -39759,6 +39751,14 @@
             "settings"
           ],
           "title": "Environments"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "environments/{id}"
+          ],
+          "plural": "environments",
+          "singular": "environment",
+          "type": "rigbox.dev/environment"
         }
       },
       "EnvironmentApp": {
@@ -41403,14 +41403,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "invitations/{id}"
-          ],
-          "plural": "invitations",
-          "singular": "invitation",
-          "type": "rigbox.dev/invitation"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -41442,6 +41434,14 @@
             "overview"
           ],
           "title": "Invitations"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "invitations/{id}"
+          ],
+          "plural": "invitations",
+          "singular": "invitation",
+          "type": "rigbox.dev/invitation"
         }
       },
       "Invoice": {
@@ -42024,14 +42024,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "members/{id}"
-          ],
-          "plural": "members",
-          "singular": "member",
-          "type": "rigbox.dev/member"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -42059,6 +42051,14 @@
             "settings"
           ],
           "title": "Members"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "members/{id}"
+          ],
+          "plural": "members",
+          "singular": "member",
+          "type": "rigbox.dev/member"
         }
       },
       "MemberPatch": {
@@ -44426,14 +44426,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "projects/{id}"
-          ],
-          "plural": "projects",
-          "singular": "project",
-          "type": "rigbox.dev/project"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -44470,6 +44462,14 @@
             "settings"
           ],
           "title": "Projects"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "projects/{id}"
+          ],
+          "plural": "projects",
+          "singular": "project",
+          "type": "rigbox.dev/project"
         }
       },
       "ProjectEnvironment": {
@@ -44934,14 +44934,6 @@
             "readOnly": true
           }
         },
-        "x-aep-resource": {
-          "patterns": [
-            "releases/{id}"
-          ],
-          "plural": "releases",
-          "singular": "release",
-          "type": "rigbox.dev/release"
-        },
         "x-rig-ui": {
           "columns": [
             {
@@ -44978,6 +44970,14 @@
             "activity"
           ],
           "title": "Releases"
+        },
+        "x-aep-resource": {
+          "patterns": [
+            "releases/{id}"
+          ],
+          "plural": "releases",
+          "singular": "release",
+          "type": "rigbox.dev/release"
         }
       },
       "ReleaseApp": {
@@ -48349,10 +48349,10 @@
               "string",
               "null"
             ],
+            "x-rig-message": "At most 256 characters.",
             "x-rig-limits": {
               "maxLength": 256
-            },
-            "x-rig-message": "At most 256 characters."
+            }
           },
           "is_primary": {
             "type": [
