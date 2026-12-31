@@ -34,6 +34,14 @@ Data in volumes isn't rolled back. [Restore a snapshot](/guides/snapshots#a-volu
 
 A new environment, or one that ran one release only, has none to go back to: `409 NO_PREVIOUS_RELEASE`.
 
+### Which releases are kept
+
+An environment keeps the images of the release it runs and of the 3 it ran before that, so going back to one of those takes no build. A release you haven't deployed keeps its images for a day.
+
+Kept images count toward your plan's [disk](/concepts/limits). When a build needs the room, Rigbox removes older ones sooner, but never what runs or the release before it.
+
+An older release stays in `rig release ls`, and the console says when its image was removed. Going back to one builds it again: `409` names the new release to deploy, or the commit to run `rig deploy` at.
+
 ## Volumes
 
 A promote and a rollback leave every volume as it is. An app with a volume stops before its new version starts, because one disk can't be in two places. The plan says which apps do.
