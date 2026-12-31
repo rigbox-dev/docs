@@ -32,7 +32,7 @@ With one app and no `apps:`, these keys are at the top of the file. They are the
 | `build.command` | command | required in the map | The command, when the build needs variables. |
 | `build.env` | map of name to text | none | Variables of the build alone. |
 | `buildMemory` | size, 512MB to 64GB | in an environment 2GB, in a workspace the app's `memory` | The memory of `install` and `build`, inside the plan's. In an environment the build has a box of its own, with 1.5 GB of disk for each GB. |
-| `cpu` | 0.25 to 32, or `min` and `max` | `min` 0.1, `max` all the plan has | What it keeps under load and the most it may use. See [CPU](#cpu). Not in a workspace. **A place may change it.** |
+| `cpu` | 0.25 to 32, or `min` and `max` | `min` 0.1, `max` all the plan has | What is set aside for it when the machine is busy, and the most it may use. See [CPU](#cpu). Not in a workspace. **A place may change it.** |
 | `start` | command | required, or processes | Starts it. Started again when it stops, except a job. |
 | `processes` | map of name to command | none | Several commands in one box, instead of `start`. |
 | `memory` | size, 512MB or more | `512MB` | In an environment, its box's memory. In a workspace, the most it may use. **A place may change it.** |
@@ -63,16 +63,16 @@ See [commands](/configure/commands).
 
 ## CPU
 
-Every app keeps a share of 0.1 vCPU under load, and may use all of your plan's CPU while nothing else wants it. `cpu:` changes both:
+Every app has 0.1 vCPU set aside for when the machine is busy, and may use all of your plan's CPU while nothing else wants it. `cpu:` changes both:
 
 ```yaml
 apps:
   web: { cpu: 1 }                     # at most 1 vCPU
-  db:  { cpu: { min: 0.5 } }          # half a vCPU kept under load, up to all of your plan's
+  db:  { cpu: { min: 0.5 } }          # half a vCPU set aside, up to all of your plan's
   api: { cpu: { min: 0.2, max: 1 } }
 ```
 
-`min` is the share the app keeps under load: 0.1 to 32 vCPUs, in hundredths. It is not a hard guarantee: while every core is taken, the app gets a little less than the number. All the minimums of your running apps together fit your plan's CPU: 0.5 on Starter, 1 on Developer, 2 on Pro. `max` is the most it may use, 0.25 to your plan's CPU. The maximums may add up to more than your plan, as apps are rarely busy at once; together they never use more than it has. A `cpu:` in an environment replaces the app's whole.
+`min` is the share set aside for the app when the machine is busy: 0.1 to 32 vCPUs, in hundredths. It is not a hard guarantee: while every core is taken, the app gets a little less than the number. All the minimums of your running apps together fit your plan's CPU: 0.5 on Starter, 1 on Developer, 2 on Pro. `max` is the most it may use, 0.25 to your plan's CPU. The maximums may add up to more than your plan, as apps are rarely busy at once; together they never use more than it has. A `cpu:` in an environment replaces the app's whole.
 
 Workspaces, sandboxes and builds share what the minimums leave, and use the apps' part while they are idle. A stopped app sets nothing aside. Together they keep a tenth of your plan's CPU, also when your minimums fill the plan. A deploy that needs more than your plan has is refused with `LIMIT_REACHED`, and starts nothing.
 
