@@ -208,6 +208,14 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | --- | --- | --- |
 | <a id="feature_flags.list"></a>`feature_flags.list` | See which features are on for you. | `GET /v1/feature-flags` |
 
+## github_accounts
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="github_accounts.create"></a>`github_accounts.create` | Add a GitHub account your organization deploys from. | The console |
+| <a id="github_accounts.delete"></a>`github_accounts.delete` | Remove a GitHub account from your organization. | The console |
+| <a id="github_accounts.list"></a>`github_accounts.list` | List the GitHub accounts your organization deploys from. | The console |
+
 ## github_bindings
 
 | Permission | What it allows | Calls |
@@ -321,6 +329,13 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="network_policies.list"></a>`network_policies.list` | List network policies. | `GET /v1/network-policies` |
 | <a id="network_policies.update"></a>`network_policies.update` | Change a network policy. | `PATCH /v1/network-policies/{id}` |
 
+## notices
+
+| Permission | What it allows | Calls |
+| --- | --- | --- |
+| <a id="notices.get"></a>`notices.get` | See one thing that is wrong now: a failed deploy, a crash loop or a nearly full disk. | `GET /v1/notices/{id}` |
+| <a id="notices.list"></a>`notices.list` | List what is wrong now: failed deploys, crash loops and nearly full disks. | `GET /v1/notices` |
+
 ## operations
 
 | Permission | What it allows | Calls |
@@ -340,6 +355,7 @@ In an organization, Owners and Admins can do these to every workspace, app, snap
 | <a id="organizations.ai_usage_summary.get"></a>`organizations.ai_usage_summary.get` | See an organization's AI usage in total. | `GET /v1/usage?of=ai&view=summary` |
 | <a id="organizations.billing.get"></a>`organizations.billing.get` | See how an organization is paid for. | `GET /v1/organizations/{id}/billing` |
 | <a id="organizations.box_hours.get"></a>`organizations.box_hours.get` | See how long an organization's workspaces, sandboxes and apps ran. | `GET /v1/usage?of=boxes` |
+| <a id="organizations.box_metrics.get"></a>`organizations.box_metrics.get` | See the CPU and memory of an organization's running workspaces, sandboxes and apps. | `GET /v1/metrics` |
 | <a id="organizations.create"></a>`organizations.create` | Make an organization. | `POST /v1/organizations` |
 | <a id="organizations.credits.get"></a>`organizations.credits.get` | See an organization's AI credits. | `GET /v1/organizations/{id}/credits` |
 | <a id="organizations.delete"></a>`organizations.delete` | Delete an organization. It can be restored for 30 days. | `DELETE /v1/organizations/{id}` |
