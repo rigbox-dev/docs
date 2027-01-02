@@ -516,6 +516,13 @@
                 ]
               },
               {
+                "group": "Notices",
+                "pages": [
+                  "api-reference/notices/list",
+                  "api-reference/notices/get"
+                ]
+              },
+              {
                 "group": "Audit log",
                 "pages": [
                   "api-reference/audit-events/list",
